@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2d92e6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322b46b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <title>WordTower: 5-Letter Speed Climb</title>
+
+    <script type="module" crossorigin src="./assets/app-a52ea5bc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8bb27178.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="WordTower 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">WORDTOWER 3D</div>
+        <div id="mk-hook-text" class="mk-hook">HOW HIGH CAN YOUR 5-LETTER TOWER CLIMB?</div>
+      </div>
+
+      <!-- Compact Left-Aligned HUD (Right corner owned cleanly by StudioHubKit .chub-bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip floor-chip">
+            <span class="chip-label" id="hud-floor-label">FLOOR</span>
+            <span id="hud-floor" class="chip-val">1</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-timer-chip" class="hud-chip timer-chip hidden">
+            <span class="chip-label">TIME</span>
+            <span id="hud-timer" class="chip-val">90s</span>
+          </div>
+          <div id="hud-streak-chip" class="hud-chip streak-chip hidden">
+            <span id="hud-streak" class="chip-val">🔥1</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom Boost Strip + Responsive Tactile QWERTY Keyboard -->
+      <section id="keyboard-dock" class="keyboard-dock hidden" aria-label="WordTower Controls">
+        <div class="boost-strip">
+          <button id="btn-boost-hint" class="boost-pill" type="button" title="Watch rewarded boost to reveal 1 Green letter">
+            <span>💡</span><span>Reveal</span><span class="ad-tag">🎬</span>
+          </button>
+          <button id="btn-boost-row" class="boost-pill" type="button" title="Watch rewarded boost for +1 Extra Guess Row">
+            <span>➕</span><span>+1 Row</span><span class="ad-tag">🎬</span>
+          </button>
+          <button id="btn-boost-shield" class="boost-pill" type="button" title="Watch rewarded boost to activate Climb Streak Shield">
+            <span>🛡️</span><span id="shield-label">Shield</span><span class="ad-tag">🎬</span>
+          </button>
+        </div>
+        <div id="qwerty-board" class="qwerty-board" role="group" aria-label="On-screen QWERTY Keyboard"></div>
+      </section>
+
+      <!-- Instant Floor Clear / Run Over Card (<0.35s Next / Retry + Share + Rewarded Save) -->
+      <div id="result-modal" class="result-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="res-badge" class="res-badge">FLOOR CLEARED!</div>
+          <h2 id="res-title" class="res-title">CRANE</h2>
+          <p id="res-sub" class="res-sub">Solved in 3 guesses · +240 pts · +28 🪙</p>
+          <div id="res-stats" class="res-stats">
+            <div class="res-stat"><b id="stat-floor">1</b><span>Floor</span></div>
+            <div class="res-stat"><b id="stat-streak">1</b><span>Streak</span></div>
+            <div class="res-stat"><b id="stat-best">1</b><span>Best Fl</span></div>
+          </div>
+          <div id="res-actions" class="res-actions">
+            <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">▶ NEXT FLOOR (Enter)</button>
+            <button id="btn-res-save" class="res-btn res-btn-ad hidden" type="button">🎬 Save Climb (+1 Row)</button>
+            <div class="res-btn-row">
+              <button id="btn-res-share" class="res-btn res-btn-sec" type="button">📋 Copy Grid</button>
+              <button id="btn-res-hub" class="res-btn res-btn-sec" type="button">🏰 Hub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

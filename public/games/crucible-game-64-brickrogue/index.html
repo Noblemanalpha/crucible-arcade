@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf3e6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23212942'/%3E%3Crect x='10' y='14' width='20' height='11' rx='4' fill='%23ff6b35'/%3E%3Crect x='34' y='14' width='20' height='11' rx='4' fill='%2338e8ff'/%3E%3Crect x='16' y='46' width='32' height='8' rx='4' fill='%23facc15'/%3E%3Ccircle cx='32' cy='35' r='6' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <title>BrickRogue: Shatter Breaker 3D</title>
+
+    <script type="module" crossorigin src="./assets/app-8c15b2b5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-452eea45.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="BrickRogue 3D Game Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BRICKROGUE 3D</div>
+        <div id="mk-hook-text" class="mk-hook">DRAFT x3 SPLIT + LASERS -&gt; 30-BALL BOSS SHATTER!</div>
+      </div>
+
+      <!-- Top-Left Compact HUD (Leaves top-right clear for StudioHubKit Shop/Menu & Stage Badge) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip hud-chip-compact">
+            <span class="chip-label">STAGE</span>
+            <span id="hud-stage" class="chip-val">1/20</span>
+          </div>
+          <div class="hud-chip hud-chip-compact">
+            <span class="chip-label">LIVES</span>
+            <span id="hud-lives" class="chip-val">&#10084;&#10084;&#10084;</span>
+          </div>
+          <div id="hud-balls-chip" class="hud-chip balls-chip">
+            <span class="chip-label">BALLS</span>
+            <span id="hud-balls" class="chip-val">1</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;1</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Boss Fortress Health Bar (Only visible on Stages 5, 10, 15, 20) -->
+      <div id="boss-bar-wrap" class="boss-bar-wrap hidden" aria-live="polite">
+        <div class="boss-bar-head">
+          <span id="boss-name" class="boss-name">AEGIS MONOLITH</span>
+          <span id="boss-hp-text" class="boss-hp-text">26/26</span>
+        </div>
+        <div class="boss-bar-track">
+          <div id="boss-bar-fill" class="boss-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Non-Blocking Diegetic Launch Cue -->
+      <div id="cue-pill" class="cue-pill hidden">
+        <span id="cue-text">DRAG TO AIM &middot; CLICK / SPACE TO LAUNCH</span>
+      </div>
+
+      <!-- Bottom Compact Dock: Active Relics + Opt-In Rewarded Ad Boosts -->
+      <footer id="hud-bottom">
+        <div id="relic-strip" class="relic-strip" aria-label="Active Roguelike Relics"></div>
+        <div class="boost-row">
+          <button id="btn-ad-storm" class="boost-btn boost-storm" type="button" title="Watch Rewarded Ad for Instant x5 Multiball Storm">
+            &#127916; &times;5 Storm
+          </button>
+          <button id="btn-ad-shield" class="boost-btn boost-shield" type="button" title="Watch Rewarded Ad for 20s Floor Shield Barrier">
+            &#127916; Shield 20s
+          </button>
+          <button id="btn-launch-mobile" class="boost-btn boost-launch hidden" type="button">
+            &#9889; LAUNCH
+          </button>
+        </div>
+      </footer>
+
+      <!-- Between-Stage & Golden Capsule 3-Card Roguelike Relic Draft Modal -->
+      <section id="draft-modal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+        <div class="draft-panel">
+          <div id="draft-kicker" class="modal-kicker">&#10024; STAGE CLEARED &middot; ROGUELIKE DRAFT</div>
+          <h2 id="draft-title" class="modal-title">Choose 1 Relic Upgrade</h2>
+          <p id="draft-sub" class="modal-sub">Stack synergies to unleash 40-ball plasma storms!</p>
+          <div id="draft-cards" class="draft-cards"></div>
+          <div class="draft-footer">
+            <button id="btn-draft-reroll" class="btn-secondary-pill" type="button">
+              &#127916; Free Ad Reroll
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Run Over / Campaign Victory Modal (<0.25s Instant Retry + Rewarded Revive) -->
+      <section id="end-modal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+        <div class="end-panel">
+          <div id="end-kicker" class="modal-kicker">&#128142; SHATTER RUN SUMMARY</div>
+          <h2 id="end-title" class="modal-title">Arena Cleared!</h2>
+          <div class="end-stats">
+            <div class="end-stat"><span>SCORE</span><strong id="end-score">0</strong></div>
+            <div class="end-stat"><span>STAGE</span><strong id="end-stage">1</strong></div>
+            <div class="end-stat"><span>MAX COMBO</span><strong id="end-combo">&times;1</strong></div>
+            <div class="end-stat"><span>COINS</span><strong id="end-coins">+0</strong></div>
+          </div>
+          <button id="btn-end-revive" class="btn-revive" type="button">
+            &#127916; Second Chance Revive + Twin Lasers
+          </button>
+          <div class="end-actions">
+            <button id="btn-end-retry" class="btn-primary" type="button">&#8635; Play Again</button>
+            <button id="btn-end-hub" class="btn-secondary" type="button">&#127968; Hub</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

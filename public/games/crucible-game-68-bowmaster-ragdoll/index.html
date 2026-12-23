@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#6BC4FF" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a36'/%3E%3Cpath d='M16 48 L48 16 M34 16 H48 V30' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>BowMaster Ragdoll: Sky Duel</title>
+
+    <script type="module" crossorigin src="./assets/app-a964719e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-c37f9b82.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="BowMaster Ragdoll Sky Duel 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BOWMASTER RAGDOLL</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU LAND A WINDY SKY HEADSHOT?!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD (Top-Right kept clear for StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <span id="hud-stage-label" class="chip-label">STAGE 1</span>
+            <span id="hud-stage-name" class="chip-val">MEADOW PERCH</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="coin-dot">🪙</span>
+            <span id="hud-coins" class="chip-val">150</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mid-Top Duel Telemetry Strip (HP Bars + Live Wind Flag Indicator) -->
+      <section id="duel-bar" aria-label="Duel Status">
+        <div class="hp-box hp-player">
+          <div class="hp-meta">
+            <span id="p1-name" class="hp-name">YOU</span>
+            <span id="p1-hp-text" class="hp-num">100</span>
+          </div>
+          <div class="hp-track">
+            <div id="p1-hp-fill" class="hp-fill player-fill" style="width: 100%"></div>
+            <div id="p1-shield-badge" class="shield-pip hidden" title="Shield Active">🛡️</div>
+          </div>
+        </div>
+
+        <div id="wind-pill" class="wind-pill" title="Wind Speed & Direction">
+          <span id="wind-arrow" class="wind-arrow">→</span>
+          <div class="wind-col">
+            <span class="wind-lbl">WIND</span>
+            <span id="wind-val" class="wind-val">0.8</span>
+          </div>
+        </div>
+
+        <div class="hp-box hp-enemy">
+          <div class="hp-meta">
+            <span id="p2-hp-text" class="hp-num">100</span>
+            <span id="p2-name" class="hp-name">ROOKIE</span>
+          </div>
+          <div class="hp-track">
+            <div id="p2-hp-fill" class="hp-fill enemy-fill" style="width: 100%"></div>
+            <div id="p2-shield-badge" class="shield-pip hidden" title="Enemy Shield">🛡️</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Turn / Aim Telemetry Badge (only shown during drag or turn handoff) -->
+      <div id="aim-readout" class="aim-readout hidden">
+        <span id="aim-angle">38°</span>
+        <span class="aim-sep">·</span>
+        <span id="aim-power">76%</span>
+      </div>
+
+      <!-- Bottom Quiver & Opt-In Boost Bar -->
+      <footer id="quiver-bar" aria-label="Arrow Quiver">
+        <div class="quiver-slots" id="quiver-slots">
+          <button class="q-slot active" data-arrow="standard" type="button" title="Oak Arrow (Key 1)">
+            <span class="q-key">1</span>
+            <span class="q-ico">🏹</span>
+            <span class="q-name">Oak</span>
+            <span class="q-cnt" id="cnt-standard">∞</span>
+          </button>
+          <button class="q-slot" data-arrow="triple" type="button" title="Triple Split Volley (Key 2)">
+            <span class="q-key">2</span>
+            <span class="q-ico">🔱</span>
+            <span class="q-name">Triple</span>
+            <span class="q-cnt" id="cnt-triple">2</span>
+          </button>
+          <button class="q-slot" data-arrow="bomb" type="button" title="Explosive Bomb Arrow (Key 3)">
+            <span class="q-key">3</span>
+            <span class="q-ico">💣</span>
+            <span class="q-name">Bomb</span>
+            <span class="q-cnt" id="cnt-bomb">1</span>
+          </button>
+          <button class="q-slot" data-arrow="ice" type="button" title="Frost Freeze Arrow (Key 4)">
+            <span class="q-key">4</span>
+            <span class="q-ico">❄️</span>
+            <span class="q-name">Frost</span>
+            <span class="q-cnt" id="cnt-ice">1</span>
+          </button>
+          <button class="q-slot" data-arrow="homing" type="button" title="Wind-Seeker Homing Arrow (Key 5)">
+            <span class="q-key">5</span>
+            <span class="q-ico">✨</span>
+            <span class="q-name">Seeker</span>
+            <span class="q-cnt" id="cnt-homing">1</span>
+          </button>
+        </div>
+
+        <div class="quiver-boosts">
+          <button id="btn-ad-quiver" class="boost-btn" type="button" title="Watch Short Boost for +2 All Trick Arrows">
+            🎬 +Quiver
+          </button>
+          <button id="btn-ad-heal" class="boost-btn boost-heal" type="button" title="Watch Short Boost for Full Heal + Shield">
+            🛡️ Heal
+          </button>
+        </div>
+      </footer>
+
+      <!-- Stage Clear / Run Over Modal (Zero Dead-End: <0.35s instant Next / Retry) -->
+      <div id="result-overlay" class="result-overlay hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="res-kicker" class="res-kicker">VICTORY!</div>
+          <h2 id="res-title" class="res-title">Sky Duel Won!</h2>
+          <p id="res-sub" class="res-sub">Headshots: 2 · Accuracy: 88%</p>
+          <div class="res-stats">
+            <div class="res-stat">
+              <span>SCORE</span>
+              <strong id="res-score">450</strong>
+            </div>
+            <div class="res-stat">
+              <span>REWARD</span>
+              <strong id="res-reward">+65 🪙</strong>
+            </div>
+            <div class="res-stat">
+              <span>STREAK</span>
+              <strong id="res-streak">1</strong>
+            </div>
+          </div>
+
+          <div class="res-armory" id="res-armory">
+            <button id="btn-buy-triple" class="armory-btn" type="button">🔱 +2 Triple (40🪙)</button>
+            <button id="btn-buy-bomb" class="armory-btn" type="button">💣 +2 Bomb (55🪙)</button>
+            <button id="btn-buy-seeker" class="armory-btn" type="button">✨ +2 Seeker (70🪙)</button>
+          </div>
+
+          <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">▶ NEXT DUEL (SPACE)</button>
+          <div class="res-ad-row">
+            <button id="btn-res-ad" class="res-btn res-btn-ad" type="button">🎬 2× COINS BONUS</button>
+            <button id="btn-res-revive" class="res-btn res-btn-revive hidden" type="button">🎬 REVIVE + SHIELD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

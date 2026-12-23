@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#b8e4f9" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235ca85b'/%3E%3Cpolygon points='32,10 52,44 12,44' fill='%23ffffff'/%3E%3Crect x='27' y='44' width='10' height='12' rx='3' fill='%23c97b42'/%3E%3C/svg%3E"
+    />
+    <title>Timbermill Valley: Idle Lumber</title>
+
+    <script type="module" crossorigin src="./assets/app-8efce0aa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-ec01826a.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Timbermill Valley 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">TIMBERMILL VALLEY</div>
+        <div id="mk-hook-text" class="mk-hook">1 PINE TREE &rarr; MEGA TIMBER EMPIRE!</div>
+      </div>
+
+      <!-- Compact Top-Left HUD (keeps top-right clear for StudioHubKit Shop/Menu/Tier!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cash-chip">
+            <span class="chip-ico">🪵</span>
+            <div class="chip-stack">
+              <span id="hud-cash" class="chip-val">$35</span>
+              <span id="hud-rate" class="chip-sub">$4/s · ×1.0</span>
+            </div>
+          </div>
+
+          <div class="hud-chip contract-chip" id="hud-contract-chip">
+            <div class="chip-stack">
+              <span id="hud-contract-title" class="chip-label">ORDER · 0/6 PLANKS</span>
+              <div class="contract-bar-track">
+                <div id="hud-contract-fill" class="contract-bar-fill"></div>
+              </div>
+            </div>
+            <span id="hud-contract-reward" class="contract-reward">+$135</span>
+          </div>
+
+          <div id="hud-boost-pill" class="hud-chip boost-chip hidden">
+            <span id="hud-boost-text" class="chip-val">2× CASH 60s</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Collapsible Boosts & Prestige Drawer (3 Opt-In Rewarded Ads + New Valley Deed) -->
+      <aside id="boost-drawer" class="boost-drawer hidden" aria-label="Sawmill Boosts and Prestige">
+        <div class="drawer-head">
+          <span class="drawer-title">🎬 SAWMILL BOOSTS &amp; DEED</span>
+          <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="Close Boosts">✕</button>
+        </div>
+        <div class="drawer-grid">
+          <button id="btn-ad-cash" class="boost-card" type="button">
+            <span class="boost-ico">💰</span>
+            <span class="boost-name">2× Cash Rush</span>
+            <span class="boost-desc">Double payouts · 60s</span>
+            <span class="boost-tag">🎬 FREE BOOST</span>
+          </button>
+          <button id="btn-ad-golden" class="boost-card" type="button">
+            <span class="boost-ico">✨</span>
+            <span class="boost-name">Golden Grove</span>
+            <span class="boost-desc">4 Golden Redwoods + Cash</span>
+            <span class="boost-tag">🎬 FREE DROP</span>
+          </button>
+          <button id="btn-ad-overdrive" class="boost-card" type="button">
+            <span class="boost-ico">⚙️</span>
+            <span class="boost-name">Saw Overdrive</span>
+            <span class="boost-desc">3× Saws &amp; Trucks · 45s</span>
+            <span class="boost-tag">🎬 FREE TURBO</span>
+          </button>
+        </div>
+        <div class="prestige-row">
+          <div class="prestige-info">
+            <b id="prestige-title">📜 New Valley Deed (+50% Permanent)</b>
+            <span id="prestige-sub">Earn $2.20K to unlock Prestige Deed #1</span>
+          </div>
+          <button id="btn-prestige" class="prestige-btn" type="button" disabled>LOCKED</button>
+        </div>
+      </aside>
+
+      <!-- Bottom Compact Upgrade Dock -->
+      <nav id="upgrade-dock" class="upgrade-dock" aria-label="Sawmill Upgrades">
+        <div id="upgrade-cards" class="upgrade-cards"></div>
+        <button id="btn-boost-drawer" class="dock-boost-btn" type="button" title="Rewarded Boosts & Prestige">
+          <span class="dock-boost-ico">🎬</span>
+          <span class="dock-boost-lbl">BOOSTS</span>
+        </button>
+      </nav>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

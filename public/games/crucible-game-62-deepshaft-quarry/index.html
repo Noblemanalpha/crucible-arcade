@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2d2420" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb703'/%3E%3Cpolygon points='32,54 14,18 50,18' fill='%232563eb'/%3E%3C/svg%3E"
+    />
+    <title>DeepShaft Quarry: Drill Empire</title>
+
+    <script type="module" crossorigin src="./assets/app-e014cd2e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-39661071.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="DeepShaft Quarry 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">DEEPSHAFT QUARRY</div>
+        <div id="mk-hook-text" class="mk-hook">DIGGING 500M TO THE DIAMOND CORE!</div>
+      </div>
+
+      <!-- Compact Top-Left HUD (leaves Top-Right completely clear for StudioHubKit bar & stratum badge!) -->
+      <header id="hud-top">
+        <div class="hud-chip cash-chip">
+          <span class="chip-label">CASH</span>
+          <span id="hud-cash" class="chip-val">$35</span>
+        </div>
+        <div class="hud-chip cargo-chip">
+          <span class="chip-label">CARGO</span>
+          <span id="hud-cargo" class="chip-val">0/12</span>
+        </div>
+        <div class="hud-chip depth-chip">
+          <span class="chip-label">DEPTH</span>
+          <span id="hud-depth" class="chip-val">0m</span>
+        </div>
+        <div id="hud-income-chip" class="hud-chip income-chip hidden">
+          <span class="chip-label">AUTO</span>
+          <span id="hud-income" class="chip-val">$0/s</span>
+        </div>
+        <div id="hud-stars-chip" class="hud-chip stars-chip hidden">
+          <span class="chip-label">STARS</span>
+          <span id="hud-stars" class="chip-val">★0</span>
+        </div>
+      </header>
+
+      <!-- Active Rewarded Boost Timer Pill -->
+      <div id="boost-active-pill" class="boost-active-pill hidden">⚡ TURBO 45s</div>
+
+      <!-- Action Controls Rail (Left side above Upgrade Dock) -->
+      <div id="action-rail">
+        <button id="btn-turbo" class="act-btn turbo-btn" type="button" title="Hold Space for Diamond Turbo-Bore">
+          <span class="act-main">⚡ TURBO</span>
+          <span class="heat-track"><span id="turbo-heat-fill" class="heat-fill"></span></span>
+        </button>
+        <button id="btn-lift" class="act-btn lift-btn" type="button" title="Ride Shaft Elevator & Sell Ore (E)">
+          ⬆ LIFT <span id="lift-val-tag" class="act-sub">SELL</span>
+        </button>
+        <button id="btn-tnt" class="act-btn tnt-btn" type="button" title="Detonate Seismic Dynamite (Q)">
+          🧨 TNT <span id="tnt-count-tag" class="act-sub">×2</span>
+        </button>
+        <button id="btn-boosts-toggle" class="act-btn boosts-btn" type="button" title="Free Sponsor Boosts">
+          🎁 BOOSTS
+        </button>
+      </div>
+
+      <!-- Collapsible Opt-In Rewarded Ad Boosts Drawer (Strict 3-Step PortalAdapter) -->
+      <div id="boosts-drawer" class="boosts-drawer hidden" aria-label="Optional Rewarded Boosts">
+        <div class="boosts-head">
+          <span>🎬 FREE QUARRY BOOSTS</span>
+          <button id="btn-boosts-close" class="boosts-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <button id="btn-ad-turbo" class="ad-boost-btn" type="button">
+          <b>⚡ Diamond Turbo-Drill (45s)</b>
+          <small>Zero overheat · 3× bore power · slices obsidian</small>
+        </button>
+        <button id="btn-ad-cash" class="ad-boost-btn" type="button">
+          <b>💰 2× Refinery Cash Haul</b>
+          <small>Instant 2× cash drop + 2× smelter sales (2 min)</small>
+        </button>
+        <button id="btn-ad-blast" class="ad-boost-btn" type="button">
+          <b>🧨 Mega-Dynamite Shaft Blast</b>
+          <small>5×5 seismic cavern blast + 3 free TNT charges</small>
+        </button>
+      </div>
+
+      <!-- Bottom Compact Tycoon Upgrade Dock -->
+      <nav id="upgrade-dock" aria-label="Quarry Upgrades">
+        <button id="upg-drill" class="upg-card" type="button">
+          <span class="upg-title">🔩 DRILL</span>
+          <span id="upg-drill-sub" class="upg-sub">Lv.1 Iron</span>
+          <span id="upg-drill-cost" class="upg-cost">$160</span>
+        </button>
+        <button id="upg-cargo" class="upg-card" type="button">
+          <span class="upg-title">📦 HOPPER</span>
+          <span id="upg-cargo-sub" class="upg-sub">Cap 12</span>
+          <span id="upg-cargo-cost" class="upg-cost">$55</span>
+        </button>
+        <button id="upg-lift" class="upg-card" type="button">
+          <span class="upg-title">🏗️ LIFT</span>
+          <span id="upg-lift-sub" class="upg-sub">×1.0 Sell</span>
+          <span id="upg-lift-cost" class="upg-cost">$75</span>
+        </button>
+        <button id="upg-drone" class="upg-card" type="button">
+          <span class="upg-title">🤖 DRONE</span>
+          <span id="upg-drone-sub" class="upg-sub">0/6 Crew</span>
+          <span id="upg-drone-cost" class="upg-cost">$95</span>
+        </button>
+        <button id="upg-tnt" class="upg-card" type="button">
+          <span class="upg-title">🧨 +2 TNT</span>
+          <span id="upg-tnt-sub" class="upg-sub">Own 2</span>
+          <span id="upg-tnt-cost" class="upg-cost">$110</span>
+        </button>
+        <button id="upg-prestige" class="upg-card prestige-card hidden" type="button">
+          <span class="upg-title">★ PRESTIGE</span>
+          <span id="upg-prestige-sub" class="upg-sub">+1 Star</span>
+          <span id="upg-prestige-cost" class="upg-cost">ASCEND</span>
+        </button>
+      </nav>
+
+      <!-- Touch/Mouse Drag Visual Indicator Ring -->
+      <div id="drag-ring" class="drag-ring hidden" aria-hidden="true">
+        <div id="drag-knob" class="drag-knob"></div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

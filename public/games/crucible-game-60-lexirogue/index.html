@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e3a34" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a34'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23f6eedc' stroke='%23e5b24b' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='32' fill='%2324180f'%3EL%3C/text%3E%3C/svg%3E"
+    />
+    <title>LexiRogue: Word Combo Deckbuilder</title>
+
+    <script type="module" crossorigin src="./assets/app-fbe4df20.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-9f3fd7cf.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="LexiRogue 3D Word Deckbuilder Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">LEXIROGUE</div>
+        <div id="mk-hook-text" class="mk-hook">1 WORD &times; 6 RELICS = 12,800 PTS!</div>
+      </div>
+
+      <!-- Top-Left Blind Progress & Hand Counter HUD (strictly clear of top-right StudioHubKit bar) -->
+      <section id="hud-blind" class="hud-blind" aria-label="Stage Blind Status">
+        <div class="blind-row-top">
+          <span id="hud-ante-badge" class="ante-pill">ANTE 1</span>
+          <span id="hud-stage-name" class="stage-name">SCRIBE DESK</span>
+          <button id="btn-mute" class="mini-icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+
+        <div class="blind-bar-wrap">
+          <div id="hud-blind-fill" class="blind-bar-fill" style="width: 0%"></div>
+          <div class="blind-bar-text">
+            <span id="hud-blind-score">0</span>
+            <span class="blind-slash">/</span>
+            <span id="hud-blind-target">80</span>
+          </div>
+        </div>
+
+        <div class="blind-meta-row">
+          <span class="meta-pill hands-pill">HANDS <b id="hud-hands">4</b></span>
+          <span class="meta-pill disc-pill">DISCARD <b id="hud-discards">3</b></span>
+          <span id="hud-twist-pill" class="twist-pill hidden">TWIST</span>
+        </div>
+      </section>
+
+      <!-- Live Balatro-Style Chips x Mult Formula Bar -->
+      <section id="formula-bar" class="formula-bar" aria-live="polite">
+        <div id="formula-word" class="formula-word">PICK TILES OR TYPE A WORD</div>
+        <div class="formula-math">
+          <span id="formula-chips" class="math-box chips-box">0</span>
+          <span class="math-op">&times;</span>
+          <span id="formula-mult" class="math-box mult-box">1</span>
+          <span class="math-op">=</span>
+          <span id="formula-total" class="math-box total-box">0</span>
+        </div>
+        <div id="relic-strip" class="relic-strip"></div>
+      </section>
+
+      <!-- Bottom Tactile Action Dock -->
+      <footer id="action-dock" class="action-dock">
+        <button id="btn-clear" class="dock-btn dock-sec" type="button" title="Clear Word (Backspace)">
+          &#8617; CLEAR
+        </button>
+        <button id="btn-shuffle" class="dock-btn dock-sec" type="button" title="Shuffle Rack (Space)">
+          &#128256; SHUFFLE
+        </button>
+        <button id="btn-play" class="dock-btn dock-play" type="button" disabled title="Play Word (Enter)">
+          &#9654; PLAY WORD
+        </button>
+        <button id="btn-discard" class="dock-btn dock-warn" type="button" title="Discard Selected Tiles">
+          &#9851; DISCARD
+        </button>
+        <button id="btn-boost" class="dock-btn dock-gold" type="button" title="Free Wild Tile or Extra Hands">
+          &#127916; BOOST
+        </button>
+      </footer>
+
+      <!-- Relic Draft Modal (after clearing each Ante Blind) -->
+      <div id="draft-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Draft a Score Relic">
+        <div class="lexi-card draft-card">
+          <div id="draft-kicker" class="modal-kicker">&#127942; BLIND SHATTERED!</div>
+          <h2 id="draft-title" class="modal-title">Draft 1 Score Relic</h2>
+          <p id="draft-sub" class="modal-sub">+50 Coins earned! Mount a new brass Relic onto your walnut tray:</p>
+          <div id="draft-grid" class="draft-grid"></div>
+          <div class="draft-footer">
+            <button id="btn-reroll-coins" class="modal-btn modal-sec" type="button">
+              &#129689; Reroll (25)
+            </button>
+            <button id="btn-reroll-ad" class="modal-btn modal-gold" type="button">
+              &#127916; Free Reroll + 2&times; Gold
+            </button>
+            <button id="btn-draft-skip" class="modal-btn modal-ghost" type="button">
+              Skip &rarr; Next Ante
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opt-In Rewarded Ad Boost Drawer -->
+      <div id="boost-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Sponsor Boosts">
+        <div class="lexi-card boost-card">
+          <div class="modal-kicker">&#10024; OPTIONAL REWARDED BOOSTS</div>
+          <h2 class="modal-title">Supercharge Your Rack</h2>
+          <p class="modal-sub">Choose an optional sponsor boost to ignite massive combo cascades:</p>
+          <div class="boost-list">
+            <button id="btn-ad-wild" class="boost-option" type="button">
+              <span class="boost-ico">&#9733;</span>
+              <span class="boost-copy">
+                <b>Free Wild Prism &#9733; Tile</b>
+                <small>Matches ANY letter + grants &times;1.5 Mult right in your rack!</small>
+              </span>
+              <span class="boost-tag">&#127916; FREE</span>
+            </button>
+            <button id="btn-ad-hands" class="boost-option" type="button">
+              <span class="boost-ico">&#128293;</span>
+              <span class="boost-copy">
+                <b>+2 Extra Hands &amp; +2 Discards</b>
+                <small>Extend your Blind attempt for clutch boss shatters!</small>
+              </span>
+              <span class="boost-tag">&#127916; FREE</span>
+            </button>
+          </div>
+          <button id="btn-boost-close" class="modal-btn modal-sec" type="button">Back to Desk</button>
+        </div>
+      </div>
+
+      <!-- Run Over / Ante 10 Victory Modal -->
+      <div id="end-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Run Summary">
+        <div class="lexi-card end-card">
+          <div id="end-kicker" class="modal-kicker">RUN COMPLETE</div>
+          <h2 id="end-title" class="modal-title">Out of Hands!</h2>
+          <p id="end-sub" class="modal-sub">Every Ante brings wilder Relic synergies.</p>
+          <div class="end-stats">
+            <div class="stat-pill"><span>ANTE</span><b id="end-ante">1</b></div>
+            <div class="stat-pill"><span>TOTAL SCORE</span><b id="end-score">0</b></div>
+            <div class="stat-pill"><span>BEST WORD</span><b id="end-best">-</b></div>
+          </div>
+          <button id="btn-end-retry" class="modal-btn modal-prim" type="button">
+            &#8635; INSTANT NEW RUN (R / Enter)
+          </button>
+          <button id="btn-end-rescue" class="modal-btn modal-gold" type="button">
+            &#127916; Clutch Rescue: +2 Hands &amp; Wild &#9733;
+          </button>
+          <button id="btn-end-endless" class="modal-btn modal-prim hidden" type="button">
+            &#9889; CONTINUE TO ENDLESS ANTE 11!
+          </button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "totalCatalog": 100,
-  "builtCount": 60,
-  "totalPortalZips": 480,
-  "updatedAt": "2026-12-23T08:04:14.309302Z",
+  "builtCount": 70,
+  "totalPortalZips": 560,
+  "updatedAt": "2026-12-23T08:28:50.092468Z",
   "games": [
     {
       "id": 1,
@@ -733,6 +733,34 @@
       "webZipKb": 185
     },
     {
+      "id": 53,
+      "title": "Timbermill Valley: Idle Lumber",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 14",
+      "folder": "crucible-game-66-timbermill-valley",
+      "qaScore": "9.1/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 Idle Lumber Valley + Log Flume + Bots + Prestige \u00b7 53-54 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tactile 3D physics timber-felling where giant trees topple into a rushing alpine river log-flume, spawning rare Golden Redwood surges and 5 distinct timber biomes with Prestige Sawmill Blueprints.",
+      "controls": "Desktop: Click/drag orbit camera + click machines/orders (optional WASD walk foreman) | Mobile: One-thumb pan & tap upgrade cards",
+      "playUrl": "./games/crucible-game-66-timbermill-valley/index.html",
+      "coverUrl": "./covers/53.jpg",
+      "webZipKb": 187
+    },
+    {
+      "id": 55,
+      "title": "DeepShaft Quarry: Drill Empire",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 13",
+      "folder": "crucible-game-62-deepshaft-quarry",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 6 Cutaway Strata + Diamond Turbo-Bore + Autonomous Drones \u00b7 43-46 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Vibrant sunlit-to-crystal cross-section 3D diorama descending 50 geological strata (Coal, Copper, Emerald Geode, Dino Amber, Magma Ruby) with synchronized Giant Rotary Mega-Drills and Minecart Fever Combos.",
+      "controls": "Desktop: Mouse scroll vertical shafts + click upgrades & manager skill triggers | Mobile: Vertical swipe scroll + one-tap upgrade & skill buttons",
+      "playUrl": "./games/crucible-game-62-deepshaft-quarry/index.html",
+      "coverUrl": "./covers/55.jpg",
+      "webZipKb": 179
+    },
+    {
       "id": 59,
       "title": "DoughForge: Bakery Prestige Clicker",
       "bucket": "Clickers & Prestige Incrementals",
@@ -789,6 +817,34 @@
       "webZipKb": 184
     },
     {
+      "id": 68,
+      "title": "DeadMall Rampage: Mall Defense FPS",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 15",
+      "folder": "crucible-game-72-deadmall-fps",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Retro-90s Mall Atrium FPS + 4 Blasters + Mega-Plush Boss \u00b7 46 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Bright retro-arcade PG-13 'Slime-Zombie Toybots' invading a sunlit skylight food court with a glowing Pack-a-Punch Blaster Forge, Escalator Kiting Loops, and Wave 10/20 Mecha-Mascot Bosses.",
+      "controls": "Desktop: WASD + Mouse aim/shoot + E Repair/Buy Door/Box + R Reload + Shift Sprint | Mobile: Twin-stick auto-fire + Context Buy/Repair button",
+      "playUrl": "./games/crucible-game-72-deadmall-fps/index.html",
+      "coverUrl": "./covers/68.jpg",
+      "webZipKb": 180
+    },
+    {
+      "id": 70,
+      "title": "BowMaster Ragdoll: Sky Duel",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 14",
+      "folder": "crucible-game-68-bowmaster-ragdoll",
+      "qaScore": "9.1/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 Ragdoll Sky-Island Bow Duel + 2.5x Headshots + 2P Mode \u00b7 33-53 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit floating stone-arch sky arenas with 12 wacky arrow types (Plunger-Yank, Balloon-Lift, Triple-Split, Anvil-Drop, Boomerang), snapping rope bridges, and native Local 2P Duel mode.",
+      "controls": "Desktop 1P: Mouse drag-aim & release + 1-4 Arrow select | Local 2P: P1 WASD+F vs P2 Arrows+Enter | Mobile: Direct drag-back slingshot aim",
+      "playUrl": "./games/crucible-game-68-bowmaster-ragdoll/index.html",
+      "coverUrl": "./covers/70.jpg",
+      "webZipKb": 178
+    },
+    {
       "id": 73,
       "title": "Velvet Klondike & Spider Solitaire",
       "bucket": "Board, Card & Tabletop Classics",
@@ -803,6 +859,48 @@
       "webZipKb": 179
     },
     {
+      "id": 74,
+      "title": "Jade Courtyard Mahjong 3D",
+      "bucket": "Board, Card & Tabletop Classics",
+      "buildWave": "Wave 13",
+      "folder": "crucible-game-65-jade-mahjong",
+      "qaScore": "9.3/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 6 Solvable Chapters up to 144 Tiles + Koi Pond \u00b7 32-44 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit Kyoto garden pavilion tabletop with tactile beveled ivory-and-jade 3D tiles, crystal-clear free-tile depth shading, Lantern Combo Chains, and Zen vs Timed Rush modes.",
+      "controls": "Desktop: Left-Click matching free tiles + subtle mouse-tilt parallax | Mobile: Crisp single-tap tile matching with optional pinch-zoom",
+      "playUrl": "./games/crucible-game-65-jade-mahjong/index.html",
+      "coverUrl": "./covers/74.jpg",
+      "webZipKb": 177
+    },
+    {
+      "id": 77,
+      "title": "WordTower: 5-Letter Speed Climb",
+      "bucket": "Word, Trivia & Daily Streak Brain",
+      "buildWave": "Wave 14",
+      "folder": "crucible-game-67-wordtower-climb",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 3D Wordle Skyscraper + Daily 5-Floor Seed + Hard Mode \u00b7 27 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Every solved 5-letter word physically builds a glowing 3D ceramic floor onto a sunlit skyscraper Word Tower with combo streak multipliers, Timed 90-Second Blitz mode, and tactile 3D flip-tile physics.",
+      "controls": "Desktop: Physical keyboard typing + Enter/Backspace (or mouse clicks) | Mobile: Crisp custom on-screen QWERTY with color-coded keys",
+      "playUrl": "./games/crucible-game-67-wordtower-climb/index.html",
+      "coverUrl": "./covers/77.jpg",
+      "webZipKb": 212
+    },
+    {
+      "id": 82,
+      "title": "LexiRogue: Word Combo Deckbuilder",
+      "bucket": "Word, Trivia & Daily Streak Brain",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-60-lexirogue",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Balatro-Style Word Deckbuilder + 24 Relics + 10 Boss Blinds \u00b7 48 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tactile 3D walnut-and-brass letter-tile tray where forged words physically ignite Multiplier Relics along the rim, triggering cascading 2x -> 16x -> 128x score explosions across snappy 12-round browser runs.",
+      "controls": "Desktop: Type letters or click/drag tiles + Enter Play Word + Space Swap | Mobile: Tap tiles onto play rail + big Score & Swap buttons",
+      "playUrl": "./games/crucible-game-60-lexirogue/index.html",
+      "coverUrl": "./covers/82.jpg",
+      "webZipKb": 248
+    },
+    {
       "id": 83,
       "title": "Elixir Pour: Water Sort 3D",
       "bucket": "Deep Logic & Spatial Puzzles",
@@ -815,6 +913,20 @@
       "playUrl": "./games/crucible-game-57-elixir-pour/index.html",
       "coverUrl": "./covers/83.jpg",
       "webZipKb": 175
+    },
+    {
+      "id": 87,
+      "title": "Zen Bloom: Triple Tile Match 3D",
+      "bucket": "Deep Logic & Spatial Puzzles",
+      "buildWave": "Wave 14",
+      "folder": "crucible-game-69-zen-bloom-match",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Triple Tile Match 3D + Lotus Conservatory + 7-Slot Bamboo Tray \u00b7 49 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit botanical porcelain tiles embossed with crisp high-contrast 3D icons (citrus, koi, lotus, teacups, acorns) floating smoothly into a carved bamboo tray while earned blooms decorate a serene 3D Tea Garden.",
+      "controls": "Desktop: Single-click free tiles into bamboo tray | Mobile: Effortless 1-tap selection with auto-sort tray grouping",
+      "playUrl": "./games/crucible-game-69-zen-bloom-match/index.html",
+      "coverUrl": "./covers/87.jpg",
+      "webZipKb": 185
     },
     {
       "id": 89,
@@ -843,6 +955,34 @@
       "playUrl": "./games/crucible-game-58-skyclimb-rage/index.html",
       "coverUrl": "./covers/90.jpg",
       "webZipKb": 177
+    },
+    {
+      "id": 91,
+      "title": "MelonDrop: Suika Plush Evolution",
+      "bucket": "Streamer & X-Viral Trend Hits",
+      "buildWave": "Wave 13",
+      "folder": "crucible-game-63-melondrop-plush",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 11 3D Kawaii Plush Fruits + Box-Shake + Rainbow Wild \u00b7 33-49 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Expressive glossy 3D Toy-Cinema plush-fruits with blinking faces that sweat nervously near the red overflow line, a tactile 1-use 'Box Shake' physics nudge, and 5 unlockable Evolution Themes (Fruit, Planets, Sushi, Boba Pearls, Cute Cats).",
+      "controls": "Desktop: Mouse/A-D slide drop claw + Click/Space release + E Box Shake | Mobile: Drag finger to aim drop line, release to drop",
+      "playUrl": "./games/crucible-game-63-melondrop-plush/index.html",
+      "coverUrl": "./covers/91.jpg",
+      "webZipKb": 178
+    },
+    {
+      "id": 95,
+      "title": "BrickRogue: Shatter Breaker 3D",
+      "bucket": "Classic Arcade Reimagined 3D",
+      "buildWave": "Wave 13",
+      "folder": "crucible-game-64-brickrogue",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 20 Stages + 10 Roguelike Relics + 40-Ball Multiball Storm \u00b7 36 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit crystal-and-ceramic 3D tabletop court where bricks burst into tumbling voxel chips, Boss Fortresses fire dodgeable laser sweeps, and juggling 40+ simultaneous multiballs triggers exhilarating Chain Fever.",
+      "controls": "Desktop: Smooth Mouse horizontal paddle or A/D + Space Launch/Laser | Mobile: Direct finger slide below paddle (zero thumb occlusion)",
+      "playUrl": "./games/crucible-game-64-brickrogue/index.html",
+      "coverUrl": "./covers/95.jpg",
+      "webZipKb": 178
     }
   ]
 }

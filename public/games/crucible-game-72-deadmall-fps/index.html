@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#7ed0ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4d88'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23facc15'/%3E%3C/svg%3E"
+    />
+    <title>DeadMall Rampage: Mall Defense FPS</title>
+
+    <script type="module" crossorigin src="./assets/app-371df0b7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-894034ad.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="DeadMall Rampage 3D FPS Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">DEADMALL RAMPAGE</div>
+        <div id="mk-hook-text" class="mk-hook">WAVE 5 MEGA-PLUSH BOSS INVADED THE MALL!!</div>
+      </div>
+
+      <!-- Top-Left Compact Toy-Card HUD (Top-Right stays 100% clear for StudioHubKit!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip wave-chip">
+            <span class="chip-label">WAVE</span>
+            <span id="hud-wave" class="chip-val">1</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="chip-label">COINS</span>
+            <span id="hud-coins" class="chip-val">90</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+          </div>
+        </div>
+
+        <!-- Barricade Shutter HP Bar directly underneath Top-Left -->
+        <div class="barricade-bar-wrap" aria-label="Barricade HP">
+          <span class="bar-ico">🛡️</span>
+          <div class="bar-track">
+            <div id="hud-hp-fill" class="bar-fill" style="width: 100%"></div>
+          </div>
+          <span id="hud-hp-text" class="bar-val">150/150</span>
+          <span id="hud-left-count" class="bar-rem">10 BOT</span>
+        </div>
+      </header>
+
+      <!-- Boss HP Banner (visible only on Mega-Plush Boss waves) -->
+      <div id="boss-banner" class="boss-banner hidden">
+        <div class="boss-title">👑 MEGA-PLUSH MASCOT BOSS</div>
+        <div class="boss-track"><div id="boss-hp-fill" class="boss-fill" style="width: 100%"></div></div>
+      </div>
+
+      <!-- Golden Ray-Cannon Active Timer Pill -->
+      <div id="golden-pill" class="golden-pill hidden">
+        <span>✨ GOLDEN RAY-CANNON: <b id="golden-sec">45s</b></span>
+      </div>
+
+      <!-- Dynamic Center FPS Crosshair & Hitmarker -->
+      <div id="crosshair" class="crosshair" aria-hidden="true">
+        <span class="ch-line ch-top"></span>
+        <span class="ch-line ch-bottom"></span>
+        <span class="ch-line ch-left"></span>
+        <span class="ch-line ch-right"></span>
+        <span class="ch-dot"></span>
+        <span id="hitmarker" class="hitmarker"></span>
+      </div>
+
+      <!-- Bottom Tactical Action Bar (Weapons + Ammo + Repair + Armory + Opt-In Rewarded Boosts) -->
+      <footer id="hud-bottom">
+        <div class="hud-bottom-left">
+          <div id="weapon-bar" class="weapon-bar">
+            <button class="wpn-btn active" data-wpn="carbine" type="button"><b>1</b> CARBINE</button>
+            <button class="wpn-btn locked" data-wpn="scatter" type="button"><b>2</b> SCATTER</button>
+            <button class="wpn-btn locked" data-wpn="smg" type="button"><b>3</b> PLASMA</button>
+            <button class="wpn-btn locked" data-wpn="raycannon" type="button"><b>4</b> RAY-CAN</button>
+          </div>
+          <div class="boost-strip">
+            <button id="btn-ad-ray" class="boost-btn gold-boost" type="button">🎬 Golden Ray 45s</button>
+            <button id="btn-ad-bomb" class="boost-btn soda-boost" type="button">🎬 Full Fix + Soda Bomb</button>
+          </div>
+        </div>
+
+        <div class="hud-bottom-right">
+          <div class="ammo-card">
+            <span id="hud-wpn-name" class="ammo-wpn">FOAM-PULSE CARBINE</span>
+            <span id="hud-ammo" class="ammo-num">24 / 24</span>
+          </div>
+          <div class="act-row">
+            <button id="btn-strafe-l" class="act-btn mob-only" type="button" aria-label="Strafe Left">◀</button>
+            <button id="btn-strafe-r" class="act-btn mob-only" type="button" aria-label="Strafe Right">▶</button>
+            <button id="btn-reload" class="act-btn" type="button">↻ <span class="lbl">Reload</span></button>
+            <button id="btn-repair" class="act-btn repair-btn" type="button">🔧 <span class="lbl">Fix</span></button>
+            <button id="btn-armory" class="act-btn armory-btn" type="button">🏪 <span class="lbl">Armory</span></button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Between-Wave / On-Demand Mall Armory Upgrade Drawer -->
+      <div id="armory-modal" class="modal-backdrop hidden" role="dialog" aria-label="Mall Armory Shop">
+        <div class="modal-card">
+          <div class="modal-kicker">🏪 MALL ARMORY &amp; PERK SODA FORGE</div>
+          <h2 id="armory-title" class="modal-h2">Upgrade Your Loadout</h2>
+          <div class="modal-wallet">🪙 <span id="armory-coins">90</span> Coins · Wave <span id="armory-wave">1</span></div>
+          <div id="armory-upgrades" class="armory-grid"></div>
+          <div id="armory-weapons" class="armory-grid"></div>
+          <button id="btn-armory-close" class="modal-primary-btn" type="button">▶ BACK TO ACTION</button>
+        </div>
+      </div>
+
+      <!-- Instant Retry / Second-Chance Revive Game Over Overlay -->
+      <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-label="Run Summary">
+        <div class="modal-card">
+          <div class="modal-kicker">🚨 MALL BARRICADE BREACHED!</div>
+          <h2 class="modal-h2">Awesome Defense!</h2>
+          <div class="summary-stats">
+            <div><small>WAVE</small><b id="go-wave">1</b></div>
+            <div><small>SCORE</small><b id="go-score">0</b></div>
+            <div><small>KOs</small><b id="go-kills">0</b></div>
+            <div><small>CRITS</small><b id="go-crits">0</b></div>
+          </div>
+          <button id="btn-revive-ad" class="modal-ad-btn" type="button">🎬 Second-Chance Revive (Full HP + Shield!)</button>
+          <button id="btn-retry" class="modal-primary-btn" type="button">↻ PLAY AGAIN (SPACE / R)</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#e8dfce" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e8e68'/%3E%3Crect x='10' y='8' width='44' height='48' rx='9' fill='%23faf3e4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23d94e4e'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23faf3e4'/%3E%3C/svg%3E"
+    />
+    <title>Jade Courtyard Mahjong 3D</title>
+
+    <script type="module" crossorigin src="./assets/app-29f18ab7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-b372e7de.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Jade Courtyard Mahjong 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">JADE COURTYARD MAHJONG 3D</div>
+        <div id="mk-hook-text" class="mk-hook">PURE ASMR JADE MAHJONG — CAN YOU CLEAR IT?</div>
+      </div>
+
+      <!-- Compact Top-Left Toy-Card HUD (zero overlap with StudioHubKit top-right bar) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip">
+            <span class="chip-label">TILES</span>
+            <span id="hud-tiles" class="chip-val">48</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip time-chip">
+            <span id="hud-time-label" class="chip-label">TIME</span>
+            <span id="hud-time" class="chip-val">0:00</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <div class="combo-bar-track">
+              <div id="hud-combo-bar" class="combo-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tactile Bottom Courtyard Action Dock -->
+      <nav id="action-dock" class="action-dock" aria-label="Mahjong Actions">
+        <button id="btn-undo" class="dock-btn" type="button" title="Undo Last Match (Z)">
+          <span class="dock-ico">&#8617;</span>
+          <span class="dock-lbl">Undo</span>
+        </button>
+        <button id="btn-hint" class="dock-btn" type="button" title="Spotlight Free Pair (H)">
+          <span class="dock-ico">&#128161;</span>
+          <span id="lbl-hint" class="dock-lbl">Hint 2</span>
+        </button>
+        <button id="btn-shuffle" class="dock-btn" type="button" title="Clean Solvable Shuffle (S)">
+          <span class="dock-ico">&#128256;</span>
+          <span id="lbl-shuffle" class="dock-lbl">Shuffle 1</span>
+        </button>
+        <button id="btn-magnet" class="dock-btn dock-btn-gold" type="button" title="Zen Magnet Auto-Match 2 Pairs">
+          <span class="dock-ico">&#129522;</span>
+          <span class="dock-lbl">Magnet &#127916;</span>
+        </button>
+        <button id="btn-chapter" class="dock-btn" type="button" title="Switch Courtyard Architecture (N)">
+          <span class="dock-ico">&#127983;</span>
+          <span id="lbl-chapter" class="dock-lbl">Ch.1</span>
+        </button>
+      </nav>
+
+      <!-- Auto-Offered Deadlock Recovery Strip (never unfairly stuck!) -->
+      <div id="deadlock-banner" class="deadlock-banner hidden" role="dialog" aria-live="polite">
+        <div class="deadlock-copy">
+          <strong>No Free Pairs Left!</strong>
+          <span>Clean Shuffle guarantees a fresh solvable path.</span>
+        </div>
+        <div class="deadlock-actions">
+          <button id="btn-deadlock-free" class="dl-btn dl-btn-primary" type="button">&#128256; Free Shuffle</button>
+          <button id="btn-deadlock-ad" class="dl-btn dl-btn-gold" type="button">&#127916; Shuffle + Keep Combo</button>
+        </div>
+      </div>
+
+      <!-- Instant Board Clear / Time Up Result Modal -->
+      <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="res-kicker" class="res-kicker">COURTYARD CLEARED!</div>
+          <h2 id="res-title" class="res-title">Classic Turtle</h2>
+          <div id="res-stars" class="res-stars">&#9733;&#9733;&#9733;</div>
+          <div class="res-grid">
+            <div class="res-stat">
+              <span>SCORE</span>
+              <b id="res-score">0</b>
+            </div>
+            <div class="res-stat">
+              <span>TIME</span>
+              <b id="res-time">0:00</b>
+            </div>
+            <div class="res-stat">
+              <span>BEST</span>
+              <b id="res-best">0:00</b>
+            </div>
+            <div class="res-stat">
+              <span>STREAK</span>
+              <b id="res-streak">1</b>
+            </div>
+          </div>
+          <button id="btn-res-next" class="res-btn res-btn-primary" type="button">
+            &#9654; Next Courtyard
+          </button>
+          <div class="res-row">
+            <button id="btn-res-replay" class="res-btn res-btn-sec" type="button">&#8635; Replay (R)</button>
+            <button id="btn-res-double" class="res-btn res-btn-gold" type="button">&#127916; 2&times; Coins</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
