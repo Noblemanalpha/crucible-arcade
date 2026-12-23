@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e7ab5" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e7ab5'/%3E%3Ccircle cx='32' cy='22' r='10' fill='none' stroke='%23ffd166' stroke-width='5'/%3E%3Cpath d='M32 32L20 50' stroke='%2300f5ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>STICKMAN SWING: SKYLINE HOOK</title>
+
+    <script type="module" crossorigin src="./assets/app-4d13c957.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-6475986f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Stickman Swing Skyline Hook 3D Viewport"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok capture mode) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div class="mk-pill">STICKMAN SWING: SKYLINE HOOK</div>
+        <div id="mk-hook-text" class="mk-hook">ONE TAP TO SWING &bull; WATCH THAT FINISH FLIP!</div>
+      </div>
+
+      <!-- Compact Frame-1 HUD (Zero Splash Walls — Instant Hold-to-Swing Gameplay) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <span class="chip-label">STAGE</span>
+            <span id="hud-stage" class="chip-val">1/50</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="chip-icon">&#9670;</span>
+            <span id="hud-coins" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">COMBO</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="progress-track">
+            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+            <span id="hud-progress-label" class="progress-label">SUNLIT ROOFTOPS</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-outfits" class="hud-btn outfits-btn" type="button" title="Stickman Outfit Locker">
+            <span class="btn-icon">&#9733;</span>
+            <span class="btn-txt">OUTFITS</span>
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Frame-1 Diegetic Action Cue (auto-fades on first hold!) -->
+      <div id="start-hint" class="start-hint">
+        <div class="game-brand">STICKMAN SWING</div>
+        <div class="game-sub">SKYLINE HOOK</div>
+        <div class="tap-pill">HOLD CLICK / TOUCH / SPACE TO HOOK &bull; RELEASE TO FLIP</div>
+      </div>
+
+      <!-- Non-Blocking Quick Opt-In Rewarded Boost Chips -->
+      <div id="quick-boosts" class="quick-boosts">
+        <button id="btn-double-coins" class="boost-pill bonus-pill hidden" type="button">
+          <span class="ad-tag">AD</span>
+          <span id="double-coins-label">2&times; STAGE COINS</span>
+        </button>
+        <button id="btn-skip-stage" class="boost-pill skip-pill hidden" type="button">
+          <span class="ad-tag">AD</span>
+          <span>SKIP STAGE</span>
+        </button>
+        <button id="btn-trial-phantom" class="boost-pill phantom-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span>TRY PLASMA PHANTOM</span>
+        </button>
+      </div>
+
+      <!-- Non-Blocking Stage Clear Auto-Flow Celebration Banner (<0.35s 1-Tap Skip to Next!) -->
+      <div id="stage-banner" class="stage-banner hidden">
+        <div id="stage-banner-title" class="banner-title">STAGE 1 CLEAR!</div>
+        <div id="stage-banner-coins" class="banner-coins">+55 COINS</div>
+        <div class="banner-sub">TAP OR SPACE FOR NEXT STAGE</div>
+      </div>
+
+      <!-- Compact Fall Recovery Ribbon (Zero Dead-End Wall — Instant Retry + Optional Skip) -->
+      <div id="fall-overlay" class="overlay-card hidden" role="dialog" aria-label="Skyline Fall">
+        <div class="card-badge">SKYLINE DROP!</div>
+        <h2 class="card-title">MISSED THE HOOK</h2>
+        <div class="card-stats">
+          <div><span class="stat-lbl">STAGE</span><strong id="fall-stage">1/50</strong></div>
+          <div><span class="stat-lbl">PROGRESS</span><strong id="fall-progress">0%</strong></div>
+          <div><span class="stat-lbl">FLIPS</span><strong id="fall-flips">0</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-fall-retry" class="primary-cta" type="button">
+            INSTANT RETRY (SPACE)
+          </button>
+          <button id="btn-fall-skip" class="secondary-cta" type="button">
+            <span class="ad-tag dark">AD</span> SKIP STAGE / CHECKPOINT SAVE
+          </button>
+        </div>
+      </div>
+
+      <!-- Stickman Outfit Locker Drawer (8 Unlockable Outfits & Ribbon Trails) -->
+      <div id="outfit-modal" class="overlay-card outfit-card hidden" role="dialog" aria-label="Stickman Outfit Locker">
+        <div class="locker-header">
+          <div>
+            <div class="card-badge">SKYLINE LOCKER</div>
+            <h2 class="card-title">OUTFITS &amp; RIBBON TRAILS</h2>
+          </div>
+          <button id="btn-outfit-close" class="hud-btn icon-btn" type="button" aria-label="Close Outfits">&times;</button>
+        </div>
+        <div id="outfit-grid" class="outfit-grid"></div>
+        <div class="locker-footer">
+          <button id="btn-locker-trial" class="primary-cta compact" type="button">
+            <span class="ad-tag dark">AD</span> TRY PLASMA PHANTOM (1 RUN FREE)
+          </button>
+        </div>
+      </div>
+
+      <!-- Ad Lock Overlay (Mandatory 3-Step Ad State Machine) -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Preparing Skyline Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

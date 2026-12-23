@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2d90b8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d9bf0'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ff6b1a'/%3E%3Ccircle cx='28' cy='26' r='3.5' fill='%232d0c04'/%3E%3Ccircle cx='36' cy='27' r='3.5' fill='%232d0c04'/%3E%3Ccircle cx='32' cy='35' r='4' fill='%232d0c04'/%3E%3C/svg%3E"
+    />
+    <title>BONK ISLAND: RAGDOLL RUMBLE</title>
+
+    <script type="module" crossorigin src="./assets/app-58b58d3a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-cabad9f1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Bonk Island Ragdoll Rumble 3D Arena"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden in normal play; enabled only in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div class="mk-pill">BONK ISLAND: RAGDOLL RUMBLE</div>
+        <div id="mk-hook-text" class="mk-hook">GIANT BOWLING BALL + CRUMBLING CLIFF KO!</div>
+      </div>
+
+      <!-- Compact Frame-1 Sunlit Top HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip alive-chip">
+            <span class="chip-label">ALIVE</span>
+            <span id="hud-alive" class="chip-val">6/6</span>
+          </div>
+          <div class="hud-chip ko-chip">
+            <span class="chip-label">KOs</span>
+            <span id="hud-kos" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="chip-icon">&#9733;</span>
+            <span id="hud-coins" class="chip-val">0</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="crumble-pill" class="crumble-pill">
+            <span class="crumble-dot"></span>
+            <span id="hud-crumble">CLIFF CRUMBLE 15s</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="mode-switch" role="group" aria-label="Game Mode">
+            <button id="btn-mode-1p" class="mode-btn active" type="button">1P ROYALE</button>
+            <button id="btn-mode-2p" class="mode-btn" type="button">2P SPLIT</button>
+          </div>
+          <button id="btn-shop" class="hud-btn shop-btn" type="button" title="Hat & Gadget Shop">
+            <span>&#9819;</span>
+            <span class="btn-txt">HATS</span>
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Non-Blocking Frame-1 Title Ribbon (Live Island Brawls Behind It!) -->
+      <div id="start-banner" class="start-banner">
+        <div class="brand-badge">FLOATING VOLCANO-BEACH ARENA</div>
+        <h1 class="brand-title">BONK ISLAND</h1>
+        <div class="brand-sub">RAGDOLL RUMBLE</div>
+        <div class="start-cta-row">
+          <button id="btn-play-1p" class="play-cta primary" type="button">
+            PLAY 1P ROYALE
+            <span class="cta-sub">WASD / ARROWS + SPACE</span>
+          </button>
+          <button id="btn-play-2p" class="play-cta secondary" type="button">
+            2P SPLIT-KEYBOARD
+            <span class="cta-sub">P1: WASD+SPACE &bull; P2: ARROWS+ENTER</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Non-Blocking Rewarded Pre-Round Boost Chips (Bottom Left / Right Corners) -->
+      <div id="boost-bar" class="boost-bar">
+        <button id="btn-mega-bonk" class="boost-pill mega-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span id="mega-bonk-label">MEGA BONK START</span>
+        </button>
+        <button id="btn-rematch-shield" class="boost-pill shield-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span id="rematch-shield-label">REMATCH SHIELD</span>
+        </button>
+      </div>
+
+      <!-- Compact Fighter Status Cards (Bottom Center) -->
+      <div id="fighter-cards" class="fighter-cards">
+        <div id="card-p1" class="fighter-card p1-card">
+          <div class="fc-head">
+            <span class="fc-badge p1">P1</span>
+            <span id="p1-dmg" class="fc-dmg">0%</span>
+            <span id="p1-shield" class="fc-shield hidden">SHIELD</span>
+          </div>
+          <div class="fc-charge-track">
+            <div id="p1-charge-fill" class="fc-charge-fill"></div>
+          </div>
+          <div class="fc-foot">
+            <span id="p1-gadget" class="fc-gadget">SPACE: CHARGE BONK</span>
+          </div>
+        </div>
+
+        <div id="card-p2" class="fighter-card p2-card hidden">
+          <div class="fc-head">
+            <span class="fc-badge p2">P2</span>
+            <span id="p2-dmg" class="fc-dmg">0%</span>
+          </div>
+          <div class="fc-charge-track">
+            <div id="p2-charge-fill" class="fc-charge-fill p2-fill"></div>
+          </div>
+          <div class="fc-foot">
+            <span id="p2-gadget" class="fc-gadget">ENTER: CHARGE BONK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Portrait Touch Controls (Auto-Visible on Touch / Narrow Viewports) -->
+      <div id="touch-controls" class="touch-controls hidden">
+        <div id="touch-stick-zone" class="touch-stick-zone" aria-label="Move Joystick">
+          <div class="stick-base">
+            <div id="stick-knob" class="stick-knob"></div>
+          </div>
+        </div>
+        <button id="touch-bonk-btn" class="touch-bonk-btn" type="button" aria-label="Charge and Bonk">
+          <span id="touch-bonk-label">BONK!</span>
+          <span class="touch-sub">HOLD / TAP</span>
+        </button>
+      </div>
+
+      <!-- Match Over Podium Overlay (<0.35s Instant Play Again + 3 Opt-In Rewarded CTAs!) -->
+      <div id="gameover-overlay" class="overlay-card hidden" role="dialog" aria-label="Match Results">
+        <div id="go-badge" class="card-badge">CROWN CHAMPION!</div>
+        <h2 id="go-title" class="card-title">P1 BLUE WINS!</h2>
+        <div class="card-stats">
+          <div><span class="stat-lbl">PLACE</span><strong id="go-place">#1</strong></div>
+          <div><span class="stat-lbl">KOs</span><strong id="go-kos">3</strong></div>
+          <div><span class="stat-lbl">COINS</span><strong id="go-coins">+270</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-play-again" class="primary-cta" type="button">
+            PLAY AGAIN (SPACE / ENTER)
+          </button>
+          <div class="reward-row">
+            <button id="btn-double-coins" class="reward-cta gold" type="button">
+              <span class="ad-tag dark">AD</span> 2&times; COINS
+            </button>
+            <button id="btn-go-shield" class="reward-cta cyan" type="button">
+              <span class="ad-tag dark">AD</span> REMATCH SHIELD
+            </button>
+            <button id="btn-go-mega" class="reward-cta orange" type="button">
+              <span class="ad-tag dark">AD</span> MEGA BONK START
+            </button>
+          </div>
+          <button id="btn-go-shop" class="secondary-cta" type="button">
+            &#9819; OPEN HAT SHOP
+          </button>
+        </div>
+      </div>
+
+      <!-- Persistent Hat Shop Drawer (8 Unlockable 3D Hats!) -->
+      <div id="shop-modal" class="overlay-card shop-card hidden" role="dialog" aria-label="Hat Shop">
+        <div class="shop-header">
+          <div>
+            <div class="card-badge">BONK WARDROBE</div>
+            <h2 class="card-title">UNLOCKABLE HATS</h2>
+          </div>
+          <div class="shop-header-right">
+            <div class="hud-chip coin-chip"><span class="chip-icon">&#9733;</span><span id="shop-coins">0</span></div>
+            <button id="btn-shop-close" class="hud-btn icon-btn" type="button" aria-label="Close Shop">&times;</button>
+          </div>
+        </div>
+        <div id="hat-grid" class="hat-grid"></div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Bonk Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

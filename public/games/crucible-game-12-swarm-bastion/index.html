@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#7ec8f8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b7bff'/%3E%3Cpath d='M16 46V24l6 4 10-12 10 12 6-4v22z' fill='%23ffd43b'/%3E%3C/svg%3E"
+    />
+    <title>Swarm Bastion: Mini Legion</title>
+
+    <script type="module" crossorigin src="./assets/app-eb001e24.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-6e3e430d.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Swarm Bastion 3D Game Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Virtual Joystick Visual Indicator (Mobile Touch / Pointer Drag) -->
+      <div id="vjoy-ring" class="vjoy-ring hidden" aria-hidden="true">
+        <div id="vjoy-knob" class="vjoy-knob"></div>
+      </div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SWARM BASTION</div>
+        <div id="mk-hook-text" class="mk-hook">HOLD THE KEEP AGAINST 150 GOBLINS!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip wave-chip">
+            <span class="chip-label">WAVE</span>
+            <span id="hud-wave" class="chip-val">1/15</span>
+          </div>
+          <div class="hud-chip gold-chip">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="hud-gold" class="chip-val">45</span>
+          </div>
+          <div class="hud-chip keep-chip" title="Royal Keep Integrity">
+            <span class="chip-label">KEEP</span>
+            <div class="hp-track">
+              <div id="hud-keep-bar" class="hp-fill" style="width: 100%"></div>
+            </div>
+            <span id="hud-keep-hp" class="chip-val chip-sm">200</span>
+          </div>
+          <div class="hud-chip legion-chip" title="Mini Legion Squad">
+            <span class="chip-label">LEGION</span>
+            <span id="hud-legion" class="chip-val">4</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-chip kills-chip">
+            <span class="chip-label">KILLS</span>
+            <span id="hud-kills" class="chip-val">0</span>
+          </div>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">MOVE: WASD / DRAG &bull; STEP ON GOLD PADS TO BUILD &bull; SPACE: RALLY CHARGE</span>
+      </div>
+
+      <!-- Bottom Tactical Action Bar (Rally Charge + Wave Call + Opt-In Rewarded Boosts) -->
+      <div id="hud-bottom">
+        <button id="btn-rally" class="action-btn rally-btn" type="button" title="Legion Charge! (Space)">
+          <span class="btn-icon">&#9876;</span>
+          <span class="btn-copy">
+            <span class="btn-title">RALLY CHARGE</span>
+            <span id="rally-sub" class="btn-sub">READY [SPACE]</span>
+          </span>
+        </button>
+
+        <button id="btn-next-wave" class="action-btn wave-call-btn hidden" type="button" title="Call Next Wave Early (+15g)">
+          <span class="btn-icon">&#9873;</span>
+          <span class="btn-copy">
+            <span class="btn-title">CALL WAVE</span>
+            <span id="next-wave-sub" class="btn-sub">+15 GOLD</span>
+          </span>
+        </button>
+
+        <div class="reward-strip">
+          <button id="btn-ad-gold" class="reward-pill" type="button" title="Watch short boost for 2x Gold & +60 Gold">
+            <span class="ad-tag">AD</span>
+            <span>2&times; GOLD +60</span>
+          </button>
+          <button id="btn-ad-legion" class="reward-pill reward-pill-blue" type="button" title="Watch short boost for 4 Golden Champions">
+            <span class="ad-tag">AD</span>
+            <span>+4 ROYAL KNIGHTS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Run Over / Victory Overlay (<0.35s Instant Retry + Opt-In Rewarded Revive/2x Vault) -->
+      <div id="end-overlay" class="end-overlay hidden" role="dialog" aria-modal="true">
+        <div class="end-card">
+          <div id="end-badge" class="end-badge">KEEP FALLEN</div>
+          <h2 id="end-title" class="end-title">SWARM OVERWHELMED!</h2>
+          <div class="end-stats">
+            <div class="end-stat">
+              <span class="stat-lbl">WAVE</span>
+              <span id="end-wave" class="stat-num">1</span>
+            </div>
+            <div class="end-stat">
+              <span class="stat-lbl">KILLS</span>
+              <span id="end-kills" class="stat-num">0</span>
+            </div>
+            <div class="end-stat">
+              <span class="stat-lbl">TOWERS</span>
+              <span id="end-towers" class="stat-num">0</span>
+            </div>
+            <div class="end-stat">
+              <span class="stat-lbl">BEST WAVE</span>
+              <span id="end-best" class="stat-num">1</span>
+            </div>
+          </div>
+
+          <div class="end-actions">
+            <button id="btn-retry-now" class="end-btn primary-btn" type="button">
+              PLAY AGAIN [SPACE / R]
+            </button>
+            <button id="btn-ad-revive" class="end-btn revive-btn" type="button">
+              <span class="ad-tag">AD</span>
+              <span id="btn-ad-revive-label">REVIVE KEEP + HOLY NOVA</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

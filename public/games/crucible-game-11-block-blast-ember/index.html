@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4d3af" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b303e'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23ff7b29'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23ffd43b'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23ff3b5c'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%232e8bff'/%3E%3C/svg%3E"
+    />
+    <title>Block Blast: Ember Forge</title>
+
+    <script type="module" crossorigin src="./assets/app-e046ad60.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-cff399f5.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Block Blast: Ember Forge 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BLOCK BLAST: EMBER FORGE</div>
+        <div id="mk-hook-text" class="mk-hook">0 MOVES LEFT... WATCH THIS CROSS-CLEAR!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip best-chip">
+            <span class="chip-label">BEST</span>
+            <span id="hud-best" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">COMBO</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <button
+            id="btn-hammer"
+            class="forge-btn"
+            type="button"
+            aria-label="Forge Hammer Smash"
+            title="Forge Hammer 3x3 Smash (H)"
+          >
+            <span class="forge-fill" id="forge-fill"></span>
+            <span class="forge-content">
+              <span class="forge-icon" aria-hidden="true">&#128296;</span>
+              <span id="forge-label">FORGE 0%</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="hud-right">
+          <button
+            id="btn-reroll"
+            class="hud-btn boost-btn"
+            type="button"
+            aria-label="Reroll Tray Pieces (Rewarded Ad)"
+            title="Reroll All 3 Shapes (Ad)"
+          >
+            <span aria-hidden="true">&#127922;</span>
+            <span class="btn-tag">REROLL</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG GEM BLOCKS ONTO THE 8&times;8 ANVIL</span>
+      </div>
+
+      <!-- Crisp Instant-Retry & Opt-In Rewarded Ad Run-Over Modal -->
+      <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+        <div class="modal-card">
+          <div class="modal-badge">FORGE COOLED</div>
+          <h2 id="go-title" class="modal-title">NO MORE MOVES</h2>
+          <div class="modal-stats">
+            <div class="stat-box">
+              <span class="stat-label">SCORE</span>
+              <span id="go-score" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">BEST</span>
+              <span id="go-best" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">LINES</span>
+              <span id="go-lines" class="stat-val">0</span>
+            </div>
+          </div>
+
+          <button id="btn-retry" class="primary-cta" type="button">
+            PLAY AGAIN <span class="key-hint">SPACE / R</span>
+          </button>
+
+          <div class="reward-row">
+            <button id="btn-revive-hammer" class="reward-cta" type="button">
+              <span class="reward-badge">AD</span>
+              <span>&#128296; 3&times;3 SMASH + REVIVE</span>
+            </button>
+            <button id="btn-revive-reroll" class="reward-cta secondary" type="button">
+              <span class="reward-badge">AD</span>
+              <span>&#127922; REROLL 3 PIECES</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

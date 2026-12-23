@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#3ea6e8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b9ef0'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fde047'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fb7185'/%3E%3Cpath d='M32 50c0-8 6-12 12-12-2 8-6 12-12 12z' fill='%2334d399'/%3E%3C/svg%3E"
+    />
+    <title>SUNBLOOM PLOT: MUTANT GARDEN IDLE</title>
+
+    <script type="module" crossorigin src="./assets/app-b006a2d1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-884eaefe.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Sunbloom Plot Mutant Garden 3D Island"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden in normal play; enabled only in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div class="mk-pill">SUNBLOOM PLOT: MUTANT GARDEN</div>
+        <div id="mk-hook-text" class="mk-hook">RAINBOW STORM = 10x GIANT MUTATION!</div>
+      </div>
+
+      <!-- Compact Frame-1 Sunlit Top HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip coin-chip" title="Garden Gold">
+            <span class="chip-icon gold-star">&#9733;</span>
+            <span id="hud-coins" class="chip-val">$50</span>
+          </div>
+          <div class="hud-chip basket-chip" title="Harvest Basket">
+            <span class="chip-label">BASKET</span>
+            <span id="hud-basket" class="chip-val">0/12</span>
+            <span id="hud-basket-val" class="chip-sub">$0</span>
+          </div>
+          <div id="double-badge" class="hud-chip boost-active-chip hidden">
+            <span class="chip-val">2&times; SELL</span>
+            <span id="hud-double-timer" class="chip-sub">120s</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="weather-pill" class="weather-pill weather-sunburst" title="Live Sky Weather Mutation">
+            <span id="weather-icon" class="weather-icon">&#9728;</span>
+            <div class="weather-meta">
+              <span id="weather-name" class="weather-name">SUNBURST</span>
+              <span id="weather-effect" class="weather-effect">1.5&times; SPEED &bull; GOLDEN</span>
+            </div>
+            <span id="weather-timer" class="weather-timer">28s</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-sell-top" class="hud-btn sell-btn" type="button" title="Sell Harvest Basket">
+            <span class="btn-emoji">&#128176;</span>
+            <span id="sell-btn-label" class="btn-txt">SELL $0</span>
+          </button>
+          <button id="btn-upgrades" class="hud-btn upgrade-btn" type="button" title="Garden Upgrades">
+            <span class="btn-emoji">&#9881;</span>
+            <span class="btn-txt">UPGRADES</span>
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Diegetic Hint Pill (Auto-fades after first harvest/plant) -->
+      <div id="hint-pill" class="hint-pill">
+        <span class="hint-dot"></span>
+        <span id="hint-text">TAP RIPE CROPS TO HARVEST &bull; TAP EMPTY SOIL TO PLANT</span>
+      </div>
+
+      <!-- Compact Right-Side Opt-In Rewarded Ad Boost Rail (3 Rewarded CTAs!) -->
+      <aside id="reward-rail" class="reward-rail" aria-label="Garden Boosts">
+        <button id="btn-ad-rainbow" class="boost-pill rainbow-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span class="boost-text">
+            <strong>RAINBOW STORM</strong>
+            <small>90s &bull; 10&times; MUTANTS</small>
+          </span>
+        </button>
+        <button id="btn-ad-double" class="boost-pill gold-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span class="boost-text">
+            <strong>2&times; HARVEST PAY</strong>
+            <small>120s DOUBLE SELL</small>
+          </span>
+        </button>
+        <button id="btn-ad-prism" class="boost-pill prism-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span class="boost-text">
+            <strong>FREE PRISM SEED</strong>
+            <small>MYTHIC DRAGONFRUIT</small>
+          </span>
+        </button>
+      </aside>
+
+      <!-- Bottom Quick-Action Dock: Seed Stand Tray + Harvest/Plant All -->
+      <footer id="bottom-dock" class="bottom-dock">
+        <div class="quick-actions">
+          <button id="btn-harvest-all" class="action-pill harvest-pill" type="button">
+            <span>&#10024; HARVEST ALL</span>
+            <span id="ripe-count-badge" class="pill-count">1</span>
+          </button>
+          <button id="btn-plant-all" class="action-pill plant-pill" type="button">
+            <span>&#127793; PLANT ALL</span>
+          </button>
+        </div>
+        <div id="seed-bar" class="seed-bar" role="listbox" aria-label="Seed Stand"></div>
+      </footer>
+
+      <!-- Garden Upgrades Drawer (4 Live-3D Persistent Upgrades!) -->
+      <div id="upgrades-modal" class="overlay-card upgrades-card hidden" role="dialog" aria-label="Garden Upgrades">
+        <div class="modal-header">
+          <div>
+            <div class="card-badge">SUNBLOOM WORKSHOP</div>
+            <h2 class="card-title">GARDEN UPGRADES</h2>
+          </div>
+          <div class="modal-header-right">
+            <div class="hud-chip coin-chip">
+              <span class="chip-icon gold-star">&#9733;</span>
+              <span id="upgrades-coins" class="chip-val">$50</span>
+            </div>
+            <button id="btn-upgrades-close" class="hud-btn icon-btn" type="button" aria-label="Close Upgrades">&times;</button>
+          </div>
+        </div>
+        <div id="upgrades-grid" class="upgrades-grid"></div>
+        <div class="modal-footer-stats">
+          <span>TOTAL HARVESTED: <strong id="stat-harvested">0</strong></span>
+          <span>MUTANTS FOUND: <strong id="stat-mutants">0</strong></span>
+          <span>BEST CROP: <strong id="stat-best">$0</strong></span>
+        </div>
+      </div>
+
+      <!-- Milestone / Big Sale Celebration Toast Banner (Non-Blocking!) -->
+      <div id="milestone-banner" class="milestone-banner hidden" aria-live="polite">
+        <div id="milestone-badge" class="ms-badge">MUTANT HARVEST!</div>
+        <div id="milestone-title" class="ms-title">RAINBOW GIANT DRAGONFRUIT</div>
+        <div id="milestone-sub" class="ms-sub">+$38,000 VALUE!</div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Summoning Rainbow Storm...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

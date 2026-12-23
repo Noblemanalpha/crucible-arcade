@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d7e8a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23127c96'/%3E%3Cpath d='M16 44L44 16l8 8-22 22z' fill='%233ef4ff'/%3E%3C/svg%3E"
+    />
+    <title>SLICE &amp; MERGE: CYBER CLEAVER</title>
+
+    <script type="module" crossorigin src="./assets/app-022f4bb4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-6921ad59.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Slice and Merge Cyber Cleaver 3D Viewport"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled only in ?tiktok=1 capture mode) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div class="mk-pill">SLICE &amp; MERGE: CYBER CLEAVER</div>
+        <div id="mk-hook-text" class="mk-hook">WAIT FOR THE &times;10 DIAMOND MERGE!</div>
+      </div>
+
+      <!-- Compact Frame-1 HUD (Zero Walls — Instant Tap-to-Flip Gameplay) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <span class="chip-label">STAGE</span>
+            <span id="hud-stage" class="chip-val">1</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="chip-icon">&#9670;</span>
+            <span id="hud-coins" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">x2</span>
+            <span class="chip-label">COMBO</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="progress-track">
+            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+            <span id="hud-progress-label" class="progress-label">SLICE TO TOWER</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-armory" class="hud-btn armory-btn" type="button" title="Cyber Cleaver Armory">
+            <span>&#9876;</span>
+            <span class="btn-txt">BLADES</span>
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Frame-1 Action Hint (auto-fades on first flip!) -->
+      <div id="start-hint" class="start-hint">
+        <div class="game-brand">SLICE &amp; MERGE</div>
+        <div class="game-sub">CYBER CLEAVER</div>
+        <div class="tap-pill">TAP / CLICK / SPACE TO FLIP &amp; SLICE</div>
+      </div>
+
+      <!-- Non-Blocking Quick Rewarded Boost Chips (Bottom Corners, Never Covers Hopper) -->
+      <div id="quick-boosts" class="quick-boosts">
+        <button id="btn-stage-bonus" class="boost-pill bonus-pill hidden" type="button">
+          <span class="ad-tag">AD</span>
+          <span id="stage-bonus-label">&times;3 STAGE BONUS</span>
+        </button>
+        <button id="btn-magnet-clear" class="boost-pill magnet-pill hidden" type="button">
+          <span class="ad-tag">AD</span>
+          <span>MAGNET CLEAR</span>
+        </button>
+        <button id="btn-trial-plasma" class="boost-pill plasma-pill" type="button">
+          <span class="ad-tag">AD</span>
+          <span>TEST PLASMA SABER</span>
+        </button>
+      </div>
+
+      <!-- Stage Multiplier Banner (Non-Blocking <0.35s Flow Celebration) -->
+      <div id="stage-banner" class="stage-banner hidden">
+        <div id="stage-banner-mult" class="banner-mult">&times;10 JACKPOT!</div>
+        <div id="stage-banner-pts" class="banner-pts">+1,250 COINS</div>
+      </div>
+
+      <!-- Hopper Chain Legend Pill (Compact Bottom-Center Strip) -->
+      <div id="hopper-strip" class="hopper-strip" aria-hidden="true">
+        <span class="strip-title">MERGE HOPPER</span>
+        <span class="strip-chain">Cherry &#8594; Orange &#8594; Kiwi &#8594; Melon &#8594; Gold &#8594; Diamond</span>
+        <span id="hopper-score" class="strip-score">0 PTS</span>
+      </div>
+
+      <!-- Inline Revive Ribbon on Hazard Hit (Zero Dead-End Wall) -->
+      <div id="revive-overlay" class="overlay-card hidden" role="dialog" aria-label="Hazard Hit">
+        <div class="card-badge">HAZARD HIT!</div>
+        <h2 class="card-title">CLEAVER SHATTERED</h2>
+        <div class="card-stats">
+          <div><span class="stat-lbl">STAGE</span><strong id="rev-stage">1</strong></div>
+          <div><span class="stat-lbl">RUN SCORE</span><strong id="rev-score">0</strong></div>
+          <div><span class="stat-lbl">MERGES</span><strong id="rev-merges">0</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-revive-magnet" class="primary-cta" type="button">
+            <span class="ad-tag dark">AD</span> MAGNET CLEAR &amp; REVIVE
+          </button>
+          <button id="btn-instant-retry" class="secondary-cta" type="button">
+            INSTANT RETRY (SPACE)
+          </button>
+        </div>
+      </div>
+
+      <!-- Cyber Cleaver Armory Drawer (6 Unlockable Blades + Plasma Trial) -->
+      <div id="armory-modal" class="overlay-card armory-card hidden" role="dialog" aria-label="Cyber Cleaver Armory">
+        <div class="armory-header">
+          <div>
+            <div class="card-badge">CYBER ARMORY</div>
+            <h2 class="card-title">UNLOCKABLE CLEAVERS</h2>
+          </div>
+          <button id="btn-armory-close" class="hud-btn icon-btn" type="button" aria-label="Close Armory">&times;</button>
+        </div>
+        <div id="cleaver-grid" class="cleaver-grid"></div>
+        <div class="armory-footer">
+          <button id="btn-armory-trial" class="primary-cta compact" type="button">
+            <span class="ad-tag dark">AD</span> TEST PLASMA SABER (1 RUN FREE)
+          </button>
+        </div>
+      </div>
+
+      <!-- Ad Lock Overlay (Mandatory 3-Step Ad State Machine) -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

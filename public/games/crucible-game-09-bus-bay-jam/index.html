@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#38bdf8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2338bdf8'/%3E%3Crect x='12' y='20' width='40' height='26' rx='7' fill='%23fb7185'/%3E%3Crect x='17' y='25' width='30' height='10' rx='3' fill='%231e293b'/%3E%3Ccircle cx='21' cy='48' r='5' fill='%230f172a'/%3E%3Ccircle cx='43' cy='48' r='5' fill='%230f172a'/%3E%3C/svg%3E"
+    />
+    <title>BUS BAY JAM: COASTAL DEPOT</title>
+
+    <script type="module" crossorigin src="./assets/app-2f9d81b4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-309e9b80.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Bus Bay Jam Coastal Depot 3D Terminal"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (shown ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div class="mk-pill">BUS BAY JAM: COASTAL DEPOT</div>
+        <div id="mk-hook-text" class="mk-hook">CLEAR THE TRAFFIC JAM!</div>
+      </div>
+
+      <!-- Compact Frame-1 Coastal Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip level-chip">
+            <button id="btn-prev-lvl" class="mini-nav" type="button" aria-label="Previous Level" title="Previous Level">&#9664;</button>
+            <div class="level-stack">
+              <span id="hud-level-tag" class="chip-label">LEVEL 1</span>
+              <span id="hud-level-name" class="chip-sub">Boardwalk Welcome</span>
+            </div>
+            <button id="btn-next-lvl" class="mini-nav" type="button" aria-label="Next Level" title="Next Level">&#9654;</button>
+          </div>
+
+          <div class="hud-chip">
+            <span class="chip-label">BAYS</span>
+            <span id="hud-bays" class="chip-val">0/4</span>
+          </div>
+
+          <div class="hud-chip">
+            <span class="coin-dot">&#9670;</span>
+            <span id="hud-coins" class="chip-val">80</span>
+          </div>
+
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">BOARD</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="progress-row">
+            <div class="progress-track">
+              <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+              <span id="hud-progress-label" class="progress-label">20 TOURISTS LEFT</span>
+            </div>
+            <div id="hud-streak-pill" class="streak-pill hidden">
+              <span>&#9733;</span>
+              <span id="hud-streak">0</span>
+            </div>
+          </div>
+          <div id="hud-queue-dots" class="queue-dots" aria-label="Upcoming Tourist Colors"></div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-themes" class="hud-btn themes-btn" type="button" title="6 Coastal Themes">
+            <span class="btn-icon">&#9728;</span>
+            <span class="btn-txt">THEMES</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Level" title="Restart Level (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Cue Pill (auto-dismisses on first tap) -->
+      <div id="cue-pill" class="cue-pill">
+        TAP ANY CLEAR BUS TO PULL INTO A BOARDING BAY
+      </div>
+
+      <!-- Armed Heli-Lift Banner -->
+      <div id="heli-banner" class="heli-banner hidden">
+        HELI-LIFT ARMED — TAP ANY BLOCKED BUS TO AIRLIFT IT!
+      </div>
+
+      <!-- Non-Blocking Level Clear Celebration Ribbon (<0.35s auto-flow!) -->
+      <div id="clear-banner" class="clear-banner hidden">
+        <div id="clear-banner-title" class="clear-title">LEVEL 1 CLEAR!</div>
+        <div id="clear-banner-sub" class="clear-sub">ALL BUSES DEPARTED &bull; STREAK &times;1</div>
+      </div>
+
+      <!-- Bottom Opt-In Rewarded Ad Boost Dock (3 Rewarded Ads via PortalAdapter) -->
+      <footer id="boost-dock" class="boost-dock">
+        <button id="btn-vip-bay" class="boost-btn vip-btn" type="button" title="Unlock 5th VIP Boarding Bay">
+          <span class="ad-badge">AD</span>
+          <span class="boost-label">5TH VIP BAY</span>
+        </button>
+        <button id="btn-shuffle" class="boost-btn shuffle-btn" type="button" title="Shuffle Tourist Queue">
+          <span class="ad-badge">AD</span>
+          <span class="boost-label">SHUFFLE QUEUE</span>
+        </button>
+        <button id="btn-heli" class="boost-btn heli-btn" type="button" title="Heli-Lift Any Blocked Bus">
+          <span class="ad-badge">AD</span>
+          <span class="boost-label">HELI-LIFT BUS</span>
+        </button>
+      </footer>
+
+      <!-- Gridlock Recovery Card (<0.35s Instant Retry + Rewarded Escape) -->
+      <div id="gridlock-overlay" class="overlay-card hidden" role="dialog" aria-label="Bays Full">
+        <div class="card-badge">BOARDING BAYS FULL</div>
+        <h2 class="card-title">TERMINAL JAMMED!</h2>
+        <div class="card-stats">
+          <div><span class="stat-lbl">LEVEL</span><strong id="gridlock-level">1</strong></div>
+          <div><span class="stat-lbl">TOURISTS LEFT</span><strong id="gridlock-remaining">8</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-gridlock-vip" class="primary-cta" type="button">
+            <span class="ad-badge">AD</span> UNLOCK 5TH VIP BAY
+          </button>
+          <button id="btn-gridlock-shuffle" class="primary-cta hidden" type="button">
+            <span class="ad-badge">AD</span> SHUFFLE TOURIST QUEUE
+          </button>
+          <button id="btn-gridlock-retry" class="secondary-cta" type="button">
+            INSTANT RETRY (SPACE / R)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Unlockable Coastal Themes Modal -->
+      <div id="themes-modal" class="overlay-card themes-card hidden" role="dialog" aria-label="Coastal Themes Studio">
+        <div class="modal-header">
+          <div>
+            <div class="card-badge">COASTAL STUDIO</div>
+            <h2 class="card-title">6 BOARDWALK THEMES</h2>
+          </div>
+          <button id="btn-themes-close" class="hud-btn icon-btn" type="button" aria-label="Close Themes">&times;</button>
+        </div>
+        <div id="theme-grid" class="theme-grid"></div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Express Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

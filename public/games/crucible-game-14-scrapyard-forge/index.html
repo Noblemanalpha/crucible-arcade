@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5e6cc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5b727'/%3E%3Cpath d='M20 18h8v18a4 4 0 0 0 8 0V18h8v18a12 12 0 0 1-24 0V18z' fill='%23232634'/%3E%3C/svg%3E"
+    />
+    <title>Scrapyard Forge Tycoon</title>
+
+    <script type="module" crossorigin src="./assets/app-a65c6832.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-9bea7d30.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Scrapyard Forge Tycoon 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Visual Virtual Joystick Feedback (Desktop Drag & Mobile Touch) -->
+      <div id="drag-stick" class="drag-stick hidden" aria-hidden="true">
+        <div id="drag-knob" class="drag-knob"></div>
+      </div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SCRAPYARD FORGE TYCOON</div>
+        <div id="mk-hook-text" class="mk-hook">RUSTY SCRAPYARD &rarr; GOLDEN HYPERCAR FACTORY!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card Top HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cash-chip">
+            <span class="chip-label">CASH</span>
+            <span id="hud-cash" class="chip-val">$0</span>
+            <span id="hud-prestige-tag" class="prestige-tag hidden">&times;1.5</span>
+          </div>
+          <div class="hud-chip cargo-chip">
+            <span class="chip-label">CARGO</span>
+            <span id="hud-cargo" class="chip-val">0/5</span>
+          </div>
+          <div id="hud-vip-chip" class="hud-chip vip-chip hidden">
+            <span class="chip-label">VIP RUSH</span>
+            <span id="hud-vip" class="chip-val">0/5</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-prestige" class="hud-btn prestige-btn hidden" type="button" title="Forge Prestige (+50% Cash)">
+            &#9733; PRESTIGE
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">WASD OR DRAG TO MAGNET SCRAP &rarr; DUMP IN CRUSHER!</span>
+      </div>
+
+      <!-- Opt-In Rewarded Ad Boost Pills (3 distinct boosts) -->
+      <aside id="boost-rail" aria-label="Optional Forge Boosts">
+        <button id="btn-ad-overdrive" class="boost-btn boost-overdrive" type="button">
+          <span class="boost-head">
+            <span class="boost-title">2&times; SMELT</span>
+            <span class="boost-badge">AD</span>
+          </span>
+          <span id="boost-overdrive-sub" class="boost-sub">90s Turbo</span>
+        </button>
+        <button id="btn-ad-gold" class="boost-btn boost-gold" type="button">
+          <span class="boost-head">
+            <span class="boost-title">GOLD DROP</span>
+            <span class="boost-badge">AD</span>
+          </span>
+          <span class="boost-sub">8 V8s + Cash</span>
+        </button>
+        <button id="btn-ad-swarm" class="boost-btn boost-swarm" type="button">
+          <span class="boost-head">
+            <span class="boost-title">+3 DRONES</span>
+            <span class="boost-badge">AD</span>
+          </span>
+          <span id="boost-swarm-sub" class="boost-sub">60s Swarm</span>
+        </button>
+      </aside>
+
+      <!-- Compact Bottom Spatial Upgrade Dock (mirrors the 4 glowing 3D yard pads) -->
+      <nav id="upgrade-dock" aria-label="Forge Upgrades">
+        <button class="upg-btn" data-upgrade="magnet" type="button">
+          <span class="upg-top">
+            <span class="upg-name">MAGNET</span>
+            <span class="upg-lv" id="upg-lv-magnet">LV.1</span>
+          </span>
+          <span class="upg-cost" id="upg-cost-magnet">$25</span>
+        </button>
+        <button class="upg-btn" data-upgrade="conveyor" type="button">
+          <span class="upg-top">
+            <span class="upg-name">SPEED</span>
+            <span class="upg-lv" id="upg-lv-conveyor">LV.1</span>
+          </span>
+          <span class="upg-cost" id="upg-cost-conveyor">$35</span>
+        </button>
+        <button class="upg-btn" data-upgrade="drones" type="button">
+          <span class="upg-top">
+            <span class="upg-name">DRONES</span>
+            <span class="upg-lv" id="upg-lv-drones">0</span>
+          </span>
+          <span class="upg-cost" id="upg-cost-drones">$50</span>
+        </button>
+        <button class="upg-btn" data-upgrade="alloy" type="button">
+          <span class="upg-top">
+            <span class="upg-name">ALLOY</span>
+            <span class="upg-lv" id="upg-lv-alloy">IRON</span>
+          </span>
+          <span class="upg-cost" id="upg-cost-alloy">$65</span>
+        </button>
+      </nav>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

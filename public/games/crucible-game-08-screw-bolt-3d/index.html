@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8fafc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%233b82f6'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2360a5fa'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%231e293b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>SCREW BOLT FACTORY 3D</title>
+
+    <script type="module" crossorigin src="./assets/app-a670061b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2bbbbb76.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Screw Bolt Factory 3D Toy Workbench"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (ONLY shown in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div class="mk-pill">SCREW BOLT FACTORY 3D</div>
+        <div id="mk-hook-text" class="mk-hook">97% CAN&apos;T DISASSEMBLE THIS 3D TOY!</div>
+      </div>
+
+      <!-- Slim Top Workbench Header -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip level-chip">
+            <button id="btn-prev-lvl" class="mini-nav" type="button" aria-label="Previous Level" title="Previous Level">&#9664;</button>
+            <div class="level-stack">
+              <span id="hud-level-tag" class="chip-label">LEVEL 1 / 40</span>
+              <span id="hud-level-name" class="chip-sub">Toy Robot</span>
+            </div>
+            <button id="btn-next-lvl" class="mini-nav" type="button" aria-label="Next Level" title="Next Level">&#9654;</button>
+          </div>
+
+          <div class="hud-chip coin-chip">
+            <span class="coin-dot">&#9670;</span>
+            <span id="hud-coins" class="chip-val">80</span>
+          </div>
+
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">CHAIN</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="progress-track" title="Disassembly Progress">
+            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+            <span id="hud-progress-label" class="progress-label">9 BOLTS</span>
+          </div>
+          <button id="btn-themes" class="hud-btn themes-btn" type="button" title="6 Workbench Themes">
+            <span class="btn-icon">&#9673;</span>
+            <span class="btn-txt">BENCH</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Level" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Mute (M)">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Overhead Color Sorting Trays & 5 Spare Buffer Holes -->
+      <section id="overhead-rack" class="overhead-rack" aria-label="Color Sorting Trays and Spare Buffer">
+        <div class="trays-row">
+          <div id="active-trays" class="active-trays"></div>
+          <div id="next-queue" class="next-queue" title="Upcoming Trays"></div>
+        </div>
+        <div id="buffer-rail" class="buffer-rail" aria-label="Spare Buffer Holes"></div>
+      </section>
+
+      <!-- Subtle Frame-1 Diegetic Cue Pill (auto-fades on first tap!) -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">TAP COLORED BOLTS TO UNSCREW &bull; DRAG TO ROTATE 360&deg;</span>
+      </div>
+
+      <!-- Non-Blocking Stage Advance Celebration Ribbon -->
+      <div id="clear-banner" class="clear-banner hidden">
+        <div id="clear-banner-title" class="clear-title">TOY DISASSEMBLED!</div>
+        <div id="clear-banner-sub" class="clear-sub">+50 COINS &bull; NEXT TOY LOADING</div>
+      </div>
+
+      <!-- Bottom Opt-In Rewarded Ad Boost Dock (3 Rewarded Ads via PortalAdapter) -->
+      <footer id="boost-dock" class="boost-dock">
+        <button id="btn-extra-hole" class="boost-btn hole-btn" type="button" title="Add Extra Spare Buffer Hole">
+          <span class="ad-badge">AD</span>
+          <span class="boost-label">+1 HOLE</span>
+        </button>
+        <button id="btn-magnet" class="boost-btn magnet-btn" type="button" title="Magnet Auto-Match 3 Bolts">
+          <span class="ad-badge">AD</span>
+          <span class="boost-label">MAGNET 3&times;</span>
+        </button>
+        <button id="btn-shatter" class="boost-btn shatter-btn" type="button" title="Shatter 1 Blocking Acrylic Plate">
+          <span class="ad-badge">AD</span>
+          <span class="boost-label">SHATTER PLATE</span>
+        </button>
+      </footer>
+
+      <!-- Buffer Full / Jam Recovery Card (<0.35s Instant Retry + Rewarded Recovery) -->
+      <div id="jam-overlay" class="overlay-card hidden" role="dialog" aria-label="Buffer Holes Full">
+        <div class="card-badge">BUFFER FULL</div>
+        <h2 class="card-title">BOLTS JAMMED!</h2>
+        <div class="card-stats">
+          <div><span class="stat-lbl">LEVEL</span><strong id="jam-level">1</strong></div>
+          <div><span class="stat-lbl">BOLTS LEFT</span><strong id="jam-remaining">4</strong></div>
+          <div><span class="stat-lbl">PLATES LEFT</span><strong id="jam-plates">2</strong></div>
+        </div>
+        <div class="card-actions">
+          <button id="btn-jam-hole" class="primary-cta" type="button">
+            <span class="ad-badge dark">AD</span> +1 EXTRA BUFFER HOLE
+          </button>
+          <button id="btn-jam-magnet" class="accent-cta" type="button">
+            <span class="ad-badge dark">AD</span> MAGNET AUTO-MATCH 3 BOLTS
+          </button>
+          <button id="btn-jam-retry" class="secondary-cta" type="button">
+            INSTANT RETRY (SPACE)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Unlockable Workbench Themes Modal -->
+      <div id="themes-modal" class="overlay-card themes-card hidden" role="dialog" aria-label="Workbench Themes">
+        <div class="modal-header">
+          <div>
+            <div class="card-badge">MAKER STUDIO</div>
+            <h2 class="card-title">6 WORKBENCH THEMES</h2>
+          </div>
+          <button id="btn-themes-close" class="hud-btn icon-btn" type="button" aria-label="Close Themes">&times;</button>
+        </div>
+        <div id="theme-grid" class="theme-grid"></div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Workshop Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
