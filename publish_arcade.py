@@ -136,7 +136,21 @@ def _copy_dist(src_dist: Path, dst_game: Path) -> None:
     index_path.write_text(_ensure_relative_paths(raw_html), encoding="utf-8")
 
 
-def _write_vercel_json() -> None:
+def _write_headers_and_vercel_json() -> None:
+    headers_txt = """/games.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/games/*/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/covers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+"""
+    (PUBLIC_DIR / "_headers").write_text(headers_txt, encoding="utf-8")
+
     cfg = {
         "cleanUrls": True,
         "outputDirectory": "public",
@@ -926,7 +940,7 @@ def build_arcade() -> dict[str, Any]:
 
     (PUBLIC_DIR / "games.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     (PUBLIC_DIR / "index.html").write_text(_build_index_html(payload), encoding="utf-8")
-    _write_vercel_json()
+    _write_headers_and_vercel_json()
 
     # Verify every staged index.html and cover exists
     for entry in games_out:
@@ -978,18 +992,41 @@ def git_push(built_count: int, total_catalog: int) -> None:
     print(f"[GIT] Committed & pushed -> {msg}")
 
 
+def deploy_cloudflare_pages() -> None:
+    npx_bin = "npx.cmd" if os.name == "nt" else "npx"
+    res = _run_hidden(
+        [
+            npx_bin,
+            "--no-install",
+            "wrangler",
+            "pages",
+            "deploy",
+            "public",
+            "--project-name",
+            "crucible-arcade",
+            "--branch",
+            "main",
+            "--commit-dirty=true",
+        ]
+    )
+    if res.returncode != 0:
+        raise RuntimeError(f"wrangler pages deploy failed:\n{res.stderr}\n{res.stdout}")
+    print("[CF PAGES] Deployed live to https://arcade.cruciblesolutions.net & https://crucible-arcade.pages.dev")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & publish Crucible Playable Arcade")
     parser.add_argument(
         "--push",
         action="store_true",
-        help="Commit changes and git push to origin to trigger instant Vercel deploy",
+        help="Commit, push to GitHub, and deploy live to Cloudflare Pages (arcade.cruciblesolutions.net)",
     )
     args = parser.parse_args()
 
     payload = build_arcade()
     if args.push:
         git_push(payload["builtCount"], payload["totalCatalog"])
+        deploy_cloudflare_pages()
     return 0
 
 
