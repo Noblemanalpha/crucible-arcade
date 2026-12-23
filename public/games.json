@@ -1,8 +1,8 @@
 {
   "totalCatalog": 100,
-  "builtCount": 70,
-  "totalPortalZips": 560,
-  "updatedAt": "2026-12-23T08:28:50.092468Z",
+  "builtCount": 80,
+  "totalPortalZips": 640,
+  "updatedAt": "2026-12-23T08:50:19.698288Z",
   "games": [
     {
       "id": 1,
@@ -747,6 +747,20 @@
       "webZipKb": 187
     },
     {
+      "id": 54,
+      "title": "SkyGate Terminal: Airport Tycoon",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 14",
+      "folder": "crucible-game-70-skygate-airport",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Coastal Airport Tycoon + Concorde Fleet + 3 Gates + Prestige \u00b7 50-52 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit miniature Toy-Cinema airport where chunky pastel jumbo jets taxi, rev, and blast off parallel runways while timed Supersonic VIP flights and Luggage Carousel Jams reward active bursts.",
+      "controls": "Desktop: WASD/Click-Drag manager walk + tap floor upgrade pads | Mobile: Floating one-thumb joystick + quick-upgrade drawer",
+      "playUrl": "./games/crucible-game-70-skygate-airport/index.html",
+      "coverUrl": "./covers/54.jpg",
+      "webZipKb": 187
+    },
+    {
       "id": 55,
       "title": "DeepShaft Quarry: Drill Empire",
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
@@ -759,6 +773,34 @@
       "playUrl": "./games/crucible-game-62-deepshaft-quarry/index.html",
       "coverUrl": "./covers/55.jpg",
       "webZipKb": 179
+    },
+    {
+      "id": 56,
+      "title": "PawClinic: Cozy Pet Hotel",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 16",
+      "folder": "crucible-game-76-pawclinic-hotel",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 Cozy Pet Hotel + 5 Sculpted Breeds + 4 Care Suites + Prestige \u00b7 29-30 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Expressive Toy-Cinema corgis, calicos, pandas, and red foxes with tactile foaming 3D bubble-wash bursts, outdoor agility playpens, and VIP Show-Pet Judge visits.",
+      "controls": "Desktop: WASD/Click-Drag caretaker walk + auto-interact pads | Mobile: One-thumb floating joystick + tap bubble-wash boosts",
+      "playUrl": "./games/crucible-game-76-pawclinic-hotel/index.html",
+      "coverUrl": "./covers/56.jpg",
+      "webZipKb": 186
+    },
+    {
+      "id": 58,
+      "title": "StreetFood Night Market Tycoon",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 15",
+      "folder": "crucible-game-75-streetfood-market",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Twilight Night Market Tycoon + 4 Stalls + Flavor Synergy + Prestige \u00b7 47 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Dynamic golden-hour-to-glowing-lantern night cycle where neighboring food stalls trigger Flavor Synergy links (Ramen + Gyoza = +40% tips) and Festival Dragon Parades spark 60s Fever Service rushes.",
+      "controls": "Desktop: Mouse pan & click stall upgrades / Festival Parade boosts | Mobile: Swipe street scroll + one-thumb upgrade tabs",
+      "playUrl": "./games/crucible-game-75-streetfood-market/index.html",
+      "coverUrl": "./covers/58.jpg",
+      "webZipKb": 180
     },
     {
       "id": 59,
@@ -789,6 +831,34 @@
       "webZipKb": 187
     },
     {
+      "id": 62,
+      "title": "StarSeed: Cosmic Evolution Clicker",
+      "bucket": "Clickers & Prestige Incrementals",
+      "buildWave": "Wave 17",
+      "folder": "crucible-game-81-starseed-clicker",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 8 Cosmic Planetary Eras + Dyson Sphere + Big-Bang Prestige \u00b7 17-29 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Interactive rotating 3D miniature cosmos diorama that visually evolves across 12 breathtaking epochs as numbers climb from 1 to 1e308, featuring clickable Comet Catch bursts and Black-Hole Big-Bang Prestige Trees.",
+      "controls": "Desktop: Click/Hold core + drag to orbit diorama + side Tech Tree | Mobile: Tap/Hold core + swipe orbit + bottom upgrade drawer",
+      "playUrl": "./games/crucible-game-81-starseed-clicker/index.html",
+      "coverUrl": "./covers/62.jpg",
+      "webZipKb": 178
+    },
+    {
+      "id": 63,
+      "title": "SlimeAlchemy: Vial Merge Clicker",
+      "bucket": "Clickers & Prestige Incrementals",
+      "buildWave": "Wave 16",
+      "folder": "crucible-game-79-slimealchemy-clicker",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 Studio-Ghibli Apothecary Cauldron Clicker + 12 Slime Vials + Prestige \u00b7 52 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Translucent jewel-toned 3D squash-stretch slimes hopping inside a sunlit botanical glass terrarium, magnetic Auto-Merge potions, rare Shiny Prismatic mutations, and Alchemist Catalyst Prestiges.",
+      "controls": "Desktop: Click cauldron to spawn, drag identical slimes to merge (or Space Auto-Merge pulse) | Mobile: Tap cauldron & drag-merge slimes",
+      "playUrl": "./games/crucible-game-79-slimealchemy-clicker/index.html",
+      "coverUrl": "./covers/63.jpg",
+      "webZipKb": 186
+    },
+    {
       "id": 64,
       "title": "VoxelBlitz: Toy-Foam Arena FPS",
       "bucket": "Shooters, Sniper & Horde Survivors",
@@ -801,6 +871,20 @@
       "playUrl": "./games/crucible-game-56-voxelblitz-fps/index.html",
       "coverUrl": "./covers/64.jpg",
       "webZipKb": 191
+    },
+    {
+      "id": 65,
+      "title": "Rooftop Sight: Trick-Shot Sniper",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 16",
+      "folder": "crucible-game-78-rooftop-sniper",
+      "qaScore": "9.1/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 Trick-Shot Rooftop Sniper + Crane Piano Drops + Steel Ricochet + Bullet-Cam \u00b7 42 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Crisp 3D sunlit Mediterranean & Toy-City dioramas targeting rogue Clockwork/Cardboard Bandits (100% PEGI-12 safe) with slow-mo Bullet-Time follow-cam on ricochet & paint-barrel chain-reaction trick shots.",
+      "controls": "Desktop: Right-Click/Shift Zoom Scope + Mouse aim + Space Hold-Breath Slow-Mo + Left-Click Fire | Mobile: Drag scope aim + Breath & Fire buttons",
+      "playUrl": "./games/crucible-game-78-rooftop-sniper/index.html",
+      "coverUrl": "./covers/65.jpg",
+      "webZipKb": 181
     },
     {
       "id": 67,
@@ -845,6 +929,20 @@
       "webZipKb": 178
     },
     {
+      "id": 71,
+      "title": "Crownwood Chess Blitz 3D",
+      "bucket": "Board, Card & Tabletop Classics",
+      "buildWave": "Wave 15",
+      "folder": "crucible-game-73-crownwood-chess",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Full FIDE 3D Staunton Chess + 4 ELO AI + Daily Mate-in-2 + 2P \u00b7 36 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tactile sunlit walnut-and-marble 3D tabletop with weighted piece captures, post-game Move-Accuracy Recap, and an optional 'Crown Blitz' arcade mode featuring glowing Power Squares (Shield/Swap).",
+      "controls": "Desktop: Click-to-move or drag pieces + optional 2D/3D camera toggle | Mobile: Crisp single-tap piece & highlighted legal-move squares",
+      "playUrl": "./games/crucible-game-73-crownwood-chess/index.html",
+      "coverUrl": "./covers/71.jpg",
+      "webZipKb": 189
+    },
+    {
       "id": 73,
       "title": "Velvet Klondike & Spider Solitaire",
       "bucket": "Board, Card & Tabletop Classics",
@@ -885,6 +983,20 @@
       "playUrl": "./games/crucible-game-67-wordtower-climb/index.html",
       "coverUrl": "./covers/77.jpg",
       "webZipKb": 212
+    },
+    {
+      "id": 78,
+      "title": "LinkFour: Category Sort Daily",
+      "bucket": "Word, Trivia & Daily Streak Brain",
+      "buildWave": "Wave 15",
+      "folder": "crucible-game-74-linkfour-sort",
+      "qaScore": "9.3/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 44 Handcrafted Connections Boards + Daily + 60s Blitz \u00b7 43 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tactile 3D beveled studio word-tiles that physically hop and lock into brass category trays, a 60-Second Blitz Rush mode, and a zero-backend Custom Puzzle URL Maker so streamers can play viewer-made boards!",
+      "controls": "Desktop: Click 4 tiles + Enter/Submit + Space Shuffle | Mobile: Crisp 4x4 thumb-tap grid + Shuffle/Deselect/Submit bar",
+      "playUrl": "./games/crucible-game-74-linkfour-sort/index.html",
+      "coverUrl": "./covers/78.jpg",
+      "webZipKb": 178
     },
     {
       "id": 82,
@@ -969,6 +1081,34 @@
       "playUrl": "./games/crucible-game-63-melondrop-plush/index.html",
       "coverUrl": "./covers/91.jpg",
       "webZipKb": 178
+    },
+    {
+      "id": 93,
+      "title": "MemeLab: Brainrot Evolution Merge",
+      "bucket": "Streamer & X-Viral Trend Hits",
+      "buildWave": "Wave 15",
+      "folder": "crucible-game-71-memelab-merge",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 12 Sculptural Vinyl-Toy Meme Creatures + Codex + Viral Prestige \u00b7 42 draw calls \u00b7 0 leaks",
+      "viralTwist20": "100% original Crucible comedy 3D toy-mascots (Espresso-Shark, Croissant-Crab, Toast-Wizard, Disco-Pigeon, Quantum-Banana) with hilarious procedural synth-gibberish voice barks on every merge, Shiny Golden Mutants, and a 32-Slot Museum Shelf.",
+      "controls": "Desktop: Click Spawn Capsule + drag matching mascots to merge | Mobile: Single-finger tap spawn & drag-merge",
+      "playUrl": "./games/crucible-game-71-memelab-merge/index.html",
+      "coverUrl": "./covers/93.jpg",
+      "webZipKb": 180
+    },
+    {
+      "id": 94,
+      "title": "SplitSecond: 1-Button Impossible Gauntlet",
+      "bucket": "Streamer & X-Viral Trend Hits",
+      "buildWave": "Wave 16",
+      "folder": "crucible-game-77-splitsecond-gauntlet",
+      "qaScore": "9.2/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 5 Beat-Synced 3D Rhythm Tracks + Gravity/Ship Portals + 0.16s Retry \u00b7 29 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Crisp sunlit 2.5D toy-diorama rooms with instant <0.08s zero-friction respawn, a comedic 'Troll Moment' freeze-zoom flash, live Death Counter, and a Daily 10-Room Blind Gauntlet for streamer/X low-death bragging rights.",
+      "controls": "Desktop: A/D or Arrows + Space/W Jump + R instant restart (plus 1-Button Auto-Run Challenge mode) | Mobile: Left/Right + Jump thumb buttons",
+      "playUrl": "./games/crucible-game-77-splitsecond-gauntlet/index.html",
+      "coverUrl": "./covers/94.jpg",
+      "webZipKb": 176
     },
     {
       "id": 95,

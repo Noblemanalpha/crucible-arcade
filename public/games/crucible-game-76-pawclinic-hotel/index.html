@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff3e2" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff8fa3'/%3E%3Ccircle cx='32' cy='38' r='12' fill='%23fff8f0'/%3E%3Ccircle cx='18' cy='24' r='6' fill='%23fff8f0'/%3E%3Ccircle cx='28' cy='18' r='6' fill='%23fff8f0'/%3E%3Ccircle cx='38' cy='18' r='6' fill='%23fff8f0'/%3E%3Ccircle cx='47' cy='25' r='6' fill='%23fff8f0'/%3E%3C/svg%3E"
+    />
+    <title>PawClinic: Cozy Pet Hotel</title>
+
+    <script type="module" crossorigin src="./assets/app-cbdcbb35.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-886fef50.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="PawClinic 3D Pet Hotel Canvas"></canvas>
+      <div id="pet-need-layer" aria-hidden="true"></div>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">PAWCLINIC HOTEL</div>
+        <div id="mk-hook-text" class="mk-hook">1 SOAPY CORGI TUB -&gt; 5-STAR PET PALACE!</div>
+      </div>
+
+      <!-- Top-Left Compact Wallet & Status Strip (leaves Top-Right clear for StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cash-chip">
+            <span class="chip-ico">🐾</span>
+            <div class="chip-stack">
+              <span id="hud-cash" class="chip-val">$25</span>
+              <span id="hud-rate" class="chip-sub">$0/s</span>
+            </div>
+          </div>
+
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">PAWS</span>
+          </div>
+
+          <div id="hud-rush-chip" class="hud-chip rush-chip hidden">
+            <span id="hud-rush" class="chip-val">2&times; 60s</span>
+          </div>
+
+          <button id="btn-help" class="hud-btn icon-btn" type="button" aria-label="How to Play" title="How to Play (?)">
+            ?
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Pamper / VIP Event Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">TAP ANY PET OR STATION TO PAMPER!</span>
+      </div>
+
+      <!-- Compact Bottom Upgrade & Boost Drawer -->
+      <section id="dock-panel" class="dock-panel" aria-label="Resort Upgrades">
+        <div class="dock-header">
+          <div class="dock-tabs">
+            <button id="tab-suites" class="dock-tab active" type="button">🏠 Suites &amp; Staff</button>
+            <button id="tab-boosts" class="dock-tab" type="button">✨ VIP &amp; Branch</button>
+          </div>
+          <div class="dock-stats">
+            <span id="hud-tier-pill" class="tier-pill">★ Neighborhood Clinic</span>
+            <button id="btn-dock-toggle" class="dock-mini-btn" type="button" aria-label="Toggle Drawer" title="Collapse/Expand">▾</button>
+          </div>
+        </div>
+
+        <div id="dock-body" class="dock-body">
+          <div id="panel-suites" class="upgrade-grid">
+            <button id="btn-up-vet" class="up-card" type="button">
+              <span class="up-top"><b id="lbl-vet-title">🩺 Vet Table Lv.1</b><span id="lbl-vet-val" class="up-val">$14</span></span>
+              <span id="lbl-vet-cost" class="up-cost">$25</span>
+            </button>
+            <button id="btn-up-bath" class="up-card" type="button">
+              <span class="up-top"><b id="lbl-bath-title">🛁 Bubble Tub</b><span id="lbl-bath-val" class="up-val">LOCKED</span></span>
+              <span id="lbl-bath-cost" class="up-cost">Unlock $45</span>
+            </button>
+            <button id="btn-up-nap" class="up-card" type="button">
+              <span class="up-top"><b id="lbl-nap-title">🛏️ Nap Suite</b><span id="lbl-nap-val" class="up-val">LOCKED</span></span>
+              <span id="lbl-nap-cost" class="up-cost">Unlock $160</span>
+            </button>
+            <button id="btn-up-play" class="up-card" type="button">
+              <span class="up-top"><b id="lbl-play-title">🎾 Playpen</b><span id="lbl-play-val" class="up-val">LOCKED</span></span>
+              <span id="lbl-play-cost" class="up-cost">Unlock $420</span>
+            </button>
+            <button id="btn-hire-staff" class="up-card staff-card" type="button">
+              <span class="up-top"><b id="lbl-staff-title">👩‍⚕️ Vet Nurse (0/6)</b><span id="lbl-staff-val" class="up-val">AUTO</span></span>
+              <span id="lbl-staff-cost" class="up-cost">Hire $55</span>
+            </button>
+            <button id="btn-up-bakery" class="up-card bakery-card" type="button">
+              <span class="up-top"><b id="lbl-bakery-title">🦴 Bakery Lv.1</b><span id="lbl-bakery-val" class="up-val">+0%</span></span>
+              <span id="lbl-bakery-cost" class="up-cost">$85</span>
+            </button>
+          </div>
+
+          <div id="panel-boosts" class="upgrade-grid hidden">
+            <button id="btn-ad-vip" class="up-card ad-card" type="button">
+              <span class="up-top"><b>👑 VIP Golden Shiba</b><span class="up-val">5&times; CASH</span></span>
+              <span class="up-cost">🎬 Watch Ad</span>
+            </button>
+            <button id="btn-ad-rush" class="up-card ad-card" type="button">
+              <span class="up-top"><b>⚡ Happy-Paws Rush</b><span class="up-val">2&times; 60s</span></span>
+              <span class="up-cost">🎬 Watch Ad</span>
+            </button>
+            <button id="btn-ad-upgrade" class="up-card ad-card" type="button">
+              <span class="up-top"><b>🎁 Free Suite Upgrade</b><span class="up-val">INSTANT</span></span>
+              <span class="up-cost">🎬 Watch Ad</span>
+            </button>
+            <button id="btn-prestige" class="up-card prestige-card" type="button">
+              <span class="up-top"><b id="lbl-prestige-title">🌟 New Branch (#1)</b><span id="lbl-prestige-val" class="up-val">+50% ALL</span></span>
+              <span id="lbl-prestige-cost" class="up-cost">Need $2.5K</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

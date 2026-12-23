@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fb923c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5e62'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='%23ffd166'/%3E%3C/svg%3E"
+    />
+    <title>SplitSecond: 1-Button Impossible Gauntlet</title>
+
+    <script type="module" crossorigin src="./assets/app-c812b4bc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-340fa494.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="SplitSecond 3D Rhythm Runner Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+      <div id="crash-flash" class="crash-flash" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SPLITSECOND 3D</div>
+        <div id="mk-hook-text" class="mk-hook">1 BUTTON. 145 BPM. 98% FAIL AT 42%!</div>
+      </div>
+
+      <!-- Compact Zero-Overlap Gameplay HUD (Top-Right reserved cleanly for StudioHubKit!) -->
+      <header id="hud-top" class="hidden">
+        <div class="hud-left">
+          <div class="hud-chip attempt-chip">
+            <span id="hud-attempt" class="chip-val">ATTEMPT #1</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="chip-ico" aria-hidden="true">🪙</span>
+            <span id="hud-coins" class="chip-val">150</span>
+          </div>
+          <div id="hud-shield-chip" class="hud-chip shield-chip hidden">
+            <span class="chip-val">🛡 80%</span>
+          </div>
+        </div>
+
+        <div class="hud-progress-wrap" aria-label="Track Progress">
+          <div class="hud-progress-meta">
+            <span id="hud-track-name" class="progress-title">SUNBURST SPRINT</span>
+            <span id="hud-percent" class="progress-pct">0%</span>
+          </div>
+          <div class="hud-progress-bar">
+            <div id="hud-progress-fill" class="hud-progress-fill"></div>
+            <div id="hud-best-tick" class="hud-best-tick hidden" title="Best Progress"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Compact Non-Blocking Bottom Action Dock -->
+      <footer id="hud-bottom" class="hidden">
+        <button id="btn-practice" class="dock-btn" type="button" title="Toggle Practice Checkpoints">
+          ⚑ Practice: OFF
+        </button>
+        <button id="btn-place-cp" class="dock-btn dock-emerald hidden" type="button" title="Drop Checkpoint (C)">
+          + Flag (C)
+        </button>
+        <button id="btn-ad-shield" class="dock-btn dock-gold" type="button" title="Rewarded Ad: 80% Slow-Mo + 1-Hit Shield">
+          🎬 80% Shield
+        </button>
+        <button id="btn-ad-revive" class="dock-btn dock-cyan hidden" type="button" title="Rewarded Ad: Respawn at Best Flag">
+          🎬 Flag Revive
+        </button>
+        <button id="btn-retry" class="dock-btn" type="button" title="Instant Restart (R)">
+          ↻ Retry
+        </button>
+      </footer>
+
+      <!-- Track Clear Celebration Card (Instant Next Track + Opt-In 2x Coins Rewarded Ad) -->
+      <div id="clear-overlay" class="clear-overlay hidden" role="dialog" aria-modal="true">
+        <div class="clear-card">
+          <div class="clear-kicker">★ 100% GAUNTLET CLEARED ★</div>
+          <h2 id="clear-title" class="clear-h2">Sunburst Sprint</h2>
+          <div class="clear-stats">
+            <div class="clear-stat">
+              <span class="cs-lbl">ATTEMPTS</span>
+              <span id="clear-attempts" class="cs-val">1</span>
+            </div>
+            <div class="clear-stat">
+              <span class="cs-lbl">STAR COINS</span>
+              <span id="clear-coins" class="cs-val">+40 🪙</span>
+            </div>
+          </div>
+          <button id="btn-next-track" class="clear-btn clear-btn-prim" type="button">
+            ▶ NEXT TRACK (SPACE)
+          </button>
+          <button id="btn-ad-double" class="clear-btn clear-btn-gold" type="button">
+            🎬 WATCH AD: 2× STAR COINS!
+          </button>
+          <div class="clear-row">
+            <button id="btn-clear-replay" class="clear-btn clear-btn-sec" type="button">↻ Replay</button>
+            <button id="btn-clear-hub" class="clear-btn clear-btn-sec" type="button">⌂ Tracks</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

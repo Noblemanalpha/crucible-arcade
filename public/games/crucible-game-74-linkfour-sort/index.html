@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf3e6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23276B53'/%3E%3Crect x='10' y='12' width='44' height='9' rx='4' fill='%23F6C945'/%3E%3Crect x='10' y='24' width='44' height='9' rx='4' fill='%2357C278'/%3E%3Crect x='10' y='36' width='44' height='9' rx='4' fill='%235CA4F5'/%3E%3Crect x='10' y='48' width='44' height='9' rx='4' fill='%23B07AF2'/%3E%3C/svg%3E"
+    />
+    <title>LinkFour: Category Sort Daily</title>
+
+    <script type="module" crossorigin src="./assets/app-285222ab.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-c44a7abb.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="LinkFour 3D Puzzle Tabletop"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">LINKFOUR DAILY</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU SPOT THE PURPLE TRAP?!</div>
+      </div>
+
+      <!-- Top-Left Compact HUD (leaves top-right completely clear for StudioHubKit bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip board-chip">
+            <span id="hud-mode-label" class="chip-label">DAILY</span>
+            <span id="hud-board-name" class="chip-val">#1</span>
+          </div>
+          <div class="hud-chip streak-chip">
+            <span class="chip-ico" aria-hidden="true">🔥</span>
+            <span id="hud-streak" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip hearts-chip">
+            <span class="chip-ico" aria-hidden="true">❤️</span>
+            <span id="hud-hearts" class="chip-val">4</span>
+          </div>
+          <div id="hud-blitz-chip" class="hud-chip blitz-chip hidden">
+            <span class="chip-ico" aria-hidden="true">⏱️</span>
+            <span id="hud-blitz" class="chip-val">60s</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Optional Revealed Theme Hint Ribbon -->
+      <div id="theme-hint-pill" class="theme-hint-pill hidden" role="status">
+        <span id="theme-hint-text">💡 THEME</span>
+      </div>
+
+      <!-- Tactile Bottom Action Dock -->
+      <nav id="action-dock" class="action-dock" aria-label="Puzzle Controls">
+        <button id="btn-shuffle" class="dock-btn" type="button" title="Shuffle Tiles (S)">
+          <span class="dock-ico">🔀</span><span class="dock-lbl">Shuffle</span>
+        </button>
+        <button id="btn-deselect" class="dock-btn" type="button" title="Deselect All (D)">
+          <span class="dock-ico">✕</span><span class="dock-lbl">Clear</span>
+        </button>
+        <button id="btn-hint-spark" class="dock-btn dock-ad" type="button" title="Spark 2 Matching Tiles (Ad)">
+          <span class="dock-ico">✨</span><span class="dock-lbl">Hint</span>
+        </button>
+        <button id="btn-hint-theme" class="dock-btn dock-ad" type="button" title="Reveal Category Name (Ad)">
+          <span class="dock-ico">💡</span><span class="dock-lbl">Theme</span>
+        </button>
+        <button id="btn-extra-hearts" class="dock-btn dock-ad hidden" type="button" title="Get +2 Extra Hearts (Ad)">
+          <span class="dock-ico">❤️</span><span class="dock-lbl">+2</span>
+        </button>
+        <button id="btn-submit" class="dock-btn dock-submit" type="button" disabled title="Submit 4 Tiles (Enter)">
+          ✓ SUBMIT <span id="submit-count">(0/4)</span>
+        </button>
+      </nav>
+
+      <!-- Board Complete / Out of Hearts Modal -->
+      <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="res-kicker" class="res-kicker">★ PARLOR SOLVE</div>
+          <h2 id="res-title" class="res-title">Board Cleared!</h2>
+          <p id="res-sub" class="res-sub">Flawless category sorting!</p>
+          <pre id="res-grid" class="res-grid"></pre>
+          <div class="res-stats">
+            <div><span>STREAK</span><b id="res-streak">1</b></div>
+            <div><span>SOLVED</span><b id="res-solved">1</b></div>
+            <div><span>SCORE</span><b id="res-score">0</b></div>
+          </div>
+          <button id="btn-res-revive" class="res-btn res-btn-ad hidden" type="button">
+            🎬 Watch Ad for +2 Extra Hearts
+          </button>
+          <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">
+            ▶ Next Puzzle
+          </button>
+          <div class="res-row">
+            <button id="btn-res-share" class="res-btn res-btn-sec" type="button">📋 Copy Grid</button>
+            <button id="btn-res-replay" class="res-btn res-btn-sec" type="button">↻ Replay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

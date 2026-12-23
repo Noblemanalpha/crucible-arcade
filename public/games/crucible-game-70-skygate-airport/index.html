@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#59b5ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2359b5ff'/%3E%3Cpath d='M12 38l18-6 4-18 6 0 2 16 12-2 4 4-4 4-12-2-2 16-6 0-4-18-18-6z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <title>SkyGate Terminal: Airport Tycoon</title>
+
+    <script type="module" crossorigin src="./assets/app-f45b8585.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-7abb02ef.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="SkyGate Terminal 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SKYGATE TERMINAL</div>
+        <div id="mk-hook-text" class="mk-hook">TINY STRIP TO SUPERSONIC MEGA-AIRPORT!</div>
+      </div>
+
+      <!-- Compact Top-Left HUD (keeps Top-Right completely clear for StudioHubKit bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cash-chip">
+            <span class="chip-ico" aria-hidden="true">💵</span>
+            <div class="chip-stack">
+              <span class="chip-label">CASH</span>
+              <span id="hud-cash" class="chip-val">$120</span>
+            </div>
+          </div>
+          <div class="hud-chip rate-chip">
+            <div class="chip-stack">
+              <span class="chip-label">INCOME</span>
+              <span id="hud-rate" class="chip-val">$0/s</span>
+            </div>
+          </div>
+          <div class="hud-chip flights-chip">
+            <div class="chip-stack">
+              <span class="chip-label">FLIGHTS</span>
+              <span id="hud-flights" class="chip-val">0</span>
+            </div>
+          </div>
+          <div id="hud-boost-chip" class="hud-chip boost-chip hidden">
+            <span id="hud-boost-text" class="chip-val">⚡ 2× RUSH 60s</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Alert Banner (Luggage Jam or Gate Ready Quick-Tap) -->
+      <button id="alert-pill" class="alert-pill hidden" type="button">
+        <span id="alert-text">🛫 GATE 1 READY — TAP TO LAUNCH!</span>
+      </button>
+
+      <!-- Bottom Compact Dock: Tabs (Upgrades | Boosts | Empire) + Quick Action Strip -->
+      <section id="bottom-dock" aria-label="Airport Controls">
+        <div class="dock-header">
+          <div class="dock-tabs" role="tablist">
+            <button id="tab-upgrades" class="dock-tab active" type="button" data-tab="upgrades">🏗️ Upgrades</button>
+            <button id="tab-boosts" class="dock-tab" type="button" data-tab="boosts">⚡ VIP Boosts</button>
+            <button id="tab-empire" class="dock-tab" type="button" data-tab="empire">🌍 Franchise</button>
+          </div>
+          <div class="dock-actions">
+            <button id="btn-express" class="dock-quick-btn" type="button" title="Express Check-In / Launch (Space)">
+              ⚡ Express
+            </button>
+            <button id="btn-dock-toggle" class="dock-min-btn" type="button" aria-label="Collapse panel" title="Toggle Panel">
+              ▾
+            </button>
+          </div>
+        </div>
+
+        <div id="dock-body" class="dock-body">
+          <div id="panel-upgrades" class="dock-grid"></div>
+          <div id="panel-boosts" class="dock-grid hidden"></div>
+          <div id="panel-empire" class="empire-panel hidden"></div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

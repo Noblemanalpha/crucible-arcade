@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#eef8f3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310b981'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%235eead4'/%3E%3Ccircle cx='26' cy='34' r='3' fill='%231b1729'/%3E%3Ccircle cx='38' cy='34' r='3' fill='%231b1729'/%3E%3C/svg%3E"
+    />
+    <title>SlimeAlchemy: Vial Merge Clicker</title>
+
+    <script type="module" crossorigin src="./assets/app-7e0da842.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-5aed6ba2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="SlimeAlchemy 3D Apothecary Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SLIMEALCHEMY</div>
+        <div id="mk-hook-text" class="mk-hook">MERGE 12 TIERS OF JELLY SLIMES!</div>
+      </div>
+
+      <!-- Top-Left Essence & Fever HUD (keeps Top-Right completely clear for StudioHubKit Shop/Menu bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip essence-chip">
+            <span class="chip-icon" aria-hidden="true">💧</span>
+            <div class="chip-stack">
+              <span class="chip-label">ESSENCE</span>
+              <span id="hud-essence" class="chip-val">0</span>
+            </div>
+            <span id="hud-eps" class="chip-sub">+3/s</span>
+          </div>
+
+          <div id="hud-stones-chip" class="hud-chip stone-chip hidden">
+            <span class="chip-icon" aria-hidden="true">💎</span>
+            <span id="hud-stones" class="chip-val">×1</span>
+          </div>
+        </div>
+
+        <div class="hud-meters">
+          <div id="fever-pill" class="fever-pill">
+            <span id="fever-label" class="fever-label">STIR FEVER</span>
+            <div class="meter-track">
+              <div id="fever-fill" class="meter-fill"></div>
+            </div>
+          </div>
+          <div id="buff-pill" class="buff-pill hidden"></div>
+        </div>
+      </header>
+
+      <!-- Bottom Compact Action Dock -->
+      <nav id="bottom-dock" aria-label="Alchemy Controls">
+        <button id="btn-brew" class="dock-btn dock-primary" type="button">
+          <span class="dock-ico">🧪</span>
+          <span class="dock-text">
+            <b>Brew Vial</b>
+            <small id="brew-sub">0%</small>
+          </span>
+          <span id="brew-bar" class="brew-bar"></span>
+        </button>
+
+        <button id="btn-merge" class="dock-btn dock-merge" type="button" title="Merge Matching Pair (Space)">
+          <span class="dock-ico">✨</span>
+          <span class="dock-text">
+            <b>Merge</b>
+            <small id="merge-sub">Ready</small>
+          </span>
+        </button>
+
+        <button id="btn-upgrades" class="dock-btn" type="button">
+          <span class="dock-ico">⬆️</span>
+          <span class="dock-text">
+            <b>Upgrades</b>
+            <small id="upg-badge">5</small>
+          </span>
+        </button>
+
+        <button id="btn-codex" class="dock-btn" type="button">
+          <span class="dock-ico">📖</span>
+          <span class="dock-text">
+            <b>Codex</b>
+            <small id="codex-count">1/12</small>
+          </span>
+        </button>
+
+        <button id="btn-boosts" class="dock-btn dock-gold" type="button">
+          <span class="dock-ico">⚡</span>
+          <span class="dock-text">
+            <b>Boosts</b>
+            <small id="prestige-dot">3× Free</small>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Compact Slide-Up Drawer (Upgrades / Codex / Boosts + Prestige) -->
+      <section id="drawer-panel" class="drawer hidden" aria-label="Alchemy Workshop Drawer">
+        <div class="drawer-head">
+          <div class="drawer-tabs">
+            <button class="drawer-tab act" data-tab="upgrades" type="button">⬆️ Upgrades</button>
+            <button class="drawer-tab" data-tab="codex" type="button">📖 Grimoire</button>
+            <button class="drawer-tab" data-tab="boosts" type="button">⚡ Boosts &amp; Prestige</button>
+          </div>
+          <button id="btn-drawer-close" class="drawer-close" type="button" aria-label="Close Drawer">✕</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
