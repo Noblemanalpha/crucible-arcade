@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5cc4ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5447'/%3E%3Ccircle cx='20' cy='42' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='44' cy='42' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M20 42 L30 22 L44 42 M26 26 L40 26' stroke='%23ffd43b' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <title>Bike Obby: Cloud Mega-Ramp</title>
+
+    <script type="module" crossorigin src="./assets/app-88a3661d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2d7fcf39.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Bike Obby Cloud Mega-Ramp 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BIKE OBBY</div>
+        <div id="mk-hook-text" class="mk-hook">1-FOOT SKY BEAM &rarr; DOUBLE BACKFLIP!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cp-chip">
+            <span class="chip-label">CP</span>
+            <span id="hud-cp" class="chip-val">1/18</span>
+            <div class="cp-bar-track"><div id="hud-cp-fill" class="cp-bar-fill"></div></div>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">COINS</span>
+            <span id="hud-coins" class="chip-val gold-val">0</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">STUNT</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-garage" class="hud-btn pill-btn" type="button" title="Stunt Bikes">
+            BIKES
+          </button>
+          <button id="btn-boosts" class="hud-btn pill-btn boost-pill-btn" type="button" title="Free Rewarded Boosts">
+            BOOSTS
+          </button>
+          <button id="btn-respawn" class="hud-btn icon-btn" type="button" aria-label="Respawn at Checkpoint" title="Respawn (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">W/&#8593; GAS &middot; A/D STEER &middot; SPACE HOP/TRICK &middot; SHIFT TURBO</span>
+      </div>
+
+      <!-- Optional Skip Stage Assist Chip (appears smoothly after 2 falls on a stage) -->
+      <button id="btn-quick-skip" class="quick-skip-btn hidden" type="button">
+        &#9889; SKIP OBSTACLE (FREE BOOST)
+      </button>
+
+      <!-- Bottom Slim Nitro & Speed Strip -->
+      <div id="nitro-hud" class="nitro-hud">
+        <div class="nitro-label-row">
+          <span id="hud-stage-name" class="stage-name">SKY START</span>
+          <span id="hud-speed" class="speed-readout">0 KM/H</span>
+        </div>
+        <div class="nitro-track">
+          <div id="hud-nitro-fill" class="nitro-fill"></div>
+        </div>
+      </div>
+
+      <!-- Compact Bike Garage Drawer -->
+      <aside id="garage-drawer" class="drawer-card hidden" aria-label="Stunt Bike Garage">
+        <div class="drawer-head">
+          <span class="drawer-title">STUNT BIKE GARAGE</span>
+          <button id="btn-close-garage" class="drawer-close" type="button">&times;</button>
+        </div>
+        <div id="bike-list" class="bike-list"></div>
+        <button id="btn-ad-superbike" class="reward-btn gold-reward" type="button">
+          &#9733; TRY GOLDEN SUPER-BIKE (REWARDED AD)
+        </button>
+      </aside>
+
+      <!-- Compact Rewarded Boosts Drawer (3 Opt-In Rewarded Ads) -->
+      <aside id="boosts-drawer" class="drawer-card hidden" aria-label="Free Rewarded Boosts">
+        <div class="drawer-head">
+          <span class="drawer-title">SKY BOOSTS</span>
+          <button id="btn-close-boosts" class="drawer-close" type="button">&times;</button>
+        </div>
+        <div class="boost-actions">
+          <button id="btn-ad-skip" class="reward-btn coral-reward" type="button">
+            &#9889; SKIP TO NEXT CHECKPOINT
+          </button>
+          <button id="btn-ad-superbike-2" class="reward-btn gold-reward" type="button">
+            &#9733; GOLDEN TURBO SUPER-BIKE (1 RUN)
+          </button>
+          <button id="btn-ad-magnet" class="reward-btn sky-reward" type="button">
+            &#129522; 2&times; COIN MAGNET BOOST
+          </button>
+        </div>
+      </aside>
+
+      <!-- Summit Finish Banner (Instant <0.25s Replay + Opt-In Rewarded Ad) -->
+      <section id="victory-card" class="victory-card hidden" aria-live="polite">
+        <div class="victory-badge">CLOUD SUMMIT CLEARED!</div>
+        <div class="victory-stats">
+          <div class="v-stat"><span class="v-lbl">TIME</span><span id="v-time" class="v-val">00.0s</span></div>
+          <div class="v-stat"><span class="v-lbl">TRICKS</span><span id="v-tricks" class="v-val">0</span></div>
+          <div class="v-stat"><span class="v-lbl">SCORE</span><span id="v-score" class="v-val">0</span></div>
+        </div>
+        <div class="victory-actions">
+          <button id="btn-play-again" class="primary-cta" type="button">RIDE AGAIN (SPACE)</button>
+          <button id="btn-victory-2x" class="reward-btn gold-reward" type="button">2&times; COINS BONUS (AD)</button>
+        </div>
+      </section>
+
+      <!-- Responsive Mobile Touch Controls -->
+      <div id="mobile-controls" class="mobile-controls" aria-label="Mobile Touch Controls">
+        <div class="touch-left">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Steer Left">&#9664;</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Steer Right">&#9654;</button>
+        </div>
+        <div class="touch-right">
+          <button id="touch-boost" class="touch-btn turbo-btn" type="button" aria-label="Turbo">NITRO</button>
+          <button id="touch-jump" class="touch-btn jump-btn" type="button" aria-label="Hop and Trick">HOP</button>
+          <button id="touch-gas" class="touch-btn gas-btn" type="button" aria-label="Gas">GAS</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

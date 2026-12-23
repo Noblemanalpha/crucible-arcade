@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#7dc8fa" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d549a'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23ef4444'/%3E%3Crect x='28' y='42' width='8' height='14' rx='3' fill='%23d9a86c'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23ffe066'/%3E%3C/svg%3E"
+    />
+    <title>Tabletop Smash Tennis 2P</title>
+
+    <script type="module" crossorigin src="./assets/app-c1cc0d54.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-71b0ca76.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Tabletop Smash Tennis 2P 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">TABLETOP SMASH TENNIS 2P</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU SURVIVE A FIREBALL SMASH?!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card Broadcast HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="scoreboard-chip" aria-label="Match Score">
+            <span class="team-tag p1-tag">YOU</span>
+            <span id="hud-score-p1" class="score-num">0</span>
+            <span class="score-sep">:</span>
+            <span id="hud-score-p2" class="score-num">0</span>
+            <span id="hud-p2-name" class="team-tag p2-tag">MATEO</span>
+          </div>
+          <div id="hud-stage-chip" class="hud-chip stage-chip">
+            <span class="chip-label">CUP</span>
+            <span id="hud-stage" class="chip-val">1/5</span>
+          </div>
+          <div id="hud-rally-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-rally" class="chip-val">×2</span>
+            <span class="chip-label">RALLY</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Switch 1P vs AI or 2P Local">
+            1P vs AI
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Match" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG / WASD TO MOVE &bull; CLICK OR SPACE TO SERVE</span>
+      </div>
+
+      <!-- Bottom Compact Smash Gauge + Opt-In Rewarded Boost Dock -->
+      <footer id="hud-bottom">
+        <div class="smash-panel">
+          <div class="smash-bar-wrap">
+            <div class="smash-bar-label">
+              <span>FIREBALL SMASH</span>
+              <span id="hud-smash-pct">0%</span>
+            </div>
+            <div class="smash-bar-track">
+              <div id="hud-smash-fill" class="smash-bar-fill"></div>
+            </div>
+          </div>
+          <button id="btn-smash" class="smash-btn" type="button" title="Fireball Smash (Space)">
+            &#128293; SMASH
+          </button>
+        </div>
+
+        <div id="p2-smash-mini" class="p2-smash-mini hidden">
+          <span>P2 SMASH</span>
+          <div class="p2-mini-track">
+            <div id="hud-smash-p2-fill" class="p2-mini-fill"></div>
+          </div>
+        </div>
+
+        <div class="boost-strip" aria-label="Optional Rewarded Boosts">
+          <button id="btn-ad-smash" class="boost-pill" type="button" title="Watch optional ad for Instant 100% Fireball Charge">
+            &#9889; Full Smash <span class="ad-tag">AD</span>
+          </button>
+          <button id="btn-ad-gold" class="boost-pill" type="button" title="Watch optional ad for Golden Pro Paddle Skin">
+            &#127942; Gold Paddle <span class="ad-tag">AD</span>
+          </button>
+          <button id="btn-ad-shield" class="boost-pill" type="button" title="Watch optional ad for Match Shield">
+            &#128737; Shield <span id="hud-shield-badge" class="ad-tag">AD</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Match Complete / Pro Cup Overlay (<0.35s Instant Rematch) -->
+      <section id="match-overlay" class="match-overlay hidden" role="dialog" aria-modal="true">
+        <div class="match-card">
+          <div id="match-kicker" class="match-kicker">CHAMPIONSHIP MATCH</div>
+          <h2 id="match-title" class="match-title">VICTORY!</h2>
+          <div id="match-scoreline" class="match-scoreline">7 &ndash; 4</div>
+          <div class="match-stats">
+            <div class="stat-box">
+              <span class="stat-label">BEST RALLY</span>
+              <span id="stat-best-rally" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">SMASHES</span>
+              <span id="stat-smashes" class="stat-val">0</span>
+            </div>
+          </div>
+          <div class="match-actions">
+            <button id="btn-match-primary" class="primary-cta" type="button">
+              NEXT RIVAL &#10140;
+            </button>
+            <button id="btn-match-rematch" class="secondary-cta" type="button">
+              INSTANT REMATCH (R)
+            </button>
+            <button id="btn-match-shield-ad" class="ad-cta" type="button">
+              &#128737; REMATCH + SHIELD &amp; 2-0 LEAD (AD)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4cfa0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='12' y='30' width='40' height='18' rx='6' fill='%23fef08a'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23ef4444'/%3E%3C/svg%3E"
+    />
+    <title>Tug-of-Tank 2P</title>
+
+    <script type="module" crossorigin src="./assets/app-36d7026d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-fed1c19f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Tug-of-Tank 2P 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">TUG-OF-TANK 2P</div>
+        <div id="mk-hook-text" class="mk-hook">HANGING OFF THE CLIFF BY A THREAD!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-side hud-p1">
+          <div class="team-badge p1-badge">
+            <span class="team-tag">P1 BLUE</span>
+            <div id="p1-pips" class="round-pips" aria-label="Player 1 Round Wins">
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            </div>
+          </div>
+          <div id="p1-power-pill" class="power-pill hidden">TURBO</div>
+        </div>
+
+        <div class="hud-center">
+          <div class="match-meta-row">
+            <button id="btn-mode" class="mode-toggle-btn" type="button" title="Switch 1P vs AI / 2P Local">
+              <span id="mode-label">1P vs AI</span>
+              <span class="mode-sub">TAP: 2P</span>
+            </button>
+            <div class="stage-chip">
+              <span id="hud-round" class="stage-round">RD 1</span>
+              <span id="hud-boss" class="stage-boss">RUSTY ROOKIE</span>
+            </div>
+          </div>
+          <div class="tension-wrap" title="Winch Cable Tension">
+            <div id="tension-fill" class="tension-fill"></div>
+            <span class="tension-label">WINCH TENSION</span>
+          </div>
+        </div>
+
+        <div class="hud-side hud-p2">
+          <div id="p2-power-pill" class="power-pill p2-power hidden">ANCHOR</div>
+          <div class="team-badge p2-badge">
+            <span id="p2-tag" class="team-tag">AI RED</span>
+            <div id="p2-pips" class="round-pips" aria-label="Player 2 Round Wins">
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Match" title="Restart (R)">
+              &#8635;
+            </button>
+            <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+              <span id="mute-icon">&#128266;</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">TAP / HOLD [W] OR [SPACE] TO PULL &amp; FIRE!</span>
+      </div>
+
+      <!-- Compact Round Over / Match Over Card (Never a dead-end modal!) -->
+      <div id="round-card" class="round-card hidden" role="dialog" aria-live="polite">
+        <div id="round-kicker" class="round-kicker">ROUND 1 COMPLETE</div>
+        <h2 id="round-title" class="round-title">BLUE TANK WINS!</h2>
+        <div id="round-sub" class="round-sub">Yanked into the Canyon River!</div>
+        <div class="round-primary-row">
+          <button id="btn-next-round" class="primary-cta" type="button">
+            NEXT ROUND [SPACE]
+          </button>
+        </div>
+        <div class="reward-row">
+          <button id="btn-ad-turbo" class="reward-btn" type="button" data-reward="turbo">
+            <span class="ad-tag">AD</span> &#9889; Turbo Winch
+          </button>
+          <button id="btn-ad-crown" class="reward-btn" type="button" data-reward="crown">
+            <span class="ad-tag">AD</span> &#128081; Gold Tank
+          </button>
+          <button id="btn-ad-shield" class="reward-btn" type="button" data-reward="shield">
+            <span class="ad-tag">AD</span> &#128737; Edge Shield
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Split-Touch Arcade Pads & Opt-In Boost Strip -->
+      <footer id="touch-bar">
+        <button id="pad-p1" class="tug-pad pad-p1" type="button" aria-label="Player 1 Pull and Fire">
+          <span class="pad-title">PULL &amp; FIRE</span>
+          <span class="pad-key">W / SPACE</span>
+        </button>
+
+        <div class="quick-boosts" aria-label="Optional Rewarded Boosts">
+          <button id="hud-ad-turbo" class="mini-ad-btn" type="button" title="Watch short boost for Turbo Winch">
+            &#9889; TURBO
+          </button>
+          <button id="hud-ad-crown" class="mini-ad-btn" type="button" title="Unlock Golden Crown Tank">
+            &#128081; CROWN
+          </button>
+          <button id="hud-ad-shield" class="mini-ad-btn" type="button" title="Activate Edge-Save Shield">
+            &#128737; SHIELD
+          </button>
+        </div>
+
+        <button id="pad-p2" class="tug-pad pad-p2" type="button" aria-label="Player 2 Pull and Fire">
+          <span id="pad-p2-title" class="pad-title">P2 DUEL</span>
+          <span id="pad-p2-key" class="pad-key">&uarr; / ENTER</span>
+        </button>
+      </footer>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 20,
-  "totalPortalZips": 160,
-  "updatedAt": "2026-12-23T05:26:12.514474Z",
+  "builtCount": 25,
+  "totalPortalZips": 200,
+  "updatedAt": "2026-12-23T05:42:54.416670Z",
   "games": [
     {
       "id": 1,
@@ -257,6 +257,34 @@
       "webZipKb": 180
     },
     {
+      "id": 38,
+      "title": "Penalty Chaos: Ragdoll Keeper 2P",
+      "bucket": "Arcade Sports & Micro-Horror/Survival",
+      "buildWave": "Wave 10",
+      "folder": "crucible-game-21-penalty-chaos",
+      "qaScore": "9.1/10",
+      "qaSummary": "21/21 Vitest PASS \u00b7 1P+2P Local \u00b7 5 Chaos Mods \u00b7 52 draw calls \u00b7 0 leaks \u00b7 Live shootout playtest",
+      "viralTwist20": "Hilarious bouncy physics ragdoll goalkeepers, wild stadium weather modifiers (Crosswind Tornado, Giant Beach Ball, Twin Goalies), AND Local 2P alternating Kicker vs Keeper battles.",
+      "controls": "Desktop: Mouse swipe curve kick / Click dive zone (2P: P1 WASD vs P2 Arrows) | Mobile: Direct finger swipe curve to shoot or dive",
+      "playUrl": "./games/crucible-game-21-penalty-chaos/index.html",
+      "coverUrl": "./covers/38.jpg",
+      "webZipKb": 174
+    },
+    {
+      "id": 39,
+      "title": "Neon Beat Dash: Polarity Flip",
+      "bucket": "Stickman & 1-Button Reflex",
+      "buildWave": "Wave 10",
+      "folder": "crucible-game-22-neon-beat-dash",
+      "qaScore": "9.1/10",
+      "qaSummary": "21/21 Vitest PASS \u00b7 5/5 BPM tracks verified \u00b7 18-27 draw calls \u00b7 0 leaks \u00b7 Live 142 BPM playtest",
+      "viralTwist20": "Sunlit synth-prism speedway where every tap flips floor/ceiling gravity polarity through color-matched boost hoops that dynamically layer extra procedural synth drums and chords onto the live music track.",
+      "controls": "Desktop: Space / Left-Click / Up-Arrow 1-button polarity flip | Mobile: Single tap anywhere",
+      "playUrl": "./games/crucible-game-22-neon-beat-dash/index.html",
+      "coverUrl": "./covers/39.jpg",
+      "webZipKb": 176
+    },
+    {
       "id": 40,
       "title": "Block Blast: Ember Forge",
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
@@ -269,6 +297,48 @@
       "playUrl": "./games/crucible-game-11-block-blast-ember/index.html",
       "coverUrl": "./covers/40.jpg",
       "webZipKb": 167
+    },
+    {
+      "id": 41,
+      "title": "Bike Obby: Cloud Mega-Ramp",
+      "bucket": "Roblox-Style Obbies, Escape & Parkour",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-23-bike-obby",
+      "qaScore": "9.1/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 18/18 checkpoints verified \u00b7 51 draw calls \u00b7 0 leaks \u00b7 Live mega-ramp playtest",
+      "viralTwist20": "Bouncy toy-physics BMX suspension with midair 360-backflip nitro charge, magnetic rail grinds across sky-high rainbow girders, and instant <0.2s checkpoint reloads across 40 cloud stages.",
+      "controls": "Desktop: WASD/Arrows pedal & air-pitch + Space bunny-hop + Shift Nitro | Mobile: Pedal/Brake + Tilt/Hop thumb buttons",
+      "playUrl": "./games/crucible-game-23-bike-obby/index.html",
+      "coverUrl": "./covers/41.jpg",
+      "webZipKb": 173
+    },
+    {
+      "id": 43,
+      "title": "Tug-of-Tank 2P",
+      "bucket": ".io Arenas & Local 2-Player Chaos",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-24-tug-of-tank",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 1P+2P Local \u00b7 42-44 draw calls \u00b7 0 leaks \u00b7 Live canyon winch playtest",
+      "viralTwist20": "Two chunky cartoon mini-tanks linked by a glowing elastic bungee chain across crumbling bridge spans\u2014firing your cannon blasts the enemy AND uses recoil physics to yank them into the canyon!",
+      "controls": "Desktop 1P: W Jump/Hop + E Fire/Recoil | Local 2P: P1 W+E vs P2 Up+Enter | Mobile: Split-screen 2-button chaos or 1P vs AI",
+      "playUrl": "./games/crucible-game-24-tug-of-tank/index.html",
+      "coverUrl": "./covers/43.jpg",
+      "webZipKb": 171
+    },
+    {
+      "id": 45,
+      "title": "Tabletop Smash Tennis 2P",
+      "bucket": "Arcade Sports & Micro-Horror/Survival",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-26-smash-tennis",
+      "qaScore": "9.1/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 1P 5-Stage Cup + 2P Local \u00b7 45 draw calls \u00b7 0 leaks \u00b7 Live rally playtest",
+      "viralTwist20": "Sunlit floating diorama courts (Cruise Ship Deck, Skyscraper Helipad, Volcano Court) with charged plasma-curve drop shots, shrinking sudden-death courts, and 1P Tournament / Local 2P Chromebook rallies.",
+      "controls": "Desktop 1P: WASD/Mouse move + Space Charge Smash | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag move + auto/tap Smash",
+      "playUrl": "./games/crucible-game-26-smash-tennis/index.html",
+      "coverUrl": "./covers/45.jpg",
+      "webZipKb": 180
     },
     {
       "id": 49,
