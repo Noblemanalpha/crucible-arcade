@@ -1,8 +1,8 @@
 {
   "totalCatalog": 100,
-  "builtCount": 55,
-  "totalPortalZips": 440,
-  "updatedAt": "2026-12-23T07:52:23.509651Z",
+  "builtCount": 60,
+  "totalPortalZips": 480,
+  "updatedAt": "2026-12-23T08:04:14.309302Z",
   "games": [
     {
       "id": 1,
@@ -747,6 +747,34 @@
       "webZipKb": 181
     },
     {
+      "id": 60,
+      "title": "Forge & Faction: Idle Blacksmith",
+      "bucket": "Clickers & Prestige Incrementals",
+      "buildWave": "Wave 13",
+      "folder": "crucible-game-61-forge-blacksmith",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 Idle Blacksmith + 3 Factions + Prestige \u00b7 43-51 draw calls \u00b7 0 leaks",
+      "viralTwist20": "True 4-Act Unfolding Architecture (Act 1 Tactile 3D Anvil -> Act 2 Automated Foundry -> Act 3 Rune-Socket Enchanting Grid -> Act 4 3-Faction Guild Ascensions: Dwarven Steam, Elven Starlight, Goblin Chaos) inside a crisp sunlit diorama forge.",
+      "controls": "Desktop: Click/Space hammer + clean tabbed Foundry/Runes/Raids/Faction panels | Mobile: Tap anvil + thumb-friendly bottom tab switcher",
+      "playUrl": "./games/crucible-game-61-forge-blacksmith/index.html",
+      "coverUrl": "./covers/60.jpg",
+      "webZipKb": 187
+    },
+    {
+      "id": 64,
+      "title": "VoxelBlitz: Toy-Foam Arena FPS",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-56-voxelblitz-fps",
+      "qaScore": "9.2/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 Krunker x Shell Shockers 3-map FPS \u00b7 35 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit Toy-Studio skatepark & container rooftop maps using 100% PG-13 high-contrast Foam Darts and confetti-pop eliminations (zero blood, Chromebook/school-safe) plus Killstreak Gadgets (Jump-Pad, Grapple, Holo-Decoy).",
+      "controls": "Desktop: WASD + Mouse aim/shoot + Shift Slide-Hop + Space Jump + R Reload + 1-4 Loadout | Mobile: Twin-stick auto-fire assist + Jump/Slide buttons",
+      "playUrl": "./games/crucible-game-56-voxelblitz-fps/index.html",
+      "coverUrl": "./covers/64.jpg",
+      "webZipKb": 191
+    },
+    {
       "id": 67,
       "title": "ScrapBot Survivor: 6-Gun Arena",
       "bucket": "Shooters, Sniper & Horde Survivors",
@@ -761,6 +789,34 @@
       "webZipKb": 184
     },
     {
+      "id": 73,
+      "title": "Velvet Klondike & Spider Solitaire",
+      "bucket": "Board, Card & Tabletop Classics",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-59-velvet-solitaire",
+      "qaScore": "9.2/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 4-mode Klondike+Spider + 3D Waterfall \u00b7 24-25 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit emerald-velvet 3D card table with silky arc-flight card animations, Speed-Combo Multiplier streaks, classic bouncing 3D card-waterfall victory fireworks, and relaxing procedural acoustic ambience.",
+      "controls": "Desktop: Click smart-move or drag stacks + Z Undo + H Hint + Space Deal | Mobile: Single-tap auto-move or drag with generous hitboxes",
+      "playUrl": "./games/crucible-game-59-velvet-solitaire/index.html",
+      "coverUrl": "./covers/73.jpg",
+      "webZipKb": 179
+    },
+    {
+      "id": 83,
+      "title": "Elixir Pour: Water Sort 3D",
+      "bucket": "Deep Logic & Spatial Puzzles",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-57-elixir-pour",
+      "qaScore": "9.2/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 200 BFS-verified Water Sort 3D stages \u00b7 20 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit crystal-clear 3D alchemist flasks with glossy dynamic pouring arcs, sloshing surface ripples, sparkly cork-pop seals on completed colors, and Mystery-Layer Challenge levels.",
+      "controls": "Desktop: Left-Click source flask then target flask + Z Undo + R Reset | Mobile: Effortless 1-tap source & destination pouring",
+      "playUrl": "./games/crucible-game-57-elixir-pour/index.html",
+      "coverUrl": "./covers/83.jpg",
+      "webZipKb": 175
+    },
+    {
       "id": 89,
       "title": "Blaster Roulette: Pop-Dart Table",
       "bucket": "Streamer & X-Viral Trend Hits",
@@ -773,6 +829,20 @@
       "playUrl": "./games/crucible-game-53-blaster-roulette/index.html",
       "coverUrl": "./covers/89.jpg",
       "webZipKb": 190
+    },
+    {
+      "id": 90,
+      "title": "SkyClimb: Only-Up Rage Tower",
+      "bucket": "Streamer & X-Viral Trend Hits",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-58-skyclimb-rage",
+      "qaScore": "9.3/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 300m Only-Up Tower + Pure Rage Mode \u00b7 51 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Crisp responsive ledge-mantle physics + Live 'Heartbreak Fall-Cam' banner ('LOST 312 METERS!') + Frame-1 toggle between Casual Portal Mode (optional checkpoint flags for high portal completion) and Streamer Pure-Rage Mode (zero checkpoints + live Speedrun Split Timer).",
+      "controls": "Desktop: WASD + Mouse orbit + Space Jump/Ledge-Mantle + Shift Sprint + C Checkpoint Flag (Casual) | Mobile: Left stick + Right camera drag + Jump/Mantle button",
+      "playUrl": "./games/crucible-game-58-skyclimb-rage/index.html",
+      "coverUrl": "./covers/90.jpg",
+      "webZipKb": 177
     }
   ]
 }

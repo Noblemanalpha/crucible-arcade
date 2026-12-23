@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf1df" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b2b'/%3E%3Cpath d='M16 42h32v8H16zM24 22h20l8 8-8 6H20z' fill='%23fff5d6'/%3E%3C/svg%3E"
+    />
+    <title>Forge &amp; Faction: Idle Blacksmith</title>
+
+    <script type="module" crossorigin src="./assets/app-d0ce21d4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-a99f03e1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Forge &amp; Faction 3D Blacksmith Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">FORGE &amp; FACTION</div>
+        <div id="mk-hook-text" class="mk-hook">TAP GOLDEN RINGS FOR &times;5 MYTHIC BLADES!</div>
+      </div>
+
+      <!-- Top-Left Compact Economy HUD (Top-Right reserved exclusively for StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip gold-chip">
+            <span class="chip-ico">&#129689;</span>
+            <div class="chip-stack">
+              <span class="chip-label">GOLD</span>
+              <span id="hud-gold" class="chip-val">0</span>
+            </div>
+          </div>
+          <div class="hud-chip">
+            <div class="chip-stack">
+              <span class="chip-label">GOLD/S</span>
+              <span id="hud-gps" class="chip-val">0</span>
+            </div>
+          </div>
+          <div class="hud-chip hide-xs">
+            <div class="chip-stack">
+              <span class="chip-label">FORGED</span>
+              <span id="hud-forged" class="chip-val">0</span>
+            </div>
+          </div>
+          <div id="hud-stars-chip" class="hud-chip star-chip hidden">
+            <span class="chip-ico">&#9733;</span>
+            <span id="hud-stars" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;1</span>
+          </div>
+          <button id="btn-howto" class="hud-btn icon-btn" type="button" aria-label="How to Play" title="How to Play (?)">
+            ?
+          </button>
+        </div>
+      </header>
+
+      <!-- Live 3-Faction Bidding War Quick Strip -->
+      <aside id="faction-ticker" aria-label="Faction Bidding War">
+        <div class="bid-banner">
+          <span class="bid-dot"></span>
+          <span id="bid-label">HOT BID: Sun Crown &times;2.2</span>
+        </div>
+        <div class="faction-pills" id="faction-quick-pills"></div>
+      </aside>
+
+      <!-- Active Boost Timers Pill -->
+      <div id="boost-timers" class="boost-timers hidden"></div>
+
+      <!-- Capped Offline Smithy Earnings Claim Banner -->
+      <div id="offline-pill" class="offline-pill hidden">
+        <span id="offline-text">Apprentices forged +0 Gold while away!</span>
+        <button id="btn-claim-offline" type="button">CLAIM</button>
+      </div>
+
+      <!-- Compact Bottom Forge Meter + 4-Tab Tycoon Dock -->
+      <section id="forge-dock" aria-label="Blacksmith Controls and Upgrades">
+        <div class="forge-action-row">
+          <div class="weapon-progress-card">
+            <div class="wp-head">
+              <span id="wp-name" class="wp-name">Iron Dagger</span>
+              <span id="wp-quality" class="wp-quality">FORGED</span>
+            </div>
+            <div class="wp-bar-bg">
+              <div id="wp-bar-fill" class="wp-bar-fill"></div>
+            </div>
+            <div class="wp-sub">
+              <span id="wp-heat-lbl">Heat 25%</span>
+              <span id="wp-ring-lbl" class="wp-ring-lbl">WAIT...</span>
+            </div>
+          </div>
+          <button id="btn-strike" class="strike-btn" type="button">
+            <span class="strike-ico">&#9874;</span>
+            <span>STRIKE!</span>
+          </button>
+        </div>
+
+        <div class="dock-shell" id="dock-shell">
+          <div class="dock-tabs">
+            <button class="dock-tab active" data-tab="upgrades" type="button">&#128293; Forge</button>
+            <button class="dock-tab" data-tab="weapons" type="button">&#9876; Weapons</button>
+            <button class="dock-tab" data-tab="factions" type="button">&#128081; Factions</button>
+            <button class="dock-tab" data-tab="boosts" type="button">&#9889; Boosts</button>
+            <button id="btn-dock-toggle" class="dock-toggle" type="button" title="Toggle Dock">&#9662;</button>
+          </div>
+          <div id="dock-content" class="dock-content"></div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

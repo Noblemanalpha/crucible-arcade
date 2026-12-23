@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#6ec1ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a36'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffe033' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <title>VoxelBlitz: Toy-Foam Arena FPS</title>
+
+    <script type="module" crossorigin src="./assets/app-16720aae.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-d3e559db.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="VoxelBlitz 3D Arena Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Sniper Scope & Hit/Speed Vignettes -->
+      <div id="sniper-scope" class="sniper-scope hidden" aria-hidden="true">
+        <div class="scope-ring"></div>
+        <div class="scope-line-h"></div>
+        <div class="scope-line-v"></div>
+        <div class="scope-dot"></div>
+      </div>
+      <div id="damage-vignette" class="damage-vignette" aria-hidden="true"></div>
+      <div id="jetpack-vignette" class="jetpack-vignette" aria-hidden="true"></div>
+
+      <!-- Dynamic Central Crosshair & Hitmarker -->
+      <div id="crosshair" class="crosshair hidden" aria-hidden="true">
+        <span class="ch-tick ch-top"></span>
+        <span class="ch-tick ch-bottom"></span>
+        <span class="ch-tick ch-left"></span>
+        <span class="ch-tick ch-right"></span>
+        <span class="ch-dot"></span>
+        <div id="hitmarker" class="hitmarker"></div>
+      </div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">VOXELBLITZ FPS</div>
+        <div id="mk-hook-text" class="mk-hook">120 MPH SLIDE-HOP FOAM-DART ARENA!</div>
+      </div>
+
+      <!-- Compact Top-Left Match Scoreboard (zero overlap with StudioHubKit top-right bar) -->
+      <div id="hud-scorebar" class="hud-scorebar hidden">
+        <div class="vb-chip vb-ko-chip">
+          <span class="vb-lbl">KOs</span>
+          <span id="hud-kills" class="vb-val">0<small>/20</small></span>
+        </div>
+        <div class="vb-chip">
+          <span class="vb-lbl">TIME</span>
+          <span id="hud-timer" class="vb-val">2:30</span>
+        </div>
+        <div id="hud-streak-chip" class="vb-chip vb-streak-chip hidden">
+          <span class="vb-lbl">STREAK</span>
+          <span id="hud-streak" class="vb-val">🔥3</span>
+        </div>
+      </div>
+
+      <!-- Compact Killstreak Gadget Meter -->
+      <div id="hud-killstreak" class="hud-killstreak hidden">
+        <span id="ks-3" class="ks-node">3⚡ JET</span>
+        <span id="ks-5" class="ks-node">5🎉 BOMB</span>
+        <span id="ks-8" class="ks-node">8⭐ GOLD</span>
+      </div>
+
+      <!-- Killfeed Stack -->
+      <div id="killfeed" class="killfeed hidden" aria-live="polite"></div>
+
+      <!-- Bottom-Left Health / Shield / Slide-Hop Speed -->
+      <div id="hud-vitals" class="hud-vitals hidden">
+        <div class="hp-row">
+          <span class="hp-icon">🛡️</span>
+          <div class="hp-track">
+            <div id="hp-fill" class="hp-fill"></div>
+            <div id="shield-fill" class="shield-fill"></div>
+          </div>
+          <span id="hp-text" class="hp-text">100</span>
+        </div>
+        <div class="speed-row">
+          <span id="speed-pill" class="speed-pill">11 m/s</span>
+          <span id="map-pill" class="map-pill">SUNLIT COURTYARD</span>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Blaster Loadout & Ammo + Opt-In Golden Gatling Boost -->
+      <div id="hud-weapons" class="hud-weapons hidden">
+        <div class="gadget-row">
+          <button id="btn-grenade" class="vb-action-pill hidden" type="button">
+            🎉 BOMB <kbd>Q</kbd>
+          </button>
+          <button id="btn-ad-gatling" class="vb-ad-pill" type="button" title="Watch short boost for 30s Golden Mega-Gatling">
+            🎬 GOLD GATLING 30s
+          </button>
+        </div>
+        <div class="ammo-card">
+          <div class="ammo-info">
+            <span id="weapon-name" class="weapon-name">DART SMG</span>
+            <span id="reload-badge" class="reload-badge hidden">RELOADING...</span>
+          </div>
+          <div id="ammo-val" class="ammo-val">28<small>/28</small></div>
+        </div>
+        <div class="slot-row">
+          <button class="slot-btn active" data-slot="smg" type="button"><b>1</b> SMG</button>
+          <button class="slot-btn" data-slot="scatter" type="button"><b>2</b> SCATTER</button>
+          <button class="slot-btn" data-slot="sniper" type="button"><b>3</b> SNIPER</button>
+          <button id="slot-gatling" class="slot-btn gold hidden" data-slot="gatling" type="button"><b>4</b> GOLD</button>
+        </div>
+      </div>
+
+      <!-- Mobile Virtual Twin-Stick & Tactile Controls (Touch / Portrait only) -->
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="mob-stick-zone" class="mob-stick-zone">
+          <div id="mob-stick-base" class="mob-stick-base">
+            <div id="mob-stick-knob" class="mob-stick-knob"></div>
+          </div>
+        </div>
+        <div class="mob-right-cluster">
+          <button id="mob-btn-scope" class="mob-btn mob-btn-sm" type="button">🎯</button>
+          <button id="mob-btn-slide" class="mob-btn mob-btn-md" type="button">SLIDE</button>
+          <button id="mob-btn-jump" class="mob-btn mob-btn-md" type="button">JUMP</button>
+          <button id="mob-btn-fire" class="mob-btn mob-btn-fire" type="button">FIRE</button>
+        </div>
+      </div>
+
+      <!-- Brief Respawn Card (with Opt-In Full Shield + Instant Respawn Rewarded Ad) -->
+      <div id="respawn-overlay" class="respawn-overlay hidden">
+        <div class="respawn-card">
+          <div class="respawn-kicker">🎉 FOAM-TAGGED!</div>
+          <div id="respawn-by" class="respawn-by">Tagged by BOT-SPARK</div>
+          <div id="respawn-cd" class="respawn-cd">Respawning in 2.0s...</div>
+          <button id="btn-ad-respawn" class="vb-modal-btn vb-btn-gold" type="button">
+            🎬 Instant Respawn + 150 Shield
+          </button>
+        </div>
+      </div>
+
+      <!-- Match Complete Summary Modal (instant <0.35s Play Again + 2x Coins Rewarded Ad) -->
+      <div id="match-modal" class="match-modal hidden">
+        <div class="match-card">
+          <div id="match-kicker" class="match-kicker">🏆 ARENA VICTORY!</div>
+          <h2 id="match-title" class="match-title">FIRST TO 20 KOs!</h2>
+          <div class="match-stats">
+            <div class="m-stat"><span>KOs</span><b id="ms-kills">20</b></div>
+            <div class="m-stat"><span>BEST STREAK</span><b id="ms-streak">8</b></div>
+            <div class="m-stat"><span>COINS</span><b id="ms-coins">+240</b></div>
+          </div>
+          <div id="ms-rank-line" class="ms-rank-line">RANK 2 · DART STRIKER</div>
+          <button id="btn-match-play" class="vb-modal-btn vb-btn-green" type="button">
+            ▶ PLAY NEXT MATCH (SPACE)
+          </button>
+          <div class="match-btn-row">
+            <button id="btn-match-2x" class="vb-modal-btn vb-btn-gold" type="button">
+              🎬 2× Match Coins
+            </button>
+            <button id="btn-match-hub" class="vb-modal-btn vb-btn-dark" type="button">
+              🎨 Shop / Maps
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

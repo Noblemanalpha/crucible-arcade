@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5eb8ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b35'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23ffe14d'/%3E%3C/svg%3E"
+    />
+    <title>SkyClimb: Only-Up Rage Tower</title>
+
+    <script type="module" crossorigin src="./assets/app-e5c97c0a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-a1137487.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="SkyClimb 3D Vertical Tower Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SKYCLIMB</div>
+        <div id="mk-hook-text" class="mk-hook">240 METERS HIGH — ONE SLIP = ALL THE WAY DOWN!!</div>
+      </div>
+
+      <!-- Compact Top-Left Telemetry HUD (leaves Top-Right 100% clear for StudioHubKit Shop/Menu + Zone Badge!) -->
+      <header id="hud-top">
+        <div class="hud-chip alt-chip">
+          <span class="chip-label">ALT</span>
+          <span id="hud-alt" class="chip-val">0m</span>
+          <span class="chip-sub">/300m</span>
+        </div>
+        <div class="hud-chip pb-chip">
+          <span class="chip-label">PB</span>
+          <span id="hud-pb" class="chip-val">0m</span>
+        </div>
+        <div class="hud-chip timer-chip">
+          <span class="chip-label">TIME</span>
+          <span id="hud-timer" class="chip-val">00:00</span>
+        </div>
+        <div id="hud-mode-badge" class="mode-badge casual">🏁 CASUAL</div>
+      </header>
+
+      <!-- Slim Right-Edge 0m -> 300m Altitude Ruler + PB Ghost Flag Pin -->
+      <aside id="altitude-ruler" aria-label="Altitude Progress Ruler">
+        <div class="ruler-cap">300m</div>
+        <div class="ruler-track">
+          <div class="ruler-zones"></div>
+          <div class="ruler-tick" style="bottom: 16.67%" title="50m"></div>
+          <div class="ruler-tick" style="bottom: 33.33%" title="100m"></div>
+          <div class="ruler-tick" style="bottom: 50%" title="150m"></div>
+          <div class="ruler-tick" style="bottom: 66.67%" title="200m"></div>
+          <div class="ruler-tick" style="bottom: 83.33%" title="250m"></div>
+          <div id="ruler-pb-pin" class="ruler-pb-pin hidden" style="bottom: 0%">🚩</div>
+          <div id="ruler-player-pin" class="ruler-player-pin" style="bottom: 0%"></div>
+        </div>
+        <div class="ruler-cap">0m</div>
+      </aside>
+
+      <!-- Dramatic Comic Heartbreak Fall-Cam Banner (non-blocking!) -->
+      <div id="fall-banner" class="fall-banner hidden" role="status" aria-live="polite">
+        <div id="fall-banner-title" class="fall-banner-title">LOST 42 METERS!! 💀</div>
+        <div id="fall-banner-sub" class="fall-banner-sub">SHAKE IT OFF — KEEP CLIMBING!</div>
+      </div>
+
+      <!-- Compact Opt-In Rewarded Boost & Checkpoint Action Bar -->
+      <div id="boost-bar" class="boost-bar">
+        <button id="btn-ad-parachute" class="boost-btn parachute-btn" type="button" title="Watch short ad to parachute back to last ledge (F)">
+          🪂 <span class="b-lbl">Parachute</span><span class="b-tag">AD</span>
+        </button>
+        <button id="btn-ad-flag" class="boost-btn" type="button" title="Drop a custom portable checkpoint flag right here">
+          🚩 <span class="b-lbl">Drop Flag</span><span class="b-tag">AD</span>
+        </button>
+        <button id="btn-ad-moon" class="boost-btn" type="button" title="Low-Gravity Moon Boots for 45s">
+          🌙 <span id="moon-btn-lbl" class="b-lbl">Moon 45s</span><span class="b-tag">AD</span>
+        </button>
+        <button id="btn-return-cp" class="boost-btn cp-btn hidden" type="button" title="Return to last Checkpoint Flag (C)">
+          ↩ <span class="b-lbl">Flag (C)</span>
+        </button>
+      </div>
+
+      <!-- Mobile Touch Jump Button (shown on coarse touch / narrow portrait viewports) -->
+      <button id="mobile-jump-btn" class="mobile-jump-btn" type="button" aria-label="Jump or Mantle">
+        JUMP
+      </button>
+
+      <!-- Mobile Touch Virtual Joystick Visual Ring -->
+      <div id="touch-joy-ring" class="touch-joy-ring hidden" aria-hidden="true">
+        <div id="touch-joy-knob" class="touch-joy-knob"></div>
+      </div>
+
+      <!-- Summit 300m Victory Overlay (Instant <0.35s Replay!) -->
+      <div id="victory-modal" class="victory-modal hidden" role="dialog" aria-modal="true">
+        <div class="victory-card">
+          <div class="v-kicker">🏆 300M ORBITAL SUMMIT CONQUERED!</div>
+          <h2 id="v-title" class="v-title">SKY LEGEND!</h2>
+          <div id="v-stats" class="v-stats">Time: 02:14 · Mode: CASUAL · +250 🪙</div>
+          <button id="btn-victory-replay" class="v-btn-prim" type="button">▶ CLIMB AGAIN (SPACE)</button>
+          <button id="btn-victory-rage" class="v-btn-sec" type="button">🔥 TRY PURE RAGE MODE</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
