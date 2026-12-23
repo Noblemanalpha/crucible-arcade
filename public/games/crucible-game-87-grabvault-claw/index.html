@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffe5f1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a8a'/%3E%3Ccircle cx='32' cy='28' r='14' fill='%23ffd43b'/%3E%3C/svg%3E"
+    />
+    <title>GrabVault: 3D Claw Machine Arcade</title>
+
+    <script type="module" crossorigin src="./assets/app-e1d6ee07.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-947ca1eb.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="GrabVault 3D Claw Machine Arcade"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">GRABVAULT 3D</div>
+        <div id="mk-hook-text" class="mk-hook">WATCH THIS 1-IN-1000 GOLDEN DRAGON GRAB!</div>
+      </div>
+
+      <!-- Top-Left Compact Toy-Card Stats Strip (never overlaps top-right StudioHubKit bar) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip" title="Arcade Coins">
+            <span class="chip-ico">🪙</span>
+            <span id="hud-coins" class="chip-val">150</span>
+          </div>
+          <div class="hud-chip" title="Arcade Tokens">
+            <span class="chip-ico">🎟️</span>
+            <span id="hud-tokens" class="chip-val">10</span>
+          </div>
+          <div class="hud-chip shelf-chip" title="Collected Prizes">
+            <span class="chip-ico">🏆</span>
+            <span id="hud-codex" class="chip-val">0/24</span>
+          </div>
+          <div id="hud-streak-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-streak" class="chip-val">×2</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Left-Edge Compact Utility Stack -->
+      <nav id="side-tools" aria-label="Arcade Controls">
+        <button id="btn-cam" class="tool-btn" type="button" title="Toggle Side-Angle Depth Cam (V)">
+          <span class="tool-ico">👁️</span>
+          <span class="tool-lbl">Side Cam</span>
+        </button>
+        <button id="btn-shelf" class="tool-btn" type="button" title="Prize Display Shelf (24 Prizes)">
+          <span class="tool-ico">🎁</span>
+          <span class="tool-lbl">Shelf</span>
+        </button>
+        <button id="btn-upgrades" class="tool-btn" type="button" title="Claw Rig Upgrades & Boosts">
+          <span class="tool-ico">⚡</span>
+          <span class="tool-lbl">Rig &amp; Ads</span>
+        </button>
+        <button id="btn-machines" class="tool-btn" type="button" title="Switch Claw Machines">
+          <span class="tool-ico">🎰</span>
+          <span class="tool-lbl">Cabinets</span>
+        </button>
+      </nav>
+
+      <!-- Floating Prize Unlock Celebration Card -->
+      <div id="prize-banner" class="prize-banner hidden" aria-live="polite">
+        <div id="pb-emoji" class="pb-emoji">🐕</div>
+        <div class="pb-meta">
+          <div class="pb-top-row">
+            <span id="pb-new" class="pb-new hidden">NEW PRIZE UNLOCKED!</span>
+            <span id="pb-rarity" class="pb-rarity">RARE</span>
+          </div>
+          <div id="pb-name" class="pb-name">Shiba Plush</div>
+          <div id="pb-coins" class="pb-coins">+45 🪙</div>
+        </div>
+      </div>
+
+      <!-- Bottom Arcade Control Deck (Virtual Joystick + Magnet Gauge + Giant DROP Button) -->
+      <footer id="controls-deck">
+        <div class="deck-left">
+          <div id="claw-pad" class="claw-pad" role="application" aria-label="Move Claw Joystick">
+            <div class="claw-pad-cross"></div>
+            <div id="claw-knob" class="claw-knob"></div>
+            <span class="pad-hint">DRAG / WASD</span>
+          </div>
+        </div>
+
+        <div class="deck-center">
+          <div id="magnet-pill" class="magnet-pill">
+            <span class="mag-ico">🧲</span>
+            <span id="magnet-text" class="mag-text">MAGNET 0/3</span>
+          </div>
+          <button id="btn-boost-quick" class="boost-pill-btn" type="button">
+            🎬 Free Boosts
+          </button>
+        </div>
+
+        <div class="deck-right">
+          <button id="btn-drop" class="drop-btn" type="button">
+            <span id="drop-label" class="drop-main">DROP CLAW!</span>
+            <span id="drop-sub" class="drop-sub">SPACE · 1 🎟️</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Drawer Modal (Prize Shelf / Upgrades & Rewarded Boosts / 4 Claw Machines) -->
+      <div id="vault-modal" class="vault-modal hidden" role="dialog" aria-modal="true">
+        <div class="vault-card">
+          <div class="vault-head">
+            <div>
+              <div id="vm-kicker" class="vm-kicker">GRABVAULT</div>
+              <h2 id="vm-title" class="vm-title">Prize Shelf</h2>
+            </div>
+            <button id="vm-close" class="vm-close" type="button" aria-label="Close">✕</button>
+          </div>
+          <div id="vm-body" class="vm-body"></div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

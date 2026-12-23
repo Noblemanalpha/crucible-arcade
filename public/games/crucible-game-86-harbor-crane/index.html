@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#7ec8f8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a5f'/%3E%3Cpath d='M16 48V18h28v8H24v22h-8zm24-18h10v14H40V30z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <title>Harbor Crane: Cargo Port Idle</title>
+
+    <script type="module" crossorigin src="./assets/app-f3d0c252.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-579b2043.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Harbor Crane 3D Maritime Port"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">HARBOR CRANE</div>
+        <div id="mk-hook-text" class="mk-hook">UNLOADING A 100-CRATE MEGA-SHIP!</div>
+      </div>
+
+      <!-- Compact Top-Left HUD (Top-Right is reserved cleanly for StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cash-chip" id="hud-cash-chip">
+            <span class="chip-ico" aria-hidden="true">💰</span>
+            <div class="chip-stack">
+              <span id="hud-cash" class="chip-val">$60</span>
+              <span id="hud-cps" class="chip-sub">$7/s</span>
+            </div>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">×2</span>
+            <span class="chip-label">STACK</span>
+          </div>
+          <div id="hud-boost-chip" class="hud-chip boost-chip hidden">
+            <span id="hud-boost" class="chip-val">2× 60s</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Compact Bottom Slide-Up Drawer (Upgrades / Rewarded Boosts & Prestige) -->
+      <section id="port-drawer" class="port-drawer hidden" aria-label="Port Management Drawer">
+        <div class="drawer-header">
+          <span id="drawer-title" class="drawer-title">🏗️ PORT UPGRADES</span>
+          <button id="btn-drawer-close" class="drawer-close" type="button" aria-label="Close Drawer">✕</button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </section>
+
+      <!-- Compact Bottom Action Dock -->
+      <nav id="port-dock" class="port-dock" aria-label="Harbor Controls">
+        <button id="btn-hoist" class="dock-btn dock-primary" type="button">
+          <span class="dock-ico">⚡</span>
+          <span class="dock-lbl">HOIST</span>
+        </button>
+        <button id="btn-dispatch" class="dock-btn dock-ship" type="button">
+          <span class="dock-ico">🚢</span>
+          <span id="dispatch-lbl" class="dock-lbl">SHIP 0/4</span>
+        </button>
+        <button id="btn-upgrades" class="dock-btn dock-upg" type="button">
+          <span class="dock-ico">⬆️</span>
+          <span class="dock-lbl">UPGRADES</span>
+          <span id="upg-badge" class="dock-badge hidden">1</span>
+        </button>
+        <button id="btn-boosts" class="dock-btn dock-boost" type="button">
+          <span class="dock-ico">🎬</span>
+          <span class="dock-lbl">BOOSTS</span>
+        </button>
+      </nav>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

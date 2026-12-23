@@ -1,8 +1,8 @@
 {
   "totalCatalog": 100,
-  "builtCount": 80,
-  "totalPortalZips": 640,
-  "updatedAt": "2026-12-23T08:50:19.698288Z",
+  "builtCount": 90,
+  "totalPortalZips": 720,
+  "updatedAt": "2026-12-23T09:15:33.434409Z",
   "games": [
     {
       "id": 1,
@@ -789,6 +789,20 @@
       "webZipKb": 186
     },
     {
+      "id": 57,
+      "title": "Harbor Crane: Cargo Port Idle",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 18",
+      "folder": "crucible-game-86-harbor-crane",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 Riviera Cargo Port Idle + 3 Gantry Cranes + Golden Freighter + Prestige \u00b7 36-52 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit coastal Toy-Cinema port where you can manually magnet-drop containers for 3x Precision Stack bonuses alongside automated AI cranes, Mega-Container Ships, and Golden Monsoon rush contracts.",
+      "controls": "Desktop: Mouse drag/click crane magnet & orbit + upgrade bar | Mobile: One-thumb drag crane/pan + tap upgrades",
+      "playUrl": "./games/crucible-game-86-harbor-crane/index.html",
+      "coverUrl": "./covers/57.jpg",
+      "webZipKb": 186
+    },
+    {
       "id": 58,
       "title": "StreetFood Night Market Tycoon",
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
@@ -887,6 +901,20 @@
       "webZipKb": 181
     },
     {
+      "id": 66,
+      "title": "ChronoFreeze: Tactical Glass Shooter",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 18",
+      "folder": "crucible-game-88-chronofreeze-fps",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 SUPERHOT 0.04x Time-Freeze Shooter + 12 Galleries + Ruby Crystal Shatter \u00b7 28 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit alabaster-and-cobalt architectural Toy-Cinema rooms where crimson crystalline bots shatter cleanly into faceted ruby shards, ending every room with a thrilling Real-Time Speed Playback Camera!",
+      "controls": "Desktop: WASD move (advances time) + Mouse aim + Left-Click Shoot/Punch + Right-Click Throw/Catch | Mobile: Thumbstick + Aim/Fire/Throw buttons",
+      "playUrl": "./games/crucible-game-88-chronofreeze-fps/index.html",
+      "coverUrl": "./covers/66.jpg",
+      "webZipKb": 179
+    },
+    {
       "id": 67,
       "title": "ScrapBot Survivor: 6-Gun Arena",
       "bucket": "Shooters, Sniper & Horde Survivors",
@@ -912,6 +940,20 @@
       "controls": "Desktop: WASD + Mouse aim/shoot + E Repair/Buy Door/Box + R Reload + Shift Sprint | Mobile: Twin-stick auto-fire + Context Buy/Repair button",
       "playUrl": "./games/crucible-game-72-deadmall-fps/index.html",
       "coverUrl": "./covers/68.jpg",
+      "webZipKb": 180
+    },
+    {
+      "id": 69,
+      "title": "IronTread: Ricochet Tank Arena",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 17",
+      "folder": "crucible-game-85-irontread-tank",
+      "qaScore": "9.2/10",
+      "qaSummary": "22/22 Vitest PASS \u00b7 Wii-Play Tanks 3D + 20 Missions + Local 2P + Bank-Shot Laser \u00b7 36-48 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit birchwood tabletop diorama arenas with destructible cork-block walls, 8 distinct AI tank personalities (Sniper, Twin-Bounce, Stealth, Mortar), and Boss Mega-Dreadnought duels.",
+      "controls": "Desktop 1P: WASD drive + Mouse aim/shoot + Space Drop Mine | Local 2P: P1 WASD+F vs P2 Arrows+Enter | Mobile: Left drive stick + Right aim/shoot stick",
+      "playUrl": "./games/crucible-game-85-irontread-tank/index.html",
+      "coverUrl": "./covers/69.jpg",
       "webZipKb": 180
     },
     {
@@ -941,6 +983,20 @@
       "playUrl": "./games/crucible-game-73-crownwood-chess/index.html",
       "coverUrl": "./covers/71.jpg",
       "webZipKb": 189
+    },
+    {
+      "id": 72,
+      "title": "Royal Ludo Party 4P",
+      "bucket": "Board, Card & Tabletop Classics",
+      "buildWave": "Wave 17",
+      "folder": "crucible-game-82-royal-ludo",
+      "qaScore": "9.2/10",
+      "qaSummary": "21/21 Vitest PASS \u00b7 Tuscan Courtyard 3D Ludo + 3D Tumble Die + Local 2P-4P Party \u00b7 41-57 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tactile sunlit 3D carved wooden tabletop with real physics dice tumbles, animated hopping toy pawns that comically bonk captured rivals off the board, plus 5-min 'Quick Ludo' Express mode and Local 2P-4P Pass-and-Play.",
+      "controls": "Desktop: Click/Space roll physics dice + click highlighted pawn | Mobile: Single-tap dice tray & pawn hop",
+      "playUrl": "./games/crucible-game-82-royal-ludo/index.html",
+      "coverUrl": "./covers/72.jpg",
+      "webZipKb": 186
     },
     {
       "id": 73,
@@ -999,6 +1055,34 @@
       "webZipKb": 178
     },
     {
+      "id": 79,
+      "title": "Higher or Lower: Viral Stats Arena",
+      "bucket": "Word, Trivia & Daily Streak Brain",
+      "buildWave": "Wave 17",
+      "folder": "crucible-game-84-higher-lower",
+      "qaScore": "9.3/10",
+      "qaSummary": "20/20 Vitest PASS \u00b7 136 Verified Viral Stats + 3D TV Showdown Stage + Daily 10 \u00b7 41 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Glossy 3D neon TV game-show split stage with suspenseful spinning odometer number reveals, 6 curated Decks (Video Games, Pop Culture, World Population, Box Office, Tech/Cars, Ultimate Mix), and Daily 10-Card Seeded Sprint.",
+      "controls": "Desktop: Click HIGHER / LOWER or Up/Down arrows | Mobile: Giant split-screen HIGHER / LOWER thumb buttons",
+      "playUrl": "./games/crucible-game-84-higher-lower/index.html",
+      "coverUrl": "./covers/79.jpg",
+      "webZipKb": 187
+    },
+    {
+      "id": 80,
+      "title": "Atlas Sprint: Flags & Borders",
+      "bucket": "Word, Trivia & Daily Streak Brain",
+      "buildWave": "Wave 18",
+      "folder": "crucible-game-90-atlas-sprint",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Spinning 3D Earth Globe + 84 Vector Flags + Biplane + Daily Tour \u00b7 39 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Interactive spinning sunlit 3D miniature Earth globe that zooms smoothly onto every guessed country and arcs glowing distance beams across the planet, pairing Daily Mystery Country with 60-Second Flag Blitz.",
+      "controls": "Desktop: Type country autocomplete + Mouse spin 3D globe + click Flag Blitz answers | Mobile: Fast fuzzy-search keyboard + 4-choice Flag Blitz tap",
+      "playUrl": "./games/crucible-game-90-atlas-sprint/index.html",
+      "coverUrl": "./covers/80.jpg",
+      "webZipKb": 186
+    },
+    {
       "id": 82,
       "title": "LexiRogue: Word Combo Deckbuilder",
       "bucket": "Word, Trivia & Daily Streak Brain",
@@ -1025,6 +1109,48 @@
       "playUrl": "./games/crucible-game-57-elixir-pour/index.html",
       "coverUrl": "./covers/83.jpg",
       "webZipKb": 175
+    },
+    {
+      "id": 84,
+      "title": "Cedar Slide: Unblock 3D",
+      "bucket": "Deep Logic & Spatial Puzzles",
+      "buildWave": "Wave 16",
+      "folder": "crucible-game-80-cedar-unblock",
+      "qaScore": "9.3/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 64 BFS-Verified Unblock Puzzles + 20 Daily Grandmaster Boards \u00b7 38 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Warm sunlit handcrafted cedarwood & brushed-brass 3D puzzle box (with unlockable Toy Traffic & Harbor Boat skins!), Par-Move 3-Star mastery, animated Step-by-Step Hint Ghost, and Daily Grandmaster Board.",
+      "controls": "Desktop: Click-and-drag blocks along slide axis (or arrow keys) | Mobile: Silky single-finger direct block slide",
+      "playUrl": "./games/crucible-game-80-cedar-unblock/index.html",
+      "coverUrl": "./covers/84.jpg",
+      "webZipKb": 184
+    },
+    {
+      "id": 85,
+      "title": "Voxel Sweep: 3D Minesweeper & Nonogram",
+      "bucket": "Deep Logic & Spatial Puzzles",
+      "buildWave": "Wave 17",
+      "folder": "crucible-game-83-voxel-sweep",
+      "qaScore": "9.2/10",
+      "qaSummary": "20/20 Vitest PASS \u00b7 3D Minesweeper + 14 Nonogram Voxel Sculptures + Daily Seed \u00b7 20 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Chunky sunlit 3D clay-and-ceramic tiles that flip in domino waves, chord-clear cleanly, and transform completed Nonograms into rotating 3D miniature voxel sculptures on your Gallery Shelf!",
+      "controls": "Desktop: Left-Click Reveal/Fill, Right-Click Flag/Cross, Middle/Chord-Click fast clear | Mobile: Tap Reveal/Fill + instant Flag-Mode toggle",
+      "playUrl": "./games/crucible-game-83-voxel-sweep/index.html",
+      "coverUrl": "./covers/85.jpg",
+      "webZipKb": 187
+    },
+    {
+      "id": 86,
+      "title": "Circuit Flow: Neon Pipe Connect",
+      "bucket": "Deep Logic & Spatial Puzzles",
+      "buildWave": "Wave 18",
+      "folder": "crucible-game-89-circuit-flow",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 60 Full-Board 5x5-8x8 Flow Puzzles + A-H Colorblind Medallions \u00b7 22 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Sunlit brushed-aluminum circuit board with glossy translucent glass conduits that surge with animated electric energy pulses upon connection, introducing Bridge Overpasses, Portal Nodes, and Timed Blitz.",
+      "controls": "Desktop: Click-and-drag smooth path from node to node | Mobile: Direct finger trace with magnetic grid snap",
+      "playUrl": "./games/crucible-game-89-circuit-flow/index.html",
+      "coverUrl": "./covers/86.jpg",
+      "webZipKb": 178
     },
     {
       "id": 87,
@@ -1123,6 +1249,20 @@
       "playUrl": "./games/crucible-game-64-brickrogue/index.html",
       "coverUrl": "./covers/95.jpg",
       "webZipKb": 178
+    },
+    {
+      "id": 98,
+      "title": "GrabVault: 3D Claw Machine Arcade",
+      "bucket": "Classic Arcade Reimagined 3D",
+      "buildWave": "Wave 18",
+      "folder": "crucible-game-87-grabvault-claw",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 3D Claw Arcade + 24 Kawaii Prizes + 4 Cabinets + Side-Angle Peek \u00b7 52 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Real spring-tension 3D claw physics with instant Front/Side Alignment Cam toggle, upgradeable Claw Grip Strength & Magnet Boost, blind-box Capsule Pop reveals, and 5 themed Arcade Machines.",
+      "controls": "Desktop: WASD/Arrows move claw + Space Drop + C Side-View Cam | Mobile: Arcade joystick + giant DROP & Camera Angle buttons",
+      "playUrl": "./games/crucible-game-87-grabvault-claw/index.html",
+      "coverUrl": "./covers/98.jpg",
+      "webZipKb": 184
     }
   ]
 }

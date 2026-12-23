@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf3e6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322c55e'/%3E%3Cpath d='M24 14v36M24 16l22 8-22 8z' stroke='%23ffffff' stroke-width='4' fill='%23ff4d5e' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>Voxel Sweep: 3D Minesweeper &amp; Nonogram</title>
+
+    <script type="module" crossorigin src="./assets/app-2f1a4af3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8e94965f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Voxel Sweep 3D Board"></canvas>
+      <div id="clue-layer" class="hidden" aria-hidden="true"></div>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">VOXEL SWEEP 3D</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU CLEAR THE 3D BOARD ZERO-MISTAKE?</div>
+      </div>
+
+      <!-- Compact Top-Left Porcelain HUD (leaves Top-Right clear for StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip" id="hud-primary-chip">
+            <span id="hud-primary-icon" class="chip-icon">💣</span>
+            <div class="chip-stack">
+              <span id="hud-primary-label" class="chip-label">MINES</span>
+              <span id="hud-primary-val" class="chip-val">10</span>
+            </div>
+          </div>
+
+          <div class="hud-chip" id="hud-timer-chip">
+            <span class="chip-icon">⏱</span>
+            <div class="chip-stack">
+              <span class="chip-label">TIME</span>
+              <span id="hud-timer-val" class="chip-val">0:00</span>
+            </div>
+          </div>
+
+          <div class="hud-chip streak-chip" id="hud-streak-chip">
+            <span id="hud-streak-icon" class="chip-icon">🏆</span>
+            <div class="chip-stack">
+              <span id="hud-streak-label" class="chip-label">WINS</span>
+              <span id="hud-streak-val" class="chip-val">0</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Tactile Bottom Action Dock (Thumb-Friendly Desktop + Mobile) -->
+      <nav id="action-dock" aria-label="Board Controls">
+        <div class="tool-toggle" role="group" aria-label="Primary Action Mode">
+          <button id="btn-tool-primary" class="dock-seg active" type="button">
+            <span id="tool-primary-ico">⛏</span>
+            <span id="tool-primary-txt">DIG</span>
+          </button>
+          <button id="btn-tool-secondary" class="dock-seg" type="button">
+            <span id="tool-secondary-ico">🚩</span>
+            <span id="tool-secondary-txt">FLAG</span>
+          </button>
+        </div>
+
+        <button id="btn-mode-cycle" class="dock-btn mode-btn" type="button" title="Switch Board Mode or Puzzle">
+          <span id="mode-btn-label">9×9</span>
+        </button>
+
+        <button id="btn-radar" class="dock-btn boost-btn" type="button" title="Rewarded Radar Scan / Auto-Row">
+          <span id="radar-btn-ico">📡</span>
+          <span id="radar-btn-txt">RADAR</span>
+        </button>
+
+        <button id="btn-reset" class="dock-btn icon-only" type="button" aria-label="Restart Board" title="Restart (R)">
+          ↻
+        </button>
+      </nav>
+
+      <!-- End-of-Run / Defuse Shield Result Card -->
+      <section id="result-modal" class="result-modal hidden" aria-live="polite">
+        <div class="result-card">
+          <div id="res-kicker" class="res-kicker">BOARD CLEARED!</div>
+          <h2 id="res-title" class="res-title">Sunlit Victory</h2>
+          <p id="res-subtitle" class="res-subtitle">Zero mistakes in 0:24!</p>
+          <div id="res-stats" class="res-stats"></div>
+          <div class="res-actions">
+            <button id="btn-res-ad" class="res-btn res-btn-ad hidden" type="button">
+              🛡️ Defuse Shield (Free Ad)
+            </button>
+            <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">
+              ▶ Next Board
+            </button>
+            <button id="btn-res-retry" class="res-btn res-btn-sec" type="button">
+              ↻ Replay (R)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

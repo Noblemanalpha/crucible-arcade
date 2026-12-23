@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf2e4" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d8a642'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23ff4d6d'/%3E%3Ccircle cx='44' cy='42' r='8' fill='%2300c9d4'/%3E%3Cpath d='M20 22 H44 V42' stroke='%23ffffff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <title>Circuit Flow: Neon Pipe Connect</title>
+
+    <script type="module" crossorigin src="./assets/app-dfa648d6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2e8130a2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Circuit Flow 3D Motherboard"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">CIRCUIT FLOW</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU FILL 100% OF THE CIRCUIT?</div>
+      </div>
+
+      <!-- Compact Top-Left Game Status HUD (Strictly clear of top-right StudioHubKit bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip level-chip" title="Current Circuit Board">
+            <span id="hud-level-badge" class="chip-val">LVL 1</span>
+            <span id="hud-tier-sub" class="chip-label">5×5</span>
+          </div>
+          <div class="hud-chip" title="Connected Color Pairs">
+            <span class="chip-label">FLOW</span>
+            <span id="hud-pairs" class="chip-val">0/5</span>
+          </div>
+          <div id="hud-fill-chip" class="hud-chip" title="Board Coverage">
+            <span class="chip-label">FILL</span>
+            <span id="hud-fill" class="chip-val">0%</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Partial Fill Helper Chip (only appears if all pairs connected with <100% tiles filled) -->
+      <div id="partial-banner" class="partial-banner hidden">
+        <span>All pairs linked! Fill 100% for ★★★</span>
+        <button id="btn-finish-partial" class="mini-gold-btn" type="button">Finish ★★</button>
+      </div>
+
+      <!-- Tier & Level Quick Switcher Drawer (toggles cleanly above bottom dock) -->
+      <div id="tier-drawer" class="tier-drawer hidden" role="dialog" aria-label="Select Circuit Pack">
+        <div class="tier-tabs" id="tier-tabs">
+          <button class="tier-tab active" data-tier="starter" type="button">5×5 Starter</button>
+          <button class="tier-tab" data-tier="clever" type="button">6×6 Clever</button>
+          <button class="tier-tab" data-tier="expert" type="button">7×7 Expert</button>
+          <button class="tier-tab" data-tier="master" type="button">8×8 Master</button>
+          <button class="tier-tab daily" data-tier="daily" type="button">★ Daily</button>
+        </div>
+        <div id="tier-progress-note" class="tier-note">Select pack or jump levels below</div>
+      </div>
+
+      <!-- Compact Bottom Action Dock -->
+      <nav id="hud-bottom" aria-label="Circuit Controls">
+        <button id="btn-tier" class="dock-btn tier-btn" type="button" title="Switch Grid Pack (5×5 - 8×8 / Daily)">
+          <span>⊞</span><span id="btn-tier-label">5×5</span>
+        </button>
+        <button id="btn-prev" class="dock-btn icon-only" type="button" aria-label="Previous Level" title="Previous Level">‹</button>
+        <button id="btn-next" class="dock-btn icon-only" type="button" aria-label="Next Level" title="Next Level">›</button>
+        <div class="dock-sep"></div>
+        <button id="btn-undo" class="dock-btn icon-only" type="button" aria-label="Undo Step" title="Undo (Z)">↶</button>
+        <button id="btn-reset" class="dock-btn icon-only" type="button" aria-label="Clear Board" title="Clear Board (R)">↻</button>
+        <div class="dock-sep"></div>
+        <button id="btn-hint-pipe" class="dock-btn hint-btn" type="button" title="Auto-Connect 1 Full Pipe">
+          <span>⚡</span><span id="hint-pipe-label">Hint (2)</span>
+        </button>
+        <button id="btn-hint-guide" class="dock-btn guide-btn" type="button" title="Watch Ad to Reveal Waypoint Guide">
+          <span>✨</span><span>Guide</span>
+        </button>
+        <button id="btn-help" class="dock-btn icon-only" type="button" aria-label="How to Play" title="How to Play (?)">?</button>
+      </nav>
+
+      <!-- Instant Level Clear Overlay -->
+      <div id="win-overlay" class="win-overlay hidden" role="dialog" aria-modal="true" aria-label="Circuit Complete">
+        <div class="win-card">
+          <div class="win-kicker" id="win-kicker">100% CIRCUIT SURGE</div>
+          <div class="win-stars" id="win-stars">★★★</div>
+          <h2 class="win-title" id="win-title">Copper Trace Complete!</h2>
+          <div class="win-stats">
+            <div class="win-stat"><span class="ws-lbl">FILL</span><b id="win-fill">100%</b></div>
+            <div class="win-stat"><span class="ws-lbl">MOVES</span><b id="win-moves">5</b></div>
+            <div class="win-stat"><span class="ws-lbl">REWARD</span><b id="win-coins">+25 🪙</b></div>
+          </div>
+          <button id="btn-win-next" class="win-btn prim" type="button">▶ NEXT CIRCUIT</button>
+          <div class="win-btn-row">
+            <button id="btn-win-double" class="win-btn gold" type="button">🎬 2× Star Coins</button>
+            <button id="btn-win-replay" class="win-btn sec" type="button">↻ Replay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

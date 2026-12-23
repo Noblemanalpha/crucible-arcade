@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f6f9" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpolygon points='32,8 54,32 32,56 10,32' fill='%23ff2e4c'/%3E%3Cpolygon points='32,16 44,32 32,48 20,32' fill='%23ffffff' opacity='0.35'/%3E%3C/svg%3E"
+    />
+    <title>ChronoFreeze: Tactical Glass Shooter</title>
+
+    <script type="module" crossorigin src="./assets/app-da5f5d61.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-7c2d9d54.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="ChronoFreeze 3D Arena Canvas"></canvas>
+      <div id="chrono-vignette" aria-hidden="true"></div>
+      <div id="hit-flash" aria-hidden="true"></div>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Dynamic Tactical Crosshair -->
+      <div id="crosshair" aria-hidden="true">
+        <div class="xhair-ring"></div>
+        <div class="xhair-dot"></div>
+        <div class="xhair-tick t"></div>
+        <div class="xhair-tick b"></div>
+        <div class="xhair-tick l"></div>
+        <div class="xhair-tick r"></div>
+      </div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">CHRONOFREEZE</div>
+        <div id="mk-hook-text" class="mk-hook">TIME FREEZES WHEN YOU STOP!</div>
+      </div>
+
+      <!-- Compact Non-Overlapping Top-Left Tactical HUD (Top-Right is owned by StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <span id="hud-stage" class="chip-val">1/12</span>
+            <span id="hud-stage-name" class="chip-label">LOBBY</span>
+          </div>
+          <div class="hud-chip bots-chip">
+            <span class="chip-label">BOTS</span>
+            <span id="hud-bots" class="chip-val ruby-val">2</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chrono Time-Dilation Status Pill (Top-Left Row 2 — clears StudioHubKit top-right badge) -->
+      <div id="chrono-meter" class="chrono-meter">
+        <span id="chrono-dot" class="chrono-dot"></span>
+        <span id="chrono-label" class="chrono-label">0.04&times; FROZEN</span>
+        <div class="chrono-bar-track">
+          <div id="chrono-bar-fill" class="chrono-bar-fill"></div>
+        </div>
+        <span id="shield-badge" class="shield-badge hidden" title="Chrono-Shield Active">&#128737;</span>
+      </div>
+
+      <!-- Weapon & Tactical Action Dock (Bottom Center on Desktop, Compact Top-Left Row 3 on Mobile) -->
+      <div id="weapon-dock" class="weapon-dock">
+        <button id="btn-w-pistol" class="weapon-pill active" data-weapon="pistol" type="button">
+          <span class="w-key">1</span>
+          <span class="w-name">PISTOL</span>
+          <span id="ammo-pistol" class="w-ammo">6</span>
+        </button>
+        <button id="btn-w-shotgun" class="weapon-pill" data-weapon="shotgun" type="button">
+          <span class="w-key">2</span>
+          <span class="w-name">SCATTER</span>
+          <span id="ammo-shotgun" class="w-ammo">4</span>
+        </button>
+        <button id="btn-w-rail" class="weapon-pill" data-weapon="rail" type="button">
+          <span class="w-key">3</span>
+          <span class="w-name">RAIL</span>
+          <span id="ammo-rail" class="w-ammo">3</span>
+        </button>
+        <span id="action-hint" class="action-hint">LMB FIRE &middot; RMB/E SLICE &middot; SHIFT DASH</span>
+      </div>
+
+      <!-- Mobile Touch Controls (shown cleanly on coarse pointer / narrow screens during play) -->
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="touch-joystick" class="touch-joystick" aria-label="Move Joystick">
+          <div class="joy-ring"></div>
+          <div id="joy-knob" class="joy-knob"></div>
+        </div>
+        <div class="touch-actions">
+          <div class="touch-sub-row">
+            <button id="btn-mobile-slice" class="touch-btn slice-btn" type="button">SLICE</button>
+            <button id="btn-mobile-dash" class="touch-btn dash-btn" type="button">DASH</button>
+          </div>
+          <button id="btn-mobile-fire" class="touch-btn fire-btn" type="button">FIRE</button>
+        </div>
+      </div>
+
+      <!-- Stage Clear / Run Over Outcome Modal (Instant <0.30s Replay + 3 Opt-In Rewarded Perks) -->
+      <div id="result-overlay" class="result-overlay hidden" aria-live="polite">
+        <div class="result-card">
+          <div id="res-kicker" class="res-kicker">CHRONO CLEAR &middot; REAL-TIME REPLAY</div>
+          <h2 id="res-title" class="res-title">ARENA SHATTERED!</h2>
+          <p id="res-sub" class="res-sub">All ruby prism bots eliminated in crisp tactical time.</p>
+          <div class="res-stats">
+            <div class="res-stat">
+              <span class="rs-lbl">REAL TIME</span>
+              <span id="res-time" class="rs-val">2.4s</span>
+            </div>
+            <div class="res-stat">
+              <span class="rs-lbl">GRADE</span>
+              <span id="res-grade" class="rs-val grade-s">S</span>
+            </div>
+            <div class="res-stat">
+              <span class="rs-lbl">REWARD</span>
+              <span id="res-coins" class="rs-val">+45 &#129689;</span>
+            </div>
+          </div>
+          <button id="btn-res-primary" class="res-btn primary" type="button">&#9654; NEXT ARENA (SPACE)</button>
+          <div id="res-perk-row" class="res-perk-row">
+            <button id="btn-perk-shield" class="res-btn perk" type="button">&#127916; Time-Shield (1-Hit Deflect)</button>
+            <button id="btn-perk-scatter" class="res-btn perk" type="button">&#127916; Golden Scatter Start</button>
+          </div>
+          <button id="btn-perk-revive" class="res-btn revive hidden" type="button">&#127916; Instant Arena Revive + Shield</button>
+          <button id="btn-res-replay" class="res-btn secondary" type="button">&#8635; Instant Retry (R)</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

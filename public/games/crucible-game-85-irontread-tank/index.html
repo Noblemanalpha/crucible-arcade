@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#e5c9a1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D6BFF'/%3E%3Crect x='14' y='24' width='36' height='22' rx='6' fill='%23ffffff'/%3E%3Crect x='26' y='16' width='26' height='9' rx='4' fill='%23FACC15'/%3E%3C/svg%3E"
+    />
+    <title>IronTread: Ricochet Tank Arena</title>
+
+    <script type="module" crossorigin src="./assets/app-c43e0f66.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-cef2fff0.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="IronTread 3D Tank Arena Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">IRONTREAD</div>
+        <div id="mk-hook-text" class="mk-hook">TRIPLE-WALL BANK SHOT SNIPE!</div>
+      </div>
+
+      <!-- Compact Left-Aligned Toy-Card HUD (strictly clears StudioHubKit top-right bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip mission-chip">
+            <span id="hud-mission-label" class="chip-label">MISSION</span>
+            <span id="hud-mission" class="chip-val">1/20</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">TANKS</span>
+            <span id="hud-enemies" class="chip-val">2</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-shield-chip" class="hud-chip shield-chip hidden">
+            <span class="chip-label">SHIELD</span>
+            <span id="hud-shield" class="chip-val">🛡️1</span>
+          </div>
+          <div id="hud-laser-chip" class="hud-chip laser-chip hidden">
+            <span class="chip-label">LASER</span>
+            <span id="hud-laser" class="chip-val">3×</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom Quick Boost Bar (compact opt-in Rewarded Boost pills during play on desktop/tablet) -->
+      <div id="boost-bar" class="boost-bar">
+        <button id="btn-boost-laser" class="boost-pill" type="button" title="Watch rewarded boost for 3-Bounce Laser Sight">
+          🎯 3× Laser Sight
+        </button>
+        <button id="btn-boost-shield" class="boost-pill" type="button" title="Watch rewarded boost for Aegis Armor Shield">
+          🛡️ Aegis Shield
+        </button>
+      </div>
+
+      <!-- Mobile Touch Controls (shown automatically on touch / narrow viewports during active play) -->
+      <div id="mobile-controls" class="mobile-controls hidden" aria-label="Touch Controls">
+        <div id="touch-stick" class="touch-stick">
+          <div class="stick-ring"></div>
+          <div id="stick-knob" class="stick-knob"></div>
+        </div>
+        <div class="touch-actions">
+          <button id="btn-touch-mine" class="touch-act-btn mine-btn" type="button">💣<span>MINE</span></button>
+          <button id="btn-touch-fire" class="touch-act-btn fire-btn" type="button">🔥<span>FIRE</span></button>
+        </div>
+      </div>
+
+      <!-- Mission Clear / Tank Garage Upgrades / Defeat / 2P Result Modal -->
+      <div id="result-modal" class="result-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="res-kicker" class="res-kicker">★ MISSION COMPLETE</div>
+          <h2 id="res-title" class="res-title">Timber Courtyard Cleared!</h2>
+          <p id="res-sub" class="res-sub">+85 Coins · 2 Bank Shots</p>
+
+          <div id="res-stats" class="res-stats">
+            <div class="res-stat"><span class="rs-l">SCORE</span><b id="res-score">0</b></div>
+            <div class="res-stat"><span class="rs-l">BANK SHOTS</span><b id="res-banks">0</b></div>
+            <div class="res-stat"><span class="rs-l">COINS</span><b id="res-coins">0</b></div>
+          </div>
+
+          <!-- Between-Mission Tank Garage Upgrades -->
+          <div id="garage-panel" class="garage-panel">
+            <div class="garage-head">🔧 TANK GARAGE UPGRADES</div>
+            <div id="garage-grid" class="garage-grid"></div>
+          </div>
+
+          <div class="res-actions">
+            <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">▶ NEXT MISSION (SPACE)</button>
+            <button id="btn-res-revive" class="res-btn res-btn-gold hidden" type="button">🎬 REVIVE + AEGIS SHIELD</button>
+            <div class="res-sub-row">
+              <button id="btn-res-laser" class="res-btn res-btn-sec" type="button">🎬 3× Laser Sight</button>
+              <button id="btn-res-retry" class="res-btn res-btn-sec" type="button">↻ Replay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

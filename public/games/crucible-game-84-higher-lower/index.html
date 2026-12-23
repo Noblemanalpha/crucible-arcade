@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff4df" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpolygon points='32,12 50,36 14,36' fill='%23ffffff'/%3E%3Cpolygon points='32,52 50,38 14,38' fill='%23f43f5e'/%3E%3C/svg%3E"
+    />
+    <title>Higher or Lower: Viral Stats Arena</title>
+
+    <script type="module" crossorigin src="./assets/app-2f2f5b3d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-70c82a9f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Higher or Lower 3D Showdown Arena"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">HIGHER OR LOWER</div>
+        <div id="mk-hook-text" class="mk-hook">DOES PIZZA BEAT MINECRAFT?!</div>
+      </div>
+
+      <!-- Compact Top-Left HUD (Leaves top-right clear for StudioHubKit Shop/Menu/Tier!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip streak-chip" id="hud-streak-chip">
+            <span class="chip-label">STREAK</span>
+            <span id="hud-streak" class="chip-val">0</span>
+            <span class="chip-fire" aria-hidden="true">🔥</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">BEST</span>
+            <span id="hud-best" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip" id="hud-score-chip">
+            <span class="chip-label" id="hud-score-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Compact Deck Switcher Strip (Top-Left below main chips, never collides with right pills) -->
+      <nav id="deck-strip" class="deck-strip" aria-label="Stat Decks">
+        <button class="deck-pill active" data-deck="searches" type="button">🔥 Searches</button>
+        <button class="deck-pill" data-deck="geography" type="button">🌍 Nations</button>
+        <button class="deck-pill" data-deck="animals" type="button">🐆 Animals</button>
+        <button class="deck-pill" data-deck="gaming" type="button">🎮 Gaming</button>
+        <button class="deck-pill" data-deck="all-mix" type="button">⚡ All-Mix</button>
+        <button class="deck-pill daily-pill" data-deck="daily" type="button">📅 Daily 10</button>
+      </nav>
+
+      <!-- Bottom Tactile Showdown Dock -->
+      <section id="showdown-dock" class="showdown-dock" aria-label="Showdown Controls">
+        <div class="prompt-row">
+          <div id="matchup-prompt" class="matchup-prompt">
+            Does <strong id="prompt-challenger">Challenger</strong> have <strong>HIGHER</strong> or <strong>LOWER</strong>
+            <span id="prompt-unit">monthly searches</span> than <strong id="prompt-champion">Champion</strong>?
+          </div>
+          <div id="speed-meter-wrap" class="speed-meter-wrap hidden" aria-label="Speed Bonus Timer">
+            <span class="speed-label">⚡ SPEED +50</span>
+            <div class="speed-bar-bg"><div id="speed-bar-fill" class="speed-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div id="hint-banner" class="hint-banner hidden" role="status"></div>
+
+        <div class="choice-row">
+          <button id="btn-higher" class="choice-btn btn-higher" type="button">
+            <span class="btn-arrow">▲</span>
+            <span class="btn-copy">
+              <strong>HIGHER</strong>
+              <small>↑ or W</small>
+            </span>
+          </button>
+          <button id="btn-lower" class="choice-btn btn-lower" type="button">
+            <span class="btn-arrow">▼</span>
+            <span class="btn-copy">
+              <strong>LOWER</strong>
+              <small>↓ or S</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="lifeline-row">
+          <button id="btn-hint" class="lifeline-btn" type="button">
+            <span>🎯 50/50 Range Hint</span>
+            <span class="ad-tag">AD</span>
+          </button>
+          <button id="btn-skip" class="lifeline-btn" type="button">
+            <span>⏭ Skip Card</span>
+            <span class="ad-tag">AD</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Instant <0.35s Bust / Daily Complete Overlay -->
+      <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div class="result-card">
+          <div id="result-kicker" class="result-kicker">ROUND BUST</div>
+          <h2 id="result-title" class="result-title">SO CLOSE!</h2>
+          <p id="result-compare" class="result-compare"></p>
+
+          <div class="result-stats-grid">
+            <div class="r-stat">
+              <span class="r-label">STREAK</span>
+              <strong id="result-streak" class="r-val">0</strong>
+            </div>
+            <div class="r-stat">
+              <span class="r-label">BEST</span>
+              <strong id="result-best" class="r-val">0</strong>
+            </div>
+            <div class="r-stat">
+              <span class="r-label">SCORE</span>
+              <strong id="result-score" class="r-val">0</strong>
+            </div>
+          </div>
+
+          <button id="btn-shield-revive" class="modal-btn btn-shield" type="button">
+            🛡 STREAK SHIELD REVIVE (Watch Ad)
+          </button>
+          <button id="btn-play-again" class="modal-btn btn-retry" type="button">
+            ↻ PLAY AGAIN (Space / R)
+          </button>
+          <button id="btn-switch-deck" class="modal-btn btn-subtle" type="button">
+            🃏 Try Another Deck
+          </button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
