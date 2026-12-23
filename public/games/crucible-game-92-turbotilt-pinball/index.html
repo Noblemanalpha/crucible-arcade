@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1a1f38" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1f38'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%23ffd43b'/%3E%3Crect x='14' y='44' width='36' height='8' rx='4' fill='%23ff4d8d'/%3E%3C/svg%3E"
+    />
+    <title>TurboTilt: Neon Pinball 3D</title>
+
+    <script type="module" crossorigin src="./assets/app-eb5c026f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-748a03f0.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="TurboTilt Neon Pinball 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">TURBOTILT 3D</div>
+        <div id="mk-hook-text" class="mk-hook">CLUTCH NUDGE INTO 3-BALL MULTIBALL!</div>
+      </div>
+
+      <!-- Compact Top-Left Game HUD (leaves top-right clear for StudioHubKit Shop/Menu) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip balls-chip">
+            <span class="chip-label">BALL</span>
+            <span id="hud-balls" class="chip-val">3</span>
+          </div>
+          <div id="hud-mult-chip" class="hud-chip mult-chip">
+            <span id="hud-mult" class="chip-val">&times;1</span>
+          </div>
+          <button id="btn-boosts" class="hud-btn boost-pill-btn" type="button" aria-label="Pinball Powerups" title="Rewarded Boosts">
+            &#9889; Boosts
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Status Ribbon (Multiball / Ball Save / Tilt Warning) -->
+      <div id="status-ribbon" class="status-ribbon hidden" aria-live="polite">
+        <span id="status-ribbon-text">BALL SAVE ACTIVE</span>
+      </div>
+
+      <!-- Bottom Tactile Pinball Controls (works great on Mobile 540x960 + Desktop) -->
+      <div id="pinball-controls" class="pinball-controls">
+        <button id="btn-flip-left" class="ctrl-pad ctrl-flip" type="button" aria-label="Left Flipper">
+          <span class="ctrl-key">A / &larr;</span>
+          <span class="ctrl-title">L FLIP</span>
+        </button>
+
+        <div class="ctrl-center-group">
+          <button id="btn-nudge" class="ctrl-pad ctrl-nudge" type="button" aria-label="Nudge Table" title="Nudge (Shift / W)">
+            <span class="ctrl-title">NUDGE</span>
+          </button>
+          <button id="btn-launch" class="ctrl-pad ctrl-launch" type="button" aria-label="Hold to Launch Ball" title="Hold Space / Down to Launch">
+            <span class="ctrl-title">LAUNCH</span>
+            <span class="launch-bar-track"><span id="launch-bar-fill" class="launch-bar-fill"></span></span>
+          </button>
+        </div>
+
+        <button id="btn-flip-right" class="ctrl-pad ctrl-flip" type="button" aria-label="Right Flipper">
+          <span class="ctrl-key">D / &rarr;</span>
+          <span class="ctrl-title">R FLIP</span>
+        </button>
+      </div>
+
+      <!-- Rewarded Boosts Drawer Modal -->
+      <div id="boost-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pinball Boosts">
+        <div class="modal-card">
+          <div class="modal-kicker">&#9889; ARCADE POWER-UPS</div>
+          <h2 class="modal-title">Supercharge Your Run</h2>
+          <p class="modal-sub">Watch a quick sponsor boost to activate an instant table advantage.</p>
+          <div class="boost-list">
+            <button id="btn-ad-extraball" class="boost-card-btn" type="button">
+              <span class="boost-ico">&#9898;</span>
+              <span class="boost-info">
+                <strong>+1 Extra Silver Ball</strong>
+                <small>Adds a bonus steel ball to your reserve</small>
+              </span>
+              <span class="boost-tag">FREE AD</span>
+            </button>
+            <button id="btn-ad-multiball" class="boost-card-btn" type="button">
+              <span class="boost-ico">&#128293;</span>
+              <span class="boost-info">
+                <strong>Instant 3-Ball Multiball</strong>
+                <small>Erupts 3 gleaming chrome balls immediately!</small>
+              </span>
+              <span class="boost-tag">FREE AD</span>
+            </button>
+            <button id="btn-ad-shield" class="boost-card-btn" type="button">
+              <span class="boost-ico">&#128737;</span>
+              <span class="boost-info">
+                <strong>Center Save Post Shield (30s)</strong>
+                <small>Raises the center drain blocker for 30 seconds</small>
+              </span>
+              <span class="boost-tag">FREE AD</span>
+            </button>
+          </div>
+          <button id="btn-close-boosts" class="modal-btn modal-btn-sec" type="button">Resume Table</button>
+        </div>
+      </div>
+
+      <!-- Run Over / Game Over Card (<0.35s Instant Retry + Opt-In Rewarded Continue) -->
+      <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+        <div class="modal-card">
+          <div class="modal-kicker">&#127942; FINAL BALL DRAINED</div>
+          <h2 id="go-title" class="modal-title">HIGH SCORE RUN!</h2>
+          <div class="go-stats">
+            <div class="go-stat">
+              <span>SCORE</span>
+              <strong id="go-score">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>BEST</span>
+              <strong id="go-best">0</strong>
+            </div>
+            <div class="go-stat">
+              <span>COINS</span>
+              <strong id="go-coins">+0</strong>
+            </div>
+          </div>
+          <button id="btn-retry-now" class="modal-btn modal-btn-prim" type="button">&#8635; PLAY AGAIN (SPACE)</button>
+          <button id="btn-go-extraball" class="modal-btn modal-btn-ad" type="button">&#127916; +1 Extra Silver Ball (Continue)</button>
+          <button id="btn-go-hub" class="modal-btn modal-btn-sec" type="button">&#127968; Cabinet Hub &amp; Shop</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

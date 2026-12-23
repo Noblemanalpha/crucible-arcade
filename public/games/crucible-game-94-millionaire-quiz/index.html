@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#14245C" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='%23facc15'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='900' fill='%2310204a' font-family='sans-serif'%3E$%3C/text%3E%3C/svg%3E"
+    />
+    <title>Millionaire Quiz: Studio Showdown</title>
+
+    <script type="module" crossorigin src="./assets/app-6ca66940.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-3ab10741.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Millionaire Quiz 3D Broadcast Studio Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">MILLIONAIRE QUIZ</div>
+        <div id="mk-hook-text" class="mk-hook">WOULD YOU RISK $500,000 ON THIS?</div>
+      </div>
+
+      <!-- Top-Left Studio Broadcast HUD (guaranteed zero overlap with StudioHubKit top-right bar) -->
+      <header id="hud-top-left" class="hud-top-left hidden">
+        <div class="hud-chip prize-chip">
+          <span id="hud-q-num" class="chip-kicker">Q1/15</span>
+          <span id="hud-prize" class="chip-val">$100</span>
+        </div>
+        <div class="hud-chip bank-chip" id="hud-bank-chip" title="Career Bankroll & Millionaire Trophies">
+          <span class="chip-kicker">BANK</span>
+          <span id="hud-bankroll" class="chip-val">$0</span>
+          <span id="hud-trophies" class="trophy-pill">🏆 0</span>
+        </div>
+        <button id="btn-ladder-toggle" class="hud-chip ladder-toggle-btn" type="button" aria-label="Show Money Ladder">
+          🪜 Ladder
+        </button>
+      </header>
+
+      <!-- 15-Rung Broadcast Money Ladder (Right Rail on Desktop, Slide Drawer on Mobile) -->
+      <aside id="ladder-rail" class="ladder-rail hidden" aria-label="Prize Money Ladder">
+        <div class="ladder-head">
+          <span id="ladder-mode-title">MILLIONAIRE LADDER</span>
+          <button id="btn-ladder-close" class="ladder-close-btn" type="button" aria-label="Close Ladder">×</button>
+        </div>
+        <ol id="ladder-list" class="ladder-list"></ol>
+      </aside>
+
+      <!-- Bottom Broadcast Quiz Console (Flex Column = Zero Overlaps on Desktop & 540x960 Mobile!) -->
+      <section id="quiz-console" class="quiz-console hidden" aria-label="Quiz Broadcast Console">
+        <!-- Lifeline Visual Output (Ask Studio Bar Chart OR Call Expert Card) -->
+        <div id="lifeline-popover" class="lifeline-popover hidden" aria-live="polite"></div>
+
+        <!-- Lifelines & Walk Away Row -->
+        <div id="lifeline-row" class="lifeline-row">
+          <button id="btn-ll-5050" class="ll-btn" type="button" title="50:50 — Remove 2 wrong answers">
+            <span class="ll-ico">✂️</span><span class="ll-lbl">50:50</span>
+          </button>
+          <button id="btn-ll-poll" class="ll-btn" type="button" title="Ask The Studio Audience">
+            <span class="ll-ico">📊</span><span class="ll-lbl">Studio</span>
+          </button>
+          <button id="btn-ll-expert" class="ll-btn" type="button" title="Call A Studio Expert">
+            <span class="ll-ico">📞</span><span class="ll-lbl">Expert</span>
+          </button>
+          <button id="btn-ll-swap" class="ll-btn ll-ad" type="button" title="Watch Rewarded Ad to Swap Tough Question">
+            <span class="ll-ico">🔄</span><span class="ll-lbl">Swap 🎬</span>
+          </button>
+          <button id="btn-walk-away" class="ll-btn ll-walk" type="button" title="Bank your current winnings safely">
+            <span class="ll-ico">💼</span><span id="walk-away-lbl" class="ll-lbl">Walk $0</span>
+          </button>
+        </div>
+
+        <!-- Question Lozenge -->
+        <div id="question-card" class="question-card">
+          <div class="q-meta">
+            <span id="q-category" class="q-cat-pill">SCIENCE</span>
+            <span id="q-status-banner" class="q-status-banner">FOR $100</span>
+            <span id="q-safe-tag" class="q-safe-tag hidden">★ SAFE HAVEN</span>
+          </div>
+          <p id="q-prompt" class="q-prompt">Loading studio question...</p>
+        </div>
+
+        <!-- 4 Tactile A/B/C/D Broadcast Answer Lozenges -->
+        <div id="answers-grid" class="answers-grid" role="group" aria-label="Answer Choices">
+          <button class="ans-btn" data-idx="0" type="button">
+            <span class="ans-badge">◆ A</span><span class="ans-text">Option A</span>
+          </button>
+          <button class="ans-btn" data-idx="1" type="button">
+            <span class="ans-badge">◆ B</span><span class="ans-text">Option B</span>
+          </button>
+          <button class="ans-btn" data-idx="2" type="button">
+            <span class="ans-badge">◆ C</span><span class="ans-text">Option C</span>
+          </button>
+          <button class="ans-btn" data-idx="3" type="button">
+            <span class="ans-badge">◆ D</span><span class="ans-text">Option D</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Safety-Net Offer / End-of-Run Celebration Modal -->
+      <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div id="result-card" class="result-card"></div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

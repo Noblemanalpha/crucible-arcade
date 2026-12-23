@@ -1,8 +1,8 @@
 {
   "totalCatalog": 100,
-  "builtCount": 90,
-  "totalPortalZips": 720,
-  "updatedAt": "2026-12-23T09:15:33.434409Z",
+  "builtCount": 100,
+  "totalPortalZips": 800,
+  "updatedAt": "2026-12-23T09:39:01.135394Z",
   "games": [
     {
       "id": 1,
@@ -845,6 +845,20 @@
       "webZipKb": 187
     },
     {
+      "id": 61,
+      "title": "CoinMint Press: Money Printer Idle",
+      "bucket": "Clickers & Prestige Incrementals",
+      "buildWave": "Wave 19",
+      "folder": "crucible-game-91-coinmint-press",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Art-Deco Royal Treasury Mint + 4 Conveyor Lines + Bank Vault + Prestige \u00b7 41-56 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Animated 3D hydraulic coin press and twin high-speed bill rollers visibly flooding a transparent glass Vault Room with tumbling gold bars, platinum notes, and diamond cubes.",
+      "controls": "Desktop: Click/Hold press overdrive + one-click upgrade cards | Mobile: Tap/Hold press + bottom upgrade dock",
+      "playUrl": "./games/crucible-game-91-coinmint-press/index.html",
+      "coverUrl": "./covers/61.jpg",
+      "webZipKb": 174
+    },
+    {
       "id": 62,
       "title": "StarSeed: Cosmic Evolution Clicker",
       "bucket": "Clickers & Prestige Incrementals",
@@ -1027,6 +1041,34 @@
       "webZipKb": 177
     },
     {
+      "id": 75,
+      "title": "Harbor Fleet: Battleship Tactics",
+      "bucket": "Board, Card & Tabletop Classics",
+      "buildWave": "Wave 20",
+      "folder": "crucible-game-97-harbor-battleship",
+      "qaScore": "9.3/10",
+      "qaSummary": "21/21 Vitest PASS \u00b7 Brass War-Room 3D Battleship + Heatmap AI + Salvo Blitz + 2P \u00b7 43 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Stylized sunlit 3D Toy-Cinema ocean war-table with arcing mortar shells, dynamic splash plumes, glowing radar grids, and optional 'Admiral Salvo' tactical abilities (Sonar Ping, 3-Shot Line, Radar Sweep).",
+      "controls": "Desktop: Drag/R-rotate ships to deploy + click grid coordinates to fire | Mobile: Tap/rotate deploy + single-tap grid salvo",
+      "playUrl": "./games/crucible-game-97-harbor-battleship/index.html",
+      "coverUrl": "./covers/75.jpg",
+      "webZipKb": 187
+    },
+    {
+      "id": 76,
+      "title": "Tavern Bones: Farkle & Liar's Dice",
+      "bucket": "Board, Card & Tabletop Classics",
+      "buildWave": "Wave 19",
+      "folder": "crucible-game-93-tavern-bones",
+      "qaScore": "9.3/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 Heirloom Oak Tavern Farkle 10000 & Liar's Dice + Local 2P \u00b7 36-53 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Warm sunlit oak tavern table with 3D leather shaker cups, clattering ivory/brass physics dice, expressive rival character tells (sweating/smirking), and High-Roller Tournament Cups.",
+      "controls": "Desktop: Click Roll/Shake, click dice to Hold/Bank or place Bid/Call Liar | Mobile: Single-tap dice locks, big Bank/Roll/Bluff buttons",
+      "playUrl": "./games/crucible-game-93-tavern-bones/index.html",
+      "coverUrl": "./covers/76.jpg",
+      "webZipKb": 188
+    },
+    {
       "id": 77,
       "title": "WordTower: 5-Letter Speed Climb",
       "bucket": "Word, Trivia & Daily Streak Brain",
@@ -1081,6 +1123,20 @@
       "playUrl": "./games/crucible-game-90-atlas-sprint/index.html",
       "coverUrl": "./covers/80.jpg",
       "webZipKb": 186
+    },
+    {
+      "id": 81,
+      "title": "Millionaire Quiz: Studio Showdown",
+      "bucket": "Word, Trivia & Daily Streak Brain",
+      "buildWave": "Wave 19",
+      "folder": "crucible-game-94-millionaire-quiz",
+      "qaScore": "9.1/10",
+      "qaSummary": "21/21 Vitest PASS \u00b7 186-Question  Hot-Seat Broadcast Studio + 3 Lifelines + Daily 10 \u00b7 58 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Glossy sunlit-to-spotlight 3D TV quiz-show studio with animated host podiums, dramatic heartbeat tension risers on $100K+ tiers, 1,500+ vetted zero-API offline questions, and Local 2P Buzzer Showdown.",
+      "controls": "Desktop: Click A/B/C/D or keys 1-4 (2P: P1 A-D vs P2 J-L buzz) | Mobile: Crisp 4-panel tap + 3 Lifeline buttons",
+      "playUrl": "./games/crucible-game-94-millionaire-quiz/index.html",
+      "coverUrl": "./covers/81.jpg",
+      "webZipKb": 194
     },
     {
       "id": 82,
@@ -1167,6 +1223,20 @@
       "webZipKb": 185
     },
     {
+      "id": 88,
+      "title": "PolyCraft: Tangram Fit 3D",
+      "bucket": "Deep Logic & Spatial Puzzles",
+      "buildWave": "Wave 20",
+      "folder": "crucible-game-96-polycraft-tangram",
+      "qaScore": "9.1/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 52 Verified Polyomino Silhouette Boards + Daily Challenge \u00b7 38 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Glossy sunlit magnetic wooden-and-acrylic beveled pieces that snap cleanly into recessed studio boards with crisp ASMR clacks, offering both Casual Zero-Rotate and Pro-Rotate Daily Speed-Fit ladders.",
+      "controls": "Desktop: Click-drag block, R/Right-Click rotate (Pro mode) | Mobile: Single-finger drag + tap-to-rotate",
+      "playUrl": "./games/crucible-game-96-polycraft-tangram/index.html",
+      "coverUrl": "./covers/88.jpg",
+      "webZipKb": 176
+    },
+    {
       "id": 89,
       "title": "Blaster Roulette: Pop-Dart Table",
       "bucket": "Streamer & X-Viral Trend Hits",
@@ -1207,6 +1277,20 @@
       "playUrl": "./games/crucible-game-63-melondrop-plush/index.html",
       "coverUrl": "./covers/91.jpg",
       "webZipKb": 178
+    },
+    {
+      "id": 92,
+      "title": "PriceTag Panic: Guess the Price!",
+      "bucket": "Streamer & X-Viral Trend Hits",
+      "buildWave": "Wave 19",
+      "folder": "crucible-game-95-pricetag-panic",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 64-Item 3D TV Showcase Turntable + Split-Flap Reveal + Daily 5 \u00b7 46 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Vibrant 3D retro TV auction turntable displaying stylized 3D mini-props (Golden Toaster, Rare Sneakers, Gaming PC, Private Yacht) with a simulated 'Chat Poll' bar, Risk-It Bonus Wheel, and Local 2P-4P Party Showdown.",
+      "controls": "Desktop: Slide/type price dial + Enter Lock Bid | Mobile: Crisp price slider + quick +/- buttons & Lock Bid",
+      "playUrl": "./games/crucible-game-95-pricetag-panic/index.html",
+      "coverUrl": "./covers/92.jpg",
+      "webZipKb": 189
     },
     {
       "id": 93,
@@ -1251,6 +1335,34 @@
       "webZipKb": 178
     },
     {
+      "id": 96,
+      "title": "TurboTilt: Neon Pinball 3D",
+      "bucket": "Classic Arcade Reimagined 3D",
+      "buildWave": "Wave 19",
+      "folder": "crucible-game-92-turbotilt-pinball",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Zero-Tunneling 3D Deluxe Pinball + 3-Ball Multiball + Spiral Ramp \u00b7 50-55 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Three distinct Toy-Cinema 3D tables packed into one <1.2 MB WebGL cabinet (Cosmic Diner, Volcano Vault, Cyber Harbor) with animated LED dot-matrix mission chains pushing score multipliers up to x12.",
+      "controls": "Desktop: A/Left & D/Right (or Z/Slash) Flippers + Space Plunger/Nudge | Mobile: Left-half & Right-half screen taps + Pull plunger",
+      "playUrl": "./games/crucible-game-92-turbotilt-pinball/index.html",
+      "coverUrl": "./covers/96.jpg",
+      "webZipKb": 187
+    },
+    {
+      "id": 97,
+      "title": "AirGlide Hockey 2P: Neon Rink",
+      "bucket": "Classic Arcade Reimagined 3D",
+      "buildWave": "Wave 20",
+      "folder": "crucible-game-99-airglide-hockey",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Zero-Tunneling 3D Air Hockey + 2P Split-Table + Power Chaos \u00b7 51-55 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Glossy beveled 3D arcade rink with charged flame-trail power-smashes, dynamic Rink Chaos Modifiers (Twin-Puck Madness, Moving Bumper Pillars, Shrinking Goals), and zero-latency mouse/touch tracking.",
+      "controls": "Desktop 1P: Smooth Mouse paddle | Local 2P: P1 WASD vs P2 Arrows (or Mouse vs Keys) | Mobile: Ultra-responsive 1P drag & 2P split-screen face-to-face",
+      "playUrl": "./games/crucible-game-99-airglide-hockey/index.html",
+      "coverUrl": "./covers/97.jpg",
+      "webZipKb": 178
+    },
+    {
       "id": 98,
       "title": "GrabVault: 3D Claw Machine Arcade",
       "bucket": "Classic Arcade Reimagined 3D",
@@ -1263,6 +1375,34 @@
       "playUrl": "./games/crucible-game-87-grabvault-claw/index.html",
       "coverUrl": "./covers/98.jpg",
       "webZipKb": 184
+    },
+    {
+      "id": 99,
+      "title": "Chomper Maze: Neon Pac-Dash 3D",
+      "bucket": "Classic Arcade Reimagined 3D",
+      "buildWave": "Wave 20",
+      "folder": "crucible-game-98-chomper-maze",
+      "qaScore": "9.3/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 4 BFS-Verified Neon 3D Mazes + Turbo Dash + 4-AI Ghost-Bots \u00b7 50-51 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tilted sunlit-to-twilight 3D Toy-Cinema labyrinth with a snappy Dash-Slide corner-cut move, Warp-Tunnel Ambush Combos, and Roguelike Perk Drafts (Pellet Magnet, Freeze EMP, Speed Boots) every 3 mazes.",
+      "controls": "Desktop: WASD/Arrows buffered crisp turns + Space Dash-Slide | Mobile: Responsive swipe-anywhere or floating 4-way D-pad + Dash button",
+      "playUrl": "./games/crucible-game-98-chomper-maze/index.html",
+      "coverUrl": "./covers/99.jpg",
+      "webZipKb": 175
+    },
+    {
+      "id": 100,
+      "title": "Whack-a-Bot: Factory Frenzy",
+      "bucket": "Classic Arcade Reimagined 3D",
+      "buildWave": "Wave 20",
+      "folder": "crucible-game-100-whack-a-bot",
+      "qaScore": "9.3/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Pixar-Meets-Arcade 3x3 Pneumatic Bot Factory + 6 Archetypes + Titan Boss \u00b7 50 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Glossy Toy-Factory 3D repair cabinet with Hardhat Bots (2-hit), Golden Crown Bots (5x jackpot), Boss Drill-Bots, upgradeable Shockwave Mallets, and Local 2P Split-Grid Speed Showdown!",
+      "controls": "Desktop: Instant Mouse click smash or 3x3 Numpad/QWE-ASD-ZXC keys (2P: QWE-ASD vs UIO-JKL) | Mobile: Multi-finger rapid tap directly on popping bots",
+      "playUrl": "./games/crucible-game-100-whack-a-bot/index.html",
+      "coverUrl": "./covers/100.jpg",
+      "webZipKb": 188
     }
   ]
 }

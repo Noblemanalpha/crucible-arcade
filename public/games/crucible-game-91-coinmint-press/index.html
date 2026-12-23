@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fbf1de" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315803d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23facc15'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' font-weight='900' fill='%2314532d'%3E%24%3C/text%3E%3C/svg%3E"
+    />
+    <title>CoinMint Press: Money Printer Idle</title>
+
+    <script type="module" crossorigin src="./assets/app-1dde742c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8baf203f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="CoinMint Press 3D Treasury Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">COINMINT PRESS</div>
+        <div id="mk-hook-text" class="mk-hook">UPGRADING A $1 PRESS TO A $10K DIAMOND VAULT!</div>
+      </div>
+
+      <!-- Top-Left Treasury HUD (kept strictly clear of StudioHubKit top-right bar) -->
+      <header id="hud-top">
+        <div class="hud-row">
+          <div class="hud-chip cash-chip">
+            <span class="chip-icon">🏦</span>
+            <div class="chip-stack">
+              <span id="hud-cash" class="chip-val">$0</span>
+              <span id="hud-cps" class="chip-sub">$2/s · Stamp $5</span>
+            </div>
+          </div>
+          <div id="hud-prestige-chip" class="hud-chip prestige-chip hidden">
+            <span id="hud-prestige-val" class="chip-val">★×2</span>
+          </div>
+          <button id="btn-howto" class="hud-icon-btn" type="button" aria-label="How to Play" title="How to Play (?)">
+            ?
+          </button>
+        </div>
+
+        <!-- Tactile Overclock Heat Gauge -->
+        <div id="heat-wrap" class="heat-wrap" aria-label="Press Overclock Heat Gauge">
+          <div id="heat-fill" class="heat-fill"></div>
+          <span id="heat-label" class="heat-label">HEAT 0% · TAP FOR GOLDEN FEVER ×4</span>
+        </div>
+      </header>
+
+      <!-- Compact Bottom Art-Deco Upgrade & Stamp Dock -->
+      <section id="bottom-dock" class="bottom-dock" aria-label="Mint Factory Upgrades">
+        <div class="dock-header">
+          <div class="dock-tabs" role="tablist">
+            <button id="tab-lines" class="dock-tab active" type="button" role="tab" aria-selected="true">
+              🏭 Lines
+            </button>
+            <button id="tab-boosts" class="dock-tab" type="button" role="tab" aria-selected="false">
+              ⚡ Boosts
+            </button>
+            <button id="tab-prestige" class="dock-tab" type="button" role="tab" aria-selected="false">
+              🏛️ Reserve
+            </button>
+          </div>
+          <button id="btn-stamp" class="stamp-btn" type="button" aria-label="Stamp Press">
+            <span class="stamp-ico">⚡</span>
+            <span id="stamp-btn-label">STAMP PRESS</span>
+          </button>
+        </div>
+
+        <div id="dock-cards" class="dock-cards"></div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

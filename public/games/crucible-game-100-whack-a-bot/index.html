@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf3e6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5252'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffd43b'/%3E%3Ccircle cx='25' cy='29' r='4' fill='%231e293b'/%3E%3Ccircle cx='39' cy='29' r='4' fill='%231e293b'/%3E%3C/svg%3E"
+    />
+    <title>Whack-a-Bot: Factory Frenzy</title>
+
+    <script type="module" crossorigin src="./assets/app-16745043.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-893ba478.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Whack-a-Bot 3D Factory Arcade"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">WHACK-A-BOT · #100</div>
+        <div id="mk-hook-text" class="mk-hook">DON&apos;T BONK THE BOMB-BOT!</div>
+      </div>
+
+      <!-- Compact Top-Left Toy-Card HUD (leaves Top-Right strictly clear for StudioHubKit) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip score-chip">
+            <div class="chip-stack">
+              <span class="chip-label" id="hud-score-label">SCORE</span>
+              <span id="hud-score" class="chip-val">0</span>
+            </div>
+            <div id="hud-target-wrap" class="mini-bar-wrap">
+              <div id="hud-target-fill" class="mini-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="hud-chip time-chip" id="hud-time-chip">
+            <span class="chip-ico">⏱</span>
+            <span id="hud-time" class="chip-val">34s</span>
+            <span id="hud-hearts" class="hearts-val" aria-label="Lives">♥♥♥</span>
+          </div>
+
+          <div id="hud-fever-chip" class="hud-chip fever-chip">
+            <span id="hud-combo" class="chip-val">×1</span>
+            <div class="fever-meter-track">
+              <div id="hud-fever-fill" class="fever-meter-fill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Buffs + Boss Titan HP Footer -->
+      <div id="hud-bottom" class="hud-bottom">
+        <div id="boss-bar" class="boss-bar hidden">
+          <span class="boss-label">👑 MEGA-BOSS TITAN</span>
+          <div class="boss-track">
+            <div id="boss-fill" class="boss-fill"></div>
+          </div>
+          <span id="boss-hp-text" class="boss-hp">12/12</span>
+        </div>
+
+        <div id="active-buffs" class="active-buffs"></div>
+      </div>
+
+      <!-- Subtle Desktop Hotkey Hint -->
+      <div id="hotkey-hint" class="hotkey-hint">QWE · ASD · ZXC or Click Bots</div>
+
+      <!-- Between-Shift Mallet Workshop Modal -->
+      <div id="workshop-modal" class="game-modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card workshop-card">
+          <div class="modal-kicker">🔧 FACTORY MALLET WORKSHOP</div>
+          <h2 id="ws-title" class="modal-title">SHIFT 1 CLEARED!</h2>
+          <p id="ws-subtitle" class="modal-sub">Upgrade your mallet before the next shift speeds up!</p>
+          <div class="modal-wallet">🪙 <span id="ws-coins">0</span> Factory Coins · Score <span id="ws-score">0</span></div>
+
+          <div id="ws-upgrade-grid" class="upgrade-grid"></div>
+
+          <div class="ad-cta-row">
+            <button id="btn-ws-megamallet" class="modal-btn btn-ad" type="button">
+              🎬 Mega-Mallet (Full Shift)
+            </button>
+            <button id="btn-ws-shield" class="modal-btn btn-ad-alt" type="button">
+              🛡️ Bomb Shield ×2 (Ad)
+            </button>
+          </div>
+
+          <button id="btn-ws-next" class="modal-btn btn-primary" type="button">
+            ▶ START NEXT SHIFT
+          </button>
+        </div>
+      </div>
+
+      <!-- Run Over / Victory Modal (Instant <0.35s Retry + Rewarded Ads) -->
+      <div id="gameover-modal" class="game-modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card gameover-card">
+          <div id="go-kicker" class="modal-kicker">🏁 SHIFT COMPLETE</div>
+          <h2 id="go-title" class="modal-title">TIME&apos;S UP!</h2>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-lbl">SCORE</span>
+              <strong id="go-score" class="stat-num">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">BEST</span>
+              <strong id="go-best" class="stat-num">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">MAX COMBO</span>
+              <strong id="go-combo" class="stat-num">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">BOTS BONKED</span>
+              <strong id="go-bonked" class="stat-num">0</strong>
+            </div>
+          </div>
+
+          <div class="ad-cta-stack">
+            <button id="btn-go-overtime" class="modal-btn btn-ad" type="button">
+              🎬 +15s Overtime Shift Extension
+            </button>
+            <button id="btn-go-double" class="modal-btn btn-ad-alt" type="button">
+              🎬 2× Factory Coins (+<span id="go-double-amt">30</span> 🪙)
+            </button>
+          </div>
+
+          <div class="go-action-row">
+            <button id="btn-go-retry" class="modal-btn btn-primary" type="button">
+              ↻ PLAY AGAIN (R)
+            </button>
+            <button id="btn-go-hub" class="modal-btn btn-secondary" type="button">
+              ⌂ HUB &amp; SHOP
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

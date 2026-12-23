@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#241e46" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4d79'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='%23ffd23f' font-family='sans-serif'%3E$%3C/text%3E%3C/svg%3E"
+    />
+    <title>PriceTag Panic: Guess the Price!</title>
+
+    <script type="module" crossorigin src="./assets/app-454f5039.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-257acfc1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="PriceTag Panic 3D TV Showcase Stage"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">PRICETAG PANIC</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU GUESS WITHIN 5%?!</div>
+      </div>
+
+      <!-- Compact Top-Left HUD (keeps Top-Right completely clear for StudioHubKit bar!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip round-chip">
+            <span id="hud-mode-label" class="chip-label">DAILY</span>
+            <span id="hud-round-val" class="chip-val">1/5</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-hearts-chip" class="hud-chip hearts-chip hidden">
+            <span id="hud-hearts" class="chip-val">❤️❤️❤️</span>
+          </div>
+          <div id="hud-streak-chip" class="hud-chip streak-chip">
+            <span class="chip-label">🔥 BULLSEYES</span>
+            <span id="hud-bullseyes" class="chip-val">0</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom Tactile Price-Bidding Console -->
+      <section id="bid-console" class="studio-dock" aria-label="Price Bidding Console">
+        <div class="item-head">
+          <div class="item-head-left">
+            <span id="item-cat-badge" class="cat-badge">🎮 TECH &amp; GAMING</span>
+            <h2 id="item-title" class="item-title">Loading Showcase...</h2>
+          </div>
+          <div id="chat-poll-pill" class="chat-pill" title="Simulated Live Audience Poll">
+            💬 Chat ~<span id="chat-poll-val">$0</span>
+          </div>
+        </div>
+
+        <p id="item-clue" class="item-clue">Spinning up the turntable...</p>
+
+        <div class="bid-input-row">
+          <button id="btn-nudge-down" class="nudge-btn" type="button" aria-label="Decrease bid by 10%">−10%</button>
+          <div class="bid-readout-wrap">
+            <span class="bid-currency">$</span>
+            <input
+              id="bid-input"
+              class="bid-input"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="1"
+              aria-label="Your price bid in dollars"
+            />
+          </div>
+          <button id="btn-nudge-up" class="nudge-btn" type="button" aria-label="Increase bid by 10%">+10%</button>
+          <button id="btn-hint-ad" class="hint-btn" type="button" title="Watch short boost to narrow price bounds ±20%">
+            🎯 Narrow ±20%
+          </button>
+        </div>
+
+        <div class="slider-row">
+          <span id="slider-min" class="slider-bound">$0</span>
+          <input id="bid-slider" class="bid-slider" type="range" min="0" max="100" step="1" aria-label="Price Bid Slider" />
+          <span id="slider-max" class="slider-bound">$100</span>
+        </div>
+
+        <button id="btn-lock-bid" class="lock-btn" type="button">
+          🔒 LOCK BID! <span class="key-hint">ENTER</span>
+        </button>
+      </section>
+
+      <!-- Flipping Mechanical Price-Tag Reveal Card (swaps cleanly with #bid-console) -->
+      <section id="reveal-panel" class="studio-dock hidden" aria-live="polite">
+        <div class="reveal-top">
+          <div id="reveal-verdict" class="reveal-verdict">BULLSEYE! SPOT ON! 🔥</div>
+          <div id="reveal-points-pill" class="reveal-pts">+1,000 PTS · +107 🪙</div>
+        </div>
+
+        <div class="reveal-reel-grid">
+          <div class="reel-box true-box">
+            <span class="reel-label">TRUE RETAIL PRICE</span>
+            <div id="reel-price" class="reel-digits">$0</div>
+          </div>
+          <div class="reel-box guess-box">
+            <span class="reel-label">YOUR BID</span>
+            <div id="reveal-guess" class="reel-digits guess-digits">$0</div>
+            <div id="reveal-diff" class="reel-diff">Spot on!</div>
+          </div>
+        </div>
+
+        <div class="thermo-wrap">
+          <div class="thermo-bar">
+            <div id="acc-fill" class="thermo-fill"></div>
+          </div>
+          <span id="acc-pct" class="thermo-label">98.4% ACCURATE</span>
+        </div>
+
+        <div class="reveal-actions">
+          <button id="btn-redo-ad" class="redo-btn hidden" type="button">↩️ Redo Bid (Ad)</button>
+          <button id="btn-next-item" class="next-btn" type="button">NEXT ITEM ▶</button>
+        </div>
+      </section>
+
+      <!-- End-of-Showcase / VIP Blitz Summary Card -->
+      <div id="summary-backdrop" class="summary-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="summary-card">
+          <div id="sum-kicker" class="sum-kicker">🏆 SHOWCASE COMPLETE!</div>
+          <h2 id="sum-title" class="sum-title">Final Showcase Score</h2>
+          <div id="sum-score-big" class="sum-score-big">4,280 / 5,000</div>
+
+          <div class="sum-stats-grid">
+            <div class="sum-stat">
+              <span class="sum-stat-lbl">AVG ACCURACY</span>
+              <span id="sum-acc" class="sum-stat-val">92.4%</span>
+            </div>
+            <div class="sum-stat">
+              <span class="sum-stat-lbl">🔥 BULLSEYES</span>
+              <span id="sum-bulls" class="sum-stat-val">2</span>
+            </div>
+            <div class="sum-stat">
+              <span class="sum-stat-lbl">🏆 BEST SCORE</span>
+              <span id="sum-best" class="sum-stat-val">4,280</span>
+            </div>
+            <div class="sum-stat">
+              <span class="sum-stat-lbl">📅 DAILY STREAK</span>
+              <span id="sum-streak" class="sum-stat-val">1 DAY</span>
+            </div>
+          </div>
+
+          <button id="btn-double-coins" class="double-ad-btn" type="button">
+            🎬 2× Showcase Coins (+0 🪙)
+          </button>
+
+          <div class="sum-btn-row">
+            <button id="btn-play-again" class="sum-primary-btn" type="button">▶ PLAY AGAIN</button>
+            <button id="btn-switch-mode" class="sum-sec-btn" type="button">⚡ VIP Blitz Mode</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

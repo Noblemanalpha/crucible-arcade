@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#d4eefc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b6ca8'/%3E%3Cpath d='M12 38h40l-6 12H18z' fill='%23f0f4f8'/%3E%3Crect x='24' y='24' width='16' height='14' rx='3' fill='%23ff5a36'/%3E%3C/svg%3E"
+    />
+    <title>Harbor Fleet: Battleship Tactics</title>
+
+    <script type="module" crossorigin src="./assets/app-cbaa9582.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-617d1115.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Harbor Fleet 3D Tactical Table"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">HARBOR FLEET</div>
+        <div id="mk-hook-text" class="mk-hook">1 HIT LEFT — BLIND CROSS-SALVO SUNK THE CARRIER!</div>
+      </div>
+
+      <!-- Top-Left Compact Naval HUD (leaves Top-Right completely clear for StudioHubKit!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip fleet-chip">
+            <span class="chip-label">FLEETS</span>
+            <span id="hud-fleets" class="chip-val">5 vs 5</span>
+          </div>
+          <div id="hud-rank-chip" class="hud-chip rank-chip">
+            <span id="hud-rank" class="chip-val">⚓ Ensign</span>
+          </div>
+        </div>
+
+        <div id="hud-turn-pill" class="turn-pill your-turn" aria-live="polite">
+          <span id="turn-dot" class="turn-dot"></span>
+          <span id="turn-text">YOUR SALVO — TAP ENEMY SEA</span>
+        </div>
+      </header>
+
+      <!-- Bottom Tactical Command Dock -->
+      <nav id="action-dock" class="action-dock" aria-label="Naval Command Actions">
+        <button id="btn-shuffle" class="dock-btn dock-deploy" type="button" title="Auto-Arrange Fleet">
+          <span>🎲</span><span class="dock-lbl">Auto-Deploy</span>
+        </button>
+        <button id="btn-rotate" class="dock-btn dock-deploy" type="button" title="Rotate Selected Ship (R)">
+          <span>↻</span><span class="dock-lbl">Rotate</span>
+        </button>
+
+        <button id="btn-sonar" class="dock-btn dock-ordnance" type="button" title="3x3 Radar Sonar Ping (1)">
+          <span>📡</span><span class="dock-lbl">Sonar 3×3</span><span id="badge-sonar" class="dock-badge">1</span>
+        </button>
+        <button id="btn-barrage" class="dock-btn dock-ordnance" type="button" title="5-Tile Cross-Barrage (2)">
+          <span>💥</span><span class="dock-lbl">Cross +5</span><span id="badge-barrage" class="dock-badge ad">🎬</span>
+        </button>
+        <button id="btn-repair" class="dock-btn dock-ordnance" type="button" title="Aegis Hull Repair (Undo Last Hit)">
+          <span>🛡️</span><span class="dock-lbl">Repair</span><span id="badge-repair" class="dock-badge ad">🎬</span>
+        </button>
+
+        <button id="btn-view-toggle" class="dock-btn dock-mobile-only" type="button" title="Switch Fleet / Radar View">
+          <span id="view-toggle-icon">🛡️</span><span id="view-toggle-lbl" class="dock-lbl">My Fleet</span>
+        </button>
+      </nav>
+
+      <!-- Local 2P Pass-and-Play Privacy Handoff Curtain -->
+      <div id="pass-curtain" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="naval-card">
+          <div class="card-kicker">⚓ LOCAL 2P PASS &amp; PLAY</div>
+          <h2 id="pass-title" class="card-title">Pass to Admiral 2</h2>
+          <p id="pass-sub" class="card-sub">Keep fleets hidden until the next Admiral takes command.</p>
+          <button id="btn-pass-ready" class="card-btn prim" type="button">▶ READY TO COMMAND</button>
+        </div>
+      </div>
+
+      <!-- Victory / Defeat Match Summary Card (<0.3s Instant Retry + Opt-in 2x Medals Rewarded Ad) -->
+      <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="naval-card">
+          <div id="res-kicker" class="card-kicker">★ FLEET VICTORY</div>
+          <h2 id="res-title" class="card-title">ENEMY ARMADA SUNK!</h2>
+          <p id="res-sub" class="card-sub">Admiral Rank Progress &amp; Battle Telemetry</p>
+          <div class="res-stats">
+            <div class="res-stat">
+              <span class="rs-lbl">SHOTS</span>
+              <span id="res-shots" class="rs-val">0</span>
+            </div>
+            <div class="res-stat">
+              <span class="rs-lbl">ACCURACY</span>
+              <span id="res-acc" class="rs-val">0%</span>
+            </div>
+            <div class="res-stat">
+              <span class="rs-lbl">STREAK</span>
+              <span id="res-streak" class="rs-val">1</span>
+            </div>
+            <div class="res-stat">
+              <span class="rs-lbl">REWARD</span>
+              <span id="res-coins" class="rs-val">+80🪙</span>
+            </div>
+          </div>
+          <div id="res-rank-line" class="res-rank-line">⚓ Ensign · 0 Medals</div>
+          <button id="btn-res-retry" class="card-btn prim" type="button">▶ PLAY AGAIN (SPACE)</button>
+          <button id="btn-res-double" class="card-btn gold" type="button">🎬 2× ADMIRAL MEDALS &amp; COINS</button>
+          <button id="btn-res-shop" class="card-btn sec" type="button">🎨 FLEET SHOP</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
