@@ -28,6 +28,9 @@ from PIL import Image
 CATALOG_PATH = Path(
     r"C:\Users\matth\.gemini\antigravity\brain\af04e9f3-e08e-4fe3-9f2e-d7ae60f2a9eb\CRUCIBLE_50_GAMES.json"
 )
+CATALOG_PHASE2_PATH = Path(
+    r"C:\Users\matth\.gemini\antigravity\brain\af04e9f3-e08e-4fe3-9f2e-d7ae60f2a9eb\CRUCIBLE_51_TO_100_GAMES.json"
+)
 SCRATCH_DIR = Path(r"C:\Users\matth\.gemini\antigravity\scratch")
 SITE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = SITE_DIR / "public"
@@ -870,6 +873,8 @@ def build_arcade() -> dict[str, Any]:
         raise FileNotFoundError(f"Catalog not found: {CATALOG_PATH}")
 
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    if CATALOG_PHASE2_PATH.exists():
+        catalog = catalog + json.loads(CATALOG_PHASE2_PATH.read_text(encoding="utf-8"))
     built_entries = [g for g in catalog if g.get("status") == "BUILT"]
 
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)

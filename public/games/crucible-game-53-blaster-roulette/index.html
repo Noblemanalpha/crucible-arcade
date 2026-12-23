@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#181e3c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a26'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ffd43b'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23181e3c'/%3E%3C/svg%3E"
+    />
+    <title>Blaster Roulette: Pop-Dart Table</title>
+
+    <script type="module" crossorigin src="./assets/app-ef427359.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-ee6cc3b2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Blaster Roulette 3D Tabletop Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (ONLY shown in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BLASTER ROULETTE</div>
+        <div id="mk-hook-text" class="mk-hook">50/50 FINAL DART FOR $160,000!!</div>
+      </div>
+
+      <!-- Top-Left Compact HUD (Leaves Top-Right 100% Clear for StudioHubKit Shop/Menu/Tier Badge!) -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip dealer-chip">
+            <span id="hud-dealer-name" class="chip-label">🤖 ROOKIE BOT</span>
+            <span id="hud-dealer-hearts" class="hearts-row" aria-label="Dealer Hearts">❤️❤️</span>
+          </div>
+          <div class="hud-chip pot-chip">
+            <span class="chip-label">POT</span>
+            <span id="hud-pot" class="chip-val">$10,000</span>
+          </div>
+          <div class="hud-chip chamber-chip">
+            <span id="hud-live-count" class="shell-badge live">🟠 2 LIVE</span>
+            <span id="hud-blank-count" class="shell-badge blank">🔵 2 BLANK</span>
+          </div>
+          <div id="hud-peek-chip" class="hud-chip peek-chip hidden">
+            <span id="hud-peek-text" class="chip-val">🔍 LIVE!</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Turn & Load Banner (Non-blocking Center-Top Status Pill) -->
+      <div id="turn-banner" class="turn-banner">
+        <span id="turn-banner-text">YOUR TURN — PICK A GADGET OR FIRE!</span>
+      </div>
+
+      <!-- Bottom Interactive Action Dock -->
+      <section id="action-dock" class="action-dock" aria-label="Table Controls">
+        <div class="dock-meta-row">
+          <div class="player-status-pill">
+            <span id="hud-player-name" class="chip-label">YOU</span>
+            <span id="hud-player-hearts" class="hearts-row" aria-label="Player Hearts">❤️❤️</span>
+            <span id="hud-overcharge-badge" class="status-tag overcharge hidden">⚡ 2× DMG</span>
+            <span id="hud-cuff-badge" class="status-tag cuffed hidden">🔗 CUFFED</span>
+            <span id="hud-insurance-badge" class="status-tag shield hidden">🛡️ 50% INSURED</span>
+          </div>
+          <button
+            id="btn-free-xray"
+            class="ad-mini-btn"
+            type="button"
+            title="Watch a short boost to peek current chamber once per round"
+          >
+            🎬 Free X-Ray Peek
+          </button>
+        </div>
+
+        <div id="gadget-tray" class="gadget-tray" aria-label="Your 3D Tabletop Gadgets"></div>
+
+        <div class="fire-row">
+          <button id="btn-fire-dealer" class="fire-btn fire-dealer" type="button">
+            <span class="fire-title">🎯 BLAST DEALER</span>
+            <span class="fire-sub">Live = -1❤️ · Passes Turn [1]</span>
+          </button>
+          <button id="btn-fire-self" class="fire-btn fire-self" type="button">
+            <span class="fire-title">🎲 BLAST SELF</span>
+            <span class="fire-sub">Blank = KEEP TURN + Combo! [2]</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Round Transition / Double-or-Nothing / End-Screen Modal -->
+      <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="modal-card" class="modal-card"></div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

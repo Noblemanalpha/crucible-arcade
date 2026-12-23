@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff3dc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d98a32' stroke='%238c4a1c' stroke-width='4'/%3E%3Ccircle cx='22' cy='24' r='4.5' fill='%233b1d12'/%3E%3Ccircle cx='40' cy='22' r='4' fill='%233b1d12'/%3E%3Ccircle cx='31' cy='38' r='5' fill='%233b1d12'/%3E%3Ccircle cx='44' cy='39' r='3.5' fill='%233b1d12'/%3E%3C/svg%3E"
+    />
+    <title>DoughForge: Bakery Prestige Clicker</title>
+
+    <script type="module" crossorigin src="./assets/app-58e9bdc0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-ce7da73e.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="DoughForge 3D Parisian Patisserie"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">DOUGHFORGE 3D</div>
+        <div id="mk-hook-text" class="mk-hook">1 COOKIE TAP &rarr; 100 QUADRILLION/SEC!</div>
+      </div>
+
+      <!-- Top-Left Compact Bakery Wallet HUD (Leaves Top-Right clear for StudioHubKit!) -->
+      <header id="hud-top">
+        <div class="hud-chip dough-chip">
+          <span class="chip-ico" aria-hidden="true">🍪</span>
+          <div class="chip-stack">
+            <span id="hud-dough" class="chip-val">0</span>
+            <span id="hud-cps" class="chip-sub">0/s · +1/tap</span>
+          </div>
+        </div>
+
+        <div id="hud-tier-chip" class="hud-chip tier-chip">
+          <span id="hud-tier-badge" class="tier-pill">TIER I</span>
+          <span id="hud-tier-name" class="tier-name">Choco-Chip Cookie</span>
+        </div>
+
+        <div id="hud-stars-chip" class="hud-chip stars-chip hidden">
+          <span class="chip-ico" aria-hidden="true">⭐</span>
+          <span id="hud-stars" class="chip-val">0</span>
+        </div>
+      </header>
+
+      <!-- Active Frenzy / Golden Glaze Status Strip (Left-aligned below Top-Left HUD) -->
+      <div id="frenzy-banner" class="frenzy-banner hidden" aria-live="polite">
+        <span id="frenzy-text">🔥 SUGAR RUSH ×5 · 30s</span>
+      </div>
+
+      <!-- Interactive Golden Croissant Balloon Tap Target -->
+      <button id="golden-balloon-cta" class="golden-balloon-cta hidden" type="button" aria-label="Pop Golden Croissant Balloon">
+        <span>🥐 POP GOLDEN!</span>
+      </button>
+
+      <!-- Active Oven-Temp Sweet-Spot Gauge + Sugar Rush Meter -->
+      <section id="oven-gauge-wrap" class="oven-gauge-wrap" aria-label="Oven Temperature Sweet-Spot Gauge">
+        <div class="oven-header">
+          <span id="oven-status-label" class="oven-label">🔥 OVEN TEMP · TAP IN GOLD FOR ×4!</span>
+          <span id="oven-streak-badge" class="oven-streak hidden">STREAK ×1</span>
+        </div>
+        <div class="oven-track">
+          <div id="oven-sweet-zone" class="oven-sweet-zone"></div>
+          <div id="oven-needle" class="oven-needle"></div>
+        </div>
+        <div class="rush-row">
+          <span class="rush-label">⚡ SUGAR RUSH</span>
+          <div class="rush-track">
+            <div id="rush-fill" class="rush-fill"></div>
+          </div>
+          <span id="rush-pct" class="rush-pct">0%</span>
+        </div>
+      </section>
+
+      <!-- Bakery Empire Dock (Right Sidebar on Desktop, Collapsible Bottom Drawer on Mobile) -->
+      <aside id="bakery-dock" class="bakery-dock" aria-label="Bakery Empire Controls">
+        <div class="dock-tabs">
+          <button class="dock-tab active" data-tab="bakery" type="button">🏭 Bakery</button>
+          <button class="dock-tab" data-tab="upgrades" type="button">✨ Upgr <span id="badge-upgr" class="tab-badge hidden">0</span></button>
+          <button class="dock-tab" data-tab="prestige" type="button">👑 Guild</button>
+          <button class="dock-tab" data-tab="boosts" type="button">⚡ Boosts</button>
+          <button id="btn-dock-collapse" class="dock-collapse-btn" type="button" aria-label="Toggle Drawer">▾</button>
+        </div>
+
+        <div id="dock-qty-bar" class="dock-qty-bar">
+          <span class="qty-title">BUY AMOUNT</span>
+          <div class="qty-pills">
+            <button class="qty-btn active" data-qty="1" type="button">1×</button>
+            <button class="qty-btn" data-qty="10" type="button">10×</button>
+            <button class="qty-btn" data-qty="-1" type="button">MAX</button>
+          </div>
+        </div>
+
+        <div id="dock-content" class="dock-content"></div>
+      </aside>
+
+      <!-- Capped Offline Bakery Earnings Welcome Modal -->
+      <div id="offline-modal" class="offline-modal hidden" role="dialog" aria-modal="true">
+        <div class="offline-card">
+          <div class="offline-kicker">🥐 WELCOME BACK, HEAD BAKER!</div>
+          <h2 class="offline-title">Your Ovens Kept Baking!</h2>
+          <p id="offline-summary" class="offline-sub">While you were away, your bakery produced:</p>
+          <div id="offline-amount" class="offline-amount">+0 Dough</div>
+          <div class="offline-actions">
+            <button id="btn-offline-2x" class="off-btn off-btn-gold" type="button">🎬 Claim 2× (Ad)</button>
+            <button id="btn-offline-1x" class="off-btn off-btn-prim" type="button">✓ Claim</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

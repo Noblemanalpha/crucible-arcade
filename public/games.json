@@ -1,8 +1,8 @@
 {
-  "totalCatalog": 50,
-  "builtCount": 50,
-  "totalPortalZips": 400,
-  "updatedAt": "2026-12-23T07:31:17.632790Z",
+  "totalCatalog": 100,
+  "builtCount": 55,
+  "totalPortalZips": 440,
+  "updatedAt": "2026-12-23T07:52:23.509651Z",
   "games": [
     {
       "id": 1,
@@ -10,13 +10,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 0 (Shipped)",
       "folder": "crucible-web-game-kit",
-      "qaScore": "9.0/10",
-      "qaSummary": "14/14 Vitest PASS \u00b7 PBR planets & black holes \u00b7 Playwright play/revive verified",
+      "qaScore": "9.3/10",
+      "qaSummary": "14/14 Vitest PASS \u00b7 AAA Nebula Cosmos Rebuild + Black Hole Bait \u00b7 42-45 draw calls \u00b7 0 leaks",
       "viralTwist20": "3D gravity-well physics with timed boost-dashes, orbiting crystal debris rings, and unstable black holes you can bait top-ranked bots into.",
       "controls": "Desktop: Mouse / WASD + Space or Click Boost | Mobile: Floating virtual thumbstick + Boost button",
       "playUrl": "./games/crucible-web-game-kit/index.html",
       "coverUrl": "./covers/1.jpg",
-      "webZipKb": 170
+      "webZipKb": 180
     },
     {
       "id": 2,
@@ -703,6 +703,76 @@
       "playUrl": "./games/crucible-game-30-mall-after-hours/index.html",
       "coverUrl": "./covers/50.jpg",
       "webZipKb": 188
+    },
+    {
+      "id": 51,
+      "title": "Checkout Frenzy: Mini Mart 3D",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-51-checkout-frenzy",
+      "qaScore": "9.1/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 Supermarket x Monkey Mart + ASMR Barcode \u00b7 40-56 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Hyper-tactile Barcode Rhythm Scanner that builds ASMR checkout combos (x1 to x8 tip multiplier), surprise Mystery Pallet trucks, VIP Coupon Rush waves, and full live floorplan rearrangement.",
+      "controls": "Desktop: WASD move + Mouse click-hold rapid stock/scan + E pickup crate | Mobile: Virtual thumbstick + context tap/hold Scan & Stock button",
+      "playUrl": "./games/crucible-game-51-checkout-frenzy/index.html",
+      "coverUrl": "./covers/51.jpg",
+      "webZipKb": 179
+    },
+    {
+      "id": 52,
+      "title": "Pack Ripper: Holo Card Shop",
+      "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-52-pack-ripper",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 TCG Foil Pack Ripper + PSA 1-10 Grading \u00b7 36-49 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Tactile 3D foil-tear Booster Pack Ripper with real-time holographic prism shaders revealing 120 original Critter-Myth cards (Common to 1-in-500 Prismatic Gold Foil), live 1-10 Slab Grading reveals, and collector auction haggling.",
+      "controls": "Desktop: WASD walk shop + Mouse swipe-tear packs & click register | Mobile: Thumbstick walk + finger-swipe foil tear & tap stock",
+      "playUrl": "./games/crucible-game-52-pack-ripper/index.html",
+      "coverUrl": "./covers/52.jpg",
+      "webZipKb": 185
+    },
+    {
+      "id": 59,
+      "title": "DoughForge: Bakery Prestige Clicker",
+      "bucket": "Clickers & Prestige Incrementals",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-55-doughforge-bakery",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 Cookie Clicker 3D + Oven Sweet-Spot + Prestige \u00b7 20-40 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Squishy glossy 3D rotating Giant Chocolate-Chip Cookie & Pastry Pedestal with active Oven-Temp Sweet-Spot multipliers, Sugar-Glaze Storms, and a branching 3-Faction Prestige Tree (Artisan / Industrial / Arcane Oven).",
+      "controls": "Desktop: Left-Click / Space rapid bake + click Golden Croissants & upgrade list | Mobile: Multi-finger tap + smooth collapsible shop drawer",
+      "playUrl": "./games/crucible-game-55-doughforge-bakery/index.html",
+      "coverUrl": "./covers/59.jpg",
+      "webZipKb": 181
+    },
+    {
+      "id": 67,
+      "title": "ScrapBot Survivor: 6-Gun Arena",
+      "bucket": "Shooters, Sniper & Horde Survivors",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-54-scrapbot-survivor",
+      "qaScore": "9.2/10",
+      "qaSummary": "15/15 Vitest PASS \u00b7 Brotato 6-gun fusion arena \u00b7 33-40 draw calls \u00b7 0 leaks",
+      "viralTwist20": "Chunky customizable Toy-Cinema Scrap-Bot heroes (Toaster-Bot, Buzzsaw-Bot, Tesla-Bot, Magnet-Bot) where all 6 equipped weapons physically orbit your chassis and visually fuse into Mythic Gold Tier-4 beams.",
+      "controls": "Desktop: WASD/Arrows move (auto-aim or optional Mouse manual aim) + click between-wave Shop | Mobile: One-thumb floating joystick + clean card shop",
+      "playUrl": "./games/crucible-game-54-scrapbot-survivor/index.html",
+      "coverUrl": "./covers/67.jpg",
+      "webZipKb": 184
+    },
+    {
+      "id": 89,
+      "title": "Blaster Roulette: Pop-Dart Table",
+      "bucket": "Streamer & X-Viral Trend Hits",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-53-blaster-roulette",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 PG-13 Buckshot tabletop + 8 gadgets \u00b7 32-40 draw calls \u00b7 0 leaks",
+      "viralTwist20": "100% PG-13 neon arcade-parlor 'Toy Foam-Blaster Duel' vs a smug articulated Robot Dealer (zero gore/real firearms\u2014hits pop colorful foam splats & shatter neon Heart Bulbs!), packed with 8 wild Gadgets (X-Ray Lens, 2x Mega-Nozzle, Skip-Cuffs, Eject-Soda, Steal-Claw, Polarity-Flip) + Double-or-Nothing Endless Streak.",
+      "controls": "Desktop: Click Gadgets on tabletop, click Dealer or Self to aim & fire | Mobile: Crisp single-tap gadget use & target selection",
+      "playUrl": "./games/crucible-game-53-blaster-roulette/index.html",
+      "coverUrl": "./covers/89.jpg",
+      "webZipKb": 190
     }
   ]
 }
