@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 45,
-  "totalPortalZips": 360,
-  "updatedAt": "2026-12-23T06:34:57.819090Z",
+  "builtCount": 50,
+  "totalPortalZips": 400,
+  "updatedAt": "2026-12-23T06:54:38.183933Z",
   "games": [
     {
       "id": 1,
@@ -397,6 +397,34 @@
       "webZipKb": 174
     },
     {
+      "id": 29,
+      "title": "Pegblast Rogue",
+      "bucket": "Merge, Tower Defense & Roguelikes",
+      "buildWave": "Wave 8",
+      "folder": "crucible-game-46-pegblast-rogue",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 10 bosses + 12 relics \u00b7 53 draw calls \u00b7 0 leaks \u00b7 Live pachinko playtest",
+      "viralTwist20": "Gleaming brass-and-emerald miniature dungeon theater with snappy 10-minute roguelike relic drafting (Split-Orb, Chain-Lightning Pegs, Magnet Bucket) capable of 100,000+ damage screen-filling pinball cascades.",
+      "controls": "Desktop: Mouse aim + click to fire | Mobile: Drag anywhere to aim trajectory, release to shoot",
+      "playUrl": "./games/crucible-game-46-pegblast-rogue/index.html",
+      "coverUrl": "./covers/29.jpg",
+      "webZipKb": 174
+    },
+    {
+      "id": 30,
+      "title": "Sector 9: Night Shift",
+      "bucket": "Arcade Sports & Micro-Horror/Survival",
+      "buildWave": "Wave 9",
+      "folder": "crucible-game-47-sector-9",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 5 Shifts + 3D CCTV booth \u00b7 43 draw calls \u00b7 0 leaks \u00b7 Live survival playtest",
+      "viralTwist20": "Stylized readable PG-13 retro-futuristic hydroelectric bunker lit by warm tungsten flashlights and amber beacons (zero cheap gore/jumpscares), featuring blast-door routing and a patrolling Clockwork Stalker that reacts to wrench noise.",
+      "controls": "Desktop: WASD + Mouse look + E Repair/Hide + F Flashlight | Mobile: Left thumbstick + right look drag + Interact/Hide button",
+      "playUrl": "./games/crucible-game-47-sector-9/index.html",
+      "coverUrl": "./covers/30.jpg",
+      "webZipKb": 181
+    },
+    {
       "id": 31,
       "title": "Cannon Crowd: Stickman Gate Rush",
       "bucket": "Stickman & 1-Button Reflex",
@@ -425,6 +453,20 @@
       "webZipKb": 182
     },
     {
+      "id": 33,
+      "title": "Glass Bridge: Balloon Blitz",
+      "bucket": "Roblox-Style Obbies, Escape & Parkour",
+      "buildWave": "Wave 9",
+      "folder": "crucible-game-48-glass-bridge",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 12 bridge rounds + Balloon-Save \u00b7 48-50 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Sunlit carnival sky-arena (100% family/school-safe, zero gore) where falling bounces you into inflatable trampoline recovery nets, plus throwable toy snowballs and helium balloon boosts to leapfrog panicked bots!",
+      "controls": "Desktop: WASD + Space Jump + Click/E Toss Snowball | Mobile: Thumbstick + Jump & Toss buttons",
+      "playUrl": "./games/crucible-game-48-glass-bridge/index.html",
+      "coverUrl": "./covers/33.jpg",
+      "webZipKb": 171
+    },
+    {
       "id": 34,
       "title": "Sunbloom Plot: Mutant Garden Idle",
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
@@ -436,6 +478,20 @@
       "controls": "Desktop: WASD walk + Click plant/harvest + Seed Shop hotkeys | Mobile: One-thumb floating joystick + tap plant/harvest buttons",
       "playUrl": "./games/crucible-game-07-sunbloom-plot/index.html",
       "coverUrl": "./covers/34.jpg",
+      "webZipKb": 183
+    },
+    {
+      "id": 35,
+      "title": "Snowball Sumo.io (2P)",
+      "bucket": ".io Arenas & Local 2-Player Chaos",
+      "buildWave": "Wave 9",
+      "folder": "crucible-game-49-snowball-sumo",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 1P+2P arctic glacier sumo \u00b7 55-56 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Sunlit Arctic glacier plates that crack and tilt dynamically under giant snowballs, icy speed-ramp boosts, AND native Local 2P split-keyboard avalanche duels + 8 chaotic penguin/yeti bots.",
+      "controls": "Desktop 1P: Mouse/WASD steer + Hold/Release Space snowball | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag steer + release to launch",
+      "playUrl": "./games/crucible-game-49-snowball-sumo/index.html",
+      "coverUrl": "./covers/35.jpg",
       "webZipKb": 183
     },
     {
@@ -521,6 +577,20 @@
       "playUrl": "./games/crucible-game-23-bike-obby/index.html",
       "coverUrl": "./covers/41.jpg",
       "webZipKb": 173
+    },
+    {
+      "id": 42,
+      "title": "Sushi Belt Express Tycoon",
+      "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
+      "buildWave": "Wave 9",
+      "folder": "crucible-game-50-sushi-belt",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 Kaiten sushi bar + Bullet Train \u00b7 47-56 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Live 3D wooden kaiten-zushi conveyor tracks looping through a sunlit Tokyo courtyard where you upgrade synchronized robotic sushi-chef arms, golden bullet-train VIP delivery tracks, and rare Giant Bluefin events.",
+      "controls": "Desktop: WASD/Click-Drag chef walk + clean upgrade pads | Mobile: One-thumb floating joystick + tap boosters",
+      "playUrl": "./games/crucible-game-50-sushi-belt/index.html",
+      "coverUrl": "./covers/42.jpg",
+      "webZipKb": 182
     },
     {
       "id": 43,

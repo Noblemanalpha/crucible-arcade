@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#72c4ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d8cff'/%3E%3Ccircle cx='32' cy='35' r='19' fill='%23f4faff' stroke='%231d3557' stroke-width='4'/%3E%3Cpolygon points='22,19 28,11 32,17 36,11 42,19' fill='%23ffd43b' stroke='%231d3557' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <title>Snowball Sumo.io 2P</title>
+
+    <script type="module" crossorigin src="./assets/app-b19b630e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-1fc6118f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Snowball Sumo.io 2P 3D Arena"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SNOWBALL SUMO.IO 2P</div>
+        <div id="mk-hook-text" class="mk-hook">GIANT FROST-NOVA KNOCKOUT!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip p1-chip">
+            <span class="chip-dot p1-dot"></span>
+            <span class="chip-label" id="hud-p1-label">P1</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-p2-chip" class="hud-chip p2-chip hidden">
+            <span class="chip-dot p2-dot"></span>
+            <span class="chip-label">P2</span>
+            <span id="hud-p2-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip alive-chip">
+            <span class="chip-label">LEFT</span>
+            <span id="hud-alive" class="chip-val">8</span>
+          </div>
+          <div id="hud-round-chip" class="hud-chip round-chip">
+            <span class="chip-label">RD</span>
+            <span id="hud-round" class="chip-val">1/3</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">KO &times;2</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Toggle 1P Royale / 2P Local">
+            <span id="mode-label">1P ROYALE</span>
+          </button>
+          <button id="btn-skin" class="hud-btn perk-btn" type="button" title="Unlock Royal Yeti Crown Skin (Rewarded Ad)">
+            <span>&#128081; YETI</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Instant Rematch (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Glacier Shrink Alert Strip -->
+      <div id="shrink-banner" class="shrink-banner hidden" aria-live="polite">
+        &#9888; OUTER ICE CRACKING — MOVE INWARD!
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG OR WASD TO ROLL &bull; RELEASE / SPACE TO BLAST!</span>
+      </div>
+
+      <!-- Snowball Size & Frost-Nova Bottom Gauge -->
+      <div id="ball-meter-wrap" class="ball-meter-wrap" aria-hidden="true">
+        <div class="meter-head">
+          <span id="meter-label">SNOWBALL</span>
+          <span id="meter-size">0.4m</span>
+        </div>
+        <div class="meter-track">
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+      </div>
+
+      <!-- Compact Match / Round Result Card (zero dead ends, <0.30s rematch + opt-in Rewarded Ads) -->
+      <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="result-badge" class="result-badge">ROUND 1 COMPLETE</div>
+          <h1 id="result-title" class="result-title">GLACIER KING!</h1>
+          <p id="result-subtitle" class="result-subtitle">3 KOs &bull; 1,250 PTS</p>
+
+          <div class="result-stats-row">
+            <div class="stat-box">
+              <span class="stat-label">KOs</span>
+              <span id="res-kills" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ROUNDS</span>
+              <span id="res-rounds" class="stat-val">1 - 0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TROPHIES</span>
+              <span id="res-trophies" class="stat-val">0</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-next-round" class="action-btn primary-btn" type="button">
+              NEXT ROUND (SPACE)
+            </button>
+            <button id="btn-revive-ad" class="action-btn ad-btn hidden" type="button">
+              &#129666; PARACHUTE REVIVE + SHIELD (AD)
+            </button>
+            <button id="btn-nova-ad" class="action-btn ad-btn" type="button">
+              &#10052; START WITH GIANT FROST-NOVA (AD)
+            </button>
+            <button id="btn-skin-ad" class="action-btn gold-btn" type="button">
+              &#128081; UNLOCK ROYAL YETI SKIN (AD)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

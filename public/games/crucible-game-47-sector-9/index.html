@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#162734" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162734'/%3E%3Crect x='10' y='14' width='44' height='36' rx='8' fill='%2326e8ff'/%3E%3Ccircle cx='24' cy='32' r='6' fill='%23162734'/%3E%3Ccircle cx='40' cy='32' r='6' fill='%23162734'/%3E%3C/svg%3E"
+    />
+    <title>Sector 9: Night Shift</title>
+
+    <script type="module" crossorigin src="./assets/app-25d2cd7e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-f4314211.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Sector 9 Night Shift 3D Security Booth"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SECTOR 9: NIGHT SHIFT</div>
+        <div id="mk-hook-text" class="mk-hook">HOLD THE BLAST DOORS UNTIL 6:00 AM!</div>
+      </div>
+
+      <!-- Top Compact Security Booth HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip clock-chip">
+            <span id="hud-night" class="chip-label">NIGHT 1</span>
+            <span id="hud-clock" class="chip-val clock-val">12:00 AM</span>
+          </div>
+
+          <div class="hud-chip power-chip">
+            <div class="power-col">
+              <span class="chip-label">BATTERY</span>
+              <span id="hud-battery" class="chip-val battery-val">100%</span>
+            </div>
+            <div class="load-bars" id="hud-load-bars" aria-label="Power Usage Load">
+              <span class="load-bar active"></span>
+              <span class="load-bar"></span>
+              <span class="load-bar"></span>
+              <span class="load-bar"></span>
+            </div>
+          </div>
+
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;1</span>
+            <span class="chip-label">REPEL</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-ad-battery" class="hud-btn boost-btn" type="button" title="Watch short boost for +45% Generator Battery">
+            &#9889; +45% PWR
+          </button>
+          <button id="btn-ad-lockdown" class="hud-btn boost-btn lock-btn" type="button" title="Lock All Blast Doors Free for 15s">
+            &#128274; 15s LOCK
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Shift" title="Restart Shift (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">CLICK 3D BUTTONS &bull; A/D DOORS &bull; W STROBE &bull; V VENT &bull; SPACE CAMS</span>
+      </div>
+
+      <!-- Free Lockdown Timer Banner -->
+      <div id="lockdown-pill" class="lockdown-pill hidden">
+        &#128274; FREE BLAST-DOOR LOCKDOWN: <span id="lockdown-sec">15</span>s
+      </div>
+
+      <!-- Crisp Subtle CRT Camera Feed Overlay (visible ONLY when checking CCTV 1-4) -->
+      <div id="cctv-overlay" class="cctv-overlay hidden">
+        <div class="cctv-scanlines" aria-hidden="true"></div>
+        <div class="cctv-header">
+          <span class="cctv-rec"><span class="rec-dot"></span>REC LIVE</span>
+          <span id="cctv-room-label" class="cctv-room">CAM 01 &middot; LAB CORE</span>
+        </div>
+        <div class="cctv-controls">
+          <button class="cam-btn active" data-cam="1" type="button">
+            <span class="cam-num">CAM 1</span><span class="cam-name">LAB CORE</span><span class="cam-ping hidden"></span>
+          </button>
+          <button class="cam-btn" data-cam="2" type="button">
+            <span class="cam-num">CAM 2</span><span class="cam-name">MAINT HALL</span><span class="cam-ping hidden"></span>
+          </button>
+          <button class="cam-btn" data-cam="3" type="button">
+            <span class="cam-num">CAM 3</span><span class="cam-name">VENT SHAFT</span><span class="cam-ping hidden"></span>
+          </button>
+          <button class="cam-btn" data-cam="4" type="button">
+            <span class="cam-num">CAM 4</span><span class="cam-name">CARGO BAY</span><span class="cam-ping hidden"></span>
+          </button>
+          <button id="btn-close-cam" class="cam-close-btn" type="button">
+            CLOSE CAMS [SPACE]
+          </button>
+        </div>
+      </div>
+
+      <!-- Tactile Bottom Security Desk Controls (Desktop + Mobile Portrait) -->
+      <nav id="desk-dock" class="desk-dock" aria-label="Security Desk Controls">
+        <button id="ctrl-left-door" class="desk-btn door-btn" type="button">
+          <span class="btn-title">LEFT DOOR</span>
+          <span class="btn-sub" id="lbl-left-door">OPEN [A]</span>
+        </button>
+        <button id="ctrl-strobe" class="desk-btn strobe-btn" type="button">
+          <span class="btn-title">STROBE</span>
+          <span class="btn-sub" id="lbl-strobe">READY [W]</span>
+        </button>
+        <button id="ctrl-cams" class="desk-btn cam-toggle-btn" type="button">
+          <span class="btn-title">CCTV CAMS</span>
+          <span class="btn-sub" id="lbl-cams">1-4 [SPACE]</span>
+        </button>
+        <button id="ctrl-vent" class="desk-btn vent-btn" type="button">
+          <span class="btn-title">VENT SEAL</span>
+          <span class="btn-sub" id="lbl-vent">OPEN [V]</span>
+        </button>
+        <button id="ctrl-right-door" class="desk-btn door-btn" type="button">
+          <span class="btn-title">RIGHT DOOR</span>
+          <span class="btn-sub" id="lbl-right-door">OPEN [D]</span>
+        </button>
+      </nav>
+
+      <!-- Shift Complete (6:00 AM) / Breach Modal with <0.30s Instant Retry + Rewarded Ads -->
+      <div id="end-modal" class="end-modal hidden" role="dialog" aria-modal="true">
+        <div class="end-card">
+          <div id="end-badge" class="end-badge">6:00 AM &middot; SHIFT CLEARED!</div>
+          <h2 id="end-title" class="end-title">NIGHT 1 COMPLETE</h2>
+          <p id="end-sub" class="end-sub">All rogue Toy-Bots held back until sunrise.</p>
+          <div class="end-stats">
+            <div class="end-stat">
+              <span class="stat-k">SCORE</span>
+              <span id="end-score" class="stat-v">0</span>
+            </div>
+            <div class="end-stat">
+              <span class="stat-k">REPELLED</span>
+              <span id="end-repelled" class="stat-v">0</span>
+            </div>
+            <div class="end-stat">
+              <span class="stat-k">BATTERY</span>
+              <span id="end-battery" class="stat-v">100%</span>
+            </div>
+          </div>
+          <div class="end-actions">
+            <button id="btn-end-primary" class="end-primary-btn" type="button">NEXT NIGHT SHIFT [SPACE]</button>
+            <button id="btn-end-reward" class="end-reward-btn" type="button">&#9889; 2&times; SHIFT BONUS (REWARD)</button>
+            <button id="btn-end-retry" class="end-secondary-btn hidden" type="button">INSTANT RETRY [R]</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

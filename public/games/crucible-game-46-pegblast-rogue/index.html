@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf0dc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318302E'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23FF6B1A' stroke='%23E0A94B' stroke-width='5'/%3E%3C/svg%3E"
+    />
+    <title>Pegblast Rogue</title>
+
+    <script type="module" crossorigin src="./assets/app-95f870e4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-99f3eb9c.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Pegblast Rogue 3D Pachinko Board"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">PEGBLAST ROGUE</div>
+        <div id="mk-hook-text" class="mk-hook">SPLIT-ORB + LIGHTNING = BOSS DELETED!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card Top HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <span class="chip-label">STAGE</span>
+            <span id="hud-stage" class="chip-val">1/10</span>
+          </div>
+          <div class="hud-chip hp-chip">
+            <span class="chip-icon">&#10084;&#65039;</span>
+            <span id="hud-hp" class="chip-val">100</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-relics" class="relic-tray" aria-label="Active Relics"></div>
+        </div>
+
+        <!-- Boss Nameplate & HP Bar -->
+        <div id="boss-hud" class="boss-hud">
+          <div class="boss-header">
+            <span id="boss-name" class="boss-name">SLIME KING</span>
+            <span id="boss-intent" class="boss-intent" title="Shots until Boss counterattacks">&#9876;&#65039; 2</span>
+          </div>
+          <div class="boss-bar-track">
+            <div id="boss-bar-fill" class="boss-bar-fill" style="width: 100%"></div>
+            <span id="boss-hp-text" class="boss-hp-text">115 / 115</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Run" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Shot Charge Banner (shows during orb cascade) -->
+      <div id="shot-charge-pill" class="shot-charge-pill hidden">
+        <span id="shot-pegs">0 PEGS</span>
+        <span class="dot-sep">&bull;</span>
+        <span id="shot-dmg" class="shot-dmg">0 DMG</span>
+        <span id="shot-mult" class="shot-mult hidden">&times;2.0</span>
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">AIM &amp; CLICK OR PRESS SPACE TO BLAST!</span>
+      </div>
+
+      <!-- Bottom Compact Special Orb Selector & Opt-In Boost Bar -->
+      <footer id="hud-bottom">
+        <div id="orb-bar" class="orb-bar" role="group" aria-label="Orb Selection"></div>
+        <div class="boost-bar">
+          <button id="btn-ad-multiball" class="boost-btn" type="button" title="Rewarded Ad: Launch 3 Orbs!">
+            <span class="boost-badge">AD</span>
+            <span>&#10024; &times;3 BARRAGE</span>
+          </button>
+          <button id="btn-ad-supercrit" class="boost-btn gold-boost" type="button" title="Rewarded Ad: Next Orb Deals 2.5x Super-Crit!">
+            <span class="boost-badge">AD</span>
+            <span>&#9889; SUPER-CRIT</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Relic Draft Modal (After Defeating a Boss) -->
+      <section id="relic-modal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+        <div class="modal-card relic-card-wrap">
+          <div class="modal-eyebrow">BOSS DEFEATED!</div>
+          <h2 id="relic-modal-title" class="modal-title">DRAFT A ROGUELIKE RELIC</h2>
+          <p class="modal-sub">Pick 1 power-up for the next dungeon stage (or press 1, 2, 3)</p>
+          <div id="relic-choices" class="relic-choices"></div>
+          <div class="modal-actions">
+            <button id="btn-ad-reroll" class="action-btn secondary-btn" type="button">
+              <span class="boost-badge">AD</span> &#127922; FREE REROLL RELICS
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Victory / Defeat Run-Over Modal (<0.30s Instant Retry!) -->
+      <section id="end-modal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+        <div class="modal-card end-card">
+          <div id="end-eyebrow" class="modal-eyebrow">RUN COMPLETE</div>
+          <h2 id="end-title" class="modal-title">DUNGEON CONQUERED!</h2>
+          <div class="end-stats-grid">
+            <div class="end-stat">
+              <span class="end-stat-label">STAGE</span>
+              <span id="end-stage" class="end-stat-val">1/10</span>
+            </div>
+            <div class="end-stat">
+              <span class="end-stat-label">SCORE</span>
+              <span id="end-score" class="end-stat-val">0</span>
+            </div>
+            <div class="end-stat">
+              <span class="end-stat-label">BEST SHOT</span>
+              <span id="end-best-shot" class="end-stat-val">0</span>
+            </div>
+          </div>
+          <div class="modal-actions end-actions">
+            <button id="btn-ad-revive" class="action-btn gold-btn hidden" type="button">
+              <span class="boost-badge">AD</span> &#10084;&#65039; FULL HP REVIVE + REFRESH
+            </button>
+            <button id="btn-retry-now" class="action-btn primary-btn" type="button">
+              &#8635; PLAY AGAIN (R)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

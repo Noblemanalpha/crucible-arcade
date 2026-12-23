@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4e7d3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5a4e'/%3E%3Cellipse cx='32' cy='36' rx='18' ry='10' fill='%23fffcf5'/%3E%3Cellipse cx='32' cy='28' rx='19' ry='9' fill='%23ff7b47'/%3E%3Crect x='28' y='20' width='8' height='24' rx='2' fill='%231d2d25'/%3E%3C/svg%3E"
+    />
+    <title>Sushi Belt Express Tycoon</title>
+
+    <script type="module" crossorigin src="./assets/app-91affcb5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-aae7ebf5.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Sushi Belt Express Tycoon 3D Canvas"></canvas>
+
+      <!-- World-projected diner craving bubbles (hidden in marketing-clean covers) -->
+      <div id="craving-layer" aria-hidden="true"></div>
+
+      <!-- World-projected floating coin / combo popups -->
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SUSHI BELT EXPRESS</div>
+        <div id="mk-hook-text" class="mk-hook">FROM 1 SALMON NIGIRI TO A ROBO-CHEF SUSHI EMPIRE!</div>
+      </div>
+
+      <!-- Compact Top Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip cash-chip">
+            <span class="chip-icon">💴</span>
+            <div class="chip-stack">
+              <span class="chip-label">CASH</span>
+              <span id="hud-cash" class="chip-val">$35</span>
+            </div>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-icon">🍣</span>
+            <div class="chip-stack">
+              <span class="chip-label">SERVED</span>
+              <span id="hud-served" class="chip-val">0</span>
+            </div>
+          </div>
+          <div id="hud-stars-chip" class="hud-chip star-chip hidden">
+            <span class="chip-icon">★</span>
+            <span id="hud-stars" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;1</span>
+            <span class="chip-label">OMAKASE</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-tips" class="hud-btn tips-btn hidden" type="button" title="Collect all counter tips (+25% bonus!)">
+            <span>🪙</span>
+            <span id="tips-label">TIPS $0</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Shift" title="Restart Shift (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Rush / Turbo Status Pill -->
+      <div id="rush-pill" class="rush-pill hidden" aria-live="polite"></div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">TAP SUSHI 1–5 OR SPACE TO LAUNCH ONTO THE BELT!</span>
+      </div>
+
+      <!-- 3 Opt-In Rewarded Ad Boost Pills (Right Rail) -->
+      <aside id="boost-rail" aria-label="Optional Rewarded Boosts">
+        <button class="boost-btn" data-boost="golden_rush" type="button" title="Golden Tuna Rush: 2× Payout for 60s">
+          <span class="boost-icon">🍣</span>
+          <span class="boost-text">
+            <strong>2× Rush</strong>
+            <small>AD · 60s</small>
+          </span>
+        </button>
+        <button class="boost-btn" data-boost="robo_turbo" type="button" title="Robo-Chef Turbo Crew for 60s">
+          <span class="boost-icon">🤖</span>
+          <span class="boost-text">
+            <strong>Robo Turbo</strong>
+            <small>AD · 60s</small>
+          </span>
+        </button>
+        <button class="boost-btn" data-boost="vip_critic" type="button" title="Summon Golden VIP Food Critic (5× Tips)">
+          <span class="boost-icon">👑</span>
+          <span class="boost-text">
+            <strong>VIP Critic</strong>
+            <small>AD · 5× Tip</small>
+          </span>
+        </button>
+      </aside>
+
+      <!-- Bottom Sushi Prep & Tycoon Upgrades Dock -->
+      <footer id="bottom-dock" aria-label="Sushi Prep and Bar Upgrades">
+        <div id="sushi-prep-row" class="dock-row prep-row"></div>
+        <div id="upgrade-row" class="dock-row upgrade-row"></div>
+      </footer>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
