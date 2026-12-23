@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#3ba6f2" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2347c45a'/%3E%3Ccircle cx='28' cy='40' r='13' fill='%23ffffff'/%3E%3Crect x='43' y='12' width='4' height='36' rx='2' fill='%23fff8e1'/%3E%3Cpolygon points='47,12 61,19 47,26' fill='%23ff3b47'/%3E%3C/svg%3E"
+    />
+    <title>Pinpoint Trick Golf 3D</title>
+
+    <script type="module" crossorigin src="./assets/app-95a924f1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-557a72e5.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Pinpoint Trick Golf 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">PINPOINT TRICK GOLF 3D</div>
+        <div id="mk-hook-text" class="mk-hook">1-BANK TRICK SHOT THROUGH THE WINDMILL!</div>
+      </div>
+
+      <!-- Compact Sunlit Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip hole-chip">
+            <span class="chip-label">HOLE</span>
+            <span id="hud-hole" class="chip-val">1/30</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">PAR</span>
+            <span id="hud-par" class="chip-val">2</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">PUTTS</span>
+            <span id="hud-strokes" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">TRICK &times;1</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-courses" class="hud-btn" type="button" aria-label="Course Select" title="Select Hole">
+            &#9873; <span class="btn-text">HOLES</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Hole" title="Restart Hole (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG BACK TO PUTT &bull; RELEASE TO SHOOT</span>
+      </div>
+
+      <!-- Power Meter Pill (Visible only while aiming) -->
+      <div id="power-pill" class="power-pill hidden" aria-hidden="true">
+        <span class="power-label">POWER</span>
+        <div class="power-track">
+          <div id="power-fill" class="power-fill"></div>
+        </div>
+        <span id="power-pct" class="power-pct">0%</span>
+      </div>
+
+      <!-- Slow-Mo Trick Camera Badge -->
+      <div id="slowmo-badge" class="slowmo-badge hidden" aria-hidden="true">
+        &#9889; PINPOINT SLOW-MO!
+      </div>
+
+      <!-- Compact Opt-In Rewarded Boost Bar -->
+      <div id="boost-bar" class="boost-bar">
+        <button id="btn-ad-mulligan" class="boost-btn" type="button" title="Undo last stroke (Rewarded Ad)">
+          <span class="boost-icon">&#8617;</span>
+          <span class="boost-label">MULLIGAN</span>
+          <span class="ad-tag">AD</span>
+        </button>
+        <button id="btn-ad-laser" class="boost-btn" type="button" title="3-Bounce Precision Aim Laser (3 Holes)">
+          <span class="boost-icon">&#10024;</span>
+          <span id="laser-label" class="boost-label">LASER AIM</span>
+          <span class="ad-tag">AD</span>
+        </button>
+        <button id="btn-ad-magnet" class="boost-btn" type="button" title="Super Magnet Cup (3 Holes)">
+          <span class="boost-icon">&#129522;</span>
+          <span id="magnet-label" class="boost-label">MAGNET CUP</span>
+          <span class="ad-tag">AD</span>
+        </button>
+        <button id="btn-ad-skip" class="boost-btn" type="button" title="Skip to Next Hole (Rewarded Ad)">
+          <span class="boost-icon">&#9197;</span>
+          <span class="boost-label">SKIP</span>
+          <span class="ad-tag">AD</span>
+        </button>
+      </div>
+
+      <!-- Hole Complete Floating Toy Card (Zero Dead-End, <0.35s Next / Replay) -->
+      <div id="hole-modal" class="hole-modal hidden" role="dialog" aria-label="Hole Complete">
+        <div class="hole-card">
+          <div id="modal-hole-sub" class="modal-sub">HOLE 1 &bull; SUNLIT TEE</div>
+          <div id="modal-title" class="modal-title">HOLE IN ONE!</div>
+          <div id="modal-stars" class="modal-stars" aria-label="Stars">&#9733;&#9733;&#9733;</div>
+          <div class="modal-stats">
+            <div class="stat-box">
+              <span class="stat-k">PUTTS</span>
+              <span id="modal-strokes" class="stat-v">1</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">TRICK BONUS</span>
+              <span id="modal-trick" class="stat-v">+0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-k">POINTS</span>
+              <span id="modal-points" class="stat-v">+1500</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-next-hole" class="primary-btn" type="button">NEXT HOLE &#9654;</button>
+            <button id="btn-replay-hole" class="secondary-btn" type="button">&#8635; REPLAY</button>
+          </div>
+          <button id="btn-ad-double" class="reward-wide-btn" type="button">
+            &#127942; 2&times; HOLE POINTS <span class="ad-tag">AD</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 30-Course Selector Drawer -->
+      <div id="course-drawer" class="course-drawer hidden" role="dialog" aria-label="Select Course">
+        <div class="drawer-panel">
+          <div class="drawer-header">
+            <div class="drawer-title">30 SKY-ISLAND COURSES</div>
+            <button id="btn-close-courses" class="hud-btn icon-btn" type="button" aria-label="Close">&times;</button>
+          </div>
+          <div id="course-grid" class="course-grid"></div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

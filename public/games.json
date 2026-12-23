@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 14,
-  "totalPortalZips": 112,
-  "updatedAt": "2026-12-23T05:10:42.550104Z",
+  "builtCount": 15,
+  "totalPortalZips": 120,
+  "updatedAt": "2026-12-23T05:15:43.826862Z",
   "games": [
     {
       "id": 1,
@@ -87,6 +87,20 @@
       "playUrl": "./games/crucible-game-06-arrow-escape/index.html",
       "coverUrl": "./covers/6.jpg",
       "webZipKb": 178
+    },
+    {
+      "id": 7,
+      "title": "Pinpoint Trick Golf 3D",
+      "bucket": "Stickman & 1-Button Reflex",
+      "buildWave": "Wave 4",
+      "folder": "crucible-game-15-pinpoint-golf",
+      "qaScore": "9.2/10",
+      "qaSummary": "47/47 Vitest PASS \u00b7 30/30 courses verified \u00b7 39-48 draw calls \u00b7 0 leaks \u00b7 Live putt playtest",
+      "viralTwist20": "Floating sunlit sky-archipelago trick-shot chains with giant spinning wooden windmills, coral trampoline drums, warp rings, and slow-mo cup-magnet heartbeats.",
+      "controls": "Desktop: Space / Click 1-button timing launch (+ A/D slight midair curve) | Mobile: Single tap anywhere",
+      "playUrl": "./games/crucible-game-15-pinpoint-golf/index.html",
+      "coverUrl": "./covers/7.jpg",
+      "webZipKb": 173
     },
     {
       "id": 8,
