@@ -13,8 +13,8 @@
     />
     <title>AirGlide Hockey 2P: Neon Rink</title>
 
-    <script type="module" crossorigin src="./assets/app-fa756a90.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-e0d34dd1.css">
+    <script type="module" crossorigin src="./assets/app-c71d5e06.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-292ab50b.css">
   </head>
   <body>
     <div id="app">
@@ -54,6 +54,13 @@
         <button id="btn-ad-laser" class="boost-pill" type="button" title="Watch short ad for Goal-Line Laser Save">
           🛡️ Laser Save
         </button>
+      </div>
+
+      <!-- Compact 2P Controls Legend (visible ONLY in local 2P modes during active play) -->
+      <div id="two-player-strip" class="two-player-strip hidden" aria-live="polite">
+        <span class="tp-badge tp-p1">P1: WASD / Bottom</span>
+        <span class="tp-sep">VS</span>
+        <span class="tp-badge tp-p2">P2: Arrows / Top</span>
       </div>
 
       <!-- Instant Match Complete / Championship Trophy Modal (<0.35s Next / Retry + Rewarded Ads) -->
