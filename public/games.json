@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 30,
-  "totalPortalZips": 240,
-  "updatedAt": "2026-12-23T05:56:36.868190Z",
+  "builtCount": 35,
+  "totalPortalZips": 280,
+  "updatedAt": "2026-12-23T06:09:00.807449Z",
   "games": [
     {
       "id": 1,
@@ -145,6 +145,20 @@
       "webZipKb": 186
     },
     {
+      "id": 11,
+      "title": "2048 Drop: Crystal Cube",
+      "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
+      "buildWave": "Wave 5",
+      "folder": "crucible-game-31-2048-crystal",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Crystal chain-merge + Prism Wild \u00b7 26-32 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Backlit frosted-slate 2.5D rail with magnetic chain-leap physics, translucent gem-refracting crystal cubes, and supernova blastwaves that clear cramped rows on 512+ merges.",
+      "controls": "Desktop: Mouse drag & release or A/D + Space | Mobile: Single-finger drag aim, release to shoot",
+      "playUrl": "./games/crucible-game-31-2048-crystal/index.html",
+      "coverUrl": "./covers/11.jpg",
+      "webZipKb": 170
+    },
+    {
       "id": 12,
       "title": "SkyVault Obby Tower",
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
@@ -159,6 +173,20 @@
       "webZipKb": 172
     },
     {
+      "id": 13,
+      "title": "Turf Dash.io",
+      "bucket": ".io Arenas & Local 2-Player Chaos",
+      "buildWave": "Wave 5",
+      "folder": "crucible-game-32-turf-dash",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 512px Paper.io turf + Flag Turrets \u00b7 29-39 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Tactile sunlit tabletop toy-world where captured slabs physically flip upward into 3D beveled relief with paint-splash bursts, plus high-value golden Crown Zones that grant temporary speed bursts.",
+      "controls": "Desktop: WASD/Arrows or smooth Mouse follow | Mobile: Floating thumbstick / swipe steering",
+      "playUrl": "./games/crucible-game-32-turf-dash/index.html",
+      "coverUrl": "./covers/13.jpg",
+      "webZipKb": 180
+    },
+    {
       "id": 15,
       "title": "HexaBrew Color Sort",
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
@@ -171,6 +199,48 @@
       "playUrl": "./games/crucible-game-18-hexabrew-sort/index.html",
       "coverUrl": "./covers/15.jpg",
       "webZipKb": 177
+    },
+    {
+      "id": 16,
+      "title": "Boba Rush Caf\u00e9",
+      "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
+      "buildWave": "Wave 5",
+      "folder": "crucible-game-33-boba-rush",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 15 days + layered 3D boba \u00b7 38-39 draw calls \u00b7 0 leaks \u00b7 Live barista playtest",
+      "viralTwist20": "Sun-drenched pastel-terracotta boba caf\u00e9 with bubbling tapioca kettles, wobbling 10-cup tray physics, Drive-Thru scooter lanes, and VIP Food Critic rush waves across 4 themed shops.",
+      "controls": "Desktop: WASD/Arrows or Click-Drag joystick | Mobile: One-thumb floating joystick",
+      "playUrl": "./games/crucible-game-33-boba-rush/index.html",
+      "coverUrl": "./covers/16.jpg",
+      "webZipKb": 176
+    },
+    {
+      "id": 17,
+      "title": "Demolition Rig 3D",
+      "bucket": "Driving, Drift, Stunt & Physics Destruction",
+      "buildWave": "Wave 5",
+      "folder": "crucible-game-34-demolition-rig",
+      "qaScore": "9.1/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 24/24 contracts verified \u00b7 42-48 draw calls \u00b7 0 leaks \u00b7 Live crane playtest",
+      "viralTwist20": "Real load-bearing pillar cascade collapses triggered by 6 swap-able toys (Steel Wrecking Ball, Sticky TNT Crane, Saw Pendulum, Orbital Beam) with automatic slow-mo structural snap cameras.",
+      "controls": "Desktop: Mouse drag aim + hold/release fire (A/D orbit crane) | Mobile: Slingshot drag aim + Fire tap",
+      "playUrl": "./games/crucible-game-34-demolition-rig/index.html",
+      "coverUrl": "./covers/17.jpg",
+      "webZipKb": 174
+    },
+    {
+      "id": 19,
+      "title": "Lava Tiki Climb (2P Race!)",
+      "bucket": "Roblox-Style Obbies, Escape & Parkour",
+      "buildWave": "Wave 6",
+      "folder": "crucible-game-36-lava-tiki-climb",
+      "qaScore": "9.1/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 1P+2P 150m lava climb \u00b7 42-57 draw calls \u00b7 0 leaks \u00b7 Live climb playtest",
+      "viralTwist20": "Native Local 2P shared-camera race (or 1P + 3 AI bots) inside a sunlit jungle-volcano shaft with mischievous sabotage trapdoor levers, Tiki drum bounce-kicks, and instant head-to-head karma.",
+      "controls": "Desktop 1P: WASD + Space + E Lever | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile 1P: Thumbstick + Jump/Bonk",
+      "playUrl": "./games/crucible-game-36-lava-tiki-climb/index.html",
+      "coverUrl": "./covers/19.jpg",
+      "webZipKb": 180
     },
     {
       "id": 23,

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf0e1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e96d5e'/%3E%3Crect x='28' y='6' width='8' height='22' rx='4' fill='%23fff8ee'/%3E%3Cpath d='M18 22h28l-4 32a5 5 0 0 1-5 4H27a5 5 0 0 1-5-4l-4-32z' fill='%235cc26b' stroke='%23fff8ee' stroke-width='3'/%3E%3Ccircle cx='26' cy='48' r='3.5' fill='%232b1812'/%3E%3Ccircle cx='34' cy='50' r='3.5' fill='%232b1812'/%3E%3Ccircle cx='39' cy='46' r='3.5' fill='%232b1812'/%3E%3C/svg%3E"
+    />
+    <title>Boba Rush Café</title>
+
+    <script type="module" crossorigin src="./assets/app-f60196bf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-cd5f882a.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Boba Rush Café 3D Canvas"></canvas>
+
+      <!-- Projected Customer Order Bubbles -->
+      <div id="orders-layer" aria-label="Customer Orders"></div>
+
+      <!-- Floating World Score / Combo Popups -->
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BOBA RUSH CAFÉ</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU SURVIVE TOKYO BOBA RUSH?!</div>
+      </div>
+
+      <!-- Compact Top Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip day-chip">
+            <span class="chip-label">DAY</span>
+            <span id="hud-day" class="chip-val">1/15</span>
+          </div>
+          <div class="hud-chip cash-chip">
+            <span class="chip-label">GOAL</span>
+            <span id="hud-goal" class="chip-val">$0/$75</span>
+            <div class="goal-track"><div id="hud-goal-fill" class="goal-fill"></div></div>
+          </div>
+          <div class="hud-chip bank-chip">
+            <span class="chip-label">BANK</span>
+            <span id="hud-cash" class="chip-val">$0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">RUSH</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-timer-chip" class="hud-chip timer-chip">
+            <span class="chip-label">SHIFT</span>
+            <span id="hud-timer" class="chip-val">60s</span>
+          </div>
+          <button id="btn-finish-day" class="hud-btn finish-btn hidden" type="button" title="Close Shift & Open Shop">
+            SHOP &#9733;
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Retry Day" title="Retry Day (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Fever / Helper Status Strip -->
+      <div id="status-banners" class="status-banners">
+        <div id="banner-fever" class="status-pill fever-pill hidden">&#128293; RUSH FEVER 2&times; TIPS (<span id="fever-secs">15</span>s)</div>
+        <div id="banner-bot" class="status-pill bot-pill hidden">&#129302; AUTO-BARISTA (<span id="bot-secs">60</span>s)</div>
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">1-2 PEARLS &rarr; 3-5 TEA &rarr; 6-7 TOPPING &rarr; SPACE SERVE!</span>
+      </div>
+
+      <!-- Bottom Barista Station Controls + Opt-In Rewarded Boosts -->
+      <section id="barista-dock" aria-label="Boba Crafting Stations">
+        <div class="boost-row">
+          <button id="btn-ad-fever" class="boost-btn" type="button" data-boost="rush_fever">
+            <span class="boost-badge">AD</span> &#9889; 2&times; Fever 30s
+          </button>
+          <button id="btn-ad-vip" class="boost-btn" type="button" data-boost="vip_order">
+            <span class="boost-badge">AD</span> &#128081; VIP 3&times; Order
+          </button>
+          <button id="btn-ad-bot" class="boost-btn" type="button" data-boost="auto_barista">
+            <span class="boost-badge">AD</span> &#129302; Auto-Bot 60s
+          </button>
+        </div>
+
+        <div class="station-deck">
+          <div class="station-group">
+            <span class="group-tag">1. PEARLS</span>
+            <div class="btn-pair">
+              <button class="craft-btn pearl-tapioca" type="button" data-action="pearl" data-val="tapioca">
+                <span class="swatch sw-tapioca"></span>
+                <span class="btn-name">Tapioca</span>
+                <kbd>1</kbd>
+              </button>
+              <button class="craft-btn pearl-mango" type="button" data-action="pearl" data-val="mango">
+                <span class="swatch sw-mango"></span>
+                <span class="btn-name">Mango</span>
+                <kbd>2</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="station-group">
+            <span class="group-tag">2. MILK TEA</span>
+            <div class="btn-pair">
+              <button class="craft-btn tea-matcha" type="button" data-action="tea" data-val="matcha">
+                <span class="swatch sw-matcha"></span>
+                <span class="btn-name">Matcha</span>
+                <kbd>3</kbd>
+              </button>
+              <button class="craft-btn tea-taro" type="button" data-action="tea" data-val="taro">
+                <span class="swatch sw-taro"></span>
+                <span class="btn-name">Taro</span>
+                <kbd>4</kbd>
+              </button>
+              <button class="craft-btn tea-sugar" type="button" data-action="tea" data-val="brownsugar">
+                <span class="swatch sw-sugar"></span>
+                <span class="btn-name">Sugar</span>
+                <kbd>5</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="station-group">
+            <span class="group-tag">3. TOPPING</span>
+            <div class="btn-pair">
+              <button class="craft-btn top-whip" type="button" data-action="topping" data-val="whip">
+                <span class="swatch sw-whip"></span>
+                <span class="btn-name">Whip</span>
+                <kbd>6</kbd>
+              </button>
+              <button class="craft-btn top-foam" type="button" data-action="topping" data-val="foam">
+                <span class="swatch sw-foam"></span>
+                <span class="btn-name">Cheese</span>
+                <kbd>7</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="station-actions">
+            <button id="btn-serve" class="serve-btn" type="button">
+              <span class="serve-title">PUNCH &amp; SERVE!</span>
+              <span class="serve-sub">SPACE</span>
+            </button>
+            <button id="btn-trash" class="trash-btn" type="button" title="Dump Cup (X)">
+              &#128465;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Day Complete / Failed + Café Upgrade Shop Modal -->
+      <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div id="modal-badge" class="modal-badge">DAY 1 COMPLETE!</div>
+            <h2 id="modal-title" class="modal-title">Sunny Opening Cleared</h2>
+            <div class="modal-stats">
+              <div class="m-stat">
+                <span class="m-label">EARNED</span>
+                <span id="modal-earned" class="m-val">$0</span>
+              </div>
+              <div class="m-stat">
+                <span class="m-label">SERVED</span>
+                <span id="modal-served" class="m-val">0</span>
+              </div>
+              <div class="m-stat">
+                <span class="m-label">BEST COMBO</span>
+                <span id="modal-combo" class="m-val">&times;1</span>
+              </div>
+              <div class="m-stat bank-stat">
+                <span class="m-label">CAFÉ BANK</span>
+                <span id="modal-bank" class="m-val">$0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-section">
+            <div class="shop-title">CAFÉ UPGRADES</div>
+            <div id="upgrade-grid" class="upgrade-grid"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-modal-ad-bonus" class="modal-ad-btn" type="button">
+              <span class="boost-badge">AD</span> +$45 Tip Bonus
+            </button>
+            <button id="btn-modal-retry" class="modal-sec-btn" type="button">RETRY DAY (R)</button>
+            <button id="btn-modal-next" class="modal-pri-btn" type="button">NEXT DAY &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

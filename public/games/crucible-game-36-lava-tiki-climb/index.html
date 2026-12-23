@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ff9d6c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4e1a'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23ffd43b'/%3E%3Ccircle cx='32' cy='36' r='8' fill='%232b7bff'/%3E%3C/svg%3E"
+    />
+    <title>Lava Tiki Climb 2P</title>
+
+    <script type="module" crossorigin src="./assets/app-3e4c83b3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-bff937e6.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Lava Tiki Climb 2P 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">LAVA TIKI CLIMB 2P</div>
+        <div id="mk-hook-text" class="mk-hook">DON&apos;T TOUCH THE RISING LAVA!!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip alt-chip">
+            <span class="chip-label">ALT</span>
+            <span id="hud-alt" class="chip-val">0m</span>
+            <span class="chip-sub">/150m</span>
+          </div>
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">STREAK</span>
+          </div>
+          <div id="hud-shield-chip" class="hud-chip shield-chip hidden">
+            <span class="chip-val">&#128737;</span>
+            <span class="chip-label">SHIELD</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Toggle 1P vs AI / Local 2P">
+            <span id="mode-label">1P vs AI</span>
+          </button>
+          <button id="btn-rocket-ad" class="hud-btn boost-btn" type="button" title="Watch Rewarded Boost for +30m Rocket Head-Start">
+            &#128640; +30m
+          </button>
+          <button id="btn-mask-ad" class="hud-btn mask-btn" type="button" title="Unlock Golden Sun-Tiki Mask">
+            &#128081;
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Compact Vertical Altitude Race Rail (Right Edge) -->
+      <aside id="race-rail" aria-label="Climb Progress">
+        <div class="rail-crown" title="150m Golden Volcano Crown">&#128081;</div>
+        <div class="rail-track">
+          <div id="rail-lava" class="rail-lava"></div>
+          <div id="rail-p2" class="rail-marker rail-p2" title="P2 / Rival">2</div>
+          <div id="rail-p1" class="rail-marker rail-p1" title="P1">1</div>
+        </div>
+        <div class="rail-base">0m</div>
+      </aside>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">P1: A/D + W/SPACE &bull; RACE TO 150m CROWN!</span>
+      </div>
+
+      <!-- Mobile Touch Controls (auto-shown on coarse pointer / narrow portrait) -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-group touch-left">
+          <button id="touch-p1-left" class="touch-btn" type="button" aria-label="Move Left">&#9664;</button>
+          <button id="touch-p1-right" class="touch-btn" type="button" aria-label="Move Right">&#9654;</button>
+        </div>
+        <div class="touch-group touch-right">
+          <button id="touch-p1-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">JUMP</button>
+        </div>
+      </div>
+
+      <!-- End-of-Run / Summit Victory / Lava Rescue Card -->
+      <section id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="result-badge" class="result-badge">VOLCANO RACE</div>
+          <h2 id="result-title" class="result-title">P1 REACHED THE CROWN!</h2>
+          <p id="result-sub" class="result-sub">You outclimbed the rising magma!</p>
+          <div class="result-stats">
+            <div class="stat-box">
+              <span class="stat-label">P1 ALT</span>
+              <span id="stat-p1-alt" class="stat-val">0m</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">RIVAL ALT</span>
+              <span id="stat-p2-alt" class="stat-val">0m</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">SCORE</span>
+              <span id="stat-score" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">BEST</span>
+              <span id="stat-best" class="stat-val">0m</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-rematch" class="primary-btn" type="button">
+              PLAY AGAIN <span class="key-hint">(R / SPACE)</span>
+            </button>
+            <button id="btn-revive-ad" class="reward-btn revive-btn hidden" type="button">
+              &#128737; MAGMA SHIELD REVIVE (AD)
+            </button>
+            <div class="reward-row">
+              <button id="btn-modal-rocket" class="reward-btn" type="button">
+                &#128640; +30m ROCKET START
+              </button>
+              <button id="btn-modal-mask" class="reward-btn" type="button">
+                &#128081; GOLDEN SUN MASK
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
