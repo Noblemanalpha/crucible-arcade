@@ -2,7 +2,7 @@
   "totalCatalog": 50,
   "builtCount": 50,
   "totalPortalZips": 400,
-  "updatedAt": "2026-12-23T06:54:38.183933Z",
+  "updatedAt": "2026-12-23T07:19:20.426288Z",
   "games": [
     {
       "id": 1,
@@ -16,7 +16,7 @@
       "controls": "Desktop: Mouse / WASD + Space or Click Boost | Mobile: Floating virtual thumbstick + Boost button",
       "playUrl": "./games/crucible-web-game-kit/index.html",
       "coverUrl": "./covers/1.jpg",
-      "webZipKb": 162
+      "webZipKb": 170
     },
     {
       "id": 2,
@@ -30,7 +30,7 @@
       "controls": "Desktop: A/D or Left/Right steer + Auto-Throttle + Space Nitro + R instant retry | Mobile: Left/Right screen steer + Nitro thumb button",
       "playUrl": "./games/crucible-web-game-kit-drift/index.html",
       "coverUrl": "./covers/2.jpg",
-      "webZipKb": 182
+      "webZipKb": 189
     },
     {
       "id": 3,
@@ -44,7 +44,7 @@
       "controls": "Desktop: Left-Click / Space single-button flip-slice | Mobile: Single tap anywhere",
       "playUrl": "./games/crucible-2d-threejs-factory/index.html",
       "coverUrl": "./covers/3.jpg",
-      "webZipKb": 177
+      "webZipKb": 185
     },
     {
       "id": 4,
@@ -58,7 +58,7 @@
       "controls": "Desktop 1P: WASD + Space Bonk + Shift Dash | Local 2P: P1 WASD+F+G vs P2 Arrows+Enter+RShift | Mobile: Thumbstick + Bonk/Dash",
       "playUrl": "./games/crucible-game-04-bonk-island/index.html",
       "coverUrl": "./covers/4.jpg",
-      "webZipKb": 188
+      "webZipKb": 196
     },
     {
       "id": 5,
@@ -72,7 +72,7 @@
       "controls": "Desktop: Hold/Release Left-Click or Space | Mobile: Single-finger Hold/Release anywhere",
       "playUrl": "./games/crucible-game-05-stickman-swing/index.html",
       "coverUrl": "./covers/5.jpg",
-      "webZipKb": 172
+      "webZipKb": 180
     },
     {
       "id": 6,
@@ -86,7 +86,7 @@
       "controls": "Desktop: Left-Click tap block, Right-Drag or WASD orbit | Mobile: Tap block + drag background to orbit",
       "playUrl": "./games/crucible-game-06-arrow-escape/index.html",
       "coverUrl": "./covers/6.jpg",
-      "webZipKb": 178
+      "webZipKb": 186
     },
     {
       "id": 7,
@@ -100,7 +100,7 @@
       "controls": "Desktop: Space / Click 1-button timing launch (+ A/D slight midair curve) | Mobile: Single tap anywhere",
       "playUrl": "./games/crucible-game-15-pinpoint-golf/index.html",
       "coverUrl": "./covers/7.jpg",
-      "webZipKb": 173
+      "webZipKb": 181
     },
     {
       "id": 8,
@@ -114,7 +114,7 @@
       "controls": "Desktop: WASD/Arrows + Space Jump + E Grab/Drop | Mobile: Virtual thumbstick + Jump & Grab buttons",
       "playUrl": "./games/crucible-game-13-wave-rush/index.html",
       "coverUrl": "./covers/8.jpg",
-      "webZipKb": 183
+      "webZipKb": 191
     },
     {
       "id": 9,
@@ -128,7 +128,7 @@
       "controls": "Desktop: WASD/Arrows or Click-Drag stick | Mobile: One-thumb floating joystick anywhere",
       "playUrl": "./games/crucible-game-14-scrapyard-forge/index.html",
       "coverUrl": "./covers/9.jpg",
-      "webZipKb": 181
+      "webZipKb": 189
     },
     {
       "id": 10,
@@ -142,7 +142,7 @@
       "controls": "Desktop: WASD/Arrows drive + Space drift/brake + R <0.12s restart | Mobile: Split-thumb pedals + steer + instant reset",
       "playUrl": "./games/crucible-game-16-hyperline-stunt/index.html",
       "coverUrl": "./covers/10.jpg",
-      "webZipKb": 186
+      "webZipKb": 193
     },
     {
       "id": 11,
@@ -156,7 +156,7 @@
       "controls": "Desktop: Mouse drag & release or A/D + Space | Mobile: Single-finger drag aim, release to shoot",
       "playUrl": "./games/crucible-game-31-2048-crystal/index.html",
       "coverUrl": "./covers/11.jpg",
-      "webZipKb": 170
+      "webZipKb": 178
     },
     {
       "id": 12,
@@ -170,7 +170,7 @@
       "controls": "Desktop: WASD + Space Jump/Double-Jump + Mouse orbit | Mobile: Left thumbstick + right camera drag + Jump button",
       "playUrl": "./games/crucible-game-17-skyvault-obby/index.html",
       "coverUrl": "./covers/12.jpg",
-      "webZipKb": 172
+      "webZipKb": 180
     },
     {
       "id": 13,
@@ -184,7 +184,7 @@
       "controls": "Desktop: WASD/Arrows or smooth Mouse follow | Mobile: Floating thumbstick / swipe steering",
       "playUrl": "./games/crucible-game-32-turf-dash/index.html",
       "coverUrl": "./covers/13.jpg",
-      "webZipKb": 180
+      "webZipKb": 188
     },
     {
       "id": 14,
@@ -198,7 +198,7 @@
       "controls": "Desktop: Mouse horizontal drag or A/D / Left/Right | Mobile: Single-finger horizontal drag anywhere",
       "playUrl": "./games/crucible-game-39-helix-prism/index.html",
       "coverUrl": "./covers/14.jpg",
-      "webZipKb": 174
+      "webZipKb": 183
     },
     {
       "id": 15,
@@ -212,7 +212,7 @@
       "controls": "Desktop: Click-and-drag hex stacks | Mobile: Single-finger drag-and-drop with offset preview",
       "playUrl": "./games/crucible-game-18-hexabrew-sort/index.html",
       "coverUrl": "./covers/15.jpg",
-      "webZipKb": 177
+      "webZipKb": 185
     },
     {
       "id": 16,
@@ -226,7 +226,7 @@
       "controls": "Desktop: WASD/Arrows or Click-Drag joystick | Mobile: One-thumb floating joystick",
       "playUrl": "./games/crucible-game-33-boba-rush/index.html",
       "coverUrl": "./covers/16.jpg",
-      "webZipKb": 176
+      "webZipKb": 184
     },
     {
       "id": 17,
@@ -240,7 +240,7 @@
       "controls": "Desktop: Mouse drag aim + hold/release fire (A/D orbit crane) | Mobile: Slingshot drag aim + Fire tap",
       "playUrl": "./games/crucible-game-34-demolition-rig/index.html",
       "coverUrl": "./covers/17.jpg",
-      "webZipKb": 174
+      "webZipKb": 182
     },
     {
       "id": 18,
@@ -254,7 +254,7 @@
       "controls": "Desktop: Mouse drag-to-merge + click Buy/Skills + Space 2x speed | Mobile: Single-finger drag-merge with highlighted valid targets",
       "playUrl": "./games/crucible-game-35-gridlock-turret/index.html",
       "coverUrl": "./covers/18.jpg",
-      "webZipKb": 174
+      "webZipKb": 182
     },
     {
       "id": 19,
@@ -268,7 +268,7 @@
       "controls": "Desktop 1P: WASD + Space + E Lever | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile 1P: Thumbstick + Jump/Bonk",
       "playUrl": "./games/crucible-game-36-lava-tiki-climb/index.html",
       "coverUrl": "./covers/19.jpg",
-      "webZipKb": 180
+      "webZipKb": 188
     },
     {
       "id": 20,
@@ -282,7 +282,7 @@
       "controls": "Desktop: Click/Hold planet to fire plasma pulses, drag to spin + click upgrade cards | Mobile: Tap/Hold planet + 1-thumb upgrade bar",
       "playUrl": "./games/crucible-game-37-planet-miner/index.html",
       "coverUrl": "./covers/20.jpg",
-      "webZipKb": 172
+      "webZipKb": 180
     },
     {
       "id": 21,
@@ -296,7 +296,7 @@
       "controls": "Desktop 1P: W Jump/Throw + A/D Lean | Local 2P: P1 W (or A/W/D) vs P2 Up-Arrow | Mobile: Big Jump/Shoot tap + 2P split-screen mode",
       "playUrl": "./games/crucible-game-38-ragdoll-dunk/index.html",
       "coverUrl": "./covers/21.jpg",
-      "webZipKb": 181
+      "webZipKb": 188
     },
     {
       "id": 22,
@@ -310,7 +310,7 @@
       "controls": "Desktop: Space / Left-Click (Tap = Vault/Jump, Hold = Slide/Zipline) | Mobile: Single-finger Tap/Hold anywhere",
       "playUrl": "./games/crucible-game-40-roof-vault/index.html",
       "coverUrl": "./covers/22.jpg",
-      "webZipKb": 172
+      "webZipKb": 179
     },
     {
       "id": 23,
@@ -324,7 +324,7 @@
       "controls": "Desktop: Click any unblocked bus to dispatch it to an open bay | Mobile: Single-tap bus dispatch",
       "playUrl": "./games/crucible-game-09-bus-bay-jam/index.html",
       "coverUrl": "./covers/23.jpg",
-      "webZipKb": 178
+      "webZipKb": 186
     },
     {
       "id": 24,
@@ -338,7 +338,7 @@
       "controls": "Desktop: WASD + Space Jump/Hold-Flutter + Shift Box-Hide | Mobile: Thumbstick + Flutter & Box-Stealth buttons",
       "playUrl": "./games/crucible-game-41-duck-jailbreak/index.html",
       "coverUrl": "./covers/24.jpg",
-      "webZipKb": 178
+      "webZipKb": 186
     },
     {
       "id": 25,
@@ -352,7 +352,7 @@
       "controls": "Desktop 1P: WASD + Space Boost | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Thumbstick + Boost button",
       "playUrl": "./games/crucible-game-43-bumper-crown/index.html",
       "coverUrl": "./covers/25.jpg",
-      "webZipKb": 184
+      "webZipKb": 192
     },
     {
       "id": 26,
@@ -366,7 +366,7 @@
       "controls": "Desktop: D/Right Gas, A/Left Brake/Reverse, R instant retry | Mobile: Large left Brake & right Gas thumb pedals",
       "playUrl": "./games/crucible-game-44-eggy-cliff/index.html",
       "coverUrl": "./covers/26.jpg",
-      "webZipKb": 173
+      "webZipKb": 181
     },
     {
       "id": 27,
@@ -380,7 +380,7 @@
       "controls": "Desktop: Click-and-drag hole smoothly across board | Mobile: Direct single-finger drag anywhere",
       "playUrl": "./games/crucible-game-42-gravity-hole/index.html",
       "coverUrl": "./covers/27.jpg",
-      "webZipKb": 174
+      "webZipKb": 182
     },
     {
       "id": 28,
@@ -394,7 +394,7 @@
       "controls": "Desktop: Left-Click / Space rapid tap + sidebar upgrade clicks | Mobile: Multi-finger tap + collapsible upgrade drawer",
       "playUrl": "./games/crucible-game-45-critter-clicker/index.html",
       "coverUrl": "./covers/28.jpg",
-      "webZipKb": 174
+      "webZipKb": 182
     },
     {
       "id": 29,
@@ -408,7 +408,7 @@
       "controls": "Desktop: Mouse aim + click to fire | Mobile: Drag anywhere to aim trajectory, release to shoot",
       "playUrl": "./games/crucible-game-46-pegblast-rogue/index.html",
       "coverUrl": "./covers/29.jpg",
-      "webZipKb": 174
+      "webZipKb": 182
     },
     {
       "id": 30,
@@ -422,7 +422,7 @@
       "controls": "Desktop: WASD + Mouse look + E Repair/Hide + F Flashlight | Mobile: Left thumbstick + right look drag + Interact/Hide button",
       "playUrl": "./games/crucible-game-47-sector-9/index.html",
       "coverUrl": "./covers/30.jpg",
-      "webZipKb": 181
+      "webZipKb": 189
     },
     {
       "id": 31,
@@ -436,7 +436,7 @@
       "controls": "Desktop: Mouse horizontal slide + Hold Left-Click/Space to fire | Mobile: Single-finger slide & hold anywhere",
       "playUrl": "./games/crucible-game-10-cannon-crowd/index.html",
       "coverUrl": "./covers/31.jpg",
-      "webZipKb": 175
+      "webZipKb": 182
     },
     {
       "id": 32,
@@ -450,7 +450,7 @@
       "controls": "Desktop: Left-Click bolt to unscrew, Drag background to rotate 3D toy | Mobile: Tap bolt + single-finger drag orbit",
       "playUrl": "./games/crucible-game-08-screw-bolt-3d/index.html",
       "coverUrl": "./covers/32.jpg",
-      "webZipKb": 182
+      "webZipKb": 190
     },
     {
       "id": 33,
@@ -464,7 +464,7 @@
       "controls": "Desktop: WASD + Space Jump + Click/E Toss Snowball | Mobile: Thumbstick + Jump & Toss buttons",
       "playUrl": "./games/crucible-game-48-glass-bridge/index.html",
       "coverUrl": "./covers/33.jpg",
-      "webZipKb": 171
+      "webZipKb": 178
     },
     {
       "id": 34,
@@ -478,7 +478,7 @@
       "controls": "Desktop: WASD walk + Click plant/harvest + Seed Shop hotkeys | Mobile: One-thumb floating joystick + tap plant/harvest buttons",
       "playUrl": "./games/crucible-game-07-sunbloom-plot/index.html",
       "coverUrl": "./covers/34.jpg",
-      "webZipKb": 183
+      "webZipKb": 191
     },
     {
       "id": 35,
@@ -492,7 +492,7 @@
       "controls": "Desktop 1P: Mouse/WASD steer + Hold/Release Space snowball | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag steer + release to launch",
       "playUrl": "./games/crucible-game-49-snowball-sumo/index.html",
       "coverUrl": "./covers/35.jpg",
-      "webZipKb": 183
+      "webZipKb": 191
     },
     {
       "id": 36,
@@ -506,7 +506,7 @@
       "controls": "Desktop: D/Right Gas, A/Left Reverse/Pitch, Space Morph Wheels, R <0.15s restart | Mobile: Left/Right pedals + giant Morph button",
       "playUrl": "./games/crucible-game-19-monster-axle/index.html",
       "coverUrl": "./covers/36.jpg",
-      "webZipKb": 182
+      "webZipKb": 190
     },
     {
       "id": 37,
@@ -520,7 +520,7 @@
       "controls": "Desktop: Click Roll, click dice to Lock/Re-roll, click Relics | Mobile: Crisp single-tap dice lock & giant Roll button",
       "playUrl": "./games/crucible-game-20-sigil-dice/index.html",
       "coverUrl": "./covers/37.jpg",
-      "webZipKb": 180
+      "webZipKb": 188
     },
     {
       "id": 38,
@@ -534,7 +534,7 @@
       "controls": "Desktop: Mouse swipe curve kick / Click dive zone (2P: P1 WASD vs P2 Arrows) | Mobile: Direct finger swipe curve to shoot or dive",
       "playUrl": "./games/crucible-game-21-penalty-chaos/index.html",
       "coverUrl": "./covers/38.jpg",
-      "webZipKb": 174
+      "webZipKb": 182
     },
     {
       "id": 39,
@@ -548,7 +548,7 @@
       "controls": "Desktop: Space / Left-Click / Up-Arrow 1-button polarity flip | Mobile: Single tap anywhere",
       "playUrl": "./games/crucible-game-22-neon-beat-dash/index.html",
       "coverUrl": "./covers/39.jpg",
-      "webZipKb": 176
+      "webZipKb": 184
     },
     {
       "id": 40,
@@ -562,7 +562,7 @@
       "controls": "Desktop: Mouse drag-and-drop shapes onto 8x8 grid | Mobile: Single-finger drag with elevated touch offset",
       "playUrl": "./games/crucible-game-11-block-blast-ember/index.html",
       "coverUrl": "./covers/40.jpg",
-      "webZipKb": 167
+      "webZipKb": 175
     },
     {
       "id": 41,
@@ -576,7 +576,7 @@
       "controls": "Desktop: WASD/Arrows pedal & air-pitch + Space bunny-hop + Shift Nitro | Mobile: Pedal/Brake + Tilt/Hop thumb buttons",
       "playUrl": "./games/crucible-game-23-bike-obby/index.html",
       "coverUrl": "./covers/41.jpg",
-      "webZipKb": 173
+      "webZipKb": 180
     },
     {
       "id": 42,
@@ -590,7 +590,7 @@
       "controls": "Desktop: WASD/Click-Drag chef walk + clean upgrade pads | Mobile: One-thumb floating joystick + tap boosters",
       "playUrl": "./games/crucible-game-50-sushi-belt/index.html",
       "coverUrl": "./covers/42.jpg",
-      "webZipKb": 182
+      "webZipKb": 190
     },
     {
       "id": 43,
@@ -604,7 +604,7 @@
       "controls": "Desktop 1P: W Jump/Hop + E Fire/Recoil | Local 2P: P1 W+E vs P2 Up+Enter | Mobile: Split-screen 2-button chaos or 1P vs AI",
       "playUrl": "./games/crucible-game-24-tug-of-tank/index.html",
       "coverUrl": "./covers/43.jpg",
-      "webZipKb": 171
+      "webZipKb": 179
     },
     {
       "id": 44,
@@ -618,7 +618,7 @@
       "controls": "Desktop: A/D pitch & drive + Space fire Roof Jetpacks | Mobile: Left Tilt/Brake + Right Gas + big Jetpack thumb button",
       "playUrl": "./games/crucible-game-25-jetpack-van/index.html",
       "coverUrl": "./covers/44.jpg",
-      "webZipKb": 178
+      "webZipKb": 186
     },
     {
       "id": 45,
@@ -632,7 +632,7 @@
       "controls": "Desktop 1P: WASD/Mouse move + Space Charge Smash | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag move + auto/tap Smash",
       "playUrl": "./games/crucible-game-26-smash-tennis/index.html",
       "coverUrl": "./covers/45.jpg",
-      "webZipKb": 180
+      "webZipKb": 188
     },
     {
       "id": 46,
@@ -646,7 +646,7 @@
       "controls": "Desktop: A/D lean angle + Hold/Release Space Super-Bounce | Mobile: Left/Right lean pads + Hold/Release Charge Bounce",
       "playUrl": "./games/crucible-game-27-pogo-escape/index.html",
       "coverUrl": "./covers/46.jpg",
-      "webZipKb": 180
+      "webZipKb": 188
     },
     {
       "id": 47,
@@ -660,7 +660,7 @@
       "controls": "Desktop: Click/Tap rapid launch countdown & upgrade bays + orbit camera | Mobile: One-thumb tap boosters & vertical upgrade drawer",
       "playUrl": "./games/crucible-game-28-rocket-launchpad/index.html",
       "coverUrl": "./covers/47.jpg",
-      "webZipKb": 183
+      "webZipKb": 191
     },
     {
       "id": 48,
@@ -674,7 +674,7 @@
       "controls": "Desktop: Smooth Mouse steering + Hold Left-Click/Space Boost | Mobile: Virtual thumbstick + Boost button",
       "playUrl": "./games/crucible-game-29-snake-relic/index.html",
       "coverUrl": "./covers/48.jpg",
-      "webZipKb": 182
+      "webZipKb": 189
     },
     {
       "id": 49,
@@ -688,7 +688,7 @@
       "controls": "Desktop: WASD/Arrows move + auto-fire + click 1-of-3 Merge Drafts | Mobile: One-thumb floating joystick + tap upgrade cards",
       "playUrl": "./games/crucible-game-12-swarm-bastion/index.html",
       "coverUrl": "./covers/49.jpg",
-      "webZipKb": 184
+      "webZipKb": 192
     },
     {
       "id": 50,
@@ -702,7 +702,7 @@
       "controls": "Desktop: WASD + Mouse look + E Keycard/Decoy + F Flashlight | Mobile: Left thumbstick + right look drag + Interact button",
       "playUrl": "./games/crucible-game-30-mall-after-hours/index.html",
       "coverUrl": "./covers/50.jpg",
-      "webZipKb": 180
+      "webZipKb": 188
     }
   ]
 }
