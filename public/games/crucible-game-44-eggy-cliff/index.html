@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5bb8f8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235ac459'/%3E%3Cellipse cx='32' cy='34' rx='16' ry='21' fill='%23fff8e7' stroke='%23e94b3c' stroke-width='4'/%3E%3Ccircle cx='26' cy='31' r='3' fill='%23232634'/%3E%3Ccircle cx='38' cy='31' r='3' fill='%23232634'/%3E%3C/svg%3E"
+    />
+    <title>Eggy Cliff Run</title>
+
+    <script type="module" crossorigin src="./assets/app-1c23380d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-61aecfa7.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Eggy Cliff Run 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">EGGY CLIFF RUN</div>
+        <div id="mk-hook-text" class="mk-hook">DON&apos;T DROP THE GOLDEN EGG!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip dist-chip">
+            <span class="chip-label">DIST</span>
+            <span id="hud-dist" class="chip-val">0m</span>
+          </div>
+          <div class="hud-chip best-chip">
+            <span class="chip-label">BEST</span>
+            <span id="hud-best" class="chip-val">0m</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="hud-coins" class="chip-val">0</span>
+          </div>
+          <div id="hud-nest-chip" class="hud-chip nest-chip">
+            <span class="chip-label">NEST</span>
+            <span id="hud-nest" class="chip-val">100m</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button
+            id="btn-freeze-ad"
+            class="hud-btn freeze-btn"
+            type="button"
+            aria-label="Freeze-Gel Egg Lock 10s"
+            title="Watch Ad: 10s Freeze-Gel Egg Lock"
+          >
+            <span class="btn-badge">AD</span>
+            <span>FREEZE 10s</span>
+          </button>
+          <button
+            id="btn-garage"
+            class="hud-btn garage-btn"
+            type="button"
+            aria-label="Open Garage and Upgrades"
+            title="Upgrades & Cars (G)"
+          >
+            GARAGE
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Freeze-Gel Status Bar -->
+      <div id="freeze-bar-wrap" class="freeze-bar-wrap hidden" aria-live="polite">
+        <div class="freeze-bar-label">FREEZE-GEL LOCKED</div>
+        <div class="freeze-bar-track">
+          <div id="freeze-bar-fill" class="freeze-bar-fill"></div>
+        </div>
+        <span id="freeze-bar-sec" class="freeze-bar-sec">6.0s</span>
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">HOLD D / &rarr; GAS &middot; A / &larr; BRAKE &middot; KEEP THE EGG IN THE BED!</span>
+      </div>
+
+      <!-- Big Tactile Mobile & Click Pedals -->
+      <div id="pedal-dock" class="pedal-dock">
+        <button id="pedal-brake" class="pedal-btn brake-pedal" type="button" aria-label="Brake or Reverse">
+          <span class="pedal-icon">&#9664;</span>
+          <span class="pedal-label">BRAKE</span>
+          <span class="pedal-key">A / &larr;</span>
+        </button>
+        <div id="egg-meter" class="egg-meter" aria-hidden="true">
+          <span class="meter-label">EGG BALANCE</span>
+          <div class="meter-track">
+            <div class="meter-safe"></div>
+            <div id="meter-dot" class="meter-dot"></div>
+          </div>
+        </div>
+        <button id="pedal-gas" class="pedal-btn gas-pedal" type="button" aria-label="Gas Throttle">
+          <span class="pedal-icon">&#9654;</span>
+          <span class="pedal-label">GAS</span>
+          <span class="pedal-key">D / &rarr;</span>
+        </button>
+      </div>
+
+      <!-- Run Over / Egg Cracked Card (Fast <0.25s Retry + Rewarded Rescue & 2x Coins) -->
+      <div id="gameover-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+        <div class="modal-card gameover-card">
+          <div class="go-badge" id="go-badge">SUNNY-SIDE UP!</div>
+          <h2 id="go-title" class="go-title">EGG CRACKED!</h2>
+          <div class="go-stats">
+            <div class="go-stat">
+              <span class="go-stat-label">DISTANCE</span>
+              <span id="go-dist" class="go-stat-val">0m</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-label">BEST</span>
+              <span id="go-best" class="go-stat-val">0m</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-label">RUN COINS</span>
+              <span id="go-coins" class="go-stat-val">+0</span>
+            </div>
+          </div>
+
+          <div class="go-actions">
+            <button id="btn-retry" class="cta-btn primary-cta" type="button">
+              DRIVE AGAIN <span class="key-hint">(SPACE / R)</span>
+            </button>
+            <button id="btn-rescue-ad" class="cta-btn rescue-cta" type="button">
+              <span class="btn-badge">AD</span> GOLDEN EGG RESCUE AT <span id="rescue-dist-label">0m</span>
+            </button>
+            <button id="btn-double-ad" class="cta-btn gold-cta" type="button">
+              <span class="btn-badge">AD</span> 2&times; COINS + GOLDEN GOOSE TRUCK
+            </button>
+            <button id="btn-go-garage" class="cta-btn secondary-cta" type="button">
+              UPGRADE TRUCK &amp; EGGS
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garage & Upgrades Drawer -->
+      <div id="garage-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="garage-title">
+        <div class="modal-card garage-card">
+          <div class="garage-header">
+            <div>
+              <h2 id="garage-title" class="garage-title">ALPINE GARAGE</h2>
+              <p class="garage-sub">Tune suspension, deepen your cradle &amp; unlock toy haulers!</p>
+            </div>
+            <div class="garage-coins-pill">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="garage-coins">0</span>
+            </div>
+            <button id="btn-garage-close" class="hud-btn icon-btn" type="button" aria-label="Close Garage">&times;</button>
+          </div>
+
+          <div class="garage-section">
+            <div class="section-title">TRUCK UPGRADES</div>
+            <div id="upgrade-list" class="upgrade-grid"></div>
+          </div>
+
+          <div class="garage-section">
+            <div class="section-title">SPECIAL TOY EGGS</div>
+            <div id="egg-skin-list" class="skin-grid"></div>
+          </div>
+
+          <div class="garage-section">
+            <div class="section-title">TOY HAULER TRUCKS</div>
+            <div id="car-list" class="car-grid"></div>
+          </div>
+
+          <button id="btn-garage-drive" class="cta-btn primary-cta" type="button">BACK TO CLIFF ROAD</button>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

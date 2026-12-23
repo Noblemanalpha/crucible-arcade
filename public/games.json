@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 40,
-  "totalPortalZips": 320,
-  "updatedAt": "2026-12-23T06:21:48.901434Z",
+  "builtCount": 45,
+  "totalPortalZips": 360,
+  "updatedAt": "2026-12-23T06:34:57.819090Z",
   "games": [
     {
       "id": 1,
@@ -325,6 +325,76 @@
       "playUrl": "./games/crucible-game-09-bus-bay-jam/index.html",
       "coverUrl": "./covers/23.jpg",
       "webZipKb": 178
+    },
+    {
+      "id": 24,
+      "title": "Duck Jailbreak Obby",
+      "bucket": "Roblox-Style Obbies, Escape & Parkour",
+      "buildWave": "Wave 7",
+      "folder": "crucible-game-41-duck-jailbreak",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 12 prison wings + Quack-Dash \u00b7 52 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "100% original chubby rubber-ducky inmate escaping 'Bread-Vault Prison' using fluttering wing-glides, Metal-Gear-style cardboard-box stealth hides, and Golden Breadcrumb disguises.",
+      "controls": "Desktop: WASD + Space Jump/Hold-Flutter + Shift Box-Hide | Mobile: Thumbstick + Flutter & Box-Stealth buttons",
+      "playUrl": "./games/crucible-game-41-duck-jailbreak/index.html",
+      "coverUrl": "./covers/24.jpg",
+      "webZipKb": 178
+    },
+    {
+      "id": 25,
+      "title": "Bumper Crown 2P",
+      "bucket": ".io Arenas & Local 2-Player Chaos",
+      "buildWave": "Wave 8",
+      "folder": "crucible-game-43-bumper-crown",
+      "qaScore": "9.2/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 1P+2P carnival sumo \u00b7 36-44 draw calls \u00b7 0 leaks \u00b7 Live bumper playtest",
+      "viralTwist20": "Gleaming retro-carnival neon bumper-car rink suspended over fairground lights with billiard-ball multi-car ricochets, shrinking sumo tiles, AND Local 2P + 4 Bots on one keyboard.",
+      "controls": "Desktop 1P: WASD + Space Boost | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Thumbstick + Boost button",
+      "playUrl": "./games/crucible-game-43-bumper-crown/index.html",
+      "coverUrl": "./covers/25.jpg",
+      "webZipKb": 184
+    },
+    {
+      "id": 26,
+      "title": "Eggy Cliff Run",
+      "bucket": "Driving, Drift, Stunt & Physics Destruction",
+      "buildWave": "Wave 8",
+      "folder": "crucible-game-44-eggy-cliff",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 500m+ egg balance + Freeze-Gel \u00b7 35-41 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Sunlit alpine farm-ridge tracks with seesaw log bridges, mud ramps, an expressive googly-eyed giant Golden Egg that bounces and catches back in your upgraded tailgate, and wild egg skins.",
+      "controls": "Desktop: D/Right Gas, A/Left Brake/Reverse, R instant retry | Mobile: Large left Brake & right Gas thumb pedals",
+      "playUrl": "./games/crucible-game-44-eggy-cliff/index.html",
+      "coverUrl": "./covers/26.jpg",
+      "webZipKb": 173
+    },
+    {
+      "id": 27,
+      "title": "Gravity Hole Jam",
+      "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
+      "buildWave": "Wave 7",
+      "folder": "crucible-game-42-gravity-hole",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 20/20 Hole.io jam stages \u00b7 48 draw calls \u00b7 0 leaks \u00b7 Live vortex playtest",
+      "viralTwist20": "Color-matched rim vortices navigating tight fence mazes where swallowing matching toy donuts, bowling pins, and rubber ducks grows your hole radius to unlock gated bonus vaults across 75 levels.",
+      "controls": "Desktop: Click-and-drag hole smoothly across board | Mobile: Direct single-finger drag anywhere",
+      "playUrl": "./games/crucible-game-42-gravity-hole/index.html",
+      "coverUrl": "./covers/27.jpg",
+      "webZipKb": 174
+    },
+    {
+      "id": 28,
+      "title": "Critter Clicker Empire",
+      "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
+      "buildWave": "Wave 8",
+      "folder": "crucible-game-45-critter-clicker",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 Capybara sanctuary + 6 hats \u00b7 37-48 draw calls \u00b7 0 leaks \u00b7 Live clicker playtest",
+      "viralTwist20": "Ultra-squishy 3D Toy-Cinema mascot pedestal where all 16 upgrade tiers visibly populate your floating pastel island with orbiting mini-critters, toy factories, and orbital satellites.",
+      "controls": "Desktop: Left-Click / Space rapid tap + sidebar upgrade clicks | Mobile: Multi-finger tap + collapsible upgrade drawer",
+      "playUrl": "./games/crucible-game-45-critter-clicker/index.html",
+      "coverUrl": "./covers/28.jpg",
+      "webZipKb": 174
     },
     {
       "id": 31,
