@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 25,
-  "totalPortalZips": 200,
-  "updatedAt": "2026-12-23T05:42:54.416670Z",
+  "builtCount": 30,
+  "totalPortalZips": 240,
+  "updatedAt": "2026-12-23T05:56:36.868190Z",
   "games": [
     {
       "id": 1,
@@ -327,6 +327,20 @@
       "webZipKb": 171
     },
     {
+      "id": 44,
+      "title": "Jetpack Delivery Van",
+      "bucket": "Driving, Drift, Stunt & Physics Destruction",
+      "buildWave": "Wave 11",
+      "folder": "crucible-game-25-jetpack-van",
+      "qaScore": "9.1/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 16/16 skyline districts \u00b7 48-53 draw calls \u00b7 0 leaks \u00b7 Live flight playtest",
+      "viralTwist20": "Bright parcel-delivery van strapped with twin roof-mounted jetpack thrusters and a precarious stack of strapped cardboard boxes on top\u2014land smoothly with boxes intact for 5x Express Tip multipliers!",
+      "controls": "Desktop: A/D pitch & drive + Space fire Roof Jetpacks | Mobile: Left Tilt/Brake + Right Gas + big Jetpack thumb button",
+      "playUrl": "./games/crucible-game-25-jetpack-van/index.html",
+      "coverUrl": "./covers/44.jpg",
+      "webZipKb": 178
+    },
+    {
       "id": 45,
       "title": "Tabletop Smash Tennis 2P",
       "bucket": "Arcade Sports & Micro-Horror/Survival",
@@ -341,6 +355,48 @@
       "webZipKb": 180
     },
     {
+      "id": 46,
+      "title": "Pogo Escape: Candy Factory",
+      "bucket": "Roblox-Style Obbies, Escape & Parkour",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-27-pogo-escape",
+      "qaScore": "9.1/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 15/15 candy zones verified \u00b7 52 draw calls \u00b7 0 leaks \u00b7 Live pogo playtest",
+      "viralTwist20": "Whimsical sunlit confectionery factory with forgiving wall-cling recovery, marshmallow bounce vats, conveyor taffy pulls, and charge-spring mega-hops that turn painful falls into hilarious comedy bounces.",
+      "controls": "Desktop: A/D lean angle + Hold/Release Space Super-Bounce | Mobile: Left/Right lean pads + Hold/Release Charge Bounce",
+      "playUrl": "./games/crucible-game-27-pogo-escape/index.html",
+      "coverUrl": "./covers/46.jpg",
+      "webZipKb": 180
+    },
+    {
+      "id": 47,
+      "title": "Rocket Launchpad Idle",
+      "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-28-rocket-launchpad",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 6 rocket tiers & liftoffs \u00b7 48-52 draw calls \u00b7 0 leaks \u00b7 Live launch playtest",
+      "viralTwist20": "Live sunlit coastal spaceport where your custom-colored multi-stage rockets physically stack on the launchpad, ignite billowing volumetric-style smoke plumes, and blast off into orbit right behind your upgrade bays!",
+      "controls": "Desktop: Click/Tap rapid launch countdown & upgrade bays + orbit camera | Mobile: One-thumb tap boosters & vertical upgrade drawer",
+      "playUrl": "./games/crucible-game-28-rocket-launchpad/index.html",
+      "coverUrl": "./covers/47.jpg",
+      "webZipKb": 183
+    },
+    {
+      "id": 48,
+      "title": "Snake Slither: Relic Rush.io",
+      "bucket": ".io Arenas & Local 2-Player Chaos",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-29-snake-relic",
+      "qaScore": "9.1/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 12-snake Mayan arena + Relics \u00b7 30-32 draw calls \u00b7 0 leaks \u00b7 Live cutoff playtest",
+      "viralTwist20": "Sunlit Mayan-temple marble courtyard where glowing Golden Relic Rings spawn periodically\u2014riskily encircling an entire Relic Ring with your snake body triggers a treasure explosion that DOUBLES your mass instantly!",
+      "controls": "Desktop: Smooth Mouse steering + Hold Left-Click/Space Boost | Mobile: Virtual thumbstick + Boost button",
+      "playUrl": "./games/crucible-game-29-snake-relic/index.html",
+      "coverUrl": "./covers/48.jpg",
+      "webZipKb": 182
+    },
+    {
       "id": 49,
       "title": "Swarm Bastion: Mini Legion",
       "bucket": "Merge, Tower Defense & Roguelikes",
@@ -353,6 +409,20 @@
       "playUrl": "./games/crucible-game-12-swarm-bastion/index.html",
       "coverUrl": "./covers/49.jpg",
       "webZipKb": 184
+    },
+    {
+      "id": 50,
+      "title": "Mall After Hours: Mannequin Escape",
+      "bucket": "Arcade Sports & Micro-Horror/Survival",
+      "buildWave": "Wave 12",
+      "folder": "crucible-game-30-mall-after-hours",
+      "qaScore": "9.1/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 3 Mall Nights BFS-verified \u00b7 46-47 draw calls \u00b7 0 leaks \u00b7 Live stealth playtest",
+      "viralTwist20": "Stylized sunlit-at-dusk 1990s pastel neon shopping mall (PG-13 portal-safe, zero gore) where glossy plastic toy-store mannequins ONLY sprint when outside your flashlight beam\u2014use mall escalators, mirrors, and music-kiosk decoys to outsmart them!",
+      "controls": "Desktop: WASD + Mouse look + E Keycard/Decoy + F Flashlight | Mobile: Left thumbstick + right look drag + Interact button",
+      "playUrl": "./games/crucible-game-30-mall-after-hours/index.html",
+      "coverUrl": "./covers/50.jpg",
+      "webZipKb": 180
     }
   ]
 }

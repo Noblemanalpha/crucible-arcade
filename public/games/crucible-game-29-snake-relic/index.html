@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#e9dfc8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318a979'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffd43b'/%3E%3Ccircle cx='26' cy='28' r='4' fill='%2315222e'/%3E%3Ccircle cx='38' cy='28' r='4' fill='%2315222e'/%3E%3C/svg%3E"
+    />
+    <title>Snake Slither: Relic Rush.io</title>
+
+    <script type="module" crossorigin src="./assets/app-93c9769a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-fcdad898.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Snake Slither: Relic Rush.io 3D Arena"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">RELIC RUSH.IO</div>
+        <div id="mk-hook-text" class="mk-hook">STEALING THE GOLDEN RELIC CROWN AT 1 HP!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip length-chip">
+            <span class="chip-label">LENGTH</span>
+            <span id="hud-score" class="chip-val">26</span>
+          </div>
+          <div class="hud-chip kills-chip">
+            <span class="chip-label">KILLS</span>
+            <span id="hud-kills" class="chip-val">0</span>
+          </div>
+          <div id="hud-fever-chip" class="hud-chip fever-chip hidden">
+            <span class="chip-label">RELIC FEVER</span>
+            <span id="hud-fever" class="chip-val">10.0s</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button
+            id="btn-dragon-skin"
+            class="hud-btn skin-btn"
+            type="button"
+            title="Unlock / Equip Golden Dragon Skin"
+          >
+            <span id="skin-btn-label">🐉 DRAGON</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Compact Top-5 Arena Leaderboard -->
+      <aside id="leaderboard-card" class="leaderboard-card" aria-label="Top 5 Arena Leaderboard">
+        <div class="lb-title">👑 ARENA TOP 5</div>
+        <ol id="leaderboard-list" class="lb-list"></ol>
+      </aside>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">STEER WITH MOUSE • HOLD CLICK / SPACE TO BOOST • SNAG GOLDEN RELICS!</span>
+      </div>
+
+      <!-- Mobile / Quick Touch Boost Button -->
+      <button id="btn-touch-boost" class="touch-boost-btn" type="button" aria-label="Turbo Boost">
+        <span class="boost-icon">⚡</span>
+        <span class="boost-label">BOOST</span>
+      </button>
+
+      <!-- Mobile Virtual Thumbstick Visual Ring -->
+      <div id="joystick-ring" class="joystick-ring hidden" aria-hidden="true">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+
+      <!-- Run-Over / Instant Retry + 3 Opt-In Rewarded Ads Card -->
+      <div id="gameover-overlay" class="gameover-overlay hidden" role="dialog" aria-modal="true" aria-label="Run Complete">
+        <div class="gameover-card">
+          <div class="go-badge" id="go-badge">ARENA ELIMINATED</div>
+          <h2 class="go-title" id="go-reason">Cut off by Rival!</h2>
+
+          <div class="go-stats">
+            <div class="go-stat">
+              <span class="go-stat-lbl">FINAL LENGTH</span>
+              <span class="go-stat-val" id="go-length">26</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-lbl">BEST RANK</span>
+              <span class="go-stat-val" id="go-rank">#1</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-lbl">KILLS</span>
+              <span class="go-stat-val" id="go-kills">0</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-lbl">ALL-TIME BEST</span>
+              <span class="go-stat-val" id="go-best">26</span>
+            </div>
+          </div>
+
+          <button id="btn-retry-now" class="go-primary-btn" type="button">
+            PLAY AGAIN <span class="key-hint">SPACE / R</span>
+          </button>
+
+          <div class="go-reward-divider">OPTIONAL REWARDED BOOSTS</div>
+          <div class="go-rewards">
+            <button id="btn-ad-revive" class="go-ad-btn revive-btn" type="button">
+              <span class="ad-tag">AD</span>
+              <span>SECOND CHANCE REVIVE (KEEP 75% LENGTH)</span>
+            </button>
+            <button id="btn-ad-double" class="go-ad-btn double-btn" type="button">
+              <span class="ad-tag">AD</span>
+              <span>2&times; STARTING MEGA-SNAKE BOOST</span>
+            </button>
+            <button id="btn-ad-dragon" class="go-ad-btn dragon-btn" type="button">
+              <span class="ad-tag">AD</span>
+              <span id="ad-dragon-label">UNLOCK GOLDEN DRAGON SKIN</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

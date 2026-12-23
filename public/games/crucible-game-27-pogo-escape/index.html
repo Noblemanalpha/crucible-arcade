@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff4e3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff477e'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23fff4ea'/%3E%3Crect x='28' y='34' width='8' height='20' rx='4' fill='%23ffd43b'/%3E%3C/svg%3E"
+    />
+    <title>Pogo Escape: Candy Factory</title>
+
+    <script type="module" crossorigin src="./assets/app-1cd1663a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-7f00e79f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Pogo Escape Candy Factory 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">POGO ESCAPE</div>
+        <div id="mk-hook-text" class="mk-hook">DON&apos;T TOUCH THE STRAWBERRY FROSTING!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card Candy HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip alt-chip">
+            <span class="chip-label">ALT</span>
+            <span id="hud-alt" class="chip-val">0m</span>
+          </div>
+          <div class="hud-chip zone-chip">
+            <span class="chip-label">ZONE</span>
+            <span id="hud-zone" class="chip-val">1/15</span>
+          </div>
+          <div class="hud-chip star-chip">
+            <span class="chip-star">&#9733;</span>
+            <span id="hud-stars" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">STREAK</span>
+          </div>
+          <div id="hud-sticky-chip" class="hud-chip sticky-chip hidden">
+            <span class="chip-label">GRIP</span>
+            <span id="hud-sticky" class="chip-val">60s</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-boost-skip" class="hud-btn boost-btn" type="button" title="Watch Rewarded Ad to Skip to Next Checkpoint">
+            <span class="ad-tag">AD</span> SKIP
+          </button>
+          <button id="btn-boost-sticky" class="hud-btn boost-btn mint-btn" type="button" title="Watch Rewarded Ad for 60s Sticky-Grip Stabilizer Spring">
+            <span class="ad-tag">AD</span> GRIP
+          </button>
+          <button id="btn-boost-crown" class="hud-btn boost-btn gold-btn" type="button" title="Watch Rewarded Ad for Golden Pogo Crown + 2x Stars">
+            <span class="ad-tag">AD</span> 2&times;&#9733;
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Respawn at Checkpoint" title="Respawn at Checkpoint (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">A / D LEAN &middot; HOLD SPACE FOR SUPER-BOUNCE</span>
+      </div>
+
+      <!-- Compact Diegetic Spring Charge Meter -->
+      <div id="charge-bar-wrap" class="charge-bar-wrap hidden" aria-hidden="true">
+        <div class="charge-label">SUPER SPRING</div>
+        <div class="charge-track">
+          <div id="charge-fill" class="charge-fill"></div>
+        </div>
+      </div>
+
+      <!-- Crisp Mobile / Touch Controls -->
+      <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
+        <div class="touch-left-group">
+          <button id="touch-left" class="touch-btn dir-btn" type="button" aria-label="Lean Left">&#9664;</button>
+          <button id="touch-right" class="touch-btn dir-btn" type="button" aria-label="Lean Right">&#9654;</button>
+        </div>
+        <button id="touch-super" class="touch-btn super-btn" type="button" aria-label="Hold Super Bounce">
+          SUPER<br /><span>HOLD</span>
+        </button>
+      </div>
+
+      <!-- Skylight Roof Escape Celebration Card (<0.25s instant Replay) -->
+      <section id="victory-modal" class="victory-modal hidden" role="dialog" aria-label="Skylight Escape Victory">
+        <div class="victory-card">
+          <div class="victory-badge">FACTORY ESCAPED!</div>
+          <h1 class="victory-title">SKYLIGHT ROOF REACHED</h1>
+          <div class="victory-stats">
+            <div class="v-stat">
+              <span class="v-label">TIME</span>
+              <span id="v-time" class="v-val">0.0s</span>
+            </div>
+            <div class="v-stat">
+              <span class="v-label">STARS</span>
+              <span id="v-stars" class="v-val">0</span>
+            </div>
+            <div class="v-stat">
+              <span class="v-label">SCORE</span>
+              <span id="v-score" class="v-val">0</span>
+            </div>
+          </div>
+          <div class="victory-actions">
+            <button id="btn-play-again" class="primary-cta" type="button">PLAY AGAIN (SPACE)</button>
+            <button id="btn-victory-double" class="secondary-cta" type="button">
+              <span class="ad-tag">AD</span> CLAIM 2&times; STARS + CROWN
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

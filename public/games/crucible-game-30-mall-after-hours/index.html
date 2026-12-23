@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2d254c" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d254c'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23ffe066'/%3E%3Ccircle cx='32' cy='28' r='9' fill='%23ff5da2'/%3E%3C/svg%3E"
+    />
+    <title>Mall After Hours: Mannequin Escape</title>
+
+    <script type="module" crossorigin src="./assets/app-65e48620.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-dfe1f93a.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Mall After Hours 3D Canvas"></canvas>
+      <div id="danger-vignette" aria-hidden="true"></div>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">MALL AFTER HOURS</div>
+        <div id="mk-hook-text" class="mk-hook">DON&apos;T LOOK AWAY FROM THE MANNEQUINS!</div>
+      </div>
+
+      <!-- Compact Stylized-Neon Frame-1 HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip night-chip">
+            <span class="chip-label">SHIFT</span>
+            <span id="hud-night" class="chip-val">NIGHT 1</span>
+          </div>
+          <div class="hud-chip breaker-chip" id="hud-breaker-chip">
+            <span class="chip-label">BREAKERS</span>
+            <span id="hud-breakers" class="chip-val">0/5</span>
+          </div>
+          <div class="hud-chip battery-chip">
+            <span class="chip-label">BEAM</span>
+            <div class="battery-track">
+              <div id="hud-battery-fill" class="battery-fill"></div>
+            </div>
+            <span id="hud-battery-pct" class="chip-val sm">100%</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-view" class="hud-btn" type="button" title="Toggle 3P / 1P Camera (V)">3P</button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Top-Right Mall Mini-Radar -->
+      <div id="radar-wrap" aria-label="Mall Security Radar">
+        <canvas id="radar-canvas" width="112" height="112"></canvas>
+        <div id="radar-label" class="radar-label">ARCADE BOX</div>
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">WASD MOVE &bull; DRAG / Q&middot;E AIM BEAM &bull; FLIP 5 BREAKERS!</span>
+      </div>
+
+      <!-- Active Boost Timer Pill (visible only while Freeze-Bomb or Overcharge active) -->
+      <div id="boost-banner" class="boost-banner hidden"></div>
+
+      <!-- Bottom Action & Opt-In Rewarded Boost Controls -->
+      <div id="hud-bottom">
+        <div id="mobile-stick-zone" class="mobile-stick-zone" aria-label="Movement Stick">
+          <div class="stick-base">
+            <div id="stick-knob" class="stick-knob"></div>
+          </div>
+        </div>
+
+        <div class="controls-hint" id="controls-hint">
+          WASD Move &bull; Drag / Q&middot;E Aim &bull; Shift Sprint &bull; F Flash-Stun &bull; V View &bull; R Retry
+        </div>
+
+        <div class="action-cluster">
+          <div class="boost-row">
+            <button id="btn-ad-overcharge" class="boost-btn" type="button" title="Rewarded Boost: Full Battery + Radar Ping">
+              &#9889; OVERCHARGE
+            </button>
+            <button id="btn-ad-freeze" class="boost-btn ice" type="button" title="Rewarded Boost: Freeze All Mannequins 15s">
+              &#10052; FREEZE 15s
+            </button>
+          </div>
+          <div class="primary-actions">
+            <button id="btn-sprint" class="action-btn sprint-btn" type="button">SPRINT</button>
+            <button id="btn-flash" class="action-btn flash-btn" type="button">
+              <span id="flash-btn-label">FLASH [F]</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caught / Escaped End-of-Run Card (never shown on Frame 1!) -->
+      <div id="end-modal" class="end-modal hidden" role="dialog" aria-modal="true">
+        <div class="end-card">
+          <div id="end-badge" class="end-badge">CAUGHT!</div>
+          <h2 id="end-title" class="end-title">MANNEQUIN AMBUSH</h2>
+          <p id="end-subtitle" class="end-subtitle">Never look away for too long — keep them in your beam!</p>
+
+          <div class="end-stats">
+            <div class="stat-box">
+              <span class="stat-label">BREAKERS</span>
+              <span id="stat-breakers" class="stat-val">0/5</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">FREEZES</span>
+              <span id="stat-freezes" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">SCORE</span>
+              <span id="stat-score" class="stat-val">0</span>
+            </div>
+          </div>
+
+          <div class="end-actions">
+            <button id="btn-end-primary" class="modal-btn primary" type="button">RETRY NOW [R]</button>
+            <button id="btn-end-revive" class="modal-btn reward" type="button">
+              &#128737; SECOND CHANCE REVIVE (KEEP BREAKERS)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

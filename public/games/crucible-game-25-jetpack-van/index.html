@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5eb8ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6a3d'/%3E%3Crect x='12' y='24' width='40' height='22' rx='8' fill='%23fff7ea'/%3E%3Ccircle cx='22' cy='48' r='6' fill='%23232634'/%3E%3Ccircle cx='44' cy='48' r='6' fill='%23232634'/%3E%3C/svg%3E"
+    />
+    <title>Jetpack Delivery Van</title>
+
+    <script type="module" crossorigin src="./assets/app-fadaaba7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-f8b9ed6d.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Jetpack Delivery Van 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">JETPACK DELIVERY VAN</div>
+        <div id="mk-hook-text" class="mk-hook">LAND ALL 4 PARCELS WITHOUT CRASHING!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip district-chip">
+            <span class="chip-label">DISTRICT</span>
+            <span id="hud-district" class="chip-val">1/16</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="chip-label">TIPS</span>
+            <span id="hud-coins" class="chip-val">$0</span>
+          </div>
+          <div class="hud-chip parcel-chip">
+            <span class="chip-label">PARCELS</span>
+            <span id="hud-parcels" class="chip-val">4/4</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;1</span>
+            <span class="chip-label">STREAK</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="fuel-bar-shell" aria-label="Jetpack Fuel">
+            <span class="fuel-icon">&#9981;</span>
+            <div class="fuel-track">
+              <div id="fuel-fill" class="fuel-fill" style="width: 100%"></div>
+            </div>
+            <span id="fuel-pct" class="fuel-pct">100%</span>
+          </div>
+          <div id="hud-stability" class="stability-pill safe">LANDING READY</div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-garage" class="hud-btn upgrade-btn" type="button" title="Upgrades & Gold Van">
+            <span class="btn-emoji">&#128295;</span>
+            <span class="btn-text">UPGRADES</span>
+            <span id="garage-dot" class="upgrade-dot hidden"></span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">HOLD SPACE / BOOST TO FLY &bull; A/D TILT &bull; E AIR-DROP</span>
+      </div>
+
+      <!-- Target Helipad Off-Screen Direction Indicator -->
+      <div id="pad-beacon" class="pad-beacon hidden">
+        <span class="pad-beacon-dot"></span>
+        <span id="pad-beacon-text">HELIPAD 34m &rarr;</span>
+      </div>
+
+      <!-- Intuitive Touch / Click Flight Controls -->
+      <div id="flight-controls" class="flight-controls">
+        <div class="flight-left">
+          <button id="ctrl-tilt-left" class="ctrl-pad tilt-pad" type="button" aria-label="Tilt Left">
+            <span class="ctrl-arrow">&#9664;</span>
+            <span class="ctrl-sub">TILT</span>
+          </button>
+          <button id="ctrl-tilt-right" class="ctrl-pad tilt-pad" type="button" aria-label="Tilt Right">
+            <span class="ctrl-arrow">&#9654;</span>
+            <span class="ctrl-sub">TILT</span>
+          </button>
+        </div>
+        <div class="flight-right">
+          <button id="ctrl-drop" class="ctrl-pad drop-pad" type="button" aria-label="Air-Drop Parcel">
+            <span class="ctrl-icon">&#128230;</span>
+            <span class="ctrl-sub">DROP (E)</span>
+          </button>
+          <button id="ctrl-boost" class="ctrl-pad boost-pad" type="button" aria-label="Jetpack Boost">
+            <span class="ctrl-icon">&#128640;</span>
+            <span class="ctrl-sub">BOOST</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Delivery Complete Card -->
+      <div id="win-modal" class="result-overlay hidden" role="dialog" aria-label="Delivery Complete">
+        <div class="result-card win-card">
+          <div id="win-stars" class="result-stars">&#9733;&#9733;&#9733;</div>
+          <h2 id="win-title" class="result-title">EXPRESS DELIVERED!</h2>
+          <p id="win-subtitle" class="result-sub">Sunbeam Bakery &bull; Smooth Touchdown!</p>
+          <div id="win-breakdown" class="breakdown-grid"></div>
+
+          <div class="quick-upgrades-label">QUICK GARAGE UPGRADES</div>
+          <div id="win-upgrades" class="quick-upgrades-row"></div>
+
+          <div class="result-actions">
+            <button id="btn-next-district" class="cta-btn primary-cta" type="button">
+              NEXT DISTRICT (SPACE) &rarr;
+            </button>
+            <button id="btn-ad-double" class="cta-btn ad-cta" type="button">
+              &#127916; 2&times; EXPRESS TIPS
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crash / Out of Fuel Instant Retry + Rescue Card -->
+      <div id="crash-modal" class="result-overlay hidden" role="dialog" aria-label="Delivery Crashed">
+        <div class="result-card crash-card">
+          <div class="crash-badge">PARCEL SPILL!</div>
+          <h2 class="result-title">ROUGH LANDING</h2>
+          <p id="crash-reason" class="result-sub">Feather the jetpack to cushion landing.</p>
+          <div class="result-actions">
+            <button id="btn-retry-now" class="cta-btn primary-cta" type="button">
+              &#8635; INSTANT RETRY (SPACE)
+            </button>
+            <button id="btn-ad-rescue" class="cta-btn ad-cta" type="button">
+              &#127916; MID-AIR RESCUE + FULL TANK
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upgrade Garage & Supersonic Gold Van Drawer -->
+      <div id="garage-modal" class="result-overlay hidden" role="dialog" aria-label="Van Upgrade Garage">
+        <div class="result-card garage-card">
+          <div class="garage-header">
+            <div>
+              <h2 class="result-title">VAN GARAGE</h2>
+              <p id="garage-district-name" class="result-sub">District 1: Sunbeam Bakery</p>
+            </div>
+            <button id="btn-close-garage" class="hud-btn icon-btn" type="button" aria-label="Close Garage">&times;</button>
+          </div>
+
+          <div id="garage-grid" class="garage-grid"></div>
+
+          <button id="btn-ad-goldvan" class="cta-btn gold-cta" type="button">
+            &#127916; UNLOCK SUPERSONIC GOLD VAN (+16% THRUST &amp; +25% TIPS)
+          </button>
+
+          <div class="district-picker-wrap">
+            <div class="quick-upgrades-label">SKYLINE DISTRICTS (1-16)</div>
+            <div id="district-pills" class="district-pills"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
