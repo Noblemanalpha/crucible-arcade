@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 35,
-  "totalPortalZips": 280,
-  "updatedAt": "2026-12-23T06:09:00.807449Z",
+  "builtCount": 40,
+  "totalPortalZips": 320,
+  "updatedAt": "2026-12-23T06:21:48.901434Z",
   "games": [
     {
       "id": 1,
@@ -187,6 +187,20 @@
       "webZipKb": 180
     },
     {
+      "id": 14,
+      "title": "Helix Prism Drop",
+      "bucket": "Stickman & 1-Button Reflex",
+      "buildWave": "Wave 7",
+      "folder": "crucible-game-39-helix-prism",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 30/30 spiral towers verified \u00b7 16-21 draw calls \u00b7 0 leaks \u00b7 Live smash playtest",
+      "viralTwist20": "Sunlit ceramic-and-glass prism tower with 3-ring Fever Comet smash explosions, persistent paint-splatter decals on every ring, and fragile bonus gem rings that slow time on shatter.",
+      "controls": "Desktop: Mouse horizontal drag or A/D / Left/Right | Mobile: Single-finger horizontal drag anywhere",
+      "playUrl": "./games/crucible-game-39-helix-prism/index.html",
+      "coverUrl": "./covers/14.jpg",
+      "webZipKb": 174
+    },
+    {
       "id": 15,
       "title": "HexaBrew Color Sort",
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
@@ -229,6 +243,20 @@
       "webZipKb": 174
     },
     {
+      "id": 18,
+      "title": "Gridlock Turret Merge",
+      "bucket": "Merge, Tower Defense & Roguelikes",
+      "buildWave": "Wave 6",
+      "folder": "crucible-game-35-gridlock-turret",
+      "qaScore": "9.2/10",
+      "qaSummary": "19/19 Vitest PASS \u00b7 6 turret tiers + Synergy Links \u00b7 33-41 draw calls \u00b7 0 leaks \u00b7 Live merge playtest",
+      "viralTwist20": "Zero-downtime live mid-wave turret merging up 10 distinct Toy-Sci-Fi tiers (Laser -> Frost -> Tesla -> Piercing Railgun) with tactical grid synergies and Coolmath-grade strategic clarity.",
+      "controls": "Desktop: Mouse drag-to-merge + click Buy/Skills + Space 2x speed | Mobile: Single-finger drag-merge with highlighted valid targets",
+      "playUrl": "./games/crucible-game-35-gridlock-turret/index.html",
+      "coverUrl": "./covers/18.jpg",
+      "webZipKb": 174
+    },
+    {
       "id": 19,
       "title": "Lava Tiki Climb (2P Race!)",
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
@@ -241,6 +269,48 @@
       "playUrl": "./games/crucible-game-36-lava-tiki-climb/index.html",
       "coverUrl": "./covers/19.jpg",
       "webZipKb": 180
+    },
+    {
+      "id": 20,
+      "title": "Planet Core Miner Idle",
+      "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
+      "buildWave": "Wave 6",
+      "folder": "crucible-game-37-planet-miner",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 8 peelable planets + 18 laser drones \u00b7 18-31 draw calls \u00b7 0 leaks",
+      "viralTwist20": "A rotating 3D stylized miniature planetoid you visibly peel layer-by-layer (grass crust -> sandstone -> amethyst crystal -> magma -> Diamond Core) with orbiting laser-drone swarms until the whole world shatters into gems.",
+      "controls": "Desktop: Click/Hold planet to fire plasma pulses, drag to spin + click upgrade cards | Mobile: Tap/Hold planet + 1-thumb upgrade bar",
+      "playUrl": "./games/crucible-game-37-planet-miner/index.html",
+      "coverUrl": "./covers/20.jpg",
+      "webZipKb": 172
+    },
+    {
+      "id": 21,
+      "title": "Ragdoll Dunk 2P",
+      "bucket": "Arcade Sports & Micro-Horror/Survival",
+      "buildWave": "Wave 6",
+      "folder": "crucible-game-38-ragdoll-dunk",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 1P+2P Local + 5 Chaos Rounds \u00b7 54 draw calls \u00b7 0 leaks \u00b7 Live dunk playtest",
+      "viralTwist20": "Sunlit rooftop streetball arenas with glass-shattering posterizer slam dunks, slow-mo camera flash on alley-oops, AND zero-friction 1P / Local 2P / mobile split-screen play.",
+      "controls": "Desktop 1P: W Jump/Throw + A/D Lean | Local 2P: P1 W (or A/W/D) vs P2 Up-Arrow | Mobile: Big Jump/Shoot tap + 2P split-screen mode",
+      "playUrl": "./games/crucible-game-38-ragdoll-dunk/index.html",
+      "coverUrl": "./covers/21.jpg",
+      "webZipKb": 181
+    },
+    {
+      "id": 22,
+      "title": "One-Tap Roof Vault",
+      "bucket": "Stickman & 1-Button Reflex",
+      "buildWave": "Wave 7",
+      "folder": "crucible-game-40-roof-vault",
+      "qaScore": "9.2/10",
+      "qaSummary": "18/18 Vitest PASS \u00b7 Santorini parkour + News Chopper \u00b7 48-49 draw calls \u00b7 0 leaks \u00b7 Live playtest",
+      "viralTwist20": "Sunlit Mediterranean terracotta rooftops where every obstacle pulses with a diegetic gold beat-ring; chaining PERFECT rhythmic vaults triggers supersonic Flow Speed that shatters glass skylights.",
+      "controls": "Desktop: Space / Left-Click (Tap = Vault/Jump, Hold = Slide/Zipline) | Mobile: Single-finger Tap/Hold anywhere",
+      "playUrl": "./games/crucible-game-40-roof-vault/index.html",
+      "coverUrl": "./covers/22.jpg",
+      "webZipKb": 172
     },
     {
       "id": 23,

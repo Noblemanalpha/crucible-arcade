@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#49A8F6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3b4e'/%3E%3Cpath d='M16 44 L32 16 L48 44 L38 44 L32 32 L26 44 Z' fill='%23ffd22b'/%3E%3C/svg%3E"
+    />
+    <title>One-Tap Roof Vault</title>
+
+    <script type="module" crossorigin src="./assets/app-bdfa3908.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-b5ca4bc9.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="One-Tap Roof Vault 3D Game Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">ONE-TAP ROOF VAULT</div>
+        <div id="mk-hook-text" class="mk-hook">12 PERFECT VAULTS IN A ROW!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip dist-chip">
+            <span class="chip-label">DIST</span>
+            <span id="hud-dist" class="chip-val">0m</span>
+          </div>
+          <div id="hud-flow-chip" class="hud-chip flow-chip">
+            <div class="flow-row">
+              <span id="hud-flow" class="chip-val">&times;1</span>
+              <span class="chip-label">FLOW</span>
+            </div>
+            <div class="flow-bar-track">
+              <div id="hud-flow-fill" class="flow-bar-fill"></div>
+            </div>
+          </div>
+          <div id="hud-streak-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-streak" class="chip-val">0</span>
+            <span class="chip-label">STREAK</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button
+            id="btn-hud-skin"
+            class="hud-btn perk-btn"
+            type="button"
+            aria-label="Golden Traceur Hoodie"
+            title="Unlock or Equip Golden Traceur Hoodie"
+          >
+            &#9733; GOLD
+          </button>
+          <button
+            id="btn-reset"
+            class="hud-btn icon-btn"
+            type="button"
+            aria-label="Instant Restart"
+            title="Instant Restart (R)"
+          >
+            &#8635;
+          </button>
+          <button
+            id="btn-mute"
+            class="hud-btn icon-btn"
+            type="button"
+            aria-label="Toggle Sound"
+            title="Toggle Sound"
+          >
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">TAP / SPACE ON CYAN RING TO VAULT &bull; HOLD TO GLIDE &bull; S / SWIPE DOWN TO ROLL</span>
+      </div>
+
+      <!-- Zero-Dead-End Run Over Card (<0.20s Instant Retry + 3 Opt-In Rewarded Ads) -->
+      <div id="run-over-overlay" class="run-over-overlay hidden" role="dialog" aria-label="Run Over">
+        <div class="run-over-card">
+          <div class="ro-badge" id="ro-reason">ROOFTOP WIPEOUT!</div>
+          <div class="ro-stats">
+            <div class="ro-stat">
+              <span class="ro-stat-label">SCORE</span>
+              <span class="ro-stat-val" id="ro-score">0</span>
+            </div>
+            <div class="ro-stat">
+              <span class="ro-stat-label">DIST</span>
+              <span class="ro-stat-val" id="ro-dist">0m</span>
+            </div>
+            <div class="ro-stat">
+              <span class="ro-stat-label">BEST</span>
+              <span class="ro-stat-val" id="ro-best">0</span>
+            </div>
+            <div class="ro-stat">
+              <span class="ro-stat-label">VAULTS</span>
+              <span class="ro-stat-val" id="ro-vaults">0</span>
+            </div>
+          </div>
+
+          <button id="btn-retry" class="ro-btn primary-btn" type="button">
+            INSTANT RETRY (SPACE / R)
+          </button>
+
+          <div class="ro-ads-grid">
+            <button id="btn-ad-revive" class="ro-btn ad-revive-btn" type="button">
+              <span class="ad-tag">AD</span> ZIP-LINE REVIVE (&times;2 FLOW)
+            </button>
+            <button id="btn-ad-overdrive" class="ro-btn ad-boost-btn" type="button">
+              <span class="ad-tag">AD</span> START AT &times;3 FLOW + SHIELD
+            </button>
+            <button id="btn-ad-skin" class="ro-btn ad-skin-btn" type="button">
+              <span class="ad-tag">AD</span> UNLOCK GOLDEN HOODIE
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

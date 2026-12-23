@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5bb6ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff6b2b' stroke='%23232634' stroke-width='4'/%3E%3Cpath d='M4 32h56M32 4v56M13 13c10 10 10 28 0 38M51 13c-10 10-10 28 0 38' stroke='%23232634' stroke-width='3.5' fill='none'/%3E%3C/svg%3E"
+    />
+    <title>Ragdoll Dunk 2P</title>
+
+    <script type="module" crossorigin src="./assets/app-d12ae2a9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-bc6b8dd2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Ragdoll Dunk 2P 3D Streetball Court"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+      <div id="dunk-flash" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">RAGDOLL DUNK 2P</div>
+        <div id="mk-hook-text" class="mk-hook">BACKFLIP SLAM DUNK AT 0.1s LEFT!</div>
+      </div>
+
+      <!-- Top Streetball Scoreboard HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="score-board">
+            <div class="team-pill p1-pill">
+              <span class="team-tag">P1 #23</span>
+              <span id="hud-p1-score" class="team-score">0</span>
+            </div>
+            <div class="match-meta">
+              <span id="hud-stage" class="stage-tag">CUP 1/5 · TO 7</span>
+              <span id="hud-chaos" class="chaos-tag">SUNSET COURT</span>
+            </div>
+            <div class="team-pill p2-pill">
+              <span id="hud-p2-score" class="team-score">0</span>
+              <span id="hud-p2-label" class="team-tag">AI #99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Switch 1P vs AI / 2P Local">
+            <span id="mode-label">1P vs AI</span>
+          </button>
+          <button id="btn-boosts" class="hud-btn boost-btn" type="button" title="Court Boosts (Rewarded)">
+            &#9889; BOOSTS
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Rematch" title="Rematch (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chaos Round Banner Callout -->
+      <div id="chaos-banner" class="chaos-banner hidden" aria-live="polite">
+        <span id="chaos-banner-icon" class="chaos-icon">&#128293;</span>
+        <div class="chaos-banner-text">
+          <div id="chaos-banner-title" class="chaos-title">COURT CHAOS!</div>
+          <div id="chaos-banner-sub" class="chaos-sub">GIANT FIREBALL · 3 POINTS!</div>
+        </div>
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">W / SPACE = JUMP &amp; DUNK · RELEASE TO SHOOT</span>
+      </div>
+
+      <!-- Opt-in Rewarded Boost Drawer (Compact, Non-Blocking) -->
+      <div id="boost-drawer" class="boost-drawer hidden" role="dialog" aria-label="Streetball Boosts">
+        <div class="drawer-head">
+          <span>STREETBALL BOOSTS (WATCH AD)</span>
+          <button id="btn-close-boosts" class="drawer-close" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="boost-grid">
+          <button id="btn-ad-fireball" class="boost-card fireball-card" type="button">
+            <span class="boost-emoji">&#128293;</span>
+            <span class="boost-name">FIREBALL 3PTS</span>
+            <span class="boost-desc">Ignite ball now!</span>
+          </button>
+          <button id="btn-ad-crown" class="boost-card crown-card" type="button">
+            <span class="boost-emoji">&#128081;</span>
+            <span class="boost-name">GOLD CROWN</span>
+            <span class="boost-desc">24K Dunker Skin</span>
+          </button>
+          <button id="btn-ad-comeback" class="boost-card comeback-card" type="button">
+            <span class="boost-emoji">&#9889;</span>
+            <span class="boost-name">COMEBACK BALL</span>
+            <span class="boost-desc">+1 PT &amp; Tip-Off</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Split-Touch / Arcade Action Pads (Always clickable on touch & 2P!) -->
+      <div id="touch-controls" class="touch-controls">
+        <button id="pad-p1" class="dunk-pad p1-pad" type="button" aria-label="Player 1 Jump and Shoot">
+          <span class="pad-title">P1 DUNK!</span>
+          <span class="pad-key">W / SPACE</span>
+        </button>
+        <button id="pad-p2" class="dunk-pad p2-pad hidden" type="button" aria-label="Player 2 Jump and Shoot">
+          <span class="pad-title">P2 DUNK!</span>
+          <span class="pad-key">UP / ENTER</span>
+        </button>
+      </div>
+
+      <!-- Zero Dead-End Match Over Card (<0.30s Instant Rematch) -->
+      <div id="match-overlay" class="match-overlay hidden" role="dialog" aria-label="Match Complete">
+        <div class="match-card">
+          <div id="match-kicker" class="match-kicker">VENICE BEACH CUP · STAGE 1</div>
+          <h2 id="match-title" class="match-title">P1 WINS!</h2>
+          <div id="match-scoreline" class="match-scoreline">7 — 4</div>
+          <div class="match-stats">
+            <div class="stat-pill"><span>DUNKS</span><strong id="stat-dunks">0</strong></div>
+            <div class="stat-pill"><span>SWISHES</span><strong id="stat-swishes">0</strong></div>
+            <div class="stat-pill"><span>CHAOS</span><strong id="stat-chaos">0</strong></div>
+          </div>
+          <div class="match-actions">
+            <button id="btn-next-match" class="primary-cta" type="button">NEXT STAGE (SPACE)</button>
+            <button id="btn-rematch" class="secondary-cta" type="button">INSTANT REMATCH (R)</button>
+          </div>
+          <div class="match-ads">
+            <button id="btn-end-fireball" class="mini-ad-btn" type="button">&#128293; Start w/ Fireball</button>
+            <button id="btn-end-crown" class="mini-ad-btn" type="button">&#128081; Gold Crown Skin</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

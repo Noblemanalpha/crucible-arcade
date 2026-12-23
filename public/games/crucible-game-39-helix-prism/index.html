@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffe6c9" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d3b55'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ffc928'/%3E%3Ccircle cx='27' cy='26' r='5' fill='%23ffffff' opacity='0.75'/%3E%3C/svg%3E"
+    />
+    <title>Helix Prism Drop</title>
+
+    <script type="module" crossorigin src="./assets/app-9f5d0046.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-ea76ff6e.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Helix Prism Drop 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">HELIX PRISM DROP</div>
+        <div id="mk-hook-text" class="mk-hook">3-RING FIREBALL SHATTERS HAZARDS!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip gem-chip">
+            <span class="gem-dot" aria-hidden="true">&#9670;</span>
+            <span id="hud-gems" class="chip-val">0</span>
+          </div>
+          <div id="hud-mult-chip" class="hud-chip mult-chip hidden">
+            <span id="hud-mult" class="chip-val">&times;2</span>
+            <span id="hud-fever-label" class="chip-label">PRISM</span>
+          </div>
+        </div>
+
+        <!-- Center Level Progress Bar -->
+        <div class="level-progress-wrap" aria-label="Tower Progress">
+          <span id="hud-lvl-cur" class="lvl-badge">1</span>
+          <div class="lvl-track">
+            <div id="hud-lvl-fill" class="lvl-fill"></div>
+          </div>
+          <span id="hud-lvl-next" class="lvl-badge next">2</span>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-skin" class="hud-btn skin-btn" type="button" title="Ball Skin / Unlock Golden Prism">
+            <span id="skin-dot" class="skin-dot coral"></span>
+            <span id="skin-label">PRISM</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Level" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG OR PRESS A / D TO SPIN TOWER</span>
+      </div>
+
+      <!-- Fever / Supernova Live Status Pill -->
+      <div id="fever-pill" class="fever-pill hidden" aria-live="polite">
+        <span id="fever-text">FIREBALL SMASH READY!</span>
+      </div>
+
+      <!-- Compact Run Over Modal (Zero Dead-Ends, <0.25s Retry + 3 Opt-In Rewarded Ads) -->
+      <section id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Run Over">
+        <div class="modal-card">
+          <div class="modal-eyebrow coral-tag">HAZARD WEDGE HIT</div>
+          <h2 class="modal-title">SO CLOSE!</h2>
+          <div class="modal-stats">
+            <div class="stat-box">
+              <span class="stat-lbl">SCORE</span>
+              <span id="go-score" class="stat-num">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">BEST</span>
+              <span id="go-best" class="stat-num">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">PROGRESS</span>
+              <span id="go-progress" class="stat-num">0%</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-revive-ad" class="cta-btn cta-reward" type="button">
+              <span class="cta-badge">AD</span>
+              <span>REVIVE HERE + FIREBALL SHIELD</span>
+            </button>
+            <button id="btn-supernova-ad" class="cta-btn cta-prism" type="button">
+              <span class="cta-badge">AD</span>
+              <span>START WITH SUPERNOVA SHIELD</span>
+            </button>
+            <button id="btn-retry" class="cta-btn cta-primary" type="button">
+              INSTANT RETRY <span class="key-hint">SPACE</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Level Clear Celebration Modal -->
+      <section id="modal-levelclear" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+        <div class="modal-card celebration">
+          <div id="lc-eyebrow" class="modal-eyebrow gold-tag">TOWER 1 CLEARED!</div>
+          <h2 class="modal-title">PRISM MASTER!</h2>
+          <div class="modal-stats">
+            <div class="stat-box">
+              <span class="stat-lbl">SCORE</span>
+              <span id="lc-score" class="stat-num">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">SMASHES</span>
+              <span id="lc-smashes" class="stat-num">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">GEMS</span>
+              <span id="lc-gems" class="stat-num">+5</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-next-level" class="cta-btn cta-primary" type="button">
+              NEXT TOWER <span class="key-hint">SPACE</span>
+            </button>
+            <button id="btn-double-gems-ad" class="cta-btn cta-reward" type="button">
+              <span class="cta-badge">AD</span>
+              <span>2&times; TOWER GEMS BONUS</span>
+            </button>
+            <button id="btn-golden-skin-ad" class="cta-btn cta-prism" type="button">
+              <span class="cta-badge">AD</span>
+              <span id="golden-skin-btn-text">UNLOCK GOLDEN PRISM SKIN</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

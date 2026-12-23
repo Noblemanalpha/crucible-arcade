@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#82c8fa" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e7cf6'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23facc15'/%3E%3C/svg%3E"
+    />
+    <title>Gridlock Turret Merge</title>
+
+    <script type="module" crossorigin src="./assets/app-702baa18.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-cbfa47e3.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Gridlock Turret Merge 3D Defense Canvas"></canvas>
+      <div id="turret-badge-layer" aria-hidden="true"></div>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">GRIDLOCK TURRET MERGE</div>
+        <div id="mk-hook-text" class="mk-hook">LINK TURRETS FOR +35% FIRE RATE!</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card Top HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip wave-chip">
+            <span class="chip-label">WAVE</span>
+            <span id="hud-wave" class="chip-val">1/20</span>
+          </div>
+          <div class="hud-chip gold-chip">
+            <span class="chip-icon">&#9733;</span>
+            <span id="hud-gold" class="chip-val">120</span>
+          </div>
+          <div class="hud-chip core-chip" title="Core Citadel Health">
+            <span class="chip-label">CORE</span>
+            <div class="core-bar-track">
+              <div id="hud-core-fill" class="core-bar-fill" style="width: 100%"></div>
+            </div>
+            <span id="hud-core-val" class="chip-val core-val">100</span>
+          </div>
+          <div id="hud-synergy-chip" class="hud-chip synergy-chip">
+            <span class="chip-label">LINKS</span>
+            <span id="hud-synergy" class="chip-val">1 (+35%)</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-speed" class="hud-btn speed-btn" type="button" title="Toggle Battle Speed (Space)">
+            1&times;
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Instant Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG OR TAP MATCHING TURRETS TO MERGE &bull; LINK SIDE-BY-SIDE FOR +35% RATE!</span>
+      </div>
+
+      <!-- Sleek Bottom Dock: Buy Turret + Gridlock Overdrive + Opt-In Rewarded Boosts -->
+      <footer id="hud-bottom">
+        <div class="dock-primary">
+          <button id="btn-buy" class="action-btn buy-btn" type="button" title="Buy Turret Crate (B)">
+            <span class="btn-title">BUY TURRET</span>
+            <span id="buy-cost-badge" class="btn-sub">&#9733; 50</span>
+          </button>
+
+          <button id="btn-overdrive" class="action-btn overdrive-btn" type="button" disabled title="Gridlock Overdrive Beam (E)">
+            <div id="overdrive-fill" class="overdrive-fill" style="width: 38%"></div>
+            <span class="btn-title">&#9889; OVERDRIVE</span>
+            <span id="overdrive-pct" class="btn-sub">38%</span>
+          </button>
+
+          <button id="btn-sell" class="action-btn sell-btn hidden" type="button" title="Recycle Selected Turret">
+            <span class="btn-title">SELL</span>
+            <span id="sell-refund-badge" class="btn-sub">+30</span>
+          </button>
+        </div>
+
+        <div class="dock-boosts" aria-label="Optional Rewarded Boosts">
+          <button id="btn-ad-crate" class="boost-btn" type="button" title="Watch Short Boost for Free High-Tier Turret">
+            <span class="ad-tag">AD</span>
+            <span>FREE LV.3+</span>
+          </button>
+          <button id="btn-ad-rate" class="boost-btn" type="button" title="Watch Short Boost for 2x Fire Rate (60s)">
+            <span class="ad-tag">AD</span>
+            <span id="ad-rate-label">2&times; RATE 60s</span>
+          </button>
+          <button id="btn-ad-emp" class="boost-btn" type="button" title="Watch Short Boost to Repair Core + EMP Blast">
+            <span class="ad-tag">AD</span>
+            <span>CORE SHIELD</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Instant Retry / Victory Overlay (<0.30s Restart) -->
+      <div id="end-modal" class="end-modal hidden" role="dialog" aria-modal="true">
+        <div class="end-card">
+          <div id="end-badge" class="end-badge">CITADEL BREACHED</div>
+          <h2 id="end-title" class="end-title">WAVE 5 REACHED</h2>
+          <div class="end-stats">
+            <div class="stat-pill">
+              <span class="stat-label">SCORE</span>
+              <span id="end-score" class="stat-num">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">MERGES</span>
+              <span id="end-merges" class="stat-num">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">BEST WAVE</span>
+              <span id="end-best" class="stat-num">1</span>
+            </div>
+          </div>
+          <div class="end-actions">
+            <button id="btn-end-retry" class="modal-btn primary-btn" type="button">PLAY AGAIN (R)</button>
+            <button id="btn-end-revive" class="modal-btn ad-revive-btn" type="button">
+              <span class="ad-tag">AD</span> FULL SHIELD REVIVE + EMP
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#141d42" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316224b'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffb703'/%3E%3Cpolygon points='32,8 40,22 24,22' fill='%2300f5d4'/%3E%3C/svg%3E"
+    />
+    <title>Planet Core Miner Idle</title>
+
+    <script type="module" crossorigin src="./assets/app-9901cc1f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-337aebfa.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Planet Core Miner 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">PLANET CORE MINER IDLE</div>
+        <div id="mk-hook-text" class="mk-hook">PEEL THIS 3D PLANET TO ITS DIAMOND CORE!</div>
+      </div>
+
+      <!-- Top Cosmic HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip ore-chip" title="Ore Credits">
+            <span class="chip-icon ore-icon">&#9670;</span>
+            <div class="chip-stack">
+              <span id="hud-ore" class="chip-val">0</span>
+              <span id="hud-dps" class="chip-sub">0/s AUTO</span>
+            </div>
+          </div>
+
+          <div class="hud-chip gem-chip" title="Prestige Star-Gems">
+            <span class="chip-icon gem-icon">&#9733;</span>
+            <div class="chip-stack">
+              <span id="hud-gems" class="chip-val">0</span>
+              <span id="hud-mult" class="chip-sub">&times;1.00</span>
+            </div>
+          </div>
+
+          <div id="hud-overdrive-chip" class="hud-chip overdrive-chip hidden">
+            <span id="hud-overdrive" class="chip-val">3&times; 60s</span>
+            <span class="chip-label">NOVA</span>
+          </div>
+        </div>
+
+        <!-- Center Planet & Stratum Progress Pill -->
+        <div class="planet-bar-card">
+          <div class="planet-bar-head">
+            <span id="hud-planet-title" class="planet-title">P1 &middot; TERRAN QUARTZ</span>
+            <span id="hud-stratum-badge" class="stratum-badge">CRUST</span>
+          </div>
+          <div class="hp-track">
+            <div id="hud-hp-fill" class="hp-fill" style="width: 100%"></div>
+            <span id="hud-hp-text" class="hp-text">46 / 46</span>
+          </div>
+          <div class="stratum-dots" aria-label="Planet Layers">
+            <span id="dot-layer-0" class="s-dot active" title="Outer Crust"></span>
+            <span id="dot-layer-1" class="s-dot" title="Crystal Mantle"></span>
+            <span id="dot-layer-2" class="s-dot" title="Magma Shell"></span>
+            <span id="dot-layer-3" class="s-dot core-dot" title="Star-Core"></span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Reset Run" title="Reset Run (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">CLICK / HOLD PLANET OR SPACE TO LASER-MINE</span>
+      </div>
+
+      <!-- Opt-in Rewarded Ad Boosts Rail -->
+      <aside id="boost-rail" aria-label="Rewarded Boosts">
+        <button id="btn-boost-overdrive" class="boost-pill boost-nova" type="button" title="Watch Ad: 3x DPS for 60s">
+          <span class="boost-badge">AD</span>
+          <span class="boost-main">&#9889; 3&times; DPS</span>
+          <span class="boost-sub">60s Nova</span>
+        </button>
+        <button id="btn-boost-meteor" class="boost-pill boost-meteor" type="button" title="Watch Ad: Golden Meteor Ore Shower">
+          <span class="boost-badge">AD</span>
+          <span class="boost-main">&#9732; METEOR</span>
+          <span class="boost-sub">Ore Shower</span>
+        </button>
+        <button id="btn-boost-drones" class="boost-pill boost-drones" type="button" title="Watch Ad: +2 Free Orbiting Laser Drones">
+          <span class="boost-badge">AD</span>
+          <span class="boost-main">&#10022; +2 DRONES</span>
+          <span class="boost-sub">Free Fleet</span>
+        </button>
+      </aside>
+
+      <!-- Bottom 5-Card Upgrade Dock -->
+      <nav id="upgrade-dock" aria-label="Mining Upgrades">
+        <button id="upg-laser" class="upg-card" type="button" data-upgrade="laser">
+          <div class="upg-top">
+            <span class="upg-icon icon-laser">&#9889;</span>
+            <span id="upg-laser-lvl" class="upg-lvl">Lv.1</span>
+          </div>
+          <div class="upg-name">Laser Power</div>
+          <div id="upg-laser-stat" class="upg-stat">11/tap</div>
+          <div id="upg-laser-cost" class="upg-cost">&#9670; 20</div>
+        </button>
+
+        <button id="upg-drone" class="upg-card" type="button" data-upgrade="drone">
+          <div class="upg-top">
+            <span class="upg-icon icon-drone">&#9678;</span>
+            <span id="upg-drone-lvl" class="upg-lvl">0</span>
+          </div>
+          <div class="upg-name">Mining Drones</div>
+          <div id="upg-drone-stat" class="upg-stat">+11 DPS</div>
+          <div id="upg-drone-cost" class="upg-cost">&#9670; 35</div>
+        </button>
+
+        <button id="upg-orbital" class="upg-card" type="button" data-upgrade="orbital">
+          <div class="upg-top">
+            <span class="upg-icon icon-orbital">&#10038;</span>
+            <span id="upg-orbital-lvl" class="upg-lvl">Lv.0</span>
+          </div>
+          <div class="upg-name">Orbital Beam</div>
+          <div id="upg-orbital-stat" class="upg-stat">Unlock Sat</div>
+          <div id="upg-orbital-cost" class="upg-cost">&#9670; 115</div>
+        </button>
+
+        <button id="upg-oreMult" class="upg-card" type="button" data-upgrade="oreMult">
+          <div class="upg-top">
+            <span class="upg-icon icon-mult">&#9670;</span>
+            <span id="upg-oreMult-lvl" class="upg-lvl">Lv.0</span>
+          </div>
+          <div class="upg-name">Ore Multi</div>
+          <div id="upg-oreMult-stat" class="upg-stat">&times;1.00</div>
+          <div id="upg-oreMult-cost" class="upg-cost">&#9670; 65</div>
+        </button>
+
+        <button id="upg-prestige" class="upg-card upg-prestige" type="button" data-upgrade="prestige">
+          <div class="upg-top">
+            <span class="upg-icon icon-prestige">&#9733;</span>
+            <span id="upg-prestige-lvl" class="upg-lvl">W0</span>
+          </div>
+          <div class="upg-name">Warp Core</div>
+          <div id="upg-prestige-stat" class="upg-stat">0 Gems</div>
+          <div id="upg-prestige-cost" class="upg-cost">Shatter 1st</div>
+        </button>
+      </nav>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
