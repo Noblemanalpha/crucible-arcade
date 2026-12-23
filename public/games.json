@@ -1,8 +1,8 @@
 {
   "totalCatalog": 50,
-  "builtCount": 15,
-  "totalPortalZips": 120,
-  "updatedAt": "2026-12-23T05:15:43.826862Z",
+  "builtCount": 20,
+  "totalPortalZips": 160,
+  "updatedAt": "2026-12-23T05:26:12.514474Z",
   "games": [
     {
       "id": 1,
@@ -131,6 +131,48 @@
       "webZipKb": 181
     },
     {
+      "id": 10,
+      "title": "Hyperline: Zero-G Stunt",
+      "bucket": "Driving, Drift, Stunt & Physics Destruction",
+      "buildWave": "Wave 4",
+      "folder": "crucible-game-16-hyperline-stunt",
+      "qaScore": "9.1/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 16/16 stunt tracks verified \u00b7 38-42 draw calls \u00b7 0 leaks \u00b7 Live flip playtest",
+      "viralTwist20": "Zero-G banked wall-ride magnetic ribbons, instant <0.12s R-key reset, Daily Seeded Gauntlet, and shareable <200-char URL track codes built for TikTok 'beat my 1-pixel shortcut' challenges.",
+      "controls": "Desktop: WASD/Arrows drive + Space drift/brake + R <0.12s restart | Mobile: Split-thumb pedals + steer + instant reset",
+      "playUrl": "./games/crucible-game-16-hyperline-stunt/index.html",
+      "coverUrl": "./covers/10.jpg",
+      "webZipKb": 186
+    },
+    {
+      "id": 12,
+      "title": "SkyVault Obby Tower",
+      "bucket": "Roblox-Style Obbies, Escape & Parkour",
+      "buildWave": "Wave 4",
+      "folder": "crucible-game-17-skyvault-obby",
+      "qaScore": "9.1/10",
+      "qaSummary": "16/16 Vitest PASS \u00b7 6/6 vertical tiers verified \u00b7 44-50 draw calls \u00b7 0 leaks \u00b7 Live obby playtest",
+      "viralTwist20": "Seamless zero-load 300m sunlit sky-monument with forgiving coyote-time double-jumps, wall-run billboards, animated rival speedrun ghosts climbing beside you, and summit Wing Prestiges.",
+      "controls": "Desktop: WASD + Space Jump/Double-Jump + Mouse orbit | Mobile: Left thumbstick + right camera drag + Jump button",
+      "playUrl": "./games/crucible-game-17-skyvault-obby/index.html",
+      "coverUrl": "./covers/12.jpg",
+      "webZipKb": 172
+    },
+    {
+      "id": 15,
+      "title": "HexaBrew Color Sort",
+      "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
+      "buildWave": "Wave 4",
+      "folder": "crucible-game-18-hexabrew-sort",
+      "qaScore": "9.2/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 48/48 stages solvable \u00b7 26 draw calls \u00b7 0 leaks \u00b7 Live cascade playtest",
+      "viralTwist20": "Cozy sunlit apothecary honey-oak table with faceted jewel-toned glass potion chips, double-sided Mystery Alchemist tiles, and unlockable botanical courtyard vistas for 25m+ Zen/Challenge play.",
+      "controls": "Desktop: Click-and-drag hex stacks | Mobile: Single-finger drag-and-drop with offset preview",
+      "playUrl": "./games/crucible-game-18-hexabrew-sort/index.html",
+      "coverUrl": "./covers/15.jpg",
+      "webZipKb": 177
+    },
+    {
       "id": 23,
       "title": "Bus Bay Jam: Coastal Depot",
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
@@ -185,6 +227,34 @@
       "playUrl": "./games/crucible-game-07-sunbloom-plot/index.html",
       "coverUrl": "./covers/34.jpg",
       "webZipKb": 183
+    },
+    {
+      "id": 36,
+      "title": "Monster Axle: Bridge Breaker",
+      "bucket": "Driving, Drift, Stunt & Physics Destruction",
+      "buildWave": "Wave 10",
+      "folder": "crucible-game-19-monster-axle",
+      "qaScore": "9.1/10",
+      "qaSummary": "17/17 Vitest PASS \u00b7 16/16 canyon stages \u00b7 36-40 draw calls \u00b7 0 leaks \u00b7 Live bridge smash playtest",
+      "viralTwist20": "One-tap live Wheel-Morph button swapping instantaneously between Oversized Monster Tires (climb cliffs/crush crates) and Tiny Racing Slicks (squeeze under low beams & turbo-boost across collapsing planks) across 50 stages.",
+      "controls": "Desktop: D/Right Gas, A/Left Reverse/Pitch, Space Morph Wheels, R <0.15s restart | Mobile: Left/Right pedals + giant Morph button",
+      "playUrl": "./games/crucible-game-19-monster-axle/index.html",
+      "coverUrl": "./covers/36.jpg",
+      "webZipKb": 182
+    },
+    {
+      "id": 37,
+      "title": "Sigil Dice Dungeon",
+      "bucket": "Merge, Tower Defense & Roguelikes",
+      "buildWave": "Wave 10",
+      "folder": "crucible-game-20-sigil-dice",
+      "qaScore": "9.1/10",
+      "qaSummary": "20/20 Vitest PASS \u00b7 12 floors & 13 relics \u00b7 53-55 draw calls \u00b7 0 leaks \u00b7 Live 3D dice playtest",
+      "viralTwist20": "Tactile 3D velvet-and-walnut magnetic dice tray where chunky engraved crystal dice physically tumble, glow, and chain-trigger forged Sigil Relics in rapid 10-minute browser runs.",
+      "controls": "Desktop: Click Roll, click dice to Lock/Re-roll, click Relics | Mobile: Crisp single-tap dice lock & giant Roll button",
+      "playUrl": "./games/crucible-game-20-sigil-dice/index.html",
+      "coverUrl": "./covers/37.jpg",
+      "webZipKb": 180
     },
     {
       "id": 40,

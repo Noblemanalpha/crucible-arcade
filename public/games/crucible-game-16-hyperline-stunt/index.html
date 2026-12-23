@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2eb8e6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f04e49'/%3E%3Cpolygon points='32,10 54,48 32,40 10,48' fill='%23a6f226'/%3E%3C/svg%3E"
+    />
+    <title>Hyperline: Zero-G Stunt</title>
+
+    <script type="module" crossorigin src="./assets/app-4a6f53bf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-6bd840fc.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Hyperline Zero-G Stunt 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">HYPERLINE: ZERO-G</div>
+        <div id="mk-hook-text" class="mk-hook">1-PIXEL ZERO-G FLIP ON SKY TRACK 02!</div>
+      </div>
+
+      <!-- Compact Frame-1 Sunlit Racing HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <button id="btn-prev-track" class="mini-nav-btn" type="button" aria-label="Previous Track">&#9664;</button>
+            <div class="stage-meta">
+              <span id="hud-track-name" class="stage-title">01 &middot; SUNLIT SKYWAY</span>
+              <span id="hud-progress" class="stage-sub">CP 0/3 &middot; 0%</span>
+            </div>
+            <button id="btn-next-track" class="mini-nav-btn" type="button" aria-label="Next Track">&#9654;</button>
+          </div>
+
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">CHAIN</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-chip coin-chip" title="Stunt Coins">
+            <span class="coin-dot">&#9733;</span>
+            <span id="hud-coins" class="chip-val">0</span>
+          </div>
+
+          <button id="btn-skin-ad" class="hud-btn ad-pill-btn" type="button" title="Watch Rewarded Ad for Hyper-Nitro Skin">
+            <span class="ad-badge">AD</span>
+            <span id="btn-skin-label">NITRO SKIN</span>
+          </button>
+
+          <button id="btn-ghost-toggle" class="hud-btn" type="button" title="Toggle Pro Ghost Line">
+            <span id="btn-ghost-label">GHOST ON</span>
+          </button>
+
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Instant Restart" title="Instant Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sleek Bottom Speedometer & Zero-G Status Bar -->
+      <div id="hud-bottom">
+        <div class="speed-pod">
+          <span id="hud-speed" class="speed-num">0</span>
+          <span class="speed-unit">KM/H</span>
+          <div class="boost-track">
+            <div id="hud-boost-bar" class="boost-fill"></div>
+          </div>
+          <span id="hud-timer" class="timer-val">00.00s</span>
+        </div>
+      </div>
+
+      <!-- Mid-Air Zero-G Flip Indicator Pill -->
+      <div id="air-pill" class="air-pill hidden">
+        <span id="air-pill-text">HOLD SPACE &middot; ZERO-G FLIP!</span>
+      </div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">W / &uarr; GAS &middot; A/D STEER &middot; HOLD SPACE IN AIR FOR ZERO-G FLIP!</span>
+      </div>
+
+      <!-- Mobile Touch Controls (auto-shown on touch / narrow viewports) -->
+      <div id="mobile-controls" class="mobile-controls" aria-label="Mobile Touch Controls">
+        <div class="touch-steer-pad">
+          <button id="touch-left" class="touch-btn steer-btn" type="button" aria-label="Steer Left">&#9664;</button>
+          <button id="touch-right" class="touch-btn steer-btn" type="button" aria-label="Steer Right">&#9654;</button>
+        </div>
+        <button id="touch-flip" class="touch-btn flip-btn" type="button" aria-label="Zero-G Flip & Boost">
+          <span class="touch-flip-top">ZERO-G</span>
+          <span class="touch-flip-sub">FLIP / HOP</span>
+        </button>
+      </div>
+
+      <!-- Instant Wipeout / Revive Card (<0.35s R / Space retry + Opt-In Rewarded Checkpoint Revive) -->
+      <div id="crash-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card crash-card">
+          <div class="result-badge crash-badge">WIPEOUT!</div>
+          <h2 id="crash-title" class="result-title">ROUGH LANDING</h2>
+          <p id="crash-subtitle" class="result-sub">Release Space right before touching down to lock a Perfect Landing!</p>
+          <div class="result-actions">
+            <button id="btn-crash-retry" class="primary-cta" type="button">INSTANT RETRY (R)</button>
+            <button id="btn-crash-revive" class="reward-cta" type="button">
+              <span class="ad-tag">AD</span> CHECKPOINT REVIVE (KEEP COMBO)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Complete Card (Instant Next/Retry + Opt-In 2x Stunt Coins & Hyper-Nitro Skin) -->
+      <div id="finish-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card finish-card">
+          <div id="finish-medal-badge" class="result-badge gold-badge">GOLD MEDAL</div>
+          <h2 id="finish-title" class="result-title">TRACK CLEARED!</h2>
+          <div class="result-stats-grid">
+            <div class="stat-box">
+              <span class="stat-lbl">TIME</span>
+              <span id="finish-time" class="stat-val">13.42s</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">SCORE</span>
+              <span id="finish-score" class="stat-val">3,420</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">FLIPS</span>
+              <span id="finish-flips" class="stat-val">4</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-lbl">COINS</span>
+              <span id="finish-coins" class="stat-val">+85</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-finish-next" class="primary-cta" type="button">NEXT TRACK (SPACE)</button>
+            <button id="btn-finish-double" class="reward-cta" type="button">
+              <span class="ad-tag">AD</span> 2&times; STUNT COINS
+            </button>
+            <button id="btn-finish-replay" class="secondary-cta" type="button">REPLAY TRACK (R)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

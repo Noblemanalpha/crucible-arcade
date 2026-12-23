@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#3b9eff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b9eff'/%3E%3Cpolygon points='32,10 52,50 12,50' fill='%23ffd230'/%3E%3C/svg%3E"
+    />
+    <title>SkyVault Obby Tower</title>
+
+    <script type="module" crossorigin src="./assets/app-c87f376d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-dea558e1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="SkyVault Obby Tower 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SKYVAULT OBBY TOWER</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU REACH THE 250m SKY CROWN?</div>
+      </div>
+
+      <!-- Compact Frame-1 Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip alt-chip">
+            <span class="chip-label">ALT</span>
+            <span id="hud-altitude" class="chip-val">0m</span>
+            <span class="chip-sub">/ 250m</span>
+          </div>
+          <div id="hud-tier-chip" class="hud-chip tier-chip">
+            <span id="hud-tier-badge" class="tier-dot"></span>
+            <span id="hud-tier-name" class="chip-tier">TIER 1 · SUNMEADOW</span>
+          </div>
+          <div class="hud-chip coin-chip">
+            <span class="coin-icon">&#9733;</span>
+            <span id="hud-coins" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip time-chip">
+            <span id="hud-time" class="chip-val">0:00</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-checkpoint" class="hud-btn icon-btn" type="button" aria-label="Respawn Checkpoint" title="Respawn at Checkpoint (C)">
+            &#9873;
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Tower" title="Restart Tower (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Vertical Tower Altitude Meter (Right Side) -->
+      <aside id="tower-meter" aria-label="Tower Climb Progress">
+        <div class="meter-crown">&#9813;</div>
+        <div class="meter-track">
+          <div id="meter-fill" class="meter-fill"></div>
+          <div id="meter-ghost" class="meter-dot ghost-dot" title="Ghost Rival"></div>
+          <div id="meter-player" class="meter-dot player-dot" title="You"></div>
+        </div>
+        <div id="meter-cp-text" class="meter-cp">CP 0/6</div>
+      </aside>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">WASD + SPACE TO JUMP &bull; DOUBLE-JUMP IN AIR!</span>
+      </div>
+
+      <!-- Opt-In Rewarded Boost Dock (Bottom Center) -->
+      <nav id="boost-dock" aria-label="Optional SkyVault Boosts">
+        <button id="btn-ad-skip" class="boost-btn skip-btn" type="button" title="Skip to Next Checkpoint (Rewarded)">
+          <span class="boost-icon">&#128640;</span>
+          <span class="boost-copy">
+            <span class="boost-title">SKIP STAGE</span>
+            <span class="boost-sub">NEXT CP &bull; AD</span>
+          </span>
+        </button>
+        <button id="btn-ad-feather" class="boost-btn feather-btn" type="button" title="Low-Gravity Feather Coil 60s (Rewarded)">
+          <span class="boost-icon">&#129718;</span>
+          <span class="boost-copy">
+            <span class="boost-title">FEATHER COIL</span>
+            <span id="badge-feather" class="boost-sub">LOW-G 60s &bull; AD</span>
+          </span>
+        </button>
+        <button id="btn-ad-speed" class="boost-btn speed-btn" type="button" title="Turbo Speed Coil 60s (Rewarded)">
+          <span class="boost-icon">&#9889;</span>
+          <span class="boost-copy">
+            <span class="boost-title">SPEED COIL</span>
+            <span id="badge-speed" class="boost-sub">TURBO 60s &bull; AD</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Mobile Touch Controls (Thumbstick ring + Big Jump Button) -->
+      <div id="mobile-controls" aria-hidden="true">
+        <div id="touch-stick-base" class="stick-base hidden">
+          <div id="touch-stick-knob" class="stick-knob"></div>
+        </div>
+        <button id="btn-mobile-jump" class="mobile-jump-btn" type="button" aria-label="Jump">
+          JUMP
+        </button>
+      </div>
+
+      <!-- Summit Victory Celebration Overlay -->
+      <section id="summit-modal" class="summit-modal hidden" aria-live="polite">
+        <div class="summit-card">
+          <div class="summit-badge">&#9813; 250m SUMMIT CROWNED!</div>
+          <h1 class="summit-title">SKYVAULT MASTER</h1>
+          <div class="summit-stats">
+            <div class="stat-box">
+              <span class="stat-label">TIME</span>
+              <span id="sum-time" class="stat-val">0:00.0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">COINS</span>
+              <span id="sum-coins" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">FALLS</span>
+              <span id="sum-falls" class="stat-val">0</span>
+            </div>
+          </div>
+          <div class="summit-actions">
+            <button id="btn-summit-retry" class="primary-cta" type="button">
+              CLIMB AGAIN (SPACE)
+            </button>
+            <button id="btn-summit-double" class="secondary-cta" type="button">
+              2&times; CROWN COINS (AD)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

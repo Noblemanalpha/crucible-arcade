@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf0e0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,18 58,46 32,60 6,46 6,18' fill='%239158ff' stroke='%23ffd447' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffd447'/%3E%3C/svg%3E"
+    />
+    <title>HexaBrew Color Sort</title>
+
+    <script type="module" crossorigin src="./assets/app-b52e0b81.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-60e4ec13.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="HexaBrew Color Sort 3D Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">HEXABREW SORT</div>
+        <div id="mk-hook-text" class="mk-hook">1 HEX DROP &rarr; 6-WAY DOMINO CLEAR!</div>
+      </div>
+
+      <!-- Compact Frame-1 Apothecary Toy-Card HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip stage-chip">
+            <span class="chip-label">STAGE</span>
+            <span id="hud-stage" class="chip-val">1</span>
+          </div>
+          <div class="hud-chip progress-chip" title="Brewed Potion Tiles">
+            <div class="prog-col">
+              <div class="prog-row">
+                <span class="chip-label">ELIXIR</span>
+                <span id="hud-progress-text" class="prog-num">0/26</span>
+              </div>
+              <div class="prog-track">
+                <div id="hud-progress-fill" class="prog-fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">&times;2</span>
+            <span class="chip-label">CHAIN</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-chip fizz-chip" title="Rainbow Fizz Cauldron Charge">
+            <span class="chip-label">FIZZ</span>
+            <div class="fizz-orbs">
+              <span id="fizz-orb-0" class="fizz-orb"></span>
+              <span id="fizz-orb-1" class="fizz-orb"></span>
+              <span id="fizz-orb-2" class="fizz-orb"></span>
+            </div>
+          </div>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Stage" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">DRAG OR TAP A HEX STACK TO MATCH COLORS</span>
+      </div>
+
+      <!-- Compact Opt-In Rewarded Ad Apothecary Boosters -->
+      <nav id="booster-bar" class="booster-bar" aria-label="Apothecary Boosters">
+        <button id="btn-boost-hammer" class="boost-btn" type="button" title="Watch Ad: Smash any hex stack">
+          <span class="boost-icon">&#128296;</span>
+          <span class="boost-name">HAMMER</span>
+          <span class="boost-tag">AD</span>
+        </button>
+        <button id="btn-boost-refresh" class="boost-btn" type="button" title="Watch Ad: Refresh all 3 stacks">
+          <span class="boost-icon">&#128260;</span>
+          <span class="boost-name">SWAP</span>
+          <span class="boost-tag">AD</span>
+        </button>
+        <button id="btn-boost-unlock" class="boost-btn" type="button" title="Watch Ad: Undo move or unlock wax slot">
+          <span class="boost-icon">&#10024;</span>
+          <span id="boost-unlock-label" class="boost-name">UNDO</span>
+          <span class="boost-tag">AD</span>
+        </button>
+      </nav>
+
+      <!-- Stage Clear / Board Full Non-Dead-End Card -->
+      <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <div id="result-badge" class="result-badge">ELIXIR BREWED!</div>
+          <h2 id="result-title" class="result-title">STAGE 1 COMPLETE</h2>
+          <div class="result-stats">
+            <div class="r-stat">
+              <span class="r-stat-lbl">SCORE</span>
+              <span id="result-score" class="r-stat-val">0</span>
+            </div>
+            <div class="r-stat">
+              <span class="r-stat-lbl">ELIXIRS</span>
+              <span id="result-elixirs" class="r-stat-val">0</span>
+            </div>
+            <div class="r-stat">
+              <span class="r-stat-lbl">BEST</span>
+              <span id="result-best" class="r-stat-val">0</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-result-primary" class="primary-cta" type="button">NEXT STAGE &rarr;</button>
+            <button id="btn-result-reward" class="reward-cta" type="button">&#9654; 2&times; BONUS SCORE</button>
+          </div>
+          <div class="result-hint">Press Space / Enter or R for instant replay</div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#231814" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5b42' stroke='%23e3b448' stroke-width='5'/%3E%3Ccircle cx='22' cy='22' r='5' fill='%23ffd966'/%3E%3Ccircle cx='42' cy='22' r='5' fill='%23ffd966'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ff4d6d'/%3E%3Ccircle cx='22' cy='42' r='5' fill='%23ffd966'/%3E%3Ccircle cx='42' cy='42' r='5' fill='%23ffd966'/%3E%3C/svg%3E"
+    />
+    <title>Sigil Dice Dungeon</title>
+
+    <script type="module" crossorigin src="./assets/app-4c477ef9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-70a8cfc7.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Sigil Dice Dungeon 3D Tabletop Canvas"></canvas>
+      <div id="popup-layer" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">SIGIL DICE DUNGEON</div>
+        <div id="mk-hook-text" class="mk-hook">TRIPLE GOLDEN SIXES &rarr; ONE-SHOT BOSS!</div>
+      </div>
+
+      <!-- Top Compact Tabletop HUD -->
+      <header id="hud-top">
+        <div class="hud-left">
+          <div class="hud-chip floor-chip">
+            <span class="chip-label">FLOOR</span>
+            <span id="hud-floor" class="chip-val">1/12</span>
+          </div>
+          <div class="hud-chip hp-chip">
+            <span class="chip-label">HP</span>
+            <span id="hud-hp" class="chip-val">65/65</span>
+            <span id="hud-shield" class="shield-pill hidden">&#128737;0</span>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="chip-label">SCORE</span>
+            <span id="hud-score" class="chip-val">0</span>
+          </div>
+        </div>
+
+        <div class="enemy-banner" id="enemy-banner">
+          <div class="enemy-head-row">
+            <span id="enemy-name" class="enemy-name">Goblin Skirmisher</span>
+            <span id="enemy-intent" class="enemy-intent" title="Enemy counter-attack damage">&#9876; 8</span>
+          </div>
+          <div class="enemy-hp-track">
+            <div id="enemy-hp-fill" class="enemy-hp-fill" style="width: 100%"></div>
+            <span id="enemy-hp-text" class="enemy-hp-text">68 / 68</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Run" title="Restart (R)">
+            &#8635;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">&#128266;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Drafted Relics Strip -->
+      <div id="relic-bar" class="relic-bar hidden" aria-label="Active Sigil Relics"></div>
+
+      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">TAP DICE TO LOCK &bull; SPACE TO ROLL &bull; ENTER TO STRIKE</span>
+      </div>
+
+      <!-- Bottom Tabletop Dice & Action Dock -->
+      <section id="action-dock" aria-label="Combat Controls">
+        <div class="hand-preview-bar">
+          <div class="hand-title-wrap">
+            <span id="hand-name" class="hand-name">PAIR</span>
+            <span id="hand-math" class="hand-math">34 &times; 2.3</span>
+          </div>
+          <div id="hand-total" class="hand-total">78 DMG</div>
+        </div>
+
+        <div id="dice-chip-row" class="dice-chip-row" role="group" aria-label="Quick Lock Dice">
+          <button class="die-chip" data-die="0" type="button"><span class="dc-key">1</span><span class="dc-val">4</span><span class="dc-lock"></span></button>
+          <button class="die-chip" data-die="1" type="button"><span class="dc-key">2</span><span class="dc-val">2</span><span class="dc-lock"></span></button>
+          <button class="die-chip" data-die="2" type="button"><span class="dc-key">3</span><span class="dc-val">5</span><span class="dc-lock"></span></button>
+          <button class="die-chip" data-die="3" type="button"><span class="dc-key">4</span><span class="dc-val">6</span><span class="dc-lock"></span></button>
+          <button class="die-chip" data-die="4" type="button"><span class="dc-key">5</span><span class="dc-val">6</span><span class="dc-lock"></span></button>
+        </div>
+
+        <div class="action-btn-row">
+          <button id="btn-roll" class="act-btn roll-btn" type="button">
+            <span class="btn-main-label">ROLL DICE</span>
+            <span id="roll-count" class="btn-sub-label">2 LEFT &bull; SPACE</span>
+          </button>
+          <button id="btn-strike" class="act-btn strike-btn" type="button">
+            <span class="btn-main-label">STRIKE!</span>
+            <span id="strike-sub" class="btn-sub-label">78 DMG &bull; ENTER</span>
+          </button>
+        </div>
+
+        <div class="boost-row">
+          <button id="btn-ad-reroll" class="boost-btn" type="button">&#127916; +2 REROLLS</button>
+          <button id="btn-ad-gold" class="boost-btn" type="button">&#127916; ENCHANT GOLD 2&times;</button>
+        </div>
+      </section>
+
+      <!-- Between-Floor Relic Draft Modal -->
+      <div id="relic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Choose a Sigil Relic">
+        <div class="modal-card relic-modal-card">
+          <div class="modal-badge">FLOOR CLEARED &bull; +10 HP</div>
+          <h2 class="modal-title">FORGE A SIGIL RELIC</h2>
+          <p class="modal-subtitle">Pick 1 relic or die enchantment for the next dungeon floor</p>
+          <div id="relic-choices" class="relic-choices"></div>
+          <div class="modal-footer-row">
+            <button id="btn-ad-reroll-draft" class="boost-btn modal-boost-btn" type="button">
+              &#127916; FREE RELIC REROLL
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory / Defeat Modal with <0.35s Instant Retry + Rewarded Revive -->
+      <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dungeon Run Summary">
+        <div class="modal-card result-modal-card">
+          <div id="result-badge" class="modal-badge">DUNGEON DEFEAT</div>
+          <h2 id="result-title" class="modal-title">FALLEN ON FLOOR 3</h2>
+          <div class="result-stats">
+            <div class="stat-box">
+              <span class="stat-label">SCORE</span>
+              <span id="res-score" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">BEST</span>
+              <span id="res-best" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">FLOORS</span>
+              <span id="res-floors" class="stat-val">0/12</span>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="btn-ad-revive" class="act-btn revive-btn" type="button">
+              &#127916; REVIVE FULL HP + 12 WARD
+            </button>
+            <button id="btn-retry" class="act-btn strike-btn" type="button">
+              PLAY AGAIN (R / SPACE)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
+        <div class="ad-spinner"></div>
+        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+
+  
+<!-- crucible-arcade-back-pill -->
+<script>
+(function(){
+  if (window.self !== window.top) return;
+  function mountBackPill() {
+    if (document.getElementById('crucible-arcade-back')) return;
+    var a = document.createElement('a');
+    a.id = 'crucible-arcade-back';
+    a.href = '../../';
+    a.setAttribute('aria-label', 'Back to Crucible Arcade');
+    a.innerHTML = '<span style="font-size:13px;line-height:1;">&#9664;</span><span>Arcade</span>';
+    a.style.cssText = [
+      'position:fixed',
+      'left:0',
+      'top:50%',
+      'transform:translateY(-50%)',
+      'z-index:2147483647',
+      'display:inline-flex',
+      'align-items:center',
+      'gap:5px',
+      'padding:8px 11px 8px 8px',
+      'background:rgba(13,18,30,0.78)',
+      'color:#f1f5f9',
+      'border:1px solid rgba(255,255,255,0.18)',
+      'border-left:none',
+      'border-radius:0 12px 12px 0',
+      'font:700 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif',
+      'text-decoration:none',
+      'letter-spacing:0.02em',
+      'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
+      'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+      'opacity:0.78',
+      'touch-action:manipulation',
+      '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountBackPill, { once: true });
+  } else {
+    mountBackPill();
+  }
+})();
+</script>
+
+</body>
+</html>
