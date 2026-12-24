@@ -2,7 +2,7 @@
   "totalCatalog": 100,
   "builtCount": 100,
   "totalPortalZips": 800,
-  "updatedAt": "2026-12-24T07:04:38.371246Z",
+  "updatedAt": "2026-12-24T07:26:30.648480Z",
   "games": [
     {
       "id": 1,
@@ -58,7 +58,7 @@
       "controls": "Desktop 1P: WASD + Space Bonk + Shift Dash | Local 2P: P1 WASD+F+G vs P2 Arrows+Enter+RShift | Mobile: Thumbstick + Bonk/Dash",
       "playUrl": "./games/crucible-game-04-bonk-island/index.html",
       "coverUrl": "./covers/4.jpg",
-      "webZipKb": 197
+      "webZipKb": 198
     },
     {
       "id": 5,
@@ -450,7 +450,7 @@
       "controls": "Desktop: Left-Click bolt to unscrew, Drag background to rotate 3D toy | Mobile: Tap bolt + single-finger drag orbit",
       "playUrl": "./games/crucible-game-08-screw-bolt-3d/index.html",
       "coverUrl": "./covers/32.jpg",
-      "webZipKb": 198
+      "webZipKb": 199
     },
     {
       "id": 33,
@@ -492,7 +492,7 @@
       "controls": "Desktop 1P: Mouse/WASD steer + Hold/Release Space snowball | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag steer + release to launch",
       "playUrl": "./games/crucible-game-49-snowball-sumo/index.html",
       "coverUrl": "./covers/35.jpg",
-      "webZipKb": 198
+      "webZipKb": 199
     },
     {
       "id": 36,
@@ -646,7 +646,7 @@
       "controls": "Desktop: A/D lean angle + Hold/Release Space Super-Bounce | Mobile: Left/Right lean pads + Hold/Release Charge Bounce",
       "playUrl": "./games/crucible-game-27-pogo-escape/index.html",
       "coverUrl": "./covers/46.jpg",
-      "webZipKb": 195
+      "webZipKb": 196
     },
     {
       "id": 47,
@@ -716,7 +716,7 @@
       "controls": "Desktop: WASD move + Mouse click-hold rapid stock/scan + E pickup crate | Mobile: Virtual thumbstick + context tap/hold Scan & Stock button",
       "playUrl": "./games/crucible-game-51-checkout-frenzy/index.html",
       "coverUrl": "./covers/51.jpg",
-      "webZipKb": 190
+      "webZipKb": 191
     },
     {
       "id": 52,
@@ -800,7 +800,7 @@
       "controls": "Desktop: Mouse drag/click crane magnet & orbit + upgrade bar | Mobile: One-thumb drag crane/pan + tap upgrades",
       "playUrl": "./games/crucible-game-86-harbor-crane/index.html",
       "coverUrl": "./covers/57.jpg",
-      "webZipKb": 193
+      "webZipKb": 194
     },
     {
       "id": 58,
@@ -982,7 +982,7 @@
       "controls": "Desktop 1P: Mouse drag-aim & release + 1-4 Arrow select | Local 2P: P1 WASD+F vs P2 Arrows+Enter | Mobile: Direct drag-back slingshot aim",
       "playUrl": "./games/crucible-game-68-bowmaster-ragdoll/index.html",
       "coverUrl": "./covers/70.jpg",
-      "webZipKb": 191
+      "webZipKb": 192
     },
     {
       "id": 71,
@@ -1038,7 +1038,7 @@
       "controls": "Desktop: Left-Click matching free tiles + subtle mouse-tilt parallax | Mobile: Crisp single-tap tile matching with optional pinch-zoom",
       "playUrl": "./games/crucible-game-65-jade-mahjong/index.html",
       "coverUrl": "./covers/74.jpg",
-      "webZipKb": 193
+      "webZipKb": 194
     },
     {
       "id": 75,
@@ -1178,7 +1178,7 @@
       "controls": "Desktop: Click-and-drag blocks along slide axis (or arrow keys) | Mobile: Silky single-finger direct block slide",
       "playUrl": "./games/crucible-game-80-cedar-unblock/index.html",
       "coverUrl": "./covers/84.jpg",
-      "webZipKb": 193
+      "webZipKb": 194
     },
     {
       "id": 85,
@@ -1248,7 +1248,7 @@
       "controls": "Desktop: Click Gadgets on tabletop, click Dealer or Self to aim & fire | Mobile: Crisp single-tap gadget use & target selection",
       "playUrl": "./games/crucible-game-53-blaster-roulette/index.html",
       "coverUrl": "./covers/89.jpg",
-      "webZipKb": 197
+      "webZipKb": 198
     },
     {
       "id": 90,
