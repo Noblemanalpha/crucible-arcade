@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="alabaster-ceramic-studio">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf3e6" />
+    <meta name="theme-color" content="#f6f2ea" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a5f'/%3E%3Cpath d='M16 32h24m-9-11 11 11-11 11' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d5bff'/%3E%3Cpath d='M16 32h24m-9-11 11 11-11 11' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
     />
     <title>ARROW ESCAPE: NEON BLOCK PUZZLE</title>
 
-    <script type="module" crossorigin src="./assets/app-bd814e66.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-e4b82699.css">
+    <script type="module" crossorigin src="./assets/app-89dfb7b4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-92ec34ab.css">
   </head>
-  <body>
+  <body data-v4-theme="alabaster-ceramic-studio">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Arrow Escape 3D Puzzle Tabletop"></canvas>
+      <canvas id="game-canvas" aria-label="Arrow Escape 3D Ceramic Sculpture"></canvas>
+      <div id="tile-badge-layer" aria-hidden="true"></div>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
@@ -27,53 +28,62 @@
         <div id="mk-hook-text" class="mk-hook">98% CAN&apos;T CLEAR THIS 3D CUBE!</div>
       </div>
 
-      <!-- Compact Frame-1 Scandinavian Toy-Card HUD -->
+      <!-- Unified Alabaster Ceramic Tactile Studio HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip level-chip">
             <button id="btn-prev-lvl" class="mini-nav" type="button" aria-label="Previous Level" title="Previous Level">&#9664;</button>
             <div class="level-stack">
-              <span id="hud-level-tag" class="chip-label">LEVEL 1</span>
-              <span id="hud-level-name" class="chip-sub">First Slide</span>
+              <span id="hud-level-tag" class="chip-label">CH 1 &bull; LVL 1</span>
+              <span id="hud-level-name" class="chip-sub">Alabaster Cube</span>
             </div>
             <button id="btn-next-lvl" class="mini-nav" type="button" aria-label="Next Level" title="Next Level">&#9654;</button>
           </div>
 
           <div id="hud-moves-chip" class="hud-chip moves-chip">
             <span class="chip-label">MOVES</span>
-            <span id="hud-moves" class="chip-val">13</span>
+            <span id="hud-moves" class="chip-val">12</span>
           </div>
 
           <div class="hud-chip coin-chip">
             <span class="coin-dot">&#9670;</span>
-            <span id="hud-coins" class="chip-val">60</span>
+            <span id="hud-coins" class="chip-val">90</span>
           </div>
 
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;2</span>
-            <span class="chip-label">COMBO</span>
+            <span class="chip-label">STREAK</span>
           </div>
         </div>
 
         <div class="hud-center">
-          <div class="progress-track">
+          <div id="hud-mission-bar" class="mission-track" data-v4-mission="1">
             <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
-            <span id="hud-progress-label" class="progress-label">7 TILES LEFT</span>
+            <span id="hud-mission-text" class="mission-label">Chapter 1/4: Ceramic Warmup &bull; Level 1 &bull; Clear All 8 Blocks Within 12 Moves (8 Left)!</span>
           </div>
-          <div id="hud-streak-pill" class="streak-pill hidden">
-            <span>&#9733;</span>
-            <span id="hud-streak">0</span>
+          <div id="hud-mech-row" class="mech-row hidden">
+            <span id="mech-ice" class="mech-pill ice hidden">&#10052; 0 ICE</span>
+            <span id="mech-bomb" class="mech-pill bomb hidden">&#9201; BOMB: 0</span>
+            <span id="mech-switch" class="mech-pill switch hidden">&#8644; 0 SWITCH</span>
+            <div id="hud-streak-pill" class="streak-pill hidden">
+              <span>&#9733;</span>
+              <span id="hud-streak">0</span>
+            </div>
           </div>
         </div>
 
         <div class="hud-right">
+          <button id="btn-studio" class="hud-btn studio-btn" type="button" title="Studio Menu & Chapters (Esc)">
+            <span class="btn-icon">&#9776;</span>
+            <span class="btn-txt">STUDIO</span>
+          </button>
           <button id="btn-daily" class="hud-btn daily-btn" type="button" title="Daily 3D Challenge">
             <span class="btn-icon">&#9733;</span>
             <span class="btn-txt">DAILY</span>
           </button>
-          <button id="btn-themes" class="hud-btn themes-btn" type="button" title="6 Block Themes">
+          <button id="btn-themes" class="hud-btn themes-btn" type="button" title="6 Ceramic Glazes">
             <span class="btn-icon">&#9673;</span>
-            <span class="btn-txt">THEMES</span>
+            <span class="btn-txt">GLAZES</span>
           </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Level" title="Restart Level (R)">
             &#8635;
@@ -84,17 +94,29 @@
         </div>
       </header>
 
-      <!-- Subtle Frame-1 Cue Pill (non-blocking, auto-fades on first tap!) -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP ANY CLEAR ARROW BLOCK TO SLIDE IT FREE</span>
-      </div>
+      <!-- Hands-On 3-Beat Interactive Tutorial Coach Card -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-steps">
+          <span class="tut-dot act" data-step="1"></span>
+          <span class="tut-dot" data-step="2"></span>
+          <span class="tut-dot" data-step="3"></span>
+        </div>
+        <div class="tut-body">
+          <div id="tut-kicker" class="tut-kicker">STEP 1 OF 3 &bull; LAUNCH A TILE</div>
+          <div id="tut-text" class="tut-text">Click Any Clear Arrow Block to Launch It Out</div>
+        </div>
+        <div class="tut-actions">
+          <button id="btn-tut-done" class="tut-confirm hidden" type="button">GOT IT</button>
+          <button id="btn-tut-skip" class="tut-skip" type="button">SKIP</button>
+        </div>
+      </aside>
 
-      <!-- Active Bomb Mode Banner -->
+      <!-- Active Bomb Power-Up Mode Banner -->
       <div id="bomb-banner" class="bomb-banner hidden">
-        BOMB ARMED — TAP ANY BLOCK TO BLAST IT!
+        BOMB ARMED &mdash; TAP ANY BLOCK TO BLAST IT!
       </div>
 
-      <!-- Non-Blocking Level Clear Celebration Ribbon (0.35s seamless flow!) -->
+      <!-- Non-Blocking Level Clear Celebration Ribbon (<0.35s seamless flow!) -->
       <div id="clear-banner" class="clear-banner hidden">
         <div id="clear-banner-title" class="clear-title">LEVEL 1 CLEAR!</div>
         <div id="clear-banner-sub" class="clear-sub">+55 COINS &bull; STREAK &times;1</div>
@@ -116,10 +138,10 @@
         </button>
       </footer>
 
-      <!-- Out of Moves Card (Zero Dead-End: <0.35s Instant Retry + Rewarded Continue) -->
+      <!-- Out of Moves / Bomb Blast Card (Zero Dead-End: <0.35s Instant Retry + Rewarded Continue) -->
       <div id="oom-overlay" class="overlay-card hidden" role="dialog" aria-label="Out of Moves">
-        <div class="card-badge">OUT OF MOVES</div>
-        <h2 class="card-title">SO CLOSE!</h2>
+        <div id="oom-badge" class="card-badge">OUT OF MOVES</div>
+        <h2 id="oom-title" class="card-title">SO CLOSE!</h2>
         <div class="card-stats">
           <div><span class="stat-lbl">LEVEL</span><strong id="oom-level">1</strong></div>
           <div><span class="stat-lbl">TILES LEFT</span><strong id="oom-remaining">3</strong></div>
@@ -127,7 +149,7 @@
         </div>
         <div class="card-actions">
           <button id="btn-oom-continue" class="primary-cta" type="button">
-            <span class="ad-badge dark">AD</span> +6 MOVES &amp; +50 COINS
+            <span class="ad-badge dark">AD</span> +6 MOVES &amp; EXTEND FUSES
           </button>
           <button id="btn-oom-retry" class="secondary-cta" type="button">
             INSTANT RETRY (SPACE)
@@ -135,14 +157,14 @@
         </div>
       </div>
 
-      <!-- 6 Unlockable Block Themes Studio Modal -->
-      <div id="themes-modal" class="overlay-card themes-card hidden" role="dialog" aria-label="Block Themes Studio">
+      <!-- 6 Ceramic Glaze Finishes Modal -->
+      <div id="themes-modal" class="overlay-card themes-card hidden" role="dialog" aria-label="Ceramic Glaze Locker">
         <div class="modal-header">
           <div>
-            <div class="card-badge">TILE STUDIO</div>
-            <h2 class="card-title">6 CERAMIC THEMES</h2>
+            <div class="card-badge">MATERIAL LOCKER</div>
+            <h2 class="card-title">6 CERAMIC GLAZES</h2>
           </div>
-          <button id="btn-themes-close" class="hud-btn icon-btn" type="button" aria-label="Close Themes">&times;</button>
+          <button id="btn-themes-close" class="hud-btn icon-btn" type="button" aria-label="Close Glazes">&times;</button>
         </div>
         <div id="theme-grid" class="theme-grid"></div>
       </div>

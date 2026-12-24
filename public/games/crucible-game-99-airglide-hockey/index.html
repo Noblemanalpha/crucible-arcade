@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="ice-rink-arcade-scoreboard">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#091529" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23facc15' stroke='%23ffffff' stroke-width='5'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23facc15' stroke='%23e0f2fe' stroke-width='5'/%3E%3C/svg%3E"
     />
     <title>AirGlide Hockey 2P: Neon Rink</title>
 
-    <script type="module" crossorigin src="./assets/app-c71d5e06.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-292ab50b.css">
+    <script type="module" crossorigin src="./assets/app-1a5cd790.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-6ea4f2fb.css">
   </head>
-  <body>
+  <body data-v4-theme="ice-rink-arcade-scoreboard">
     <div id="app">
       <canvas id="game-canvas" aria-label="AirGlide Hockey 2P 3D Rink Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,15 +27,21 @@
         <div id="mk-hook-text" class="mk-hook">145 KM/H BANK SHOT AT MATCH POINT!</div>
       </div>
 
-      <!-- Compact Top-Left Live Scoreboard HUD (strictly clears top-right StudioHubKit bar!) -->
+      <!-- Bespoke Arctic-Chrome Top-Left Live Scoreboard & Circuit Mission HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="score-pill" id="hud-scoreboard" aria-live="polite">
+            <span class="hud-lamp hud-lamp-cyan" aria-hidden="true"></span>
             <span class="side-tag p1-tag" id="hud-p1-label">YOU</span>
             <span class="score-num p1-num" id="hud-score-p1">0</span>
             <span class="score-sep">:</span>
             <span class="score-num p2-num" id="hud-score-p2">0</span>
-            <span class="side-tag p2-tag" id="hud-p2-label">AI</span>
+            <span class="side-tag p2-tag" id="hud-p2-label">ROOKIE</span>
+            <span class="hud-lamp hud-lamp-crimson" aria-hidden="true"></span>
+          </div>
+          <div id="hud-mission" class="mission-hud" data-v4-mission="1" aria-live="polite">
+            <span id="hud-mission-stage" class="mission-stage">🏆 STAGE 1/4 · ROOKIE LOUNGE</span>
+            <span id="hud-mission-goal" class="mission-goal">FIRST TO 7</span>
           </div>
           <div id="hud-speed-chip" class="hud-mini-chip hidden">
             <span id="hud-speed-val">0 KM/H</span>
@@ -63,40 +69,46 @@
         <span class="tp-badge tp-p2">P2: Arrows / Top</span>
       </div>
 
-      <!-- Instant Match Complete / Championship Trophy Modal (<0.35s Next / Retry + Rewarded Ads) -->
+      <!-- Bespoke Arctic-Chrome Match Complete / Championship Trophy Modal (<0.35s Next / Retry) -->
       <section id="match-modal" class="match-modal hidden" role="dialog" aria-modal="true" aria-labelledby="mm-title">
         <div class="mm-card">
-          <div id="mm-kicker" class="mm-kicker">🏆 CHAMPIONSHIP VICTORY</div>
-          <h2 id="mm-title" class="mm-title">YOU WIN 7 — 4!</h2>
-          <div id="mm-stats" class="mm-stats">
-            <div class="mm-stat">
-              <span class="mm-stat-lbl">TOP SHOT</span>
-              <span id="mm-top-shot" class="mm-stat-val">128 km/h</span>
-            </div>
-            <div class="mm-stat">
-              <span class="mm-stat-lbl">FASTEST GOAL</span>
-              <span id="mm-fast-goal" class="mm-stat-val">2.4s</span>
-            </div>
-            <div class="mm-stat">
-              <span class="mm-stat-lbl">WIN STREAK</span>
-              <span id="mm-streak" class="mm-stat-val">1 🔥</span>
-            </div>
+          <div class="mm-header">
+            <span class="hud-lamp hud-lamp-cyan" aria-hidden="true"></span>
+            <div id="mm-kicker" class="mm-kicker">🏆 CHAMPIONSHIP VICTORY</div>
+            <span class="hud-lamp hud-lamp-crimson" aria-hidden="true"></span>
           </div>
-          <div id="mm-reward-line" class="mm-reward-line">🪙 +65 Tournament Coins Earned</div>
-          <button id="btn-mm-primary" class="mm-btn mm-btn-primary" type="button">
-            ▶ NEXT CHALLENGER (SPACE)
-          </button>
-          <div class="mm-ad-grid">
-            <button id="btn-mm-double" class="mm-btn mm-btn-gold" type="button">
-              🎬 2× Trophy Coins
+          <div class="mm-body">
+            <h2 id="mm-title" class="mm-title">YOU WIN 7 — 4!</h2>
+            <div id="mm-stats" class="mm-stats">
+              <div class="mm-stat">
+                <span class="mm-stat-lbl">TOP SHOT</span>
+                <span id="mm-top-shot" class="mm-stat-val">128 km/h</span>
+              </div>
+              <div class="mm-stat">
+                <span class="mm-stat-lbl">FASTEST GOAL</span>
+                <span id="mm-fast-goal" class="mm-stat-val">2.4s</span>
+              </div>
+              <div class="mm-stat">
+                <span class="mm-stat-lbl">WIN STREAK</span>
+                <span id="mm-streak" class="mm-stat-val">1 🔥</span>
+              </div>
+            </div>
+            <div id="mm-reward-line" class="mm-reward-line">🪙 +65 Tournament Coins Earned</div>
+            <button id="btn-mm-primary" class="mm-btn mm-btn-primary" type="button">
+              ▶ NEXT CHALLENGER (SPACE)
             </button>
-            <button id="btn-mm-giant" class="mm-btn mm-btn-cyan" type="button">
-              🎬 Giant Striker Next
+            <div class="mm-ad-grid">
+              <button id="btn-mm-double" class="mm-btn mm-btn-gold" type="button">
+                🎬 2× Trophy Coins
+              </button>
+              <button id="btn-mm-giant" class="mm-btn mm-btn-cyan" type="button">
+                🎬 Giant Striker Next
+              </button>
+            </div>
+            <button id="btn-mm-hub" class="mm-btn mm-btn-ghost" type="button">
+              ⌂ Circuit Ladder &amp; Pro Locker
             </button>
           </div>
-          <button id="btn-mm-hub" class="mm-btn mm-btn-ghost" type="button">
-            ⌂ Mode Select &amp; 3D Shop
-          </button>
         </div>
       </section>
 

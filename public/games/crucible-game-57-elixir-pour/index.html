@@ -1,45 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="sunlit-elixir-rack">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf3e6" />
+    <meta name="theme-color" content="#f8f2e4" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f43f5e'/%3E%3Cpath d='M25 12h14v6l8 22a10 10 0 0 1-9.4 13.4H26.4A10 10 0 0 1 17 40l8-22v-6z' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Crect x='25' y='8' width='14' height='7' rx='2' fill='%23d4a052'/%3E%3Cpath d='M24 16h16v6l7 20a10 10 0 0 1-9.4 13.4H26.4A10 10 0 0 1 17 42l7-20v-6z' fill='%23fdfaf3'/%3E%3Cpath d='M21 38h22l2 5a7 7 0 0 1-6.6 9.4H25.6A7 7 0 0 1 19 43l2-5z' fill='%2314b8a6'/%3E%3C/svg%3E"
     />
     <title>Elixir Pour: Water Sort 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-b9ec5347.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-c12ae690.css">
+    <script type="module" crossorigin src="./assets/app-50b1147f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-c077658c.css">
   </head>
-  <body>
+  <body data-v4-theme="sunlit-elixir-rack">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Elixir Pour 3D Game Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Elixir Pour 3D Conservatory Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">ELIXIR POUR 3D</div>
         <div id="mk-hook-text" class="mk-hook">ONLY 3% SOLVE THIS MYSTERY ELIXIR!</div>
       </div>
 
-      <!-- Compact Top-Left Toy-Card HUD (top-right strictly reserved for StudioHubKit!) -->
-      <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip level-chip">
-            <span class="chip-label">STAGE</span>
-            <span id="hud-level" class="chip-val">1</span>
+      <!-- Active Gameplay Alabaster-Teal Conservatory HUD -->
+      <header id="hud-top" class="hud-top hidden">
+        <div class="hud-mission-row">
+          <div id="v4-mission" class="mission-pill" data-v4-mission="true" role="status" aria-live="polite">
+            <span class="mission-gem" aria-hidden="true"></span>
+            <span id="mission-text" class="mission-text">
+              Ch.1 Morning Dew • Level 1/40 • Sort &amp; Cork All 4 Pure Elixirs (0/4 Sealed)!
+            </span>
           </div>
-          <div class="hud-chip">
+          <div class="hud-utility-bar">
+            <button id="btn-hud-tutorial" class="util-btn" type="button" title="Replay 3-Step Guide (?)" aria-label="Replay Tutorial">
+              ?
+            </button>
+            <button id="btn-hud-styles" class="util-btn" type="button" title="Vial &amp; Studio Styles" aria-label="Vial Styles">
+              &#127912;
+            </button>
+            <button id="btn-hud-menu" class="util-btn util-menu-btn" type="button" title="Chapters &amp; Pause (Esc)" aria-label="Open Menu">
+              &#9776;
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-sub-row">
+          <div class="hud-chip moves-chip">
             <span class="chip-label">MOVES</span>
             <span id="hud-moves" class="chip-val">0/6</span>
           </div>
+          <div class="hud-chip stars-chip" title="Move Efficiency Star Rating">
+            <span id="hud-star-preview" class="chip-stars">&#9733;&#9733;&#9733;</span>
+          </div>
           <div class="hud-chip coin-chip">
-            <span class="chip-ico">&#129689;</span>
+            <span class="chip-ico" aria-hidden="true">&#129689;</span>
             <span id="hud-coins" class="chip-val">150</span>
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
@@ -49,27 +68,43 @@
         </div>
       </header>
 
+      <!-- Hands-On 3-Beat Interactive Tutorial Banner -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-steps" aria-hidden="true">
+          <span class="tut-dot active" data-tut-dot="1">1 · Lift</span>
+          <span class="tut-dot" data-tut-dot="2">2 · Pour</span>
+          <span class="tut-dot" data-tut-dot="3">3 · Seal</span>
+        </div>
+        <div class="tut-body">
+          <span id="tut-icon" class="tut-icon" aria-hidden="true">&#129514;</span>
+          <div id="tut-copy" class="tut-copy">
+            <strong>Tap a glowing Elixir Vial</strong> to lift it from the oak rack.
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+      </aside>
+
       <!-- Non-Blocking Stuck Helper Banner -->
       <div id="stuck-banner" class="stuck-banner hidden" role="status">
         No pours left — tap <strong>Undo</strong>, <strong>+Vial</strong>, or <strong>Reset</strong>!
       </div>
 
-      <!-- Thumb-Friendly Bottom Action Dock -->
-      <nav id="action-dock" class="action-dock" aria-label="Alchemist Controls">
+      <!-- Thumb-Friendly Bottom Alchemist Action Dock -->
+      <nav id="action-dock" class="action-dock hidden" aria-label="Alchemist Controls">
         <button id="btn-undo" class="dock-btn" type="button" title="Undo Move (Z)">
           <span class="dock-ico">&#8630;</span>
           <span class="dock-lbl">Undo</span>
           <span id="badge-undo" class="dock-badge">3</span>
         </button>
-        <button id="btn-hint" class="dock-btn dock-rv" type="button" title="Smart Solver Hint (H)">
-          <span class="dock-ico">&#128161;</span>
+        <button id="btn-hint" class="dock-btn" type="button" title="Smart Solver Hint (H)">
+          <span class="dock-ico">&#10024;</span>
           <span class="dock-lbl">Hint</span>
-          <span class="dock-badge rv-badge">&#127916;</span>
+          <span id="badge-hint" class="dock-badge">1</span>
         </button>
-        <button id="btn-extra-vial" class="dock-btn dock-rv" type="button" title="Add +1 Empty Vial">
+        <button id="btn-extra-vial" class="dock-btn" type="button" title="Add +1 Spare Crystal Vial">
           <span class="dock-ico">&#129514;</span>
           <span class="dock-lbl">+Vial</span>
-          <span id="badge-vial" class="dock-badge rv-badge">&#127916;</span>
+          <span id="badge-vial" class="dock-badge">1</span>
         </button>
         <button id="btn-reset" class="dock-btn" type="button" title="Restart Stage (R)">
           <span class="dock-ico">&#8635;</span>
@@ -80,11 +115,18 @@
         </button>
       </nav>
 
-      <!-- Level Complete Celebration Modal (<0.25s instant Next Level!) -->
+      <!-- Bespoke Sunlit Glass-Vial Elixir Rack Menu & Drawer (zero dark full-screen blur!) -->
+      <div id="v4-ledger-shell" class="v4-ledger-shell" role="region" aria-label="Conservatory Elixir Rack Ledger">
+        <section id="v4-ledger-card" class="v4-ledger-card"></section>
+      </div>
+
+      <!-- Level Complete Celebration Modal (<0.25s instant Next Elixir!) -->
       <div id="level-modal" class="level-modal hidden" role="dialog" aria-modal="true">
         <div class="level-card">
+          <div class="ledger-filigree-top" aria-hidden="true"></div>
           <div id="lc-kicker" class="lc-kicker">PERFECT ALCHEMY!</div>
-          <h2 id="lc-title" class="lc-title">STAGE 1 CLEAR</h2>
+          <h2 id="lc-title" class="lc-title">LEVEL 1 CLEAR</h2>
+          <div id="lc-chapter" class="lc-chapter">Ch.1 Morning Dew</div>
           <div id="lc-stars" class="lc-stars" aria-label="Star Rating">&#9733;&#9733;&#9733;</div>
           <div class="lc-stats">
             <div class="lc-stat">
@@ -96,26 +138,31 @@
               <span id="lc-coins" class="lc-stat-val">+65 &#129689;</span>
             </div>
             <div class="lc-stat">
-              <span class="lc-stat-lbl">TOTAL STARS</span>
+              <span class="lc-stat-lbl">STARS</span>
               <span id="lc-total-stars" class="lc-stat-val">3 &#9733;</span>
             </div>
           </div>
           <button id="btn-next-level" class="lc-btn lc-btn-primary" type="button">
-            &#9654; NEXT STAGE
+            &#9654; NEXT ELIXIR
           </button>
           <button id="btn-double-coins" class="lc-btn lc-btn-rv" type="button">
             &#127916; CLAIM 2&times; COINS BONUS
           </button>
-          <button id="btn-replay-level" class="lc-btn lc-btn-ghost" type="button">
-            &#8635; Replay Stage
-          </button>
+          <div class="lc-foot-row">
+            <button id="btn-replay-level" class="lc-btn lc-btn-ghost" type="button">
+              &#8635; Replay
+            </button>
+            <button id="btn-lc-menu" class="lc-btn lc-btn-ghost" type="button">
+              &#9776; Chapters
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Conservatory Boost...</div>
       </div>
 
       <!-- Toast Feedback -->

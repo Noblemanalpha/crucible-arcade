@@ -1,96 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="precision-brass-machinist">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#f5e7cf" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%233b82f6'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2360a5fa'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%231e293b' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d4a24c'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23262d38'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%23f6d78b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <title>SCREW BOLT FACTORY 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-3327f0d4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-bddc779a.css">
+    <script type="module" crossorigin src="./assets/app-7676e75e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-d7c2132a.css">
   </head>
-  <body>
+  <body data-v4-theme="precision-brass-machinist">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Screw Bolt Factory 3D Toy Workbench"></canvas>
+      <canvas id="game-canvas" aria-label="Screw Bolt Factory 3D Precision Brass Workbench"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (ONLY shown in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div class="mk-pill">SCREW BOLT FACTORY 3D</div>
-        <div id="mk-hook-text" class="mk-hook">97% CAN&apos;T DISASSEMBLE THIS 3D TOY!</div>
+        <div id="mk-hook-text" class="mk-hook">97% CAN&apos;T DISASSEMBLE THIS 3D RIG!</div>
       </div>
 
-      <!-- Slim Top Workbench Header -->
-      <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip level-chip">
-            <button id="btn-prev-lvl" class="mini-nav" type="button" aria-label="Previous Level" title="Previous Level">&#9664;</button>
-            <div class="level-stack">
-              <span id="hud-level-tag" class="chip-label">LEVEL 1 / 40</span>
-              <span id="hud-level-name" class="chip-sub">Toy Robot</span>
+      <!-- Unified Non-Overlapping Top HUD Stack (Desktop + Mobile 390x844 Safe) -->
+      <div id="hud-stack">
+        <!-- Row 1: Milled Gunmetal & Brass Header Bar -->
+        <header id="hud-top">
+          <div class="hud-left">
+            <div class="hud-chip level-chip">
+              <button id="btn-prev-lvl" class="mini-nav" type="button" aria-label="Previous Blueprint" title="Previous Blueprint">&#9664;</button>
+              <div class="level-stack">
+                <span id="hud-level-tag" class="chip-label">BP 01 / 40</span>
+                <span id="hud-level-name" class="chip-sub">Toy Robot</span>
+              </div>
+              <button id="btn-next-lvl" class="mini-nav" type="button" aria-label="Next Blueprint" title="Next Blueprint">&#9654;</button>
             </div>
-            <button id="btn-next-lvl" class="mini-nav" type="button" aria-label="Next Level" title="Next Level">&#9654;</button>
+
+            <div class="hud-chip coin-chip" title="Atelier Brass Coins">
+              <span class="coin-dot">&#9670;</span>
+              <span id="hud-coins" class="chip-val">80</span>
+            </div>
+
+            <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+              <span id="hud-combo" class="chip-val">&times;2</span>
+              <span class="chip-label">CHAIN</span>
+            </div>
           </div>
 
-          <div class="hud-chip coin-chip">
-            <span class="coin-dot">&#9670;</span>
-            <span id="hud-coins" class="chip-val">80</span>
+          <div class="hud-right">
+            <div class="progress-track" title="Disassembly Progress">
+              <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+              <span id="hud-progress-label" class="progress-label">9 BOLTS</span>
+            </div>
+            <button id="btn-tut-replay" class="hud-btn icon-btn" type="button" aria-label="Replay 3-Beat Tutorial" title="Interactive Guide (?)">
+              ?
+            </button>
+            <button id="btn-themes" class="hud-btn themes-btn" type="button" title="Workbench Themes & Finishes">
+              <span class="btn-icon">&#9881;</span>
+              <span class="btn-txt">BENCH</span>
+            </button>
+            <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Blueprint" title="Restart (R)">
+              &#8635;
+            </button>
+            <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Mute (M)">
+              <span id="mute-icon">&#128266;</span>
+            </button>
+            <button id="btn-hub-menu" class="hud-btn menu-btn" type="button" aria-label="Workshop Menu" title="Workshop Menu (Esc)">
+              &#9776;
+            </button>
           </div>
+        </header>
 
-          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">&times;2</span>
-            <span class="chip-label">CHAIN</span>
-          </div>
+        <!-- Row 2: Mission Spec Placard + Machinist Toolboxes & 5-Hole Waiting Tray -->
+        <div id="hud-subrow">
+          <!-- Live Master Machinist Blueprint Mission HUD -->
+          <aside id="v4-mission" class="mission-spec" data-v4-mission="true" aria-label="Blueprint Campaign Mission">
+            <div class="mission-tier-row">
+              <span id="mission-tier-badge" class="mission-tier-badge">TIER I</span>
+              <span id="mission-tier-name" class="mission-tier-name">Brass Hinges</span>
+              <span id="mission-stars" class="mission-stars" title="Star Rating Pace">&#9733;&#9733;&#9733;</span>
+            </div>
+            <div class="mission-metrics">
+              <span class="mission-metric">PLATES <strong id="mission-plates">0/3</strong></span>
+              <span class="mission-sep">&middot;</span>
+              <span class="mission-metric">BOXES <strong id="mission-boxes">0/3</strong></span>
+            </div>
+          </aside>
+
+          <!-- Color-Coded Machinist Toolboxes & 5 Waiting Tray Holes -->
+          <section id="overhead-rack" class="overhead-rack" aria-label="Machinist Toolboxes and Waiting Tray">
+            <div class="trays-row">
+              <div id="active-trays" class="active-trays"></div>
+              <div id="next-queue" class="next-queue" title="Next Toolboxes"></div>
+            </div>
+            <div id="buffer-rail" class="buffer-rail" aria-label="5-Hole Waiting Tray"></div>
+          </section>
         </div>
+      </div>
 
-        <div class="hud-right">
-          <div class="progress-track" title="Disassembly Progress">
-            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
-            <span id="hud-progress-label" class="progress-label">9 BOLTS</span>
+      <!-- Hands-On 3-Beat Interactive Tutorial Card (Non-blocking, Skip + ? Replay) -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" role="status" aria-live="polite">
+        <div class="tut-head">
+          <span id="tut-step-badge" class="tut-step-badge">STEP 1 / 3</span>
+          <div id="tut-dots" class="tut-dots">
+            <span class="tut-dot active"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
           </div>
-          <button id="btn-themes" class="hud-btn themes-btn" type="button" title="6 Workbench Themes">
-            <span class="btn-icon">&#9673;</span>
-            <span class="btn-txt">BENCH</span>
-          </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Level" title="Restart (R)">
-            &#8635;
-          </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Mute (M)">
-            <span id="mute-icon">&#128266;</span>
-          </button>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
         </div>
-      </header>
-
-      <!-- Overhead Color Sorting Trays & 5 Spare Buffer Holes -->
-      <section id="overhead-rack" class="overhead-rack" aria-label="Color Sorting Trays and Spare Buffer">
-        <div class="trays-row">
-          <div id="active-trays" class="active-trays"></div>
-          <div id="next-queue" class="next-queue" title="Upcoming Trays"></div>
-        </div>
-        <div id="buffer-rail" class="buffer-rail" aria-label="Spare Buffer Holes"></div>
-      </section>
+        <div id="tut-title" class="tut-title">Match &amp; Unscrew a Bolt</div>
+        <div id="tut-body" class="tut-body">Tap a colored bolt matching an open Toolbox above to unscrew it.</div>
+      </div>
 
       <!-- Subtle Frame-1 Diegetic Cue Pill (auto-fades on first tap!) -->
       <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP COLORED BOLTS TO UNSCREW &bull; DRAG TO ROTATE 360&deg;</span>
+        <span id="cue-text">TAP MATCHING BOLTS &bull; DRAG TO ORBIT 360&deg;</span>
       </div>
 
       <!-- Non-Blocking Stage Advance Celebration Ribbon -->
       <div id="clear-banner" class="clear-banner hidden">
-        <div id="clear-banner-title" class="clear-title">TOY DISASSEMBLED!</div>
-        <div id="clear-banner-sub" class="clear-sub">+50 COINS &bull; NEXT TOY LOADING</div>
+        <div id="clear-banner-stars" class="clear-stars">&#9733;&#9733;&#9733;</div>
+        <div id="clear-banner-title" class="clear-title">BLUEPRINT COMPLETE!</div>
+        <div id="clear-banner-sub" class="clear-sub">+50 COINS &bull; NEXT ASSEMBLY LOADING</div>
       </div>
 
       <!-- Bottom Opt-In Rewarded Ad Boost Dock (3 Rewarded Ads via PortalAdapter) -->
       <footer id="boost-dock" class="boost-dock">
-        <button id="btn-extra-hole" class="boost-btn hole-btn" type="button" title="Add Extra Spare Buffer Hole">
+        <button id="btn-extra-hole" class="boost-btn hole-btn" type="button" title="Add Extra Waiting Tray Hole">
           <span class="ad-badge">AD</span>
           <span class="boost-label">+1 HOLE</span>
         </button>
@@ -105,17 +147,17 @@
       </footer>
 
       <!-- Buffer Full / Jam Recovery Card (<0.35s Instant Retry + Rewarded Recovery) -->
-      <div id="jam-overlay" class="overlay-card hidden" role="dialog" aria-label="Buffer Holes Full">
-        <div class="card-badge">BUFFER FULL</div>
-        <h2 class="card-title">BOLTS JAMMED!</h2>
+      <div id="jam-overlay" class="overlay-card hidden" role="dialog" aria-label="Waiting Tray Full">
+        <div class="card-badge">WAITING TRAY FULL</div>
+        <h2 class="card-title">ASSEMBLY JAMMED!</h2>
         <div class="card-stats">
-          <div><span class="stat-lbl">LEVEL</span><strong id="jam-level">1</strong></div>
+          <div><span class="stat-lbl">BLUEPRINT</span><strong id="jam-level">1</strong></div>
           <div><span class="stat-lbl">BOLTS LEFT</span><strong id="jam-remaining">4</strong></div>
           <div><span class="stat-lbl">PLATES LEFT</span><strong id="jam-plates">2</strong></div>
         </div>
         <div class="card-actions">
           <button id="btn-jam-hole" class="primary-cta" type="button">
-            <span class="ad-badge dark">AD</span> +1 EXTRA BUFFER HOLE
+            <span class="ad-badge dark">AD</span> +1 EXTRA WAITING HOLE
           </button>
           <button id="btn-jam-magnet" class="accent-cta" type="button">
             <span class="ad-badge dark">AD</span> MAGNET AUTO-MATCH 3 BOLTS
@@ -130,8 +172,8 @@
       <div id="themes-modal" class="overlay-card themes-card hidden" role="dialog" aria-label="Workbench Themes">
         <div class="modal-header">
           <div>
-            <div class="card-badge">MAKER STUDIO</div>
-            <h2 class="card-title">6 WORKBENCH THEMES</h2>
+            <div class="card-badge">PRECISION ATELIER</div>
+            <h2 class="card-title">WORKBENCH SURFACES</h2>
           </div>
           <button id="btn-themes-close" class="hud-btn icon-btn" type="button" aria-label="Close Themes">&times;</button>
         </div>

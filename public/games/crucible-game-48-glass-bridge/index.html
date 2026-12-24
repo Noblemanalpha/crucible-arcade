@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="gameshow-party-broadcast">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -11,31 +11,31 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e7bff'/%3E%3Cellipse cx='32' cy='26' rx='14' ry='17' fill='%23ff4e88'/%3E%3Cpath d='M32 43 L32 56' stroke='%23ffd93d' stroke-width='3'/%3E%3C/svg%3E"
     />
-    <title>Glass Bridge: Balloon Blitz</title>
+    <title>Glass Bridge: Party Arena 6-Game Showdown</title>
 
-    <script type="module" crossorigin src="./assets/app-2e8eb778.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-7ada6f22.css">
+    <script type="module" crossorigin src="./assets/app-d5190020.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-5b1b43fc.css">
   </head>
-  <body>
+  <body data-v4-theme="gameshow-party-broadcast">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Glass Bridge: Balloon Blitz 3D Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Glass Bridge Party Arena 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">GLASS BRIDGE: BALLOON BLITZ</div>
+        <div id="mk-pill" class="mk-pill">PARTY BRIDGE: 6-GAME SHOWDOWN</div>
         <div id="mk-hook-text" class="mk-hook">3 BALLOONS LEFT... DON&apos;T PICK THE FAKE GLASS!</div>
       </div>
 
-      <!-- Compact Frame-1 Sunlit Carnival HUD -->
+      <!-- Compact Sunlit Game-Show Broadcast Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip round-chip">
-            <span class="chip-label">ROUND</span>
-            <span id="hud-round" class="chip-val">1/12</span>
+            <span id="hud-round-label" class="chip-label">GAME</span>
+            <span id="hud-round" class="chip-val">1/6</span>
           </div>
           <div class="hud-chip progress-chip">
-            <span class="chip-label">ROW</span>
+            <span id="hud-row-label" class="chip-label">ROW</span>
             <span id="hud-row" class="chip-val">0/10</span>
           </div>
           <div class="hud-chip balloons-chip" title="Helium Balloon Saves">
@@ -86,12 +86,13 @@
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">A / D TO LEAP GLASS &bull; SPACE TOSS TEST MARBLE</span>
+      <!-- Live Broadcast Mission HUD Ribbon (`data-v4-mission`) -->
+      <div id="mission-hud" class="mission-hud" data-v4-mission="true" aria-live="polite">
+        <span id="mission-badge" class="mission-badge">GAME 1/6</span>
+        <span id="mission-text" class="mission-text">GLASS BRIDGE DASH &bull; Cross 10 Glass Panels &amp; Beat 9 Rivals!</span>
       </div>
 
-      <!-- Compact Bottom Tactile Action Dock (Desktop Click + Mobile 1-Tap) -->
+      <!-- Stage 1 Dock: Glass Bridge Dash Tactile Action Dock -->
       <div id="action-dock" class="action-dock">
         <button id="btn-left" class="dock-btn dock-left" type="button" aria-label="Leap Left Pane">
           <span class="dock-arrow">&#9664;</span>
@@ -113,6 +114,28 @@
         </button>
       </div>
 
+      <!-- Stages 2-6 Dock: Arena Virtual Thumbstick + Jump & Dash Buttons -->
+      <div id="arena-dock" class="arena-dock hidden">
+        <div id="arena-stick-zone" class="stick-zone" aria-label="Move Joystick">
+          <div class="stick-ring">
+            <div id="arena-stick-knob" class="stick-knob"></div>
+          </div>
+          <span class="stick-hint">WASD / DRAG</span>
+        </div>
+        <div class="arena-action-btns">
+          <button id="btn-arena-dash" class="arena-btn dash-btn" type="button" aria-label="Dash">
+            <span class="arena-btn-ico">&#9889;</span>
+            <span class="arena-btn-lbl">DASH</span>
+            <span class="arena-btn-key">SHIFT</span>
+          </button>
+          <button id="btn-arena-jump" class="arena-btn jump-btn" type="button" aria-label="Jump">
+            <span class="arena-btn-ico">&#8679;</span>
+            <span class="arena-btn-lbl">JUMP</span>
+            <span class="arena-btn-key">SPACE</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Round Clear / Fall Overlay (Zero Dead-End: <0.25s Instant Next/Retry + Opt-In Rewarded Ads) -->
       <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
         <div class="result-card">
@@ -121,11 +144,11 @@
           <p id="result-subtitle" class="result-subtitle">1st Place &bull; +350 Stadium Coins</p>
           <div class="result-stats">
             <div class="stat-box">
-              <span class="stat-label">PROGRESS</span>
+              <span id="stat-progress-label" class="stat-label">PROGRESS</span>
               <span id="stat-progress" class="stat-value">10/10</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">BALLOONS</span>
+              <span id="stat-balloons-label" class="stat-label">SAVES</span>
               <span id="stat-balloons" class="stat-value">3/3</span>
             </div>
             <div class="stat-box">
@@ -135,11 +158,14 @@
           </div>
           <div class="result-actions">
             <button id="btn-primary-result" class="modal-btn primary-btn" type="button">
-              NEXT ROUND &rarr;
+              NEXT MINI-GAME &rarr;
             </button>
             <button id="btn-ad-result" class="modal-btn rewarded-btn" type="button">
               <span class="boost-badge">AD</span>
               <span id="btn-ad-result-label">2&times; STADIUM COINS</span>
+            </button>
+            <button id="btn-switch-games" class="modal-btn switch-btn" type="button">
+              &#127918; ALL 6 MINI-GAMES
             </button>
           </div>
           <div class="result-hint">Press SPACE, ENTER, or R for instant jump-in</div>

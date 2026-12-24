@@ -1,37 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="storybook-critter-almanac">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#87cefa" />
+    <meta name="theme-color" content="#73c2f5" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff9f3f'/%3E%3Ccircle cx='32' cy='36' r='18' fill='%23c8824b'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23ffd43b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235d8c5a'/%3E%3Ccircle cx='32' cy='37' r='17' fill='%23dba06b'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23ffcf33'/%3E%3C/svg%3E"
     />
-    <title>Critter Clicker Empire</title>
+    <title>Critter Clicker Empire — Storybook Critter Sanctuary</title>
 
-    <script type="module" crossorigin src="./assets/app-6f1c0f07.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-aea2b911.css">
+    <script type="module" crossorigin src="./assets/app-aa54ca6c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-4d9d88d2.css">
   </head>
-  <body>
+  <body data-v4-theme="storybook-critter-almanac">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Critter Clicker Empire 3D Sanctuary"></canvas>
+      <canvas id="game-canvas" aria-label="Critter Clicker Empire 3D Storybook Meadow"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">CRITTER CLICKER EMPIRE</div>
-        <div id="mk-hook-text" class="mk-hook">1 TAP TO A CAPYBARA EMPIRE!</div>
+        <div id="mk-hook-text" class="mk-hook">1 TAP TO A STORYBOOK SANCTUARY!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Top HUD -->
+      <!-- Bespoke Storybook Critter Pasture Almanac Menu Overlay (Docked cleanly over LIVE sunlit meadow!) -->
+      <section id="almanac-menu-overlay" class="almanac-menu-overlay" aria-label="Sanctuary Almanac Menu">
+        <div class="almanac-folio-card">
+          <div class="almanac-botanical-frame">
+            <div class="almanac-seal-row">
+              <div class="acorn-wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
+                  <circle cx="24" cy="24" r="22" fill="#e6a622" stroke="#9e6208" stroke-width="2.5"/>
+                  <circle cx="24" cy="24" r="18" fill="#f7c948" stroke="#fff2b8" stroke-width="1.4" stroke-dasharray="3 2"/>
+                  <path d="M16 21c0-5 16-5 16 0v3c0 7-4 11-8 13-4-2-8-6-8-13v-3z" fill="#8f511c"/>
+                  <path d="M14 21c0-5.5 4.5-9 10-9s10 3.5 10 9H14z" fill="#5e3210"/>
+                  <path d="M24 12V8.5c0-1.2 1.2-2 2.4-1.5" stroke="#4a260a" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="almanac-kicker-stack">
+                <span id="menu-chapter-kicker" class="almanac-kicker">FIELD ALMANAC &middot; CH. 1</span>
+                <h1 class="almanac-title">Critter Clicker Empire</h1>
+              </div>
+            </div>
+
+            <p class="almanac-tagline">
+              Restore the sunlit critter meadow, construct cozy 3D landmarks &amp; hatch all 8 rare Almanac friends!
+            </p>
+
+            <!-- Live Biome / Chapter Switcher -->
+            <div class="almanac-section-label">SANCTUARY CHAPTERS</div>
+            <div id="menu-chapter-pills" class="chapter-pills"></div>
+
+            <!-- Almanac & Restoration Stats -->
+            <div class="almanac-badge-row">
+              <div class="almanac-stat-badge">
+                <span>🐾</span>
+                <strong id="menu-almanac-count">1 / 8</strong>
+                <small>Almanac</small>
+              </div>
+              <div class="almanac-stat-badge">
+                <span>🌿</span>
+                <strong id="menu-milestone-count">0 / 12</strong>
+                <small>Goals</small>
+              </div>
+              <div class="almanac-stat-badge">
+                <span>🔥</span>
+                <strong id="menu-streak-days">Day 1</strong>
+                <small>Streak</small>
+              </div>
+            </div>
+
+            <button id="btn-menu-daily" class="almanac-daily-btn" type="button">
+              🎁 Claim +75 Daily Sanctuary Coins
+            </button>
+
+            <button id="btn-open-sanctuary" class="almanac-play-cta" data-v4-play type="button">
+              <span class="cta-leaf" aria-hidden="true">🍀</span>
+              <span>OPEN THE SANCTUARY</span>
+            </button>
+
+            <div class="almanac-util-row">
+              <button id="btn-menu-almanac" class="almanac-sec-btn" type="button">📖 Almanac</button>
+              <button id="btn-menu-hats" class="almanac-sec-btn" type="button">🎩 Hats &amp; Coats</button>
+              <button id="btn-menu-sound" class="almanac-sec-btn" type="button">🔊 Sound</button>
+              <button id="btn-menu-quality" class="almanac-sec-btn" type="button">⚡ Auto</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Storybook Pause Folio Overlay -->
+      <section id="almanac-pause-overlay" class="almanac-pause-overlay hidden" aria-label="Sanctuary Paused">
+        <div class="almanac-folio-card pause-card">
+          <div class="almanac-botanical-frame">
+            <span class="almanac-kicker">SANCTUARY RESTING</span>
+            <h2 class="almanac-title pause-title">Field Almanac Pause</h2>
+            <p class="almanac-tagline">Your critters are napping softly in the warm clover breeze.</p>
+            <button id="btn-pause-resume" class="almanac-play-cta" type="button">▶ RESUME MEADOW</button>
+            <div class="almanac-util-row">
+              <button id="btn-pause-almanac" class="almanac-sec-btn" type="button">📖 Almanac</button>
+              <button id="btn-pause-tutorial" class="almanac-sec-btn" type="button">? Tutorial</button>
+              <button id="btn-pause-sound" class="almanac-sec-btn" type="button">🔊 Sound</button>
+              <button id="btn-pause-quality" class="almanac-sec-btn" type="button">⚡ Auto</button>
+            </div>
+            <div class="almanac-util-row two-col">
+              <button id="btn-pause-reset" class="almanac-sec-btn warn-btn" type="button">↻ Reset Run</button>
+              <button id="btn-pause-hub" class="almanac-sec-btn" type="button">🏡 Main Almanac</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Play Top HUD (Storybook Parchment Theme — Clean on Desktop & Mobile!) -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip coin-chip">
-            <span class="chip-icon" aria-hidden="true">&#127818;</span>
+            <span class="chip-icon" aria-hidden="true">🍊</span>
             <div class="chip-stack">
               <span id="hud-coins" class="chip-val">0</span>
               <span id="hud-cps" class="chip-sub">0/sec &middot; +1/tap</span>
@@ -39,7 +127,7 @@
           </div>
 
           <div id="hud-frenzy-chip" class="hud-chip frenzy-chip hidden">
-            <span class="chip-icon" aria-hidden="true">&#9728;&#65039;</span>
+            <span class="chip-icon" aria-hidden="true">☀️</span>
             <span id="hud-frenzy" class="chip-val">5&times; 15s</span>
           </div>
 
@@ -49,54 +137,109 @@
           </div>
 
           <div id="hud-stars-chip" class="hud-chip star-chip hidden">
-            <span class="chip-icon" aria-hidden="true">&#9733;</span>
+            <span class="chip-icon" aria-hidden="true">★</span>
             <span id="hud-stars" class="chip-val">0</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-hats" class="hud-btn pill-btn" type="button" title="3D Capybara Hats (H)">
-            <span class="btn-emoji">&#127913;</span>
-            <span id="hud-hat-label">Yuzu</span>
+          <button id="btn-almanac" class="hud-btn pill-btn almanac-hud-btn" type="button" title="Field Almanac & Campaign (A)">
+            <span class="btn-emoji">📖</span>
+            <span id="hud-almanac-label" class="hud-btn-text">1/8</span>
           </button>
-          <button id="btn-boosts" class="hud-btn pill-btn boost-toggle-btn" type="button" title="Golden Boosts">
-            <span class="btn-emoji">&#9889;</span>
-            <span>Boosts</span>
+          <button id="btn-hats" class="hud-btn pill-btn" type="button" title="3D Hats & Coats (H)">
+            <span class="btn-emoji">🎩</span>
+            <span id="hud-hat-label" class="hud-btn-text">Yuzu</span>
           </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Reset Run" title="Quick Reset (R)">
-            &#8635;
+          <button id="btn-boosts" class="hud-btn pill-btn boost-toggle-btn" type="button" title="Golden Sanctuary Boosts">
+            <span class="btn-emoji">⚡</span>
+            <span class="hud-btn-text">Boosts</span>
+          </button>
+          <button id="btn-replay-tut" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay 3-Step Guide (?)">
+            ?
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
-            <span id="mute-icon">&#128266;</span>
+            <span id="mute-icon">🔊</span>
+          </button>
+          <button id="btn-menu" class="hud-btn icon-btn" type="button" aria-label="Open Sanctuary Menu" title="Pause / Menu (Esc)">
+            ☰
           </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP CAPYBARA OR PRESS SPACE &middot; POP GOLDEN BALLOONS!</span>
+      <!-- Live Sanctuary Restoration Goal Checklist Pill ([data-v4-mission]) -->
+      <button id="mission-pill" class="mission-pill" data-v4-mission type="button" aria-label="Current Sanctuary Milestone Goal">
+        <div class="mission-head">
+          <span id="mission-chapter-tag" class="mission-chapter-tag">🍀 CH.1 CLOVER MEADOW</span>
+          <span id="mission-counter" class="mission-counter">0/12</span>
+        </div>
+        <div id="mission-title" class="mission-title">Pet Sun-Capybara 5 times</div>
+        <div class="mission-bar-wrap">
+          <div id="mission-bar-fill" class="mission-bar-fill" style="width: 0%"></div>
+        </div>
+        <div id="mission-reward" class="mission-reward">Unlocks: 🪵 Feeding Trough + 🐇 Puff-Bunny</div>
+      </button>
+
+      <!-- Hands-on 3-Beat Interactive Tutorial Ribbon ([data-v4-tutorial]) -->
+      <div id="v4-tutorial-bar" class="v4-tutorial-bar hidden" data-v4-tutorial role="region" aria-label="Interactive Guide">
+        <div class="tut-pips" aria-hidden="true">
+          <span class="tut-pip active"></span>
+          <span class="tut-pip"></span>
+          <span class="tut-pip"></span>
+        </div>
+        <span id="tut-icon" class="tut-icon" aria-hidden="true">🐾</span>
+        <div class="tut-copy">
+          <div id="tut-title" class="tut-title">Tap Sun-Capybara (or SPACE) to gather Treats!</div>
+          <div id="tut-detail" class="tut-detail">Pop drifting Golden Clover Balloons for 5× Harvest Fever!</div>
+        </div>
+        <div class="tut-actions">
+          <button id="btn-tut-next" class="tut-btn primary" type="button">Next →</button>
+          <button id="btn-tut-skip" class="tut-btn ghost" type="button">Skip</button>
+        </div>
       </div>
 
-      <!-- Collapsible 3D Hat Switcher Popover -->
-      <aside id="hat-drawer" class="floating-drawer hidden" aria-label="3D Hat Switcher">
+      <!-- Field Almanac & Grand Sanctuary Restoration Folio Drawer -->
+      <aside id="almanac-drawer" class="floating-drawer almanac-drawer hidden" aria-label="Critter Field Almanac">
         <div class="drawer-head">
-          <span class="drawer-title">3D Capybara Hats</span>
+          <span class="drawer-title">📖 Sanctuary Field Almanac</span>
+          <button id="btn-close-almanac" class="drawer-close" type="button" aria-label="Close Almanac">&times;</button>
+        </div>
+        <div class="almanac-tabs">
+          <button class="alm-tab active" data-alm-tab="species" type="button">🐾 Critters (8)</button>
+          <button class="alm-tab" data-alm-tab="campaign" type="button">🌿 Campaign (12)</button>
+          <button class="alm-tab" data-alm-tab="biomes" type="button">🏡 Biomes &amp; Builds</button>
+        </div>
+        <div id="alm-panel-species" class="alm-panel"></div>
+        <div id="alm-panel-campaign" class="alm-panel hidden"></div>
+        <div id="alm-panel-biomes" class="alm-panel hidden"></div>
+      </aside>
+
+      <!-- Collapsible 3D Hat & Plush Coat Switcher Popover -->
+      <aside id="hat-drawer" class="floating-drawer hidden" aria-label="3D Hat and Coat Switcher">
+        <div class="drawer-head">
+          <span class="drawer-title">🎩 3D Hats &amp; Plush Coats</span>
           <button id="btn-close-hats" class="drawer-close" type="button" aria-label="Close Hats">&times;</button>
         </div>
+        <div class="drawer-subhead">3D Capybara Hats</div>
         <div id="hat-grid" class="hat-grid"></div>
+        <div class="drawer-subhead coats-head">
+          <span>Storybook Plush Coats</span>
+          <span id="coat-wallet-label" class="coat-wallet">🪙 150</span>
+        </div>
+        <div id="coat-grid" class="coat-grid"></div>
       </aside>
 
       <!-- Collapsible Opt-In Rewarded Boosts Popover -->
       <aside id="boost-drawer" class="floating-drawer boost-drawer hidden" aria-label="Rewarded Sanctuary Boosts">
         <div class="drawer-head">
-          <span class="drawer-title">Golden Sanctuary Boosts</span>
+          <span class="drawer-title">✨ Golden Harvest Boosts</span>
           <button id="btn-close-boosts" class="drawer-close" type="button" aria-label="Close Boosts">&times;</button>
         </div>
         <div class="boost-list">
           <button id="ad-btn-frenzy" class="boost-card" type="button">
             <span class="boost-badge">AD</span>
             <div class="boost-info">
-              <div class="boost-name">5&times; Sunshine Frenzy (45s)</div>
+              <div class="boost-name">5&times; Harvest Fever (45s)</div>
               <div class="boost-desc">5&times; all taps &amp; critter CPS!</div>
             </div>
           </button>
@@ -104,7 +247,7 @@
             <span class="boost-badge">AD</span>
             <div class="boost-info">
               <div class="boost-name">Golden Yuzu Rain Jackpot</div>
-              <div id="ad-jackpot-desc" class="boost-desc">Instant +150 coin shower!</div>
+              <div id="ad-jackpot-desc" class="boost-desc">Instant +150 treat shower!</div>
             </div>
           </button>
           <button id="ad-btn-crown" class="boost-card" type="button">
@@ -117,15 +260,15 @@
         </div>
       </aside>
 
-      <!-- Clean Bottom Sanctuary Shop Dock -->
-      <nav id="shop-dock" class="shop-dock" aria-label="Sanctuary Shop">
+      <!-- Clean Bottom Sanctuary Pasture Shop Dock -->
+      <nav id="shop-dock" class="shop-dock" aria-label="Sanctuary Pasture Dock">
         <div id="shop-cards" class="shop-cards"></div>
       </nav>
 
-      <!-- Offline Earnings Welcome Pill (Non-Blocking) -->
+      <!-- Offline Earnings Welcome Pill -->
       <div id="offline-banner" class="offline-banner hidden" role="status">
-        <span id="offline-text">Sanctuary earned +0 while away!</span>
-        <button id="btn-offline-ok" class="offline-ok" type="button">Nice!</button>
+        <span id="offline-text">Sanctuary critters gathered +0 treats while away!</span>
+        <button id="btn-offline-ok" class="offline-ok" type="button">Lovely!</button>
       </div>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
@@ -134,7 +277,7 @@
         <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- Storybook Toast Feedback -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

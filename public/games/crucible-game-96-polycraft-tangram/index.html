@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="artisan-tangram-studio">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#fbf3e6" />
+    <meta name="theme-color" content="#f5ecdc" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b4a'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23fff6e8'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23ffd56b'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%232d8cff'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%232ac79e'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf4e8' stroke='%238c5e3c' stroke-width='4'/%3E%3Cpolygon points='10,10 54,10 32,32' fill='%23e86a4a'/%3E%3Cpolygon points='10,10 32,32 10,54' fill='%234a9e7d'/%3E%3Cpolygon points='10,54 32,32 54,54' fill='%23c7922e'/%3E%3Cpolygon points='54,10 54,54 32,32' fill='%233b82a6'/%3E%3C/svg%3E"
     />
     <title>PolyCraft: Tangram Fit 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-f2155cbd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-3a75ddc1.css">
+    <script type="module" crossorigin src="./assets/app-91961253.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8c31e7d3.css">
   </head>
-  <body class="hub-open">
+  <body class="hub-open" data-v4-theme="artisan-tangram-studio">
     <div id="app">
       <canvas id="game-canvas" aria-label="PolyCraft Tangram Fit 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,24 +24,30 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">POLYCRAFT 3D</div>
-        <div id="mk-hook-text" class="mk-hook">12 WOODEN BLOCKS &rarr; ONE PERFECT 3D ROCKET!</div>
+        <div id="mk-hook-text" class="mk-hook">12 WOODEN BLOCKS &rarr; ONE PERFECT 3D MOSAIC!</div>
       </div>
 
-      <!-- Top-Left Compact Artisan HUD (zero overlap with StudioHubKit top-right bar) -->
+      <!-- Top-Left Compact Artisan Studio HUD -->
       <header id="hud-top-left" class="hud-top-left">
-        <button id="btn-level-picker" class="hud-chip hud-btn-chip" type="button" title="Choose Silhouette or Daily Challenge">
-          <span id="hud-lvl-badge" class="lvl-badge">LVL 1</span>
-          <span id="hud-lvl-name" class="lvl-name">Studio Cat</span>
+        <button id="btn-level-picker" class="hud-chip hud-btn-chip" type="button" title="Open 4-Collection Craft Album">
+          <span id="hud-lvl-badge" class="lvl-badge">COL I</span>
+          <span id="hud-lvl-name" class="lvl-name">Origami Cat</span>
           <span class="lvl-caret">&#9662;</span>
         </button>
         <div class="hud-chip hud-stat-chip">
-          <span id="hud-pieces" class="stat-strong">0/4</span>
+          <span id="hud-pieces" class="stat-strong">0/5</span>
           <span class="stat-sep">&middot;</span>
           <span id="hud-timer" class="stat-muted">0:00</span>
         </div>
       </header>
 
-      <!-- Compact Bottom Tactile Action Dock -->
+      <!-- Live v4.0 Studio Objective Bar ([data-v4-mission]) -->
+      <div id="studio-mission-bar" class="studio-mission-bar" data-v4-mission="true" aria-live="polite">
+        <span class="mission-dot" aria-hidden="true"></span>
+        <span id="hud-mission-text">Collection I &bull; Puzzle 1: Origami Cat &bull; Fit All 5 Wooden Pieces Inside the Inlay Frame (0/5 Placed)!</span>
+      </div>
+
+      <!-- Bottom Tactile Birch & Drafting-Stock Action Dock -->
       <nav id="action-dock" class="action-dock" aria-label="Puzzle Controls">
         <button id="btn-rotate" class="dock-btn dock-primary" type="button" title="Rotate Selected Piece 90° (R / Space)">
           <span class="dock-ico">&#8635;</span>
@@ -49,12 +55,12 @@
         </button>
         <button id="btn-hint-snap" class="dock-btn dock-ad" type="button" title="Magnetically snap 1 piece into its exact slot (Rewarded Ad)">
           <span class="dock-ico">&#129522;</span>
-          <span>Auto-Snap</span>
+          <span>Snap</span>
           <span class="ad-tag">AD</span>
         </button>
         <button id="btn-hint-ghost" class="dock-btn dock-ad" type="button" title="Reveal 2 glowing ghost outlines on the board (Rewarded Ad)">
           <span class="dock-ico">&#10024;</span>
-          <span>2 Ghosts</span>
+          <span>Ghosts</span>
           <span class="ad-tag">AD</span>
         </button>
         <button id="btn-reset" class="dock-btn dock-ghost" type="button" title="Reset Board">
@@ -63,53 +69,56 @@
         </button>
       </nav>
 
-      <!-- Level & Daily Silhouette Picker Modal -->
-      <div id="level-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Choose Silhouette">
+      <!-- 4-Collection Craft Album & Daily Silhouette Modal -->
+      <div id="level-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="4-Collection Craft Album">
         <div class="modal-card level-modal-card">
+          <div class="af-ruler-trim" aria-hidden="true"></div>
           <div class="modal-header">
             <div>
-              <div class="modal-kicker">ARTISAN SILHOUETTE BOOKS</div>
-              <h2 class="modal-title">52 Craft Puzzles + Daily</h2>
+              <div class="modal-kicker">4-COLLECTION CRAFT ALBUM</div>
+              <h2 class="modal-title">52 Artisan Silhouettes + Daily</h2>
             </div>
             <button id="btn-close-levels" class="close-btn" type="button" aria-label="Close">&times;</button>
           </div>
 
           <button id="btn-daily-challenge" class="daily-banner" type="button">
             <div>
-              <div class="daily-kicker">&#9733; DAILY SILHOUETTE CHALLENGE</div>
+              <div class="daily-kicker">&#9733; DAILY STUDIO SILHOUETTE</div>
               <div id="daily-title" class="daily-name">Today&apos;s Unique Craft Puzzle</div>
             </div>
-            <span class="daily-cta">PLAY &#9654;</span>
+            <span class="daily-cta">CRAFT &#9654;</span>
           </button>
 
           <div id="tier-tabs" class="tier-tabs">
-            <button class="tier-tab active" data-tier="1" type="button">Novice (1–12)</button>
-            <button class="tier-tab" data-tier="2" type="button">Clever (13–26)</button>
-            <button class="tier-tab" data-tier="3" type="button">Master (27–40)</button>
-            <button class="tier-tab" data-tier="4" type="button">Grand (41–52)</button>
+            <button class="tier-tab active" data-tier="1" type="button">I &middot; Classic</button>
+            <button class="tier-tab" data-tier="2" type="button">II &middot; Wildlife</button>
+            <button class="tier-tab" data-tier="3" type="button">III &middot; Vessels</button>
+            <button class="tier-tab" data-tier="4" type="button">IV &middot; Mosaics</button>
           </div>
 
+          <div id="collection-subtitle" class="collection-subtitle">Collection I: Classic Silhouettes &middot; 4&ndash;5 Sculpted Birch Tiles</div>
           <div id="level-grid" class="level-grid"></div>
         </div>
       </div>
 
-      <!-- Instant Level Complete Celebration Overlay (<0.35s Next/Retry + 2x Coins Ad) -->
-      <div id="win-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Silhouette Complete">
+      <!-- Instant Level Complete Mosaic Seal Overlay (<0.35s Next/Retry + 2x Coins Ad) -->
+      <div id="win-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mosaic Complete">
         <div class="modal-card win-card">
-          <div class="win-badge">&#10024; SILHOUETTE COMPLETE!</div>
-          <h2 id="win-title" class="win-title">Studio Cat</h2>
+          <div class="af-ruler-trim" aria-hidden="true"></div>
+          <div class="win-badge">&#10024; GOLDEN MOSAIC UNVEILED!</div>
+          <h2 id="win-title" class="win-title">Origami Cat</h2>
           <div id="win-stars" class="win-stars">&#9733;&#9733;&#9733;</div>
           <div id="win-stats" class="win-stats">Time 0:18 &middot; +45 Star Coins</div>
 
           <button id="btn-next-level" class="win-btn win-btn-primary" type="button">
-            &#9654; NEXT SILHOUETTE (SPACE)
+            &#9654; NEXT PUZZLE (SPACE)
           </button>
           <button id="btn-double-coins" class="win-btn win-btn-gold" type="button">
             &#127916; CLAIM 2&times; STAR COINS (AD)
           </button>
           <div class="win-row">
             <button id="btn-replay-level" class="win-btn win-btn-sec" type="button">&#8634; Replay</button>
-            <button id="btn-win-levels" class="win-btn win-btn-sec" type="button">&#128218; All 52 Boards</button>
+            <button id="btn-win-levels" class="win-btn win-btn-sec" type="button">&#128218; Craft Album</button>
           </div>
         </div>
       </div>
@@ -117,7 +126,7 @@
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Studio Reward...</div>
       </div>
 
       <!-- Toast Feedback -->

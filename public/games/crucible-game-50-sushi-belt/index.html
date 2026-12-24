@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="warm-cedar-kaiten-sushi">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -9,37 +9,37 @@
     <meta name="theme-color" content="#f4e7d3" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5a4e'/%3E%3Cellipse cx='32' cy='36' rx='18' ry='10' fill='%23fffcf5'/%3E%3Cellipse cx='32' cy='28' rx='19' ry='9' fill='%23ff7b47'/%3E%3Crect x='28' y='20' width='8' height='24' rx='2' fill='%231d2d25'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c92a35'/%3E%3Cellipse cx='32' cy='36' rx='18' ry='10' fill='%23fffcf5'/%3E%3Cellipse cx='32' cy='28' rx='19' ry='9' fill='%23ff7b47'/%3E%3Crect x='28' y='20' width='8' height='24' rx='2' fill='%231d2d25'/%3E%3C/svg%3E"
     />
     <title>Sushi Belt Express Tycoon</title>
 
-    <script type="module" crossorigin src="./assets/app-990ddafe.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-a8b9d1b4.css">
+    <script type="module" crossorigin src="./assets/app-e42e4f53.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-da33714c.css">
   </head>
-  <body>
+  <body data-v4-theme="warm-cedar-kaiten-sushi">
     <div id="app">
       <canvas id="game-canvas" aria-label="Sushi Belt Express Tycoon 3D Canvas"></canvas>
 
-      <!-- World-projected diner craving bubbles (hidden in marketing-clean covers) -->
+      <!-- World-projected diner order bubbles with green-to-red patience rings -->
       <div id="craving-layer" aria-hidden="true"></div>
 
-      <!-- World-projected floating coin / combo popups -->
+      <!-- World-projected floating delicious / tip / combo popups -->
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">SUSHI BELT EXPRESS</div>
-        <div id="mk-hook-text" class="mk-hook">FROM 1 SALMON NIGIRI TO A ROBO-CHEF SUSHI EMPIRE!</div>
+        <div id="mk-hook-text" class="mk-hook">MATCH ORDERS ON THE KAITEN BELT &amp; BUILD A TOKYO EMPIRE!</div>
       </div>
 
-      <!-- Compact Top Toy-Card HUD -->
+      <!-- Compact Warm-Cedar Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip cash-chip">
             <span class="chip-icon">💴</span>
             <div class="chip-stack">
-              <span class="chip-label">CASH</span>
-              <span id="hud-cash" class="chip-val">$35</span>
+              <span class="chip-label">YEN / CASH</span>
+              <span id="hud-cash" class="chip-val">$50</span>
             </div>
           </div>
           <div class="hud-chip">
@@ -49,13 +49,16 @@
               <span id="hud-served" class="chip-val">0</span>
             </div>
           </div>
-          <div id="hud-stars-chip" class="hud-chip star-chip hidden">
-            <span class="chip-icon">★</span>
-            <span id="hud-stars" class="chip-val">0</span>
+          <div id="hud-belt-chip" class="hud-chip belt-chip" title="Plates on Conveyor Belt (Don't clog with wrong dishes!)">
+            <span class="chip-icon">🛤️</span>
+            <div class="chip-stack">
+              <span class="chip-label">BELT</span>
+              <span id="hud-belt" class="chip-val">1/8</span>
+            </div>
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;1</span>
-            <span class="chip-label">OMAKASE</span>
+            <span class="chip-label">CHAIN</span>
           </div>
         </div>
 
@@ -73,28 +76,41 @@
         </div>
       </header>
 
-      <!-- Active Rush / Turbo Status Pill -->
+      <!-- Live Tokyo District Mission HUD -->
+      <section id="mission-hud" class="mission-hud" data-v4-mission="true" aria-live="polite">
+        <div class="mission-row">
+          <span class="mission-lantern">🏮</span>
+          <span id="mission-text" class="mission-text">District 1/4: Cozy Alley Bar • Serve 8 Happy Diners (0/8) &amp; Unlock Shrimp Tempura!</span>
+        </div>
+        <div class="mission-bar-track">
+          <div id="mission-bar-fill" class="mission-bar-fill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Active Wasabi Fever / Rush Status Pill -->
       <div id="rush-pill" class="rush-pill hidden" aria-live="polite"></div>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP SUSHI 1–5 OR SPACE TO LAUNCH ONTO THE BELT!</span>
-      </div>
+      <!-- Hands-On 3-Beat Interactive Tutorial Bar -->
+      <section id="tutorial-bar" class="v4-tut" data-v4-tutorial="true" aria-live="polite">
+        <span id="tut-step-badge" class="tut-badge">STEP 1/3</span>
+        <span id="tut-message" class="tut-msg">Spot a diner's floating sushi bubble — tap <strong>[1] Salmon Nigiri</strong> to launch a plate onto the belt!</span>
+        <button id="tut-skip-btn" class="tut-skip" type="button">Skip</button>
+      </section>
 
       <!-- 3 Opt-In Rewarded Ad Boost Pills (Right Rail) -->
       <aside id="boost-rail" aria-label="Optional Rewarded Boosts">
-        <button class="boost-btn" data-boost="golden_rush" type="button" title="Golden Tuna Rush: 2× Payout for 60s">
-          <span class="boost-icon">🍣</span>
+        <button class="boost-btn" data-boost="golden_rush" type="button" title="Wasabi Rush: 2× Payout for 45s">
+          <span class="boost-icon">🔥</span>
           <span class="boost-text">
             <strong>2× Rush</strong>
-            <small>AD · 60s</small>
+            <small>AD · 45s</small>
           </span>
         </button>
-        <button class="boost-btn" data-boost="robo_turbo" type="button" title="Robo-Chef Turbo Crew for 60s">
+        <button class="boost-btn" data-boost="robo_turbo" type="button" title="Sous-Chef Turbo Crew for 45s">
           <span class="boost-icon">🤖</span>
           <span class="boost-text">
-            <strong>Robo Turbo</strong>
-            <small>AD · 60s</small>
+            <strong>Bot Turbo</strong>
+            <small>AD · 45s</small>
           </span>
         </button>
         <button class="boost-btn" data-boost="vip_critic" type="button" title="Summon Golden VIP Food Critic (5× Tips)">
@@ -106,7 +122,7 @@
         </button>
       </aside>
 
-      <!-- Bottom Sushi Prep & Tycoon Upgrades Dock -->
+      <!-- Bottom Warm-Cedar Sushi Prep & Bar Upgrades Dock -->
       <footer id="bottom-dock" aria-label="Sushi Prep and Bar Upgrades">
         <div id="sushi-prep-row" class="dock-row prep-row"></div>
         <div id="upgrade-row" class="dock-row upgrade-row"></div>

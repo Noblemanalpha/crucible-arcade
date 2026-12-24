@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="comic-jailbreak-casefile">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#dff3ff" />
+    <meta name="theme-color" content="#f6e7c1" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2324497a'/%3E%3Ccircle cx='32' cy='34' r='18' fill='%23ffe135'/%3E%3Cellipse cx='48' cy='34' rx='9' ry='5' fill='%23ff7a1a'/%3E%3Ccircle cx='38' cy='28' r='3.2' fill='%231b1f2b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181a24'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23f6e7c1'/%3E%3Ccircle cx='30' cy='34' r='16' fill='%23ffe135' stroke='%23181a24' stroke-width='3'/%3E%3Cellipse cx='46' cy='35' rx='9' ry='5' fill='%23ff7a1a' stroke='%23181a24' stroke-width='2.5'/%3E%3Ccircle cx='35' cy='28' r='3.2' fill='%23181a24'/%3E%3C/svg%3E"
     />
     <title>Duck Jailbreak Obby</title>
 
-    <script type="module" crossorigin src="./assets/app-9d528172.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-d7c7a205.css">
+    <script type="module" crossorigin src="./assets/app-c155d21e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-b54875aa.css">
   </head>
-  <body>
+  <body data-v4-theme="comic-jailbreak-casefile" class="menu-open">
     <div id="app">
       <canvas id="game-canvas" aria-label="Duck Jailbreak Obby 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,41 +27,78 @@
         <div id="mk-hook-text" class="mk-hook">CAN A RUBBER DUCK ESCAPE BREAD-VAULT PRISON?!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Bespoke Comic Prison-Break Casefile Top HUD + Live Story Mission Bar -->
       <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip stage-chip">
-            <span class="chip-label">ROOM</span>
-            <span id="hud-stage" class="chip-val">1 / 12</span>
-            <span id="hud-wing-tag" class="wing-badge">CELLBLOCK</span>
+        <div class="hud-top-row">
+          <div class="hud-left">
+            <div class="hud-chip stage-chip">
+              <span class="chip-label">ROOM</span>
+              <span id="hud-stage" class="chip-val">1 / 12</span>
+              <span id="hud-wing-tag" class="wing-badge">CELLBLOCK</span>
+            </div>
+            <div class="hud-chip key-chip">
+              <span class="chip-label">KEYS</span>
+              <span id="hud-keys" class="chip-val">0 / 11</span>
+            </div>
+            <div class="hud-chip crumb-chip">
+              <span class="chip-label">CRUMBS</span>
+              <span id="hud-crumbs" class="chip-val">0</span>
+            </div>
+            <div id="hud-buff-chip" class="hud-chip buff-chip hidden">
+              <span id="hud-buff-label" class="chip-val">BOX 30s</span>
+            </div>
           </div>
-          <div class="hud-chip crumb-chip">
-            <span class="chip-label">CRUMBS</span>
-            <span id="hud-crumbs" class="chip-val">0</span>
-          </div>
-          <div id="hud-buff-chip" class="hud-chip buff-chip hidden">
-            <span id="hud-buff-label" class="chip-val">BOX 30s</span>
+
+          <div class="hud-right">
+            <div class="hud-chip timer-chip">
+              <span class="chip-label">TIME</span>
+              <span id="hud-time" class="chip-val">0.0</span>
+            </div>
+            <button id="btn-help" class="hud-btn icon-btn" type="button" aria-label="Replay 3-Beat Tutorial" title="Replay Tutorial (?)">
+              ?
+            </button>
+            <button id="btn-respawn" class="hud-btn icon-btn" type="button" aria-label="Respawn Checkpoint" title="Respawn Checkpoint (R)">
+              &#8635;
+            </button>
+            <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
+              <span id="mute-icon">&#128266;</span>
+            </button>
+            <button id="btn-skins" class="hud-btn pill-btn" type="button" aria-label="Duck Disguises" title="Duck Disguises">
+              🎭 <span class="btn-txt">Skins</span>
+            </button>
+            <button id="btn-pause" class="hud-btn pill-btn" type="button" aria-label="Pause Casefile" title="Pause Menu (P / Esc)">
+              ☰ <span class="btn-txt">File</span>
+            </button>
           </div>
         </div>
 
-        <div class="hud-right">
-          <div class="hud-chip timer-chip">
-            <span class="chip-label">TIME</span>
-            <span id="hud-time" class="chip-val">00.0</span>
+        <!-- Live Great Duck Escape Story Mission Strip ([data-v4-mission]) -->
+        <div id="v4-mission" class="v4-mission" data-v4-mission="true" aria-live="polite">
+          <span id="mission-wing" class="mission-wing">WING 1: CELLBLOCK QUACK</span>
+          <span id="mission-obj" class="mission-obj">Leap the sweeping cellblock lasers &amp; stun the hall Warden!</span>
+          <div class="mission-bar-track" aria-hidden="true">
+            <div id="mission-bar-fill" class="mission-bar-fill" style="width: 8%"></div>
           </div>
-          <button id="btn-respawn" class="hud-btn icon-btn" type="button" aria-label="Respawn Checkpoint" title="Respawn Checkpoint (R)">
-            &#8635;
-          </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
-            <span id="mute-icon">&#128266;</span>
-          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">WASD MOVE &bull; SPACE JUMP/FLUTTER &bull; SHIFT QUACK-STUN</span>
-      </div>
+      <!-- Hands-On 3-Beat Interactive Tutorial Card ([data-v4-tutorial]) -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" role="status" aria-live="polite">
+        <div class="tut-caution"></div>
+        <div class="tut-inner">
+          <div id="tut-badge" class="tut-badge">🦶 + 🪽</div>
+          <div class="tut-copy">
+            <div id="tut-kicker" class="tut-kicker">BEAT 1 / 3 · MOVE &amp; JUMP</div>
+            <div id="tut-title" class="tut-title">Waddle &amp; Leap the Lasers!</div>
+            <div id="tut-body" class="tut-body">Use WASD / Drag to waddle and SPACE / JUMP to hop over red beams!</div>
+          </div>
+          <div class="tut-actions">
+            <div id="tut-dots" class="tut-dots"></div>
+            <button id="btn-tut-next" class="tut-btn tut-next" type="button">NEXT ▶</button>
+            <button id="btn-tut-skip" class="tut-btn tut-skip" type="button">SKIP</button>
+          </div>
+        </div>
+      </aside>
 
       <!-- Compact Opt-In Rewarded Boost Strip (Bottom-Left) -->
       <div id="boost-bar" class="boost-bar" aria-label="Optional Rewarded Boosts">
@@ -79,7 +116,7 @@
         </button>
       </div>
 
-      <!-- Desktop/Mobile Action Buttons (Bottom-Right) -->
+      <!-- Desktop/Mobile Action Controls (Bottom-Right) -->
       <div id="action-controls" class="action-controls">
         <button id="btn-quack" class="action-btn quack-btn" type="button" aria-label="Quack-Dash Stun">
           <span class="action-title">QUACK!</span>
@@ -96,10 +133,18 @@
         <div id="touch-stick-knob" class="touch-stick-knob"></div>
       </div>
 
-      <!-- Escape Victory Overlay (<0.35s instant replay) -->
+      <!-- Bespoke Comic Prison-Break Casefile Hub & Pause Overlay -->
+      <div id="casefile-overlay" class="casefile-overlay mode-dock" role="dialog" aria-modal="true" aria-label="Duck Jailbreak Casefile Menu">
+        <div id="casefile-card" class="casefile-card"></div>
+      </div>
+
+      <!-- Escape Victory Casefile Overlay (<0.35s instant replay) -->
       <div id="victory-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
         <div class="victory-card">
-          <div class="victory-tag">BREAD-VAULT PRISON ESCAPED!</div>
+          <div class="cf-tab">CASE CLOSED &middot; HARBOR GETAWAY</div>
+          <div class="cf-caution-strip"></div>
+          <div class="victory-stamp">ESCAPED!</div>
+          <div class="victory-tag">ALCATRAZ DUCK PENITENTIARY CLEARED!</div>
           <h1 id="victory-title">CHOPPER GETAWAY!</h1>
           <div class="victory-stats">
             <div class="v-stat">
@@ -111,13 +156,13 @@
               <span id="vic-crumbs" class="v-val">0</span>
             </div>
             <div class="v-stat">
-              <span class="v-label">GUARD STUNS</span>
+              <span class="v-label">WARDEN STUNS</span>
               <span id="vic-stuns" class="v-val">0</span>
             </div>
           </div>
           <div class="victory-actions">
-            <button id="btn-play-again" class="primary-cta" type="button">PLAY AGAIN [SPACE]</button>
-            <button id="btn-vic-crown" class="secondary-cta" type="button">AD: NEXT RUN GOLDEN CROWN 2&times;</button>
+            <button id="btn-play-again" class="primary-cta" type="button">🚨 PLAY AGAIN [SPACE]</button>
+            <button id="btn-vic-crown" class="secondary-cta" type="button">🎬 AD: NEXT RUN GOLDEN CROWN 2&times;</button>
           </div>
         </div>
       </div>

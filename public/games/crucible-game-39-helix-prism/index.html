@@ -1,33 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="sunlit-glass-prism">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#ffe6c9" />
+    <meta name="theme-color" content="#faf5ec" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d3b55'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ffc928'/%3E%3Ccircle cx='27' cy='26' r='5' fill='%23ffffff' opacity='0.75'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23182032'/%3E%3Cpolygon points='32,10 52,32 32,54 12,32' fill='%2338bdf8'/%3E%3Cpolygon points='32,16 44,32 32,48 20,32' fill='%23ffffff' opacity='0.78'/%3E%3C/svg%3E"
     />
     <title>Helix Prism Drop</title>
 
-    <script type="module" crossorigin src="./assets/app-b16d7d2f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-17667a2c.css">
+    <script type="module" crossorigin src="./assets/app-677f5a73.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8da4125e.css">
   </head>
-  <body>
+  <body data-v4-theme="sunlit-glass-prism">
     <div id="app">
       <canvas id="game-canvas" aria-label="Helix Prism Drop 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">HELIX PRISM DROP</div>
         <div id="mk-hook-text" class="mk-hook">3-RING FIREBALL SHATTERS HAZARDS!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- BESPOKE v4.0 SUNLIT GLASS-PRISM STUDIO COLUMN (Menu over Live Rotating 3D Spire) -->
+      <aside id="v4-studio-hub" class="v4-studio-hub" role="dialog" aria-label="Helix Prism Drop Studio Menu">
+        <div class="v4-prism-card">
+          <div class="v4-prism-spectrum" aria-hidden="true"></div>
+
+          <div class="v4-brand-row">
+            <span class="v4-eyebrow">SUNLIT GLASS STUDIO · 12 TOWERS</span>
+            <div class="v4-mini-stats">
+              <span class="v4-mini-pill">◆ <strong id="v4-hub-gems">0</strong></span>
+              <span class="v4-mini-pill">★ <strong id="v4-hub-cleared">0/12</strong></span>
+              <span class="v4-mini-pill">HI <strong id="v4-hub-best">0</strong></span>
+            </div>
+          </div>
+
+          <h1 class="v4-title">Helix Prism Drop</h1>
+          <p class="v4-tagline">
+            Spin luminous crystal spires, shatter crack-glass floors &amp; unleash prismatic Fireball cascades.
+          </p>
+
+          <!-- 4 Crystal Galleries Selector -->
+          <div class="v4-section-head">
+            <span class="v4-section-lbl">CRYSTAL GALLERY</span>
+            <span id="v4-gallery-subtitle" class="v4-section-sub">Gallery I · Alabaster &amp; Ice Prism</span>
+          </div>
+          <div id="v4-gallery-tabs" class="v4-gallery-tabs" role="tablist" aria-label="Crystal Galleries"></div>
+
+          <!-- 3 Handcrafted Escalating Towers in Selected Gallery -->
+          <div id="v4-tower-grid" class="v4-tower-grid"></div>
+
+          <!-- Inline Gem-Marble Skin Selector -->
+          <div class="v4-section-head v4-skin-head">
+            <span class="v4-section-lbl">GEM-MARBLE FINISH</span>
+            <span class="v4-section-sub">Unlock with ◆ or Ad</span>
+          </div>
+          <div id="v4-skin-strip" class="v4-skin-strip"></div>
+
+          <!-- Primary Play CTA -->
+          <button id="v4-btn-play" data-v4-play="true" class="v4-play-cta" type="button">
+            <span class="v4-play-icon" aria-hidden="true">▶</span>
+            <span class="v4-play-copy">
+              <strong id="v4-play-title">DROP INTO TOWER 1</strong>
+              <small id="v4-play-sub">Quartz Atrium · PRISM SMASH INTRO</small>
+            </span>
+          </button>
+
+          <!-- Subtle Architectural Settings Bar -->
+          <div class="v4-utility-row">
+            <button id="v4-hub-sound" class="v4-util-btn" type="button">🔊 SFX ON</button>
+            <button id="v4-hub-music" class="v4-util-btn" type="button">♪ MUSIC ON</button>
+            <button id="v4-hub-quality" class="v4-util-btn" type="button">✦ AUTO</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- UNIFIED SUNLIT GLASS-PRISM IN-GAME HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip">
@@ -35,16 +89,16 @@
             <span id="hud-score" class="chip-val">0</span>
           </div>
           <div class="hud-chip gem-chip">
-            <span class="gem-dot" aria-hidden="true">&#9670;</span>
+            <span class="gem-dot" aria-hidden="true">◆</span>
             <span id="hud-gems" class="chip-val">0</span>
           </div>
           <div id="hud-mult-chip" class="hud-chip mult-chip hidden">
-            <span id="hud-mult" class="chip-val">&times;2</span>
+            <span id="hud-mult" class="chip-val">×2</span>
             <span id="hud-fever-label" class="chip-label">PRISM</span>
           </div>
         </div>
 
-        <!-- Center Level Progress Bar -->
+        <!-- Center Slender Prism Tower Progress Bar -->
         <div class="level-progress-wrap" aria-label="Tower Progress">
           <span id="hud-lvl-cur" class="lvl-badge">1</span>
           <div class="lvl-track">
@@ -54,34 +108,88 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-skin" class="hud-btn skin-btn" type="button" title="Ball Skin / Unlock Golden Prism">
-            <span id="skin-dot" class="skin-dot coral"></span>
-            <span id="skin-label">PRISM</span>
+          <button id="btn-tutorial" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="How to Play (?)">
+            ?
           </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Level" title="Restart (R)">
-            &#8635;
+          <button id="btn-skin" class="hud-btn skin-btn" type="button" title="Cycle Gem-Marble Skin">
+            <span id="skin-dot" class="skin-dot coral"></span>
+            <span id="skin-label">RUBY</span>
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Tower" title="Restart (R)">
+            ↻
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span id="mute-icon">&#128266;</span>
+            <span id="mute-icon">🔊</span>
+          </button>
+          <button id="btn-menu" class="hud-btn menu-btn" type="button" aria-label="Menu / Pause" title="Menu (Esc)">
+            ☰
           </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">DRAG OR PRESS A / D TO SPIN TOWER</span>
-      </div>
+      <!-- LIVE MISSION HUD ([data-v4-mission]) -->
+      <section id="v4-mission-hud" data-v4-mission="true" class="v4-mission-hud" aria-label="Tower Mission">
+        <div class="v4-mission-accent" aria-hidden="true"></div>
+        <div class="v4-mission-top">
+          <span id="v4-mission-gallery" class="v4-mission-gallery">SUNLIT QUARTZ · T1</span>
+          <span id="v4-mission-mech" class="v4-mission-mech">PRISM SMASH</span>
+        </div>
+        <div id="v4-mission-tower" class="v4-mission-tower">Quartz Atrium</div>
+        <div class="v4-mission-goals">
+          <span id="v4-goal-depth" class="v4-goal-chip">DEPTH 0%</span>
+          <span id="v4-goal-smash" class="v4-goal-chip">SMASH 0/1</span>
+          <span id="v4-goal-jewel" class="v4-goal-chip">JEWELS 0/3</span>
+        </div>
+      </section>
 
       <!-- Fever / Supernova Live Status Pill -->
       <div id="fever-pill" class="fever-pill hidden" aria-live="polite">
         <span id="fever-text">FIREBALL SMASH READY!</span>
       </div>
 
-      <!-- Compact Run Over Modal (Zero Dead-Ends, <0.25s Retry + 3 Opt-In Rewarded Ads) -->
+      <!-- 3-BEAT INTERACTIVE HANDS-ON TUTORIAL ([data-v4-tutorial]) -->
+      <section id="v4-tutorial" data-v4-tutorial="true" class="v4-tutorial hidden" aria-live="polite">
+        <div class="v4-tut-spectrum" aria-hidden="true"></div>
+        <div class="v4-tut-head">
+          <span id="v4-tut-badge" class="v4-tut-badge">STEP 1 OF 3 · SPIN</span>
+          <div id="v4-tut-dots" class="v4-tut-dots"></div>
+        </div>
+        <div id="v4-tut-title" class="v4-tut-title">Rotate the Prism Tower</div>
+        <p id="v4-tut-body" class="v4-tut-body">
+          Drag left or right (or press A / D) to line up an open crystal gap beneath your marble.
+        </p>
+        <div class="v4-tut-actions">
+          <button id="v4-tut-skip" class="v4-tut-btn ghost" type="button">SKIP</button>
+          <button id="v4-tut-next" class="v4-tut-btn primary" type="button">NEXT TIP</button>
+        </div>
+      </section>
+
+      <!-- BESPOKE SUNLIT PAUSE OVERLAY -->
+      <section id="v4-pause-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Paused">
+        <div class="modal-card v4-glass-modal">
+          <div class="v4-prism-spectrum" aria-hidden="true"></div>
+          <div id="v4-pause-tower-label" class="modal-eyebrow prism-tag">TOWER 1 · QUARTZ ATRIUM</div>
+          <h2 class="modal-title">STUDIO PAUSED</h2>
+          <div class="modal-actions">
+            <button id="v4-pause-resume" class="cta-btn cta-primary" type="button">RESUME DROP</button>
+            <div class="v4-pause-grid">
+              <button id="v4-pause-restart" class="cta-btn cta-glass" type="button">↻ RESTART</button>
+              <button id="v4-pause-tutorial" class="cta-btn cta-glass" type="button">? TUTORIAL</button>
+              <button id="v4-pause-sound" class="cta-btn cta-glass" type="button">🔊 Sound: ON</button>
+              <button id="v4-pause-music" class="cta-btn cta-glass" type="button">♪ Music: ON</button>
+            </div>
+            <button id="v4-pause-quality" class="cta-btn cta-glass" type="button">✦ Quality: Auto</button>
+            <button id="v4-pause-hub" class="cta-btn cta-outline" type="button">GALLERIES &amp; SKINS MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Run Over Modal (Zero Dead-Ends, <0.25s Retry + Opt-In Rewarded Ads) -->
       <section id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Run Over">
-        <div class="modal-card">
-          <div class="modal-eyebrow coral-tag">HAZARD WEDGE HIT</div>
-          <h2 class="modal-title">SO CLOSE!</h2>
+        <div class="modal-card v4-glass-modal">
+          <div class="v4-prism-spectrum" aria-hidden="true"></div>
+          <div class="modal-eyebrow coral-tag">OBSIDIAN HAZARD HIT</div>
+          <h2 class="modal-title">SHATTERED!</h2>
           <div class="modal-stats">
             <div class="stat-box">
               <span class="stat-lbl">SCORE</span>
@@ -92,11 +200,14 @@
               <span id="go-best" class="stat-num">0</span>
             </div>
             <div class="stat-box">
-              <span class="stat-lbl">PROGRESS</span>
+              <span class="stat-lbl">DEPTH</span>
               <span id="go-progress" class="stat-num">0%</span>
             </div>
           </div>
           <div class="modal-actions">
+            <button id="btn-retry" class="cta-btn cta-primary" type="button">
+              INSTANT RETRY <span class="key-hint">SPACE</span>
+            </button>
             <button id="btn-revive-ad" class="cta-btn cta-reward" type="button">
               <span class="cta-badge">AD</span>
               <span>REVIVE HERE + FIREBALL SHIELD</span>
@@ -105,18 +216,16 @@
               <span class="cta-badge">AD</span>
               <span>START WITH SUPERNOVA SHIELD</span>
             </button>
-            <button id="btn-retry" class="cta-btn cta-primary" type="button">
-              INSTANT RETRY <span class="key-hint">SPACE</span>
-            </button>
           </div>
         </div>
       </section>
 
-      <!-- Compact Level Clear Celebration Modal -->
-      <section id="modal-levelclear" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
-        <div class="modal-card celebration">
+      <!-- Tower Clear Celebration Modal -->
+      <section id="modal-levelclear" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Tower Complete">
+        <div class="modal-card v4-glass-modal celebration">
+          <div class="v4-prism-spectrum" aria-hidden="true"></div>
           <div id="lc-eyebrow" class="modal-eyebrow gold-tag">TOWER 1 CLEARED!</div>
-          <h2 class="modal-title">PRISM MASTER!</h2>
+          <h2 id="lc-title" class="modal-title">PRISM MASTER!</h2>
           <div class="modal-stats">
             <div class="stat-box">
               <span class="stat-lbl">SCORE</span>
@@ -137,11 +246,11 @@
             </button>
             <button id="btn-double-gems-ad" class="cta-btn cta-reward" type="button">
               <span class="cta-badge">AD</span>
-              <span>2&times; TOWER GEMS BONUS</span>
+              <span>2× TOWER GEMS BONUS</span>
             </button>
             <button id="btn-golden-skin-ad" class="cta-btn cta-prism" type="button">
               <span class="cta-badge">AD</span>
-              <span id="golden-skin-btn-text">UNLOCK GOLDEN PRISM SKIN</span>
+              <span id="golden-skin-btn-text">UNLOCK SOLAR GOLD SKIN</span>
             </button>
           </div>
         </div>

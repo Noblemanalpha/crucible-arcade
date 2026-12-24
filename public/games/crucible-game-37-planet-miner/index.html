@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="orbital-strata-scanner">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#141d42" />
+    <meta name="theme-color" content="#0c1219" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316224b'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffb703'/%3E%3Cpolygon points='32,8 40,22 24,22' fill='%2300f5d4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1219'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff3b0'/%3E%3C/svg%3E"
     />
     <title>Planet Core Miner Idle</title>
 
-    <script type="module" crossorigin src="./assets/app-a129822d.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-df307b36.css">
+    <script type="module" crossorigin src="./assets/app-8ff8ac38.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2aa70d57.css">
   </head>
   <body>
     <div id="app">
@@ -27,7 +27,7 @@
         <div id="mk-hook-text" class="mk-hook">PEEL THIS 3D PLANET TO ITS DIAMOND CORE!</div>
       </div>
 
-      <!-- Top Cosmic HUD -->
+      <!-- Top Orbital Strata Scanner HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip ore-chip" title="Ore Credits">
@@ -46,43 +46,114 @@
             </div>
           </div>
 
+          <div class="hud-chip relic-chip" title="Recovered Relic Artifacts">
+            <span class="chip-icon relic-icon">&#9672;</span>
+            <div class="chip-stack">
+              <span id="hud-relics" class="chip-val">0/5</span>
+              <span id="hud-relic-bonus" class="chip-sub">+0% YIELD</span>
+            </div>
+          </div>
+
           <div id="hud-overdrive-chip" class="hud-chip overdrive-chip hidden">
             <span id="hud-overdrive" class="chip-val">3&times; 60s</span>
             <span class="chip-label">NOVA</span>
           </div>
         </div>
 
-        <!-- Center Planet & Stratum Progress Pill -->
+        <!-- Center Seismic Depth Ruler & Stratum Scanner Card -->
         <div class="planet-bar-card">
           <div class="planet-bar-head">
-            <span id="hud-planet-title" class="planet-title">P1 &middot; TERRAN QUARTZ</span>
+            <span id="hud-planet-title" class="planet-title">W1/5 &middot; TERRACRUST ALPHA</span>
             <span id="hud-stratum-badge" class="stratum-badge">CRUST</span>
+          </div>
+          <div class="seismic-ruler" aria-label="Seismic Drill Depth">
+            <span class="ruler-label">DEPTH</span>
+            <div class="ruler-track">
+              <div id="hud-depth-fill" class="ruler-fill" style="width: 0%"></div>
+              <div class="ruler-ticks" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <span id="hud-depth-km" class="ruler-km">0 / 6,371 km</span>
           </div>
           <div class="hp-track">
             <div id="hud-hp-fill" class="hp-fill" style="width: 100%"></div>
             <span id="hud-hp-text" class="hp-text">46 / 46</span>
           </div>
-          <div class="stratum-dots" aria-label="Planet Layers">
-            <span id="dot-layer-0" class="s-dot active" title="Outer Crust"></span>
-            <span id="dot-layer-1" class="s-dot" title="Crystal Mantle"></span>
-            <span id="dot-layer-2" class="s-dot" title="Magma Shell"></span>
-            <span id="dot-layer-3" class="s-dot core-dot" title="Star-Core"></span>
+          <div class="stratum-dots" aria-label="Geological Layers">
+            <span id="dot-layer-0" class="s-dot active" title="Outer Crust">CRUST</span>
+            <span id="dot-layer-1" class="s-dot" title="Crystal Mantle">MANTLE</span>
+            <span id="dot-layer-2" class="s-dot" title="Outer Core">MAGMA</span>
+            <span id="dot-layer-3" class="s-dot core-dot" title="Singularity Core">CORE</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Reset Run" title="Reset Run (R)">
-            &#8635;
+          <button id="btn-tutorial" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay 3-Beat Tutorial (?)">
+            ?
+          </button>
+          <button id="btn-hangar" class="hud-btn icon-btn" type="button" aria-label="Rig Hangar" title="Rig Skins Hangar">
+            &#9881;
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Reset Run" title="Reset Run (R)">
+            &#8635;
+          </button>
+          <button id="btn-menu" class="hud-btn menu-btn" type="button" aria-label="Pause Console" title="Orbital Console (P / Esc)">
+            MENU
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">CLICK / HOLD PLANET OR SPACE TO LASER-MINE</span>
+      <!-- Live Core Breach Contract / Mission Tracker -->
+      <aside id="mission-panel" class="mission-panel" data-v4-mission="true" aria-label="Core Breach Contract">
+        <div class="mission-head">
+          <span class="mission-dot"></span>
+          <span id="mission-kicker" class="mission-kicker">CONTRACT &middot; WORLD 1/5</span>
+          <span id="mission-pct" class="mission-pct">0%</span>
+        </div>
+        <div id="mission-headline" class="mission-headline">Crack Ochre Crater Crust &bull; Recover 3 Relics</div>
+        <div class="mission-list">
+          <div id="m-row-0" class="m-row">
+            <span class="m-check" id="m-chk-0">&#9633;</span>
+            <span class="m-lbl" id="m-lbl-0">Crack Crust &amp; Mantle</span>
+            <span class="m-prog" id="m-val-0">0%</span>
+          </div>
+          <div id="m-row-1" class="m-row">
+            <span class="m-check" id="m-chk-1">&#9633;</span>
+            <span class="m-lbl" id="m-lbl-1">Recover 3 Rare Relics</span>
+            <span class="m-prog" id="m-val-1">0/3</span>
+          </div>
+          <div id="m-row-2" class="m-row">
+            <span class="m-check" id="m-chk-2">&#9633;</span>
+            <span class="m-lbl" id="m-lbl-2">Warp to Crystalline Azure</span>
+            <span class="m-prog" id="m-val-2">CORE 0%</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Celebratory Core Breach / Warp Jump Banner -->
+      <div id="warp-banner" class="warp-banner hidden" aria-live="polite">
+        <div class="warp-kicker">CORE BREACH COMPLETE &middot; WARP JUMP ENGAGED</div>
+        <div id="warp-title" class="warp-title">ARRIVING AT CRYSTALLINE AZURE</div>
+        <div id="warp-sub" class="warp-sub">+1 Star-Gem &middot; Relic Artifact Secured!</div>
+      </div>
+
+      <!-- Hands-on 3-Beat Interactive Tutorial Bar -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" role="status">
+        <div class="tut-left">
+          <span id="tut-step-pill" class="tut-step-pill">BEAT 1/3</span>
+          <div class="tut-copy">
+            <strong id="tut-title">FIRE ORBITAL MINING LASER</strong>
+            <span id="tut-desc">Click or Hold on the planet (or press Space) to crack ore crystals!</span>
+          </div>
+        </div>
+        <div class="tut-right">
+          <span id="tut-prog-badge" class="tut-prog-badge">0/3</span>
+          <button id="tut-skip-btn" class="tut-skip-btn" type="button">SKIP</button>
+        </div>
       </div>
 
       <!-- Opt-in Rewarded Ad Boosts Rail -->
@@ -104,7 +175,7 @@
         </button>
       </aside>
 
-      <!-- Bottom 5-Card Upgrade Dock -->
+      <!-- Bottom 5-Bay Industrial Upgrade Dock -->
       <nav id="upgrade-dock" aria-label="Mining Upgrades">
         <button id="upg-laser" class="upg-card" type="button" data-upgrade="laser">
           <div class="upg-top">
@@ -153,9 +224,19 @@
           </div>
           <div class="upg-name">Warp Core</div>
           <div id="upg-prestige-stat" class="upg-stat">0 Gems</div>
-          <div id="upg-prestige-cost" class="upg-cost">Shatter 1st</div>
+          <div id="upg-prestige-cost" class="upg-cost">Breach Core</div>
         </button>
       </nav>
+
+      <!-- Bespoke Orbital Strata Scanner Landing Console (docked cleanly over UNBLURRED live 3D planet!) -->
+      <section id="v4-console-overlay" class="v4-console-overlay" aria-label="Orbital Strata Expedition Console">
+        <div id="v4-console-card" class="v4-console-card"></div>
+      </section>
+
+      <!-- Industrial Modal Backdrop (Hangar / Briefing / Pause) -->
+      <div id="v4-modal-backdrop" class="v4-modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="v4-modal-card" class="v4-modal-card"></div>
+      </div>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">

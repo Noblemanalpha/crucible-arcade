@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="aerospace-mission-control">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#4ca6ff" />
+    <meta name="theme-color" content="#1b365d" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a1f'/%3E%3Cpolygon points='32,10 46,44 32,38 18,44' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%2329b6f6'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a1f'/%3E%3Cpolygon points='32,10 46,44 32,38 18,44' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%231b365d'/%3E%3C/svg%3E"
     />
     <title>Rocket Launchpad Idle</title>
 
-    <script type="module" crossorigin src="./assets/app-a6b67c77.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-674314eb.css">
+    <script type="module" crossorigin src="./assets/app-887286bc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-f92c240a.css">
   </head>
-  <body>
+  <body data-v4-theme="aerospace-mission-control">
     <div id="app">
       <canvas id="game-canvas" aria-label="Rocket Launchpad Idle 3D Coastal Spaceport"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,78 +27,125 @@
         <div id="mk-hook-text" class="mk-hook">TINY BOTTLE ROCKET TO GOLDEN STARLINER!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Top HUD -->
+      <!-- Aerospace Mission-Control Top Telemetry Bar -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip cash-chip">
-            <span class="chip-label">CASH</span>
-            <span id="hud-cash" class="chip-val">$0</span>
-            <span id="hud-payout-rate" class="chip-sub">+$40/LAUNCH</span>
+            <span class="chip-label">FUNDING</span>
+            <span id="hud-cash" class="chip-val mono">$0</span>
+            <span id="hud-payout-rate" class="chip-sub mono">+$40/LAUNCH</span>
           </div>
           <div class="hud-chip tier-chip">
-            <span id="hud-tier-badge" class="tier-pill">T1</span>
+            <span id="hud-tier-badge" class="tier-pill mono">T1</span>
             <span id="hud-rocket-name" class="chip-val chip-val-sm">Bottle Rocket</span>
-            <span id="hud-launches" class="chip-sub">0 LAUNCHED</span>
+            <span id="hud-launches" class="chip-sub mono">0 LAUNCHES</span>
           </div>
           <div id="hud-stars-chip" class="hud-chip stars-chip">
             <span class="chip-label">STARS</span>
-            <span id="hud-stars" class="chip-val">0</span>
-            <span id="hud-mult" class="chip-sub">×1.0</span>
+            <span id="hud-stars" class="chip-val mono">0</span>
+            <span id="hud-mult" class="chip-sub mono">×1.0</span>
           </div>
         </div>
 
         <div class="hud-right">
           <div id="hud-boost-badge" class="hud-chip boost-active-chip hidden">
-            <span id="hud-boost-text" class="chip-val chip-val-sm">2× CASH</span>
+            <span id="hud-boost-text" class="chip-val chip-val-sm mono">2× CASH</span>
           </div>
+          <button id="btn-tutorial-replay" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay 3-Step Tutorial (?)">
+            ?
+          </button>
+          <button id="btn-liveries" class="hud-btn pill-btn" type="button" aria-label="Rocket Liveries" title="Rocket Liveries">
+            <span>LIVERIES</span>
+          </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart Session (R)">
             &#8635;
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-menu" class="hud-btn pill-btn menu-btn" type="button" aria-label="Flight Menu" title="Mission Control Menu (Esc)">
+            <span>&#9776; MENU</span>
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP PAD OR HOLD SPACE TO TURBO FUEL · HIT IGNITE!</span>
-      </div>
+      <!-- Live Mission Control Objective Strip ([data-v4-mission]) -->
+      <section id="mission-strip" class="mission-strip" data-v4-mission="1" aria-label="Active Space Mission Contract">
+        <div class="mission-main">
+          <div class="mission-head">
+            <span class="mission-led" aria-hidden="true"></span>
+            <span id="mission-code" class="mission-code mono">MISSION 1/5</span>
+            <span id="mission-title" class="mission-title">Stratosphere Hop (50 km)</span>
+            <span id="mission-alt-live" class="mission-alt mono">ALT 0 KM</span>
+          </div>
+          <div id="mission-directive" class="mission-directive">Fuel Rocket (22%) on the pad &amp; Hit IGNITE LAUNCH!</div>
+        </div>
+        <div class="milestone-track" id="milestone-track" aria-label="Space Program Milestones">
+          <span class="ms-node active" data-ms="0">STRAT</span>
+          <span class="ms-node" data-ms="1">LEO</span>
+          <span class="ms-node" data-ms="2">MOON</span>
+          <span class="ms-node" data-ms="3">MARS</span>
+          <span class="ms-node" data-ms="4">DEEP</span>
+        </div>
+      </section>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial ([data-v4-tutorial]) -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-head">
+          <span id="tut-step-badge" class="tut-badge mono">FLIGHT CHECK 1/3</span>
+          <div class="tut-pips">
+            <span class="tut-pip active" data-pip="0"></span>
+            <span class="tut-pip" data-pip="1"></span>
+            <span class="tut-pip" data-pip="2"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
+        </div>
+        <div id="tut-title" class="tut-title">STEP 1: FUEL &amp; PREP STAGE 1</div>
+        <div id="tut-desc" class="tut-desc">Tap the 3D Launchpad or hold TURBO FUEL (Space) to fill the tank!</div>
+      </aside>
 
       <!-- Opt-In Rewarded Ad Boost Rail (3-Step PortalAdapter) -->
       <aside id="boost-rail" aria-label="Optional Spaceport Boosts">
         <button id="btn-boost-fuel" class="boost-btn boost-fuel" type="button" data-boost="instant_fuel">
-          <span class="boost-badge">AD</span>
+          <span class="boost-badge mono">AD</span>
           <span class="boost-title">FULL FUEL</span>
           <span class="boost-desc">+3× Orbit</span>
         </button>
         <button id="btn-boost-cash" class="boost-btn boost-cash" type="button" data-boost="double_cash">
-          <span class="boost-badge">AD</span>
-          <span class="boost-title">2× CASH</span>
+          <span class="boost-badge mono">AD</span>
+          <span class="boost-title">2× FUNDS</span>
           <span id="boost-cash-desc" class="boost-desc">90s Boost</span>
         </button>
         <button id="btn-boost-gold" class="boost-btn boost-gold" type="button" data-boost="gold_booster">
-          <span class="boost-badge">AD</span>
+          <span class="boost-badge mono">AD</span>
           <span class="boost-title">GOLD SHIP</span>
           <span id="boost-gold-desc" class="boost-desc">2.5× ×3 Runs</span>
         </button>
       </aside>
 
-      <!-- Bottom Launch Console + 5-Card Upgrade Dock -->
+      <!-- Bottom Launch Console + Clear 3-Step Aerospace Cycle + 5-Card Upgrade Dock -->
       <section id="bottom-dock" aria-label="Launch Console and Upgrades">
+        <div class="cycle-strip" aria-label="3-Step Launch Cycle">
+          <span id="cycle-step-1" class="cycle-pill active"><b class="mono">1</b> FUEL &amp; ASSEMBLE</span>
+          <span class="cycle-arrow">→</span>
+          <span id="cycle-step-2" class="cycle-pill"><b class="mono">2</b> IGNITE &amp; ORBIT</span>
+          <span class="cycle-arrow">→</span>
+          <span id="cycle-step-3" class="cycle-pill"><b class="mono">3</b> FUND &amp; UPGRADE</span>
+        </div>
+
         <div class="launch-console">
           <div class="fuel-meter-wrap">
             <div class="fuel-meter-head">
-              <span id="phase-status" class="phase-status">STACKING STAGES...</span>
-              <span id="fuel-pct" class="fuel-pct">0%</span>
+              <span id="phase-status" class="phase-status">FUELING BOTTLE (+14/S)</span>
+              <span id="fuel-pct" class="fuel-pct mono">22%</span>
             </div>
             <div class="fuel-track">
-              <div id="fuel-fill" class="fuel-fill" style="width: 0%"></div>
+              <div id="fuel-fill" class="fuel-fill" style="width: 22%"></div>
             </div>
           </div>
           <button id="btn-action" class="action-btn mode-fuel" type="button">
-            <span id="btn-action-label">TURBO FUEL</span>
-            <span id="btn-action-sub" class="action-sub">HOLD / SPACE</span>
+            <span id="btn-action-label">PUMP FUEL</span>
+            <span id="btn-action-sub" class="action-sub">TAP PAD / SPACE</span>
           </button>
         </div>
 
@@ -106,49 +153,54 @@
           <button id="upg-pump" class="upg-card" type="button" data-upgrade="pump">
             <span class="upg-top">
               <span class="upg-name">Fuel Pumps</span>
-              <span id="upg-pump-lv" class="upg-lv">Lv 1</span>
+              <span id="upg-pump-lv" class="upg-lv mono">Lv 1</span>
             </span>
             <span id="upg-pump-info" class="upg-info">+Auto &amp; Tap Fuel</span>
-            <span id="upg-pump-cost" class="upg-cost">$25</span>
+            <span id="upg-pump-cost" class="upg-cost mono">$25</span>
           </button>
 
           <button id="upg-truck" class="upg-card" type="button" data-upgrade="truck">
             <span class="upg-top">
-              <span class="upg-name">Fuel Trucks</span>
-              <span id="upg-truck-lv" class="upg-lv">Lv 1</span>
+              <span class="upg-name">Fuel Crew</span>
+              <span id="upg-truck-lv" class="upg-lv mono">Lv 1</span>
             </span>
             <span id="upg-truck-info" class="upg-info">1 Tanker + Crew</span>
-            <span id="upg-truck-cost" class="upg-cost">$45</span>
+            <span id="upg-truck-cost" class="upg-cost mono">$45</span>
           </button>
 
           <button id="upg-tier" class="upg-card upg-card-hero" type="button" data-upgrade="tier">
             <span class="upg-top">
               <span class="upg-name">Next Rocket</span>
-              <span id="upg-tier-lv" class="upg-lv">T1/6</span>
+              <span id="upg-tier-lv" class="upg-lv mono">T1/6</span>
             </span>
             <span id="upg-tier-info" class="upg-info">Lunar Hopper</span>
-            <span id="upg-tier-cost" class="upg-cost">$110</span>
+            <span id="upg-tier-cost" class="upg-cost mono">$110</span>
           </button>
 
           <button id="upg-research" class="upg-card" type="button" data-upgrade="research">
             <span class="upg-top">
               <span class="upg-name">Orbit Lab</span>
-              <span id="upg-research-lv" class="upg-lv">Lv 1</span>
+              <span id="upg-research-lv" class="upg-lv mono">Lv 1</span>
             </span>
             <span id="upg-research-info" class="upg-info">+38% Orbit Cash</span>
-            <span id="upg-research-cost" class="upg-cost">$75</span>
+            <span id="upg-research-cost" class="upg-cost mono">$75</span>
           </button>
 
           <button id="upg-prestige" class="upg-card upg-card-star" type="button" data-upgrade="prestige">
             <span class="upg-top">
               <span class="upg-name">Prestige</span>
-              <span id="upg-prestige-lv" class="upg-lv">+0 ★</span>
+              <span id="upg-prestige-lv" class="upg-lv mono">+0 ★</span>
             </span>
             <span id="upg-prestige-info" class="upg-info">+50% All Cash/★</span>
-            <span id="upg-prestige-cost" class="upg-cost">$800 Run</span>
+            <span id="upg-prestige-cost" class="upg-cost mono">$800 Run</span>
           </button>
         </div>
       </section>
+
+      <!-- Bespoke NASA Aerospace Flight-Plan Binder Hub Overlay -->
+      <div id="aero-hub-overlay" class="aero-hub-overlay mode-dock hidden" role="dialog" aria-modal="true" aria-label="Mission Control Flight Plan">
+        <div id="aero-hub-card" class="aero-hub-card"></div>
+      </div>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">

@@ -1,80 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="tactical-slate-command">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#82c8fa" />
+    <meta name="theme-color" content="#1b222c" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e7cf6'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23facc15'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231b222c'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23f59e0b'/%3E%3C/svg%3E"
     />
     <title>Gridlock Turret Merge</title>
 
-    <script type="module" crossorigin src="./assets/app-41de0e5f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-91a3b889.css">
+    <script type="module" crossorigin src="./assets/app-f4f8a9be.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-98c8a3aa.css">
   </head>
-  <body>
+  <body data-v4-theme="tactical-slate-command">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Gridlock Turret Merge 3D Defense Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Gridlock Turret Merge 3D Citadel Defense Canvas"></canvas>
       <div id="turret-badge-layer" aria-hidden="true"></div>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">GRIDLOCK TURRET MERGE</div>
-        <div id="mk-hook-text" class="mk-hook">LINK TURRETS FOR +35% FIRE RATE!</div>
+        <div id="mk-hook-text" class="mk-hook">MERGE TURRETS &amp; LINK CONDUITS FOR +35% FIRE RATE!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Top HUD -->
+      <!-- Unified Tactical Slate Command Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip wave-chip">
-            <span class="chip-label">WAVE</span>
-            <span id="hud-wave" class="chip-val">1/20</span>
-          </div>
-          <div class="hud-chip gold-chip">
-            <span class="chip-icon">&#9733;</span>
-            <span id="hud-gold" class="chip-val">120</span>
-          </div>
-          <div class="hud-chip core-chip" title="Core Citadel Health">
-            <span class="chip-label">CORE</span>
-            <div class="core-bar-track">
-              <div id="hud-core-fill" class="core-bar-fill" style="width: 100%"></div>
+          <!-- Multi-Sector Citadel Campaign Mission Tracker ([data-v4-mission]) -->
+          <div id="mission-hud" class="hud-plate mission-plate" data-v4-mission="1">
+            <div class="mission-top-row">
+              <span class="mission-led" id="mission-led"></span>
+              <span id="mission-sector" class="mission-sector">SEC-01 // OUTER BASTION</span>
+              <span id="hud-wave" class="mission-wave">W 1/20</span>
             </div>
-            <span id="hud-core-val" class="chip-val core-val">100</span>
+            <div class="mission-bar-track">
+              <div id="mission-bar-fill" class="mission-bar-fill" style="width: 20%"></div>
+            </div>
+            <div id="mission-obj" class="mission-obj">OBJ: Hold Gate · Boss Ironclad Mk-I (W5)</div>
           </div>
-          <div id="hud-synergy-chip" class="hud-chip synergy-chip">
-            <span class="chip-label">LINKS</span>
-            <span id="hud-synergy" class="chip-val">1 (+35%)</span>
+
+          <div class="hud-stats-row">
+            <div class="hud-plate gold-plate" title="Tactical Requisition Gold">
+              <span class="plate-icon">&#9733;</span>
+              <span id="hud-gold" class="plate-val">120</span>
+            </div>
+
+            <div class="hud-plate core-plate" title="Citadel Power Core Integrity">
+              <span class="plate-label">CORE</span>
+              <div class="core-bar-track">
+                <div id="hud-core-fill" class="core-bar-fill" style="width: 100%"></div>
+              </div>
+              <span id="hud-core-val" class="plate-val core-val">100</span>
+            </div>
+
+            <div id="hud-synergy-chip" class="hud-plate synergy-plate" title="Adjacent Synergy Conduit Bonus">
+              <span class="plate-label">LINK</span>
+              <span id="hud-synergy" class="plate-val">1 (+35%)</span>
+            </div>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-speed" class="hud-btn speed-btn" type="button" title="Toggle Battle Speed (Space)">
+          <button id="btn-speed" class="tact-btn speed-btn" type="button" title="Toggle Battle Speed (Space)">
             1&times;
           </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Instant Restart (R)">
+          <button id="btn-tut-help" class="tact-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay Interactive Tutorial (?)">
+            ?
+          </button>
+          <button id="btn-reset" class="tact-btn icon-btn" type="button" aria-label="Redeploy" title="Instant Redeploy (R)">
             &#8635;
           </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <button id="btn-mute" class="tact-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
+          </button>
+          <button id="btn-armory" class="tact-btn armory-btn" type="button" title="Turret Camo Armory">
+            &#127912;
+          </button>
+          <button id="btn-menu" class="tact-btn menu-btn" type="button" aria-label="Command Menu" title="Tactical Pause / Menu (Esc)">
+            &#9776;
           </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">DRAG OR TAP MATCHING TURRETS TO MERGE &bull; LINK SIDE-BY-SIDE FOR +35% RATE!</span>
+      <!-- Hands-On 3-Beat Interactive Tutorial ([data-v4-tutorial]) -->
+      <aside id="v4-tutorial" class="v4-tut hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-head">
+          <span class="tut-pulse-dot"></span>
+          <span id="tut-step-badge" class="tut-step-badge">TRAINING 01 / 03</span>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
+        </div>
+        <div id="tut-title" class="tut-title">DEPLOY A TURRET</div>
+        <div id="tut-desc" class="tut-desc">Tap <b>BUY TURRET</b> (or press <b>B</b>) to drop a Lv.1 Autocannon onto the tactical grid.</div>
+        <div class="tut-foot">
+          <div class="tut-pips">
+            <span id="tut-pip-1" class="tut-pip active"></span>
+            <span id="tut-pip-2" class="tut-pip"></span>
+            <span id="tut-pip-3" class="tut-pip"></span>
+          </div>
+          <button id="btn-tut-next" class="tut-next-btn hidden" type="button">GOT IT — ENGAGE!</button>
+        </div>
+      </aside>
+
+      <!-- Legacy Cue Pill kept hidden for compat -->
+      <div id="cue-pill" class="cue-pill hidden" aria-hidden="true">
+        <span id="cue-text"></span>
       </div>
 
-      <!-- Sleek Bottom Dock: Buy Turret + Gridlock Overdrive + Opt-In Rewarded Boosts -->
+      <!-- Tactical Bottom Command Dock -->
       <footer id="hud-bottom">
         <div class="dock-primary">
-          <button id="btn-buy" class="action-btn buy-btn" type="button" title="Buy Turret Crate (B)">
-            <span class="btn-title">BUY TURRET</span>
+          <button id="btn-buy" class="action-btn buy-btn" type="button" title="Deploy Lv.1 Turret (B)">
+            <span class="btn-title">+ BUY TURRET</span>
             <span id="buy-cost-badge" class="btn-sub">&#9733; 50</span>
           </button>
 
@@ -85,15 +126,15 @@
           </button>
 
           <button id="btn-sell" class="action-btn sell-btn hidden" type="button" title="Recycle Selected Turret">
-            <span class="btn-title">SELL</span>
+            <span class="btn-title">RECYCLE</span>
             <span id="sell-refund-badge" class="btn-sub">+30</span>
           </button>
         </div>
 
-        <div class="dock-boosts" aria-label="Optional Rewarded Boosts">
+        <div class="dock-boosts" aria-label="Optional Tactical Supply Drops">
           <button id="btn-ad-crate" class="boost-btn" type="button" title="Watch Short Boost for Free High-Tier Turret">
             <span class="ad-tag">AD</span>
-            <span>FREE LV.3+</span>
+            <span>DROP LV.3+</span>
           </button>
           <button id="btn-ad-rate" class="boost-btn" type="button" title="Watch Short Boost for 2x Fire Rate (60s)">
             <span class="ad-tag">AD</span>
@@ -106,10 +147,14 @@
         </div>
       </footer>
 
-      <!-- Instant Retry / Victory Overlay (<0.30s Restart) -->
+      <!-- Instant Redeploy / Victory Debrief Overlay (<0.30s Restart) -->
       <div id="end-modal" class="end-modal hidden" role="dialog" aria-modal="true">
         <div class="end-card">
-          <div id="end-badge" class="end-badge">CITADEL BREACHED</div>
+          <div class="tcmd-plate-head">
+            <span class="tcmd-led warn" id="end-led"></span>
+            <span id="end-badge">CITADEL BREACHED</span>
+            <span class="tcmd-code">DEBRIEF</span>
+          </div>
           <h2 id="end-title" class="end-title">WAVE 5 REACHED</h2>
           <div class="end-stats">
             <div class="stat-pill">
@@ -122,11 +167,11 @@
             </div>
             <div class="stat-pill">
               <span class="stat-label">BEST WAVE</span>
-              <span id="end-best" class="stat-num">1</span>
+              <span id="end-best" class="stat-num">1/20</span>
             </div>
           </div>
           <div class="end-actions">
-            <button id="btn-end-retry" class="modal-btn primary-btn" type="button">PLAY AGAIN (R)</button>
+            <button id="btn-end-retry" class="modal-btn primary-btn" type="button">▶ REDEPLOY TO GRID (R)</button>
             <button id="btn-end-revive" class="modal-btn ad-revive-btn" type="button">
               <span class="ad-tag">AD</span> FULL SHIELD REVIVE + EMP
             </button>
@@ -137,10 +182,10 @@
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Tactical Supply Boost...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- Tactical Toast Feedback -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

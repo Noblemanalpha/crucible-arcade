@@ -1,36 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="alabaster-crimson-chrono-ui">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f6f9" />
+    <meta name="theme-color" content="#f5f6f8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpolygon points='32,8 54,32 32,56 10,32' fill='%23ff2e4c'/%3E%3Cpolygon points='32,16 44,32 32,48 20,32' fill='%23ffffff' opacity='0.35'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0d12'/%3E%3Cpolygon points='32,8 54,32 32,56 10,32' fill='%23e61938'/%3E%3Cpolygon points='32,16 44,32 32,48 20,32' fill='%23ffffff' opacity='0.35'/%3E%3C/svg%3E"
     />
     <title>ChronoFreeze: Tactical Glass Shooter</title>
 
-    <script type="module" crossorigin src="./assets/app-a602fad0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-12c80001.css">
+    <script type="module" crossorigin src="./assets/app-a4edec12.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-deb8e7c6.css">
   </head>
-  <body>
+  <body data-v4-theme="alabaster-crimson-chrono-ui">
     <div id="app">
       <canvas id="game-canvas" aria-label="ChronoFreeze 3D Arena Canvas"></canvas>
       <div id="chrono-vignette" aria-hidden="true"></div>
       <div id="hit-flash" aria-hidden="true"></div>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Dynamic Tactical Crosshair -->
-      <div id="crosshair" aria-hidden="true">
-        <div class="xhair-ring"></div>
+      <!-- Iconic Rhythmic Full-Screen SUPERHOT-Style Flash Callout (CHRONO -> FREEZE) -->
+      <div id="chrono-banner" class="chrono-banner hidden" aria-hidden="true">
+        <div id="chrono-banner-word" class="chrono-banner-word">CHRONO</div>
+        <div id="chrono-banner-sub" class="chrono-banner-sub">REAL-TIME PLAYBACK // SPACE TO SKIP</div>
+      </div>
+
+      <!-- Strictly Centered Single-Cursor FPS Crosshair (ZERO double cursor!) -->
+      <div id="crosshair" class="hidden" aria-hidden="true">
+        <div class="xhair-bracket tl"></div>
+        <div class="xhair-bracket tr"></div>
+        <div class="xhair-bracket bl"></div>
+        <div class="xhair-bracket br"></div>
         <div class="xhair-dot"></div>
-        <div class="xhair-tick t"></div>
-        <div class="xhair-tick b"></div>
-        <div class="xhair-tick l"></div>
-        <div class="xhair-tick r"></div>
       </div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
@@ -39,58 +44,59 @@
         <div id="mk-hook-text" class="mk-hook">TIME FREEZES WHEN YOU STOP!</div>
       </div>
 
-      <!-- Compact Non-Overlapping Top-Left Tactical HUD (Top-Right is owned by StudioHubKit) -->
+      <!-- Swiss-Brutalist Live Mission HUD & Time Flow Meter (Top-Left, clears top-right menu bar) -->
       <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip stage-chip">
-            <span id="hud-stage" class="chip-val">1/12</span>
-            <span id="hud-stage-name" class="chip-label">LOBBY</span>
+        <div id="mission-bar" class="mission-bar" data-v4-mission="1">
+          <span class="mission-dot"></span>
+          <span id="mission-text" class="mission-text">WING 1/3: ALABASTER GALLERY • ROOM 1/12 • SHATTER ALL 3 RUBY BOTS (0/3)</span>
+        </div>
+        <div class="hud-row-2">
+          <div id="chrono-meter" class="chrono-meter">
+            <span id="chrono-dot" class="chrono-dot"></span>
+            <span id="chrono-label" class="chrono-label">0.03&times; FROZEN</span>
+            <div class="chrono-bar-track">
+              <div id="chrono-bar-fill" class="chrono-bar-fill"></div>
+            </div>
+            <span id="shield-badge" class="shield-badge hidden" title="Chrono-Shield Active">SHIELD</span>
           </div>
-          <div class="hud-chip bots-chip">
-            <span class="chip-label">BOTS</span>
-            <span id="hud-bots" class="chip-val ruby-val">2</span>
+          <div class="hud-score-box">
+            <span class="hud-lbl">SCORE</span>
+            <span id="hud-score" class="hud-val">0</span>
           </div>
-          <div class="hud-chip score-chip">
-            <span class="chip-label">SCORE</span>
-            <span id="hud-score" class="chip-val">0</span>
-          </div>
-          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">&times;2</span>
+          <div id="hud-combo-chip" class="hud-combo-chip hidden">
+            <span id="hud-combo">&times;2</span>
           </div>
         </div>
       </header>
 
-      <!-- Chrono Time-Dilation Status Pill (Top-Left Row 2 — clears StudioHubKit top-right badge) -->
-      <div id="chrono-meter" class="chrono-meter">
-        <span id="chrono-dot" class="chrono-dot"></span>
-        <span id="chrono-label" class="chrono-label">0.04&times; FROZEN</span>
-        <div class="chrono-bar-track">
-          <div id="chrono-bar-fill" class="chrono-bar-fill"></div>
+      <!-- Hands-On 3-Beat Interactive Tutorial Bar (Non-blocking, with Skip!) -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1">
+        <div class="tut-steps">
+          <span id="tut-step-tag" class="tut-step-tag">BEAT 1/3</span>
+          <div class="tut-dots">
+            <span id="tut-dot-1" class="tut-dot active"></span>
+            <span id="tut-dot-2" class="tut-dot"></span>
+            <span id="tut-dot-3" class="tut-dot"></span>
+          </div>
         </div>
-        <span id="shield-badge" class="shield-badge hidden" title="Chrono-Shield Active">&#128737;</span>
+        <div class="tut-copy">
+          <b id="tut-title">FREEZE TIME // MOVE TO ADVANCE</b>
+          <span id="tut-desc">Stand still to freeze incoming crimson bolts at 0.03&times;. Move with WASD to surge time to 1.00&times;.</span>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
       </div>
 
-      <!-- Weapon & Tactical Action Dock (Bottom Center on Desktop, Compact Top-Left Row 3 on Mobile) -->
+      <!-- Minimalist Held-Weapon & Dynamic Snatch/Throw Prompt Dock (Bottom Center) -->
       <div id="weapon-dock" class="weapon-dock">
-        <button id="btn-w-pistol" class="weapon-pill active" data-weapon="pistol" type="button">
-          <span class="w-key">1</span>
-          <span class="w-name">PISTOL</span>
-          <span id="ammo-pistol" class="w-ammo">6</span>
-        </button>
-        <button id="btn-w-shotgun" class="weapon-pill" data-weapon="shotgun" type="button">
-          <span class="w-key">2</span>
-          <span class="w-name">SCATTER</span>
-          <span id="ammo-shotgun" class="w-ammo">4</span>
-        </button>
-        <button id="btn-w-rail" class="weapon-pill" data-weapon="rail" type="button">
-          <span class="w-key">3</span>
-          <span class="w-name">RAIL</span>
-          <span id="ammo-rail" class="w-ammo">3</span>
-        </button>
-        <span id="action-hint" class="action-hint">LMB FIRE &middot; RMB/E SLICE &middot; SHIFT DASH</span>
+        <div id="snatch-prompt" class="snatch-prompt hidden">[RMB / E] SNATCH SHOTGUN MID-AIR!</div>
+        <div class="weapon-readout">
+          <span id="weapon-name" class="weapon-name">TACTICAL PISTOL</span>
+          <span id="weapon-ammo" class="weapon-ammo">4 / 4</span>
+          <span id="action-hint" class="action-hint">LMB SHOOT &middot; RMB / E THROW &amp; SNATCH &middot; SHIFT DASH</span>
+        </div>
       </div>
 
-      <!-- Mobile Touch Controls (shown cleanly on coarse pointer / narrow screens during play) -->
+      <!-- Mobile Touch Controls (shown cleanly on touch / narrow screens during play) -->
       <div id="mobile-controls" class="mobile-controls hidden">
         <div id="touch-joystick" class="touch-joystick" aria-label="Move Joystick">
           <div class="joy-ring"></div>
@@ -98,19 +104,19 @@
         </div>
         <div class="touch-actions">
           <div class="touch-sub-row">
-            <button id="btn-mobile-slice" class="touch-btn slice-btn" type="button">SLICE</button>
+            <button id="btn-mobile-throw" class="touch-btn throw-btn" type="button">THROW / SNATCH</button>
             <button id="btn-mobile-dash" class="touch-btn dash-btn" type="button">DASH</button>
           </div>
-          <button id="btn-mobile-fire" class="touch-btn fire-btn" type="button">FIRE</button>
+          <button id="btn-mobile-fire" class="touch-btn fire-btn" type="button">SHOOT</button>
         </div>
       </div>
 
-      <!-- Stage Clear / Run Over Outcome Modal (Instant <0.30s Replay + 3 Opt-In Rewarded Perks) -->
+      <!-- Swiss-Brutalist Room Clear / Shattered Outcome Modal -->
       <div id="result-overlay" class="result-overlay hidden" aria-live="polite">
         <div class="result-card">
-          <div id="res-kicker" class="res-kicker">CHRONO CLEAR &middot; REAL-TIME REPLAY</div>
-          <h2 id="res-title" class="res-title">ARENA SHATTERED!</h2>
-          <p id="res-sub" class="res-sub">All ruby prism bots eliminated in crisp tactical time.</p>
+          <div id="res-kicker" class="res-kicker">CHRONO // FREEZE · ROOM CLEARED</div>
+          <h2 id="res-title" class="res-title">ATRIUM ENTRY SHATTERED</h2>
+          <p id="res-sub" class="res-sub">All ruby crystal hostiles shattered in tactical time.</p>
           <div class="res-stats">
             <div class="res-stat">
               <span class="rs-lbl">REAL TIME</span>
@@ -121,24 +127,24 @@
               <span id="res-grade" class="rs-val grade-s">S</span>
             </div>
             <div class="res-stat">
-              <span class="rs-lbl">REWARD</span>
-              <span id="res-coins" class="rs-val">+45 &#129689;</span>
+              <span class="rs-lbl">CREDITS</span>
+              <span id="res-coins" class="rs-val">+45 CR</span>
             </div>
           </div>
-          <button id="btn-res-primary" class="res-btn primary" type="button">&#9654; NEXT ARENA (SPACE)</button>
+          <button id="btn-res-primary" class="res-btn primary" type="button">&#9654; NEXT ROOM [SPACE]</button>
           <div id="res-perk-row" class="res-perk-row">
-            <button id="btn-perk-shield" class="res-btn perk" type="button">&#127916; Time-Shield (1-Hit Deflect)</button>
-            <button id="btn-perk-scatter" class="res-btn perk" type="button">&#127916; Golden Scatter Start</button>
+            <button id="btn-perk-shield" class="res-btn perk" type="button">AD // 1-HIT SHIELD</button>
+            <button id="btn-perk-scatter" class="res-btn perk" type="button">AD // 8-SHELL SHOTGUN</button>
           </div>
-          <button id="btn-perk-revive" class="res-btn revive hidden" type="button">&#127916; Instant Arena Revive + Shield</button>
-          <button id="btn-res-replay" class="res-btn secondary" type="button">&#8635; Instant Retry (R)</button>
+          <button id="btn-perk-revive" class="res-btn revive hidden" type="button">AD // INSTANT REVIVE + SHIELD</button>
+          <button id="btn-res-replay" class="res-btn secondary" type="button">&#8635; INSTANT RETRY [R]</button>
         </div>
       </div>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">SYNCHRONIZING BOOST...</div>
       </div>
 
       <!-- Toast Feedback -->

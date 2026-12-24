@@ -2,7 +2,7 @@
   "totalCatalog": 100,
   "builtCount": 100,
   "totalPortalZips": 800,
-  "updatedAt": "2026-12-23T18:59:09.252527Z",
+  "updatedAt": "2026-12-24T07:04:38.371246Z",
   "games": [
     {
       "id": 1,
@@ -10,13 +10,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 0 (Shipped)",
       "folder": "crucible-web-game-kit",
-      "qaScore": "9.4/10",
+      "qaScore": "9.6/10",
       "qaSummary": "v3.0 Hub+DPR+PC/Mob Tut \u00b7 40 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "3D gravity-well physics with timed boost-dashes, orbiting crystal debris rings, and unstable black holes you can bait top-ranked bots into.",
       "controls": "Desktop: Mouse / WASD + Space or Click Boost | Mobile: Floating virtual thumbstick + Boost button",
       "playUrl": "./games/crucible-web-game-kit/index.html",
       "coverUrl": "./covers/1.jpg",
-      "webZipKb": 183
+      "webZipKb": 190
     },
     {
       "id": 2,
@@ -24,13 +24,13 @@
       "bucket": "Driving, Drift, Stunt & Physics Destruction",
       "buildWave": "Wave 0 (Shipped)",
       "folder": "crucible-web-game-kit-drift",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Golden-Hour Visual Elevation+Score+Covers \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Frame-1 Crown Bank heist launch into a sunlit Mediterranean plaza with 5-star SWAT/chopper heat, destructible market stalls, and +$250 chain cop-pileup wreck combos.",
       "controls": "Desktop: A/D or Left/Right steer + Auto-Throttle + Space Nitro + R instant retry | Mobile: Left/Right screen steer + Nitro thumb button",
       "playUrl": "./games/crucible-web-game-kit-drift/index.html",
       "coverUrl": "./covers/2.jpg",
-      "webZipKb": 192
+      "webZipKb": 198
     },
     {
       "id": 3,
@@ -38,13 +38,13 @@
       "bucket": "Merge, Tower Defense & Roguelikes",
       "buildWave": "Wave 0 (Shipped)",
       "folder": "crucible-2d-threejs-factory",
-      "qaScore": "9.2/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Hub+Score+PC/Mob Tut \u00b7 11/11 Vitest \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Every sliced half tumbles live into a transparent Suika-style glass Merge Hopper right beneath the track, triggering cascading gem merges into a high-stakes x10 vs /2 tower finish.",
       "controls": "Desktop: Left-Click / Space single-button flip-slice | Mobile: Single tap anywhere",
       "playUrl": "./games/crucible-2d-threejs-factory/index.html",
       "coverUrl": "./covers/3.jpg",
-      "webZipKb": 187
+      "webZipKb": 198
     },
     {
       "id": 4,
@@ -52,13 +52,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 1 (Building Now)",
       "folder": "crucible-game-04-bonk-island",
-      "qaScore": "9.3/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Volcano Glow+Embers+Covers \u00b7 47 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Crumbling tropical volcano beach tiles sinking into turquoise surf, 8 absurd toy gadgets (Plunger Grapple, Bowling Cannon, Mega Mallet), AND native Local 2P split-keyboard + 5 AI bots.",
       "controls": "Desktop 1P: WASD + Space Bonk + Shift Dash | Local 2P: P1 WASD+F+G vs P2 Arrows+Enter+RShift | Mobile: Thumbstick + Bonk/Dash",
       "playUrl": "./games/crucible-game-04-bonk-island/index.html",
       "coverUrl": "./covers/4.jpg",
-      "webZipKb": 198
+      "webZipKb": 197
     },
     {
       "id": 5,
@@ -66,13 +66,13 @@
       "bucket": "Stickman & 1-Button Reflex",
       "buildWave": "Wave 1 (Building Now)",
       "folder": "crucible-game-05-stickman-swing",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR+Grapple Tut \u00b7 44 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Golden-hour sunlit parallax skyline with rooftop awning trampolines, breakable penthouse skylights, style-flip scarf combos, and a dynamic slow-mo ribbon-break finish camera.",
       "controls": "Desktop: Hold/Release Left-Click or Space | Mobile: Single-finger Hold/Release anywhere",
       "playUrl": "./games/crucible-game-05-stickman-swing/index.html",
       "coverUrl": "./covers/5.jpg",
-      "webZipKb": 182
+      "webZipKb": 187
     },
     {
       "id": 6,
@@ -80,13 +80,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 1 (Building Now)",
       "folder": "crucible-game-06-arrow-escape",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Zero-Ov PC+Mobile Fix \u00b7 13/13 Vitest \u00b7 11 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "60 mathematically verified solvable ceramic-and-neon puzzles featuring ice-locked tiles, ticking bomb blocks, dual-arrow switches, and a daily seeded speedrun board for Coolmath & desktop puzzle fans.",
       "controls": "Desktop: Left-Click tap block, Right-Drag or WASD orbit | Mobile: Tap block + drag background to orbit",
       "playUrl": "./games/crucible-game-06-arrow-escape/index.html",
       "coverUrl": "./covers/6.jpg",
-      "webZipKb": 188
+      "webZipKb": 195
     },
     {
       "id": 7,
@@ -94,13 +94,13 @@
       "bucket": "Stickman & 1-Button Reflex",
       "buildWave": "Wave 4",
       "folder": "crucible-game-15-pinpoint-golf",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Quality DPR Lock+Slingshot Tut \u00b7 50 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Floating sunlit sky-archipelago trick-shot chains with giant spinning wooden windmills, coral trampoline drums, warp rings, and slow-mo cup-magnet heartbeats.",
       "controls": "Desktop: Space / Click 1-button timing launch (+ A/D slight midair curve) | Mobile: Single tap anywhere",
       "playUrl": "./games/crucible-game-15-pinpoint-golf/index.html",
       "coverUrl": "./covers/7.jpg",
-      "webZipKb": 183
+      "webZipKb": 191
     },
     {
       "id": 8,
@@ -108,13 +108,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 2",
       "folder": "crucible-game-13-wave-rush",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Sandstone Mesas+Vault Bunkers+Covers \u00b7 19/19 Vitest \u00b7 46 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "100% original heavy-carry Toy-Cinema Mythic Critters (Toast-King, Disco-Frog, Laser-Duck) that physically slow your sprint while powering a live Cliffside Cash Vault with Rebirth multipliers.",
       "controls": "Desktop: WASD/Arrows + Space Jump + E Grab/Drop | Mobile: Virtual thumbstick + Jump & Grab buttons",
       "playUrl": "./games/crucible-game-13-wave-rush/index.html",
       "coverUrl": "./covers/8.jpg",
-      "webZipKb": 193
+      "webZipKb": 192
     },
     {
       "id": 9,
@@ -122,13 +122,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 3",
       "folder": "crucible-game-14-scrapyard-forge",
-      "qaScore": "9.4/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Full Gantry/Furnace/Streak Overhaul+Covers \u00b7 19/19 Vitest \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile magnetic junk-car crusher -> glowing molten ingot forge -> custom painted supercar showroom with 12 wheeled AI helper bots and timed VIP convoy rush orders.",
       "controls": "Desktop: WASD/Arrows or Click-Drag stick | Mobile: One-thumb floating joystick anywhere",
       "playUrl": "./games/crucible-game-14-scrapyard-forge/index.html",
       "coverUrl": "./covers/9.jpg",
-      "webZipKb": 192
+      "webZipKb": 198
     },
     {
       "id": 10,
@@ -136,13 +136,13 @@
       "bucket": "Driving, Drift, Stunt & Physics Destruction",
       "buildWave": "Wave 4",
       "folder": "crucible-game-16-hyperline-stunt",
-      "qaScore": "9.2/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Quality DPR Lock+Zero-G Tut \u00b7 38 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Zero-G banked wall-ride magnetic ribbons, instant <0.12s R-key reset, Daily Seeded Gauntlet, and shareable <200-char URL track codes built for TikTok 'beat my 1-pixel shortcut' challenges.",
       "controls": "Desktop: WASD/Arrows drive + Space drift/brake + R <0.12s restart | Mobile: Split-thumb pedals + steer + instant reset",
       "playUrl": "./games/crucible-game-16-hyperline-stunt/index.html",
       "coverUrl": "./covers/10.jpg",
-      "webZipKb": 196
+      "webZipKb": 198
     },
     {
       "id": 11,
@@ -150,13 +150,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 5",
       "folder": "crucible-game-31-2048-crystal",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+Quality Shadow DPR \u00b7 17/17 Vitest \u00b7 29 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Backlit frosted-slate 2.5D rail with magnetic chain-leap physics, translucent gem-refracting crystal cubes, and supernova blastwaves that clear cramped rows on 512+ merges.",
       "controls": "Desktop: Mouse drag & release or A/D + Space | Mobile: Single-finger drag aim, release to shoot",
       "playUrl": "./games/crucible-game-31-2048-crystal/index.html",
       "coverUrl": "./covers/11.jpg",
-      "webZipKb": 181
+      "webZipKb": 188
     },
     {
       "id": 12,
@@ -164,13 +164,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 4",
       "folder": "crucible-game-17-skyvault-obby",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Floating Islands+Landing Ring+Coyote+Covers \u00b7 16/16 Vitest \u00b7 49 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Seamless zero-load 300m sunlit sky-monument with forgiving coyote-time double-jumps, wall-run billboards, animated rival speedrun ghosts climbing beside you, and summit Wing Prestiges.",
       "controls": "Desktop: WASD + Space Jump/Double-Jump + Mouse orbit | Mobile: Left thumbstick + right camera drag + Jump button",
       "playUrl": "./games/crucible-game-17-skyvault-obby/index.html",
       "coverUrl": "./covers/12.jpg",
-      "webZipKb": 182
+      "webZipKb": 199
     },
     {
       "id": 13,
@@ -178,13 +178,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 5",
       "folder": "crucible-game-32-turf-dash",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Quality Shadow DPR+Zero-Ov \u00b7 18/18 Vitest \u00b7 29 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile sunlit tabletop toy-world where captured slabs physically flip upward into 3D beveled relief with paint-splash bursts, plus high-value golden Crown Zones that grant temporary speed bursts.",
       "controls": "Desktop: WASD/Arrows or smooth Mouse follow | Mobile: Floating thumbstick / swipe steering",
       "playUrl": "./games/crucible-game-32-turf-dash/index.html",
       "coverUrl": "./covers/13.jpg",
-      "webZipKb": 191
+      "webZipKb": 199
     },
     {
       "id": 14,
@@ -192,13 +192,13 @@
       "bucket": "Stickman & 1-Button Reflex",
       "buildWave": "Wave 7",
       "folder": "crucible-game-39-helix-prism",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+Quality Shadow DPR \u00b7 18/18 Vitest \u00b7 20 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit ceramic-and-glass prism tower with 3-ring Fever Comet smash explosions, persistent paint-splatter decals on every ring, and fragile bonus gem rings that slow time on shatter.",
       "controls": "Desktop: Mouse horizontal drag or A/D / Left/Right | Mobile: Single-finger horizontal drag anywhere",
       "playUrl": "./games/crucible-game-39-helix-prism/index.html",
       "coverUrl": "./covers/14.jpg",
-      "webZipKb": 185
+      "webZipKb": 191
     },
     {
       "id": 15,
@@ -206,13 +206,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 4",
       "folder": "crucible-game-18-hexabrew-sort",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Mobile Zero-Ov Fix+Live Shop \u00b7 17/17 Vitest \u00b7 26 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Cozy sunlit apothecary honey-oak table with faceted jewel-toned glass potion chips, double-sided Mystery Alchemist tiles, and unlockable botanical courtyard vistas for 25m+ Zen/Challenge play.",
       "controls": "Desktop: Click-and-drag hex stacks | Mobile: Single-finger drag-and-drop with offset preview",
       "playUrl": "./games/crucible-game-18-hexabrew-sort/index.html",
       "coverUrl": "./covers/15.jpg",
-      "webZipKb": 187
+      "webZipKb": 195
     },
     {
       "id": 16,
@@ -220,13 +220,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 5",
       "folder": "crucible-game-33-boba-rush",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Zero-GC Loop+16ms p95+Zero-Ov \u00b7 17/17 Vitest \u00b7 38 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sun-drenched pastel-terracotta boba caf\u00e9 with bubbling tapioca kettles, wobbling 10-cup tray physics, Drive-Thru scooter lanes, and VIP Food Critic rush waves across 4 themed shops.",
       "controls": "Desktop: WASD/Arrows or Click-Drag joystick | Mobile: One-thumb floating joystick",
       "playUrl": "./games/crucible-game-33-boba-rush/index.html",
       "coverUrl": "./covers/16.jpg",
-      "webZipKb": 186
+      "webZipKb": 176
     },
     {
       "id": 17,
@@ -234,13 +234,13 @@
       "bucket": "Driving, Drift, Stunt & Physics Destruction",
       "buildWave": "Wave 5",
       "folder": "crucible-game-34-demolition-rig",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Boulevard/Trees Visual Polish+Covers \u00b7 18/18 Vitest \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Real load-bearing pillar cascade collapses triggered by 6 swap-able toys (Steel Wrecking Ball, Sticky TNT Crane, Saw Pendulum, Orbital Beam) with automatic slow-mo structural snap cameras.",
       "controls": "Desktop: Mouse drag aim + hold/release fire (A/D orbit crane) | Mobile: Slingshot drag aim + Fire tap",
       "playUrl": "./games/crucible-game-34-demolition-rig/index.html",
       "coverUrl": "./covers/17.jpg",
-      "webZipKb": 185
+      "webZipKb": 186
     },
     {
       "id": 18,
@@ -248,13 +248,13 @@
       "bucket": "Merge, Tower Defense & Roguelikes",
       "buildWave": "Wave 6",
       "folder": "crucible-game-35-gridlock-turret",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Quality Shadow Toggle+Zero-Ov \u00b7 19/19 Vitest \u00b7 35 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Zero-downtime live mid-wave turret merging up 10 distinct Toy-Sci-Fi tiers (Laser -> Frost -> Tesla -> Piercing Railgun) with tactical grid synergies and Coolmath-grade strategic clarity.",
       "controls": "Desktop: Mouse drag-to-merge + click Buy/Skills + Space 2x speed | Mobile: Single-finger drag-merge with highlighted valid targets",
       "playUrl": "./games/crucible-game-35-gridlock-turret/index.html",
       "coverUrl": "./covers/18.jpg",
-      "webZipKb": 185
+      "webZipKb": 193
     },
     {
       "id": 19,
@@ -262,13 +262,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 6",
       "folder": "crucible-game-36-lava-tiki-climb",
-      "qaScore": "9.3/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Volcanic Strata+Magma Rim+Coyote+Covers \u00b7 18/18 Vitest \u00b7 54 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Native Local 2P shared-camera race (or 1P + 3 AI bots) inside a sunlit jungle-volcano shaft with mischievous sabotage trapdoor levers, Tiki drum bounce-kicks, and instant head-to-head karma.",
       "controls": "Desktop 1P: WASD + Space + E Lever | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile 1P: Thumbstick + Jump/Bonk",
       "playUrl": "./games/crucible-game-36-lava-tiki-climb/index.html",
       "coverUrl": "./covers/19.jpg",
-      "webZipKb": 190
+      "webZipKb": 198
     },
     {
       "id": 20,
@@ -276,13 +276,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 6",
       "folder": "crucible-game-37-planet-miner",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Quality Shadow+Zero-Ov \u00b7 17/17 Vitest \u00b7 18 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "A rotating 3D stylized miniature planetoid you visibly peel layer-by-layer (grass crust -> sandstone -> amethyst crystal -> magma -> Diamond Core) with orbiting laser-drone swarms until the whole world shatters into gems.",
       "controls": "Desktop: Click/Hold planet to fire plasma pulses, drag to spin + click upgrade cards | Mobile: Tap/Hold planet + 1-thumb upgrade bar",
       "playUrl": "./games/crucible-game-37-planet-miner/index.html",
       "coverUrl": "./covers/20.jpg",
-      "webZipKb": 183
+      "webZipKb": 190
     },
     {
       "id": 21,
@@ -290,13 +290,13 @@
       "bucket": "Arcade Sports & Micro-Horror/Survival",
       "buildWave": "Wave 6",
       "folder": "crucible-game-38-ragdoll-dunk",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+DPR+2P Tut \u00b7 17/17 Vitest \u00b7 53 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit rooftop streetball arenas with glass-shattering posterizer slam dunks, slow-mo camera flash on alley-oops, AND zero-friction 1P / Local 2P / mobile split-screen play.",
       "controls": "Desktop 1P: W Jump/Throw + A/D Lean | Local 2P: P1 W (or A/W/D) vs P2 Up-Arrow | Mobile: Big Jump/Shoot tap + 2P split-screen mode",
       "playUrl": "./games/crucible-game-38-ragdoll-dunk/index.html",
       "coverUrl": "./covers/21.jpg",
-      "webZipKb": 191
+      "webZipKb": 195
     },
     {
       "id": 22,
@@ -304,13 +304,13 @@
       "bucket": "Stickman & 1-Button Reflex",
       "buildWave": "Wave 7",
       "folder": "crucible-game-40-roof-vault",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR+Vault Tut \u00b7 18/18 Vitest \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit Mediterranean terracotta rooftops where every obstacle pulses with a diegetic gold beat-ring; chaining PERFECT rhythmic vaults triggers supersonic Flow Speed that shatters glass skylights.",
       "controls": "Desktop: Space / Left-Click (Tap = Vault/Jump, Hold = Slide/Zipline) | Mobile: Single-finger Tap/Hold anywhere",
       "playUrl": "./games/crucible-game-40-roof-vault/index.html",
       "coverUrl": "./covers/22.jpg",
-      "webZipKb": 182
+      "webZipKb": 188
     },
     {
       "id": 23,
@@ -318,13 +318,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 3",
       "folder": "crucible-game-09-bus-bay-jam",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+Mute+Zero-Ov \u00b7 13/13 Vitest \u00b7 38 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit beach boardwalk terminal where freed pastel buses pull into 4 express bays to vacuum up matching bouncing beachgoers while coins visibly upgrade your coastal promenade across 80 solvable levels.",
       "controls": "Desktop: Click any unblocked bus to dispatch it to an open bay | Mobile: Single-tap bus dispatch",
       "playUrl": "./games/crucible-game-09-bus-bay-jam/index.html",
       "coverUrl": "./covers/23.jpg",
-      "webZipKb": 188
+      "webZipKb": 194
     },
     {
       "id": 24,
@@ -332,13 +332,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 7",
       "folder": "crucible-game-41-duck-jailbreak",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+Rank+DPR \u00b7 17/17 Vitest \u00b7 52 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "100% original chubby rubber-ducky inmate escaping 'Bread-Vault Prison' using fluttering wing-glides, Metal-Gear-style cardboard-box stealth hides, and Golden Breadcrumb disguises.",
       "controls": "Desktop: WASD + Space Jump/Hold-Flutter + Shift Box-Hide | Mobile: Thumbstick + Flutter & Box-Stealth buttons",
       "playUrl": "./games/crucible-game-41-duck-jailbreak/index.html",
       "coverUrl": "./covers/24.jpg",
-      "webZipKb": 189
+      "webZipKb": 197
     },
     {
       "id": 25,
@@ -346,13 +346,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 8",
       "folder": "crucible-game-43-bumper-crown",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+2P+Mobile Fix \u00b7 16/16 Vitest \u00b7 36 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Gleaming retro-carnival neon bumper-car rink suspended over fairground lights with billiard-ball multi-car ricochets, shrinking sumo tiles, AND Local 2P + 4 Bots on one keyboard.",
       "controls": "Desktop 1P: WASD + Space Boost | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Thumbstick + Boost button",
       "playUrl": "./games/crucible-game-43-bumper-crown/index.html",
       "coverUrl": "./covers/25.jpg",
-      "webZipKb": 195
+      "webZipKb": 194
     },
     {
       "id": 26,
@@ -360,13 +360,13 @@
       "bucket": "Driving, Drift, Stunt & Physics Destruction",
       "buildWave": "Wave 8",
       "folder": "crucible-game-44-eggy-cliff",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR+Mobile Fix \u00b7 17/17 Vitest \u00b7 35 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit alpine farm-ridge tracks with seesaw log bridges, mud ramps, an expressive googly-eyed giant Golden Egg that bounces and catches back in your upgraded tailgate, and wild egg skins.",
       "controls": "Desktop: D/Right Gas, A/Left Brake/Reverse, R instant retry | Mobile: Large left Brake & right Gas thumb pedals",
       "playUrl": "./games/crucible-game-44-eggy-cliff/index.html",
       "coverUrl": "./covers/26.jpg",
-      "webZipKb": 184
+      "webZipKb": 189
     },
     {
       "id": 27,
@@ -374,13 +374,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 7",
       "folder": "crucible-game-42-gravity-hole",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+Coins+Zero-Ov \u00b7 19/19 Vitest \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Color-matched rim vortices navigating tight fence mazes where swallowing matching toy donuts, bowling pins, and rubber ducks grows your hole radius to unlock gated bonus vaults across 75 levels.",
       "controls": "Desktop: Click-and-drag hole smoothly across board | Mobile: Direct single-finger drag anywhere",
       "playUrl": "./games/crucible-game-42-gravity-hole/index.html",
       "coverUrl": "./covers/27.jpg",
-      "webZipKb": 185
+      "webZipKb": 198
     },
     {
       "id": 28,
@@ -388,13 +388,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 8",
       "folder": "crucible-game-45-critter-clicker",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+4-Col Grid Zero-Clip \u00b7 17/17 Vitest \u00b7 37 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Ultra-squishy 3D Toy-Cinema mascot pedestal where all 16 upgrade tiers visibly populate your floating pastel island with orbiting mini-critters, toy factories, and orbital satellites.",
       "controls": "Desktop: Left-Click / Space rapid tap + sidebar upgrade clicks | Mobile: Multi-finger tap + collapsible upgrade drawer",
       "playUrl": "./games/crucible-game-45-critter-clicker/index.html",
       "coverUrl": "./covers/28.jpg",
-      "webZipKb": 184
+      "webZipKb": 202
     },
     {
       "id": 29,
@@ -402,13 +402,13 @@
       "bucket": "Merge, Tower Defense & Roguelikes",
       "buildWave": "Wave 8",
       "folder": "crucible-game-46-pegblast-rogue",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR+Zero-Ov \u00b7 18/18 Vitest \u00b7 53 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Gleaming brass-and-emerald miniature dungeon theater with snappy 10-minute roguelike relic drafting (Split-Orb, Chain-Lightning Pegs, Magnet Bucket) capable of 100,000+ damage screen-filling pinball cascades.",
       "controls": "Desktop: Mouse aim + click to fire | Mobile: Drag anywhere to aim trajectory, release to shoot",
       "playUrl": "./games/crucible-game-46-pegblast-rogue/index.html",
       "coverUrl": "./covers/29.jpg",
-      "webZipKb": 184
+      "webZipKb": 192
     },
     {
       "id": 30,
@@ -416,13 +416,13 @@
       "bucket": "Arcade Sports & Micro-Horror/Survival",
       "buildWave": "Wave 9",
       "folder": "crucible-game-47-sector-9",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+Blur-Safe Audio \u00b7 18/18 Vitest \u00b7 43 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Stylized readable PG-13 retro-futuristic hydroelectric bunker lit by warm tungsten flashlights and amber beacons (zero cheap gore/jumpscares), featuring blast-door routing and a patrolling Clockwork Stalker that reacts to wrench noise.",
       "controls": "Desktop: WASD + Mouse look + E Repair/Hide + F Flashlight | Mobile: Left thumbstick + right look drag + Interact/Hide button",
       "playUrl": "./games/crucible-game-47-sector-9/index.html",
       "coverUrl": "./covers/30.jpg",
-      "webZipKb": 191
+      "webZipKb": 195
     },
     {
       "id": 31,
@@ -430,13 +430,13 @@
       "bucket": "Stickman & 1-Button Reflex",
       "buildWave": "Wave 2",
       "folder": "crucible-game-10-cannon-crowd",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR+Mute Sync \u00b7 9/9 Vitest \u00b7 40 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit Toy-Cinema castle bridge where every 15th shot fires a Giant Golden Champion Stickman that triggers slow-mo tower-wall shatters, rotating saw-gates, and chain-multiplier bounce bumpers.",
       "controls": "Desktop: Mouse horizontal slide + Hold Left-Click/Space to fire | Mobile: Single-finger slide & hold anywhere",
       "playUrl": "./games/crucible-game-10-cannon-crowd/index.html",
       "coverUrl": "./covers/31.jpg",
-      "webZipKb": 185
+      "webZipKb": 188
     },
     {
       "id": 32,
@@ -444,13 +444,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 2",
       "folder": "crucible-game-08-screw-bolt-3d",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR+Mute Sync \u00b7 12/12 Vitest \u00b7 29 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Rotatable 3D toy-factory contraptions (robots, trains, rubber ducks) whose unscrewed colored bolts zip onto live overhead magnet sorting trays while freed translucent panels clatter into a glass shredder below.",
       "controls": "Desktop: Left-Click bolt to unscrew, Drag background to rotate 3D toy | Mobile: Tap bolt + single-finger drag orbit",
       "playUrl": "./games/crucible-game-08-screw-bolt-3d/index.html",
       "coverUrl": "./covers/32.jpg",
-      "webZipKb": 193
+      "webZipKb": 198
     },
     {
       "id": 33,
@@ -458,13 +458,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 9",
       "folder": "crucible-game-48-glass-bridge",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+DPR Lock \u00b7 17/17 Vitest \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit carnival sky-arena (100% family/school-safe, zero gore) where falling bounces you into inflatable trampoline recovery nets, plus throwable toy snowballs and helium balloon boosts to leapfrog panicked bots!",
       "controls": "Desktop: WASD + Space Jump + Click/E Toss Snowball | Mobile: Thumbstick + Jump & Toss buttons",
       "playUrl": "./games/crucible-game-48-glass-bridge/index.html",
       "coverUrl": "./covers/33.jpg",
-      "webZipKb": 181
+      "webZipKb": 202
     },
     {
       "id": 34,
@@ -472,13 +472,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 2",
       "folder": "crucible-game-07-sunbloom-plot",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+Zero-Ov Mobile Fix \u00b7 10/10 Vitest \u00b7 33 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Dynamic live sky-weather events (Sunburst, Crystal Rain, Starfall, Rainbow Storm) that mutate growing 3D crops into towering Colossal, Frosted, Golden, or Prismatic 50x fruits right on your sunlit floating garden terrace!",
       "controls": "Desktop: WASD walk + Click plant/harvest + Seed Shop hotkeys | Mobile: One-thumb floating joystick + tap plant/harvest buttons",
       "playUrl": "./games/crucible-game-07-sunbloom-plot/index.html",
       "coverUrl": "./covers/34.jpg",
-      "webZipKb": 193
+      "webZipKb": 195
     },
     {
       "id": 35,
@@ -486,13 +486,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 9",
       "folder": "crucible-game-49-snowball-sumo",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+DPR+2P \u00b7 16/16 Vitest \u00b7 55 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit Arctic glacier plates that crack and tilt dynamically under giant snowballs, icy speed-ramp boosts, AND native Local 2P split-keyboard avalanche duels + 8 chaotic penguin/yeti bots.",
       "controls": "Desktop 1P: Mouse/WASD steer + Hold/Release Space snowball | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag steer + release to launch",
       "playUrl": "./games/crucible-game-49-snowball-sumo/index.html",
       "coverUrl": "./covers/35.jpg",
-      "webZipKb": 193
+      "webZipKb": 198
     },
     {
       "id": 36,
@@ -500,13 +500,13 @@
       "bucket": "Driving, Drift, Stunt & Physics Destruction",
       "buildWave": "Wave 10",
       "folder": "crucible-game-19-monster-axle",
-      "qaScore": "9.2/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Stunt Nitro+Hitstop+DPR \u00b7 17/17 Vitest \u00b7 36 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "One-tap live Wheel-Morph button swapping instantaneously between Oversized Monster Tires (climb cliffs/crush crates) and Tiny Racing Slicks (squeeze under low beams & turbo-boost across collapsing planks) across 50 stages.",
       "controls": "Desktop: D/Right Gas, A/Left Reverse/Pitch, Space Morph Wheels, R <0.15s restart | Mobile: Left/Right pedals + giant Morph button",
       "playUrl": "./games/crucible-game-19-monster-axle/index.html",
       "coverUrl": "./covers/36.jpg",
-      "webZipKb": 193
+      "webZipKb": 198
     },
     {
       "id": 37,
@@ -514,13 +514,13 @@
       "bucket": "Merge, Tower Defense & Roguelikes",
       "buildWave": "Wave 10",
       "folder": "crucible-game-20-sigil-dice",
-      "qaScore": "9.2/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Arcane Streak+Boss Hitstop \u00b7 20/20 Vitest \u00b7 53 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile 3D velvet-and-walnut magnetic dice tray where chunky engraved crystal dice physically tumble, glow, and chain-trigger forged Sigil Relics in rapid 10-minute browser runs.",
       "controls": "Desktop: Click Roll, click dice to Lock/Re-roll, click Relics | Mobile: Crisp single-tap dice lock & giant Roll button",
       "playUrl": "./games/crucible-game-20-sigil-dice/index.html",
       "coverUrl": "./covers/37.jpg",
-      "webZipKb": 191
+      "webZipKb": 198
     },
     {
       "id": 38,
@@ -528,13 +528,13 @@
       "bucket": "Arcade Sports & Micro-Horror/Survival",
       "buildWave": "Wave 10",
       "folder": "crucible-game-21-penalty-chaos",
-      "qaScore": "9.2/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Top-Bins Streak+Hitstop \u00b7 21/21 Vitest \u00b7 52 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Hilarious bouncy physics ragdoll goalkeepers, wild stadium weather modifiers (Crosswind Tornado, Giant Beach Ball, Twin Goalies), AND Local 2P alternating Kicker vs Keeper battles.",
       "controls": "Desktop: Mouse swipe curve kick / Click dive zone (2P: P1 WASD vs P2 Arrows) | Mobile: Direct finger swipe curve to shoot or dive",
       "playUrl": "./games/crucible-game-21-penalty-chaos/index.html",
       "coverUrl": "./covers/38.jpg",
-      "webZipKb": 184
+      "webZipKb": 190
     },
     {
       "id": 39,
@@ -542,13 +542,13 @@
       "bucket": "Stickman & 1-Button Reflex",
       "buildWave": "Wave 10",
       "folder": "crucible-game-22-neon-beat-dash",
-      "qaScore": "9.2/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Perfect Phase+Zero-Ov Fix \u00b7 17/17 Vitest \u00b7 21 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit synth-prism speedway where every tap flips floor/ceiling gravity polarity through color-matched boost hoops that dynamically layer extra procedural synth drums and chords onto the live music track.",
       "controls": "Desktop: Space / Left-Click / Up-Arrow 1-button polarity flip | Mobile: Single tap anywhere",
       "playUrl": "./games/crucible-game-22-neon-beat-dash/index.html",
       "coverUrl": "./covers/39.jpg",
-      "webZipKb": 186
+      "webZipKb": 192
     },
     {
       "id": 40,
@@ -556,13 +556,13 @@
       "bucket": "Clean Viral Puzzles, 2048, Sort, Arrow & Parking",
       "buildWave": "Wave 3",
       "folder": "crucible-game-11-block-blast-ember",
-      "qaScore": "9.2/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Ember Glow+Multi-Line Hitstop \u00b7 18/18 Vitest \u00b7 29 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile sunlit blacksmith anvil board with chunky hammered-brass & molten-gem polyominoes where clearing 3+ lines simultaneously strikes a giant Forge Hammer, turning leftover tiles into 3x Golden Ingots.",
       "controls": "Desktop: Mouse drag-and-drop shapes onto 8x8 grid | Mobile: Single-finger drag with elevated touch offset",
       "playUrl": "./games/crucible-game-11-block-blast-ember/index.html",
       "coverUrl": "./covers/40.jpg",
-      "webZipKb": 177
+      "webZipKb": 187
     },
     {
       "id": 41,
@@ -570,13 +570,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 11",
       "folder": "crucible-game-23-bike-obby",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Stunt Confetti+FOV+Zero-Ov \u00b7 51 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Bouncy toy-physics BMX suspension with midair 360-backflip nitro charge, magnetic rail grinds across sky-high rainbow girders, and instant <0.2s checkpoint reloads across 40 cloud stages.",
       "controls": "Desktop: WASD/Arrows pedal & air-pitch + Space bunny-hop + Shift Nitro | Mobile: Pedal/Brake + Tilt/Hop thumb buttons",
       "playUrl": "./games/crucible-game-23-bike-obby/index.html",
       "coverUrl": "./covers/41.jpg",
-      "webZipKb": 183
+      "webZipKb": 192
     },
     {
       "id": 42,
@@ -584,13 +584,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 9",
       "folder": "crucible-game-50-sushi-belt",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+DPR+Zero-Ov \u00b7 47 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Live 3D wooden kaiten-zushi conveyor tracks looping through a sunlit Tokyo courtyard where you upgrade synchronized robotic sushi-chef arms, golden bullet-train VIP delivery tracks, and rare Giant Bluefin events.",
       "controls": "Desktop: WASD/Click-Drag chef walk + clean upgrade pads | Mobile: One-thumb floating joystick + tap boosters",
       "playUrl": "./games/crucible-game-50-sushi-belt/index.html",
       "coverUrl": "./covers/42.jpg",
-      "webZipKb": 192
+      "webZipKb": 199
     },
     {
       "id": 43,
@@ -598,13 +598,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 11",
       "folder": "crucible-game-24-tug-of-tank",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Hub+2P+Mobile Fix \u00b7 17/17 Vitest \u00b7 43 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Two chunky cartoon mini-tanks linked by a glowing elastic bungee chain across crumbling bridge spans\u2014firing your cannon blasts the enemy AND uses recoil physics to yank them into the canyon!",
       "controls": "Desktop 1P: W Jump/Hop + E Fire/Recoil | Local 2P: P1 W+E vs P2 Up+Enter | Mobile: Split-screen 2-button chaos or 1P vs AI",
       "playUrl": "./games/crucible-game-24-tug-of-tank/index.html",
       "coverUrl": "./covers/43.jpg",
-      "webZipKb": 182
+      "webZipKb": 190
     },
     {
       "id": 44,
@@ -612,7 +612,7 @@
       "bucket": "Driving, Drift, Stunt & Physics Destruction",
       "buildWave": "Wave 11",
       "folder": "crucible-game-25-jetpack-van",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Air-Drop Streak+Zero-Ov \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Bright parcel-delivery van strapped with twin roof-mounted jetpack thrusters and a precarious stack of strapped cardboard boxes on top\u2014land smoothly with boxes intact for 5x Express Tip multipliers!",
       "controls": "Desktop: A/D pitch & drive + Space fire Roof Jetpacks | Mobile: Left Tilt/Brake + Right Gas + big Jetpack thumb button",
@@ -626,13 +626,13 @@
       "bucket": "Arcade Sports & Micro-Horror/Survival",
       "buildWave": "Wave 11",
       "folder": "crucible-game-26-smash-tennis",
-      "qaScore": "9.3/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Hub+2P+Mobile Fix \u00b7 45 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit floating diorama courts (Cruise Ship Deck, Skyscraper Helipad, Volcano Court) with charged plasma-curve drop shots, shrinking sudden-death courts, and 1P Tournament / Local 2P Chromebook rallies.",
       "controls": "Desktop 1P: WASD/Mouse move + Space Charge Smash | Local 2P: P1 WASD+Space vs P2 Arrows+Enter | Mobile: Drag move + auto/tap Smash",
       "playUrl": "./games/crucible-game-26-smash-tennis/index.html",
       "coverUrl": "./covers/45.jpg",
-      "webZipKb": 191
+      "webZipKb": 201
     },
     {
       "id": 46,
@@ -640,13 +640,13 @@
       "bucket": "Roblox-Style Obbies, Escape & Parkour",
       "buildWave": "Wave 12",
       "folder": "crucible-game-27-pogo-escape",
-      "qaScore": "9.3/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 Super-Boing+Audio Fix \u00b7 52 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Whimsical sunlit confectionery factory with forgiving wall-cling recovery, marshmallow bounce vats, conveyor taffy pulls, and charge-spring mega-hops that turn painful falls into hilarious comedy bounces.",
       "controls": "Desktop: A/D lean angle + Hold/Release Space Super-Bounce | Mobile: Left/Right lean pads + Hold/Release Charge Bounce",
       "playUrl": "./games/crucible-game-27-pogo-escape/index.html",
       "coverUrl": "./covers/46.jpg",
-      "webZipKb": 190
+      "webZipKb": 195
     },
     {
       "id": 47,
@@ -654,13 +654,13 @@
       "bucket": "Idle, Tycoon & Clicker 25m+ Session Kings",
       "buildWave": "Wave 12",
       "folder": "crucible-game-28-rocket-launchpad",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Hub+Audio+Zero-Ov \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Live sunlit coastal spaceport where your custom-colored multi-stage rockets physically stack on the launchpad, ignite billowing volumetric-style smoke plumes, and blast off into orbit right behind your upgrade bays!",
       "controls": "Desktop: Click/Tap rapid launch countdown & upgrade bays + orbit camera | Mobile: One-thumb tap boosters & vertical upgrade drawer",
       "playUrl": "./games/crucible-game-28-rocket-launchpad/index.html",
       "coverUrl": "./covers/47.jpg",
-      "webZipKb": 194
+      "webZipKb": 199
     },
     {
       "id": 48,
@@ -668,13 +668,13 @@
       "bucket": ".io Arenas & Local 2-Player Chaos",
       "buildWave": "Wave 12",
       "folder": "crucible-game-29-snake-relic",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 TDZ Fix+#1 King Burst \u00b7 17/17 Vitest \u00b7 30 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit Mayan-temple marble courtyard where glowing Golden Relic Rings spawn periodically\u2014riskily encircling an entire Relic Ring with your snake body triggers a treasure explosion that DOUBLES your mass instantly!",
       "controls": "Desktop: Smooth Mouse steering + Hold Left-Click/Space Boost | Mobile: Virtual thumbstick + Boost button",
       "playUrl": "./games/crucible-game-29-snake-relic/index.html",
       "coverUrl": "./covers/48.jpg",
-      "webZipKb": 192
+      "webZipKb": 198
     },
     {
       "id": 49,
@@ -682,13 +682,13 @@
       "bucket": "Merge, Tower Defense & Roguelikes",
       "buildWave": "Wave 3",
       "folder": "crucible-game-12-swarm-bastion",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 AAA Keep/Forest/Moat Rebuild \u00b7 18/18 Vitest \u00b7 38 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Instead of one lone hero, you command a compact 3x3 marching banner formation of tiny toy knights, archers, and lightning mages that dynamically MERGE on the fly into glowing Tier-5 Colossus units mid-swarm!",
       "controls": "Desktop: WASD/Arrows move + auto-fire + click 1-of-3 Merge Drafts | Mobile: One-thumb floating joystick + tap upgrade cards",
       "playUrl": "./games/crucible-game-12-swarm-bastion/index.html",
       "coverUrl": "./covers/49.jpg",
-      "webZipKb": 197
+      "webZipKb": 200
     },
     {
       "id": 50,
@@ -696,13 +696,13 @@
       "bucket": "Arcade Sports & Micro-Horror/Survival",
       "buildWave": "Wave 12",
       "folder": "crucible-game-30-mall-after-hours",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Double-Freeze Burst+Audio Fix \u00b7 47 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Stylized sunlit-at-dusk 1990s pastel neon shopping mall (PG-13 portal-safe, zero gore) where glossy plastic toy-store mannequins ONLY sprint when outside your flashlight beam\u2014use mall escalators, mirrors, and music-kiosk decoys to outsmart them!",
       "controls": "Desktop: WASD + Mouse look + E Keycard/Decoy + F Flashlight | Mobile: Left thumbstick + right look drag + Interact button",
       "playUrl": "./games/crucible-game-30-mall-after-hours/index.html",
       "coverUrl": "./covers/50.jpg",
-      "webZipKb": 191
+      "webZipKb": 194
     },
     {
       "id": 51,
@@ -710,13 +710,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 11",
       "folder": "crucible-game-51-checkout-frenzy",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Tokyo Posters+Topiaries+DPR+Covers \u00b7 15/15 Vitest \u00b7 40 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Hyper-tactile Barcode Rhythm Scanner that builds ASMR checkout combos (x1 to x8 tip multiplier), surprise Mystery Pallet trucks, VIP Coupon Rush waves, and full live floorplan rearrangement.",
       "controls": "Desktop: WASD move + Mouse click-hold rapid stock/scan + E pickup crate | Mobile: Virtual thumbstick + context tap/hold Scan & Stock button",
       "playUrl": "./games/crucible-game-51-checkout-frenzy/index.html",
       "coverUrl": "./covers/51.jpg",
-      "webZipKb": 182
+      "webZipKb": 190
     },
     {
       "id": 52,
@@ -724,13 +724,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 11",
       "folder": "crucible-game-52-pack-ripper",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov Mobile \u00b7 18/18 Vitest \u00b7 36 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile 3D foil-tear Booster Pack Ripper with real-time holographic prism shaders revealing 120 original Critter-Myth cards (Common to 1-in-500 Prismatic Gold Foil), live 1-10 Slab Grading reveals, and collector auction haggling.",
       "controls": "Desktop: WASD walk shop + Mouse swipe-tear packs & click register | Mobile: Thumbstick walk + finger-swipe foil tear & tap stock",
       "playUrl": "./games/crucible-game-52-pack-ripper/index.html",
       "coverUrl": "./covers/52.jpg",
-      "webZipKb": 187
+      "webZipKb": 194
     },
     {
       "id": 53,
@@ -738,13 +738,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 14",
       "folder": "crucible-game-66-timbermill-valley",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Alpine Peaks+Meadow+Signboard+Covers \u00b7 16/16 Vitest \u00b7 54 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile 3D physics timber-felling where giant trees topple into a rushing alpine river log-flume, spawning rare Golden Redwood surges and 5 distinct timber biomes with Prestige Sawmill Blueprints.",
       "controls": "Desktop: Click/drag orbit camera + click machines/orders (optional WASD walk foreman) | Mobile: One-thumb pan & tap upgrade cards",
       "playUrl": "./games/crucible-game-66-timbermill-valley/index.html",
       "coverUrl": "./covers/53.jpg",
-      "webZipKb": 190
+      "webZipKb": 195
     },
     {
       "id": 54,
@@ -752,13 +752,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 14",
       "folder": "crucible-game-70-skygate-airport",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov Mobile \u00b7 17/17 Vitest \u00b7 51 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit miniature Toy-Cinema airport where chunky pastel jumbo jets taxi, rev, and blast off parallel runways while timed Supersonic VIP flights and Luggage Carousel Jams reward active bursts.",
       "controls": "Desktop: WASD/Click-Drag manager walk + tap floor upgrade pads | Mobile: Floating one-thumb joystick + quick-upgrade drawer",
       "playUrl": "./games/crucible-game-70-skygate-airport/index.html",
       "coverUrl": "./covers/54.jpg",
-      "webZipKb": 190
+      "webZipKb": 203
     },
     {
       "id": 55,
@@ -766,13 +766,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 13",
       "folder": "crucible-game-62-deepshaft-quarry",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov Mobile \u00b7 18/18 Vitest \u00b7 43 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Vibrant sunlit-to-crystal cross-section 3D diorama descending 50 geological strata (Coal, Copper, Emerald Geode, Dino Amber, Magma Ruby) with synchronized Giant Rotary Mega-Drills and Minecart Fever Combos.",
       "controls": "Desktop: Mouse scroll vertical shafts + click upgrades & manager skill triggers | Mobile: Vertical swipe scroll + one-tap upgrade & skill buttons",
       "playUrl": "./games/crucible-game-62-deepshaft-quarry/index.html",
       "coverUrl": "./covers/55.jpg",
-      "webZipKb": 181
+      "webZipKb": 187
     },
     {
       "id": 56,
@@ -780,13 +780,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 16",
       "folder": "crucible-game-76-pawclinic-hotel",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Zero Modal Badge Overlap+DPR \u00b7 19/19 Vitest \u00b7 26 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Expressive Toy-Cinema corgis, calicos, pandas, and red foxes with tactile foaming 3D bubble-wash bursts, outdoor agility playpens, and VIP Show-Pet Judge visits.",
       "controls": "Desktop: WASD/Click-Drag caretaker walk + auto-interact pads | Mobile: One-thumb floating joystick + tap bubble-wash boosts",
       "playUrl": "./games/crucible-game-76-pawclinic-hotel/index.html",
       "coverUrl": "./covers/56.jpg",
-      "webZipKb": 189
+      "webZipKb": 195
     },
     {
       "id": 57,
@@ -794,13 +794,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 18",
       "folder": "crucible-game-86-harbor-crane",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov \u00b7 16/16 Vitest \u00b7 36 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit coastal Toy-Cinema port where you can manually magnet-drop containers for 3x Precision Stack bonuses alongside automated AI cranes, Mega-Container Ships, and Golden Monsoon rush contracts.",
       "controls": "Desktop: Mouse drag/click crane magnet & orbit + upgrade bar | Mobile: One-thumb drag crane/pan + tap upgrades",
       "playUrl": "./games/crucible-game-86-harbor-crane/index.html",
       "coverUrl": "./covers/57.jpg",
-      "webZipKb": 188
+      "webZipKb": 193
     },
     {
       "id": 58,
@@ -808,13 +808,13 @@
       "bucket": "Idle & Deep Tycoon (25-60m Sessions)",
       "buildWave": "Wave 15",
       "folder": "crucible-game-75-streetfood-market",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov Mobile \u00b7 17/17 Vitest \u00b7 49 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Dynamic golden-hour-to-glowing-lantern night cycle where neighboring food stalls trigger Flavor Synergy links (Ramen + Gyoza = +40% tips) and Festival Dragon Parades spark 60s Fever Service rushes.",
       "controls": "Desktop: Mouse pan & click stall upgrades / Festival Parade boosts | Mobile: Swipe street scroll + one-thumb upgrade tabs",
       "playUrl": "./games/crucible-game-75-streetfood-market/index.html",
       "coverUrl": "./covers/58.jpg",
-      "webZipKb": 182
+      "webZipKb": 188
     },
     {
       "id": 59,
@@ -822,13 +822,13 @@
       "bucket": "Clickers & Prestige Incrementals",
       "buildWave": "Wave 11",
       "folder": "crucible-game-55-doughforge-bakery",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov \u00b7 16/16 Vitest \u00b7 21 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Squishy glossy 3D rotating Giant Chocolate-Chip Cookie & Pastry Pedestal with active Oven-Temp Sweet-Spot multipliers, Sugar-Glaze Storms, and a branching 3-Faction Prestige Tree (Artisan / Industrial / Arcane Oven).",
       "controls": "Desktop: Left-Click / Space rapid bake + click Golden Croissants & upgrade list | Mobile: Multi-finger tap + smooth collapsible shop drawer",
       "playUrl": "./games/crucible-game-55-doughforge-bakery/index.html",
       "coverUrl": "./covers/59.jpg",
-      "webZipKb": 183
+      "webZipKb": 198
     },
     {
       "id": 60,
@@ -836,13 +836,13 @@
       "bucket": "Clickers & Prestige Incrementals",
       "buildWave": "Wave 13",
       "folder": "crucible-game-61-forge-blacksmith",
-      "qaScore": "9.3/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov \u00b7 16/16 Vitest \u00b7 45 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "True 4-Act Unfolding Architecture (Act 1 Tactile 3D Anvil -> Act 2 Automated Foundry -> Act 3 Rune-Socket Enchanting Grid -> Act 4 3-Faction Guild Ascensions: Dwarven Steam, Elven Starlight, Goblin Chaos) inside a crisp sunlit diorama forge.",
       "controls": "Desktop: Click/Space hammer + clean tabbed Foundry/Runes/Raids/Faction panels | Mobile: Tap anvil + thumb-friendly bottom tab switcher",
       "playUrl": "./games/crucible-game-61-forge-blacksmith/index.html",
       "coverUrl": "./covers/60.jpg",
-      "webZipKb": 189
+      "webZipKb": 199
     },
     {
       "id": 61,
@@ -850,13 +850,13 @@
       "bucket": "Clickers & Prestige Incrementals",
       "buildWave": "Wave 19",
       "folder": "crucible-game-91-coinmint-press",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Zero-Clip 4-Tab Grid+DPR \u00b7 18/18 Vitest \u00b7 41 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Animated 3D hydraulic coin press and twin high-speed bill rollers visibly flooding a transparent glass Vault Room with tumbling gold bars, platinum notes, and diamond cubes.",
       "controls": "Desktop: Click/Hold press overdrive + one-click upgrade cards | Mobile: Tap/Hold press + bottom upgrade dock",
       "playUrl": "./games/crucible-game-91-coinmint-press/index.html",
       "coverUrl": "./covers/61.jpg",
-      "webZipKb": 177
+      "webZipKb": 186
     },
     {
       "id": 62,
@@ -864,13 +864,13 @@
       "bucket": "Clickers & Prestige Incrementals",
       "buildWave": "Wave 17",
       "folder": "crucible-game-81-starseed-clicker",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Fever Hitstop+DPR+Zero-Ov \u00b7 19/19 Vitest \u00b7 24 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Interactive rotating 3D miniature cosmos diorama that visually evolves across 12 breathtaking epochs as numbers climb from 1 to 1e308, featuring clickable Comet Catch bursts and Black-Hole Big-Bang Prestige Trees.",
       "controls": "Desktop: Click/Hold core + drag to orbit diorama + side Tech Tree | Mobile: Tap/Hold core + swipe orbit + bottom upgrade drawer",
       "playUrl": "./games/crucible-game-81-starseed-clicker/index.html",
       "coverUrl": "./covers/62.jpg",
-      "webZipKb": 181
+      "webZipKb": 187
     },
     {
       "id": 63,
@@ -878,13 +878,13 @@
       "bucket": "Clickers & Prestige Incrementals",
       "buildWave": "Wave 16",
       "folder": "crucible-game-79-slimealchemy-clicker",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov \u00b7 19/19 Vitest \u00b7 53 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Translucent jewel-toned 3D squash-stretch slimes hopping inside a sunlit botanical glass terrarium, magnetic Auto-Merge potions, rare Shiny Prismatic mutations, and Alchemist Catalyst Prestiges.",
       "controls": "Desktop: Click cauldron to spawn, drag identical slimes to merge (or Space Auto-Merge pulse) | Mobile: Tap cauldron & drag-merge slimes",
       "playUrl": "./games/crucible-game-79-slimealchemy-clicker/index.html",
       "coverUrl": "./covers/63.jpg",
-      "webZipKb": 188
+      "webZipKb": 195
     },
     {
       "id": 64,
@@ -892,13 +892,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 12",
       "folder": "crucible-game-56-voxelblitz-fps",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 DPR Lock+Mobile Zero-Ov \u00b7 15/15 Vitest \u00b7 32 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit Toy-Studio skatepark & container rooftop maps using 100% PG-13 high-contrast Foam Darts and confetti-pop eliminations (zero blood, Chromebook/school-safe) plus Killstreak Gadgets (Jump-Pad, Grapple, Holo-Decoy).",
       "controls": "Desktop: WASD + Mouse aim/shoot + Shift Slide-Hop + Space Jump + R Reload + 1-4 Loadout | Mobile: Twin-stick auto-fire assist + Jump/Slide buttons",
       "playUrl": "./games/crucible-game-56-voxelblitz-fps/index.html",
       "coverUrl": "./covers/64.jpg",
-      "webZipKb": 193
+      "webZipKb": 200
     },
     {
       "id": 65,
@@ -906,13 +906,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 16",
       "folder": "crucible-game-78-rooftop-sniper",
-      "qaScore": "9.4/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 WindRibbons+Hitmarker+BulletCam+Covers \u00b7 19/19 Vitest \u00b7 39 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Crisp 3D sunlit Mediterranean & Toy-City dioramas targeting rogue Clockwork/Cardboard Bandits (100% PEGI-12 safe) with slow-mo Bullet-Time follow-cam on ricochet & paint-barrel chain-reaction trick shots.",
       "controls": "Desktop: Right-Click/Shift Zoom Scope + Mouse aim + Space Hold-Breath Slow-Mo + Left-Click Fire | Mobile: Drag scope aim + Breath & Fire buttons",
       "playUrl": "./games/crucible-game-78-rooftop-sniper/index.html",
       "coverUrl": "./covers/65.jpg",
-      "webZipKb": 185
+      "webZipKb": 190
     },
     {
       "id": 66,
@@ -920,13 +920,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 18",
       "folder": "crucible-game-88-chronofreeze-fps",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Crosshair Shatter Flash+DPR \u00b7 19/19 Vitest \u00b7 28 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit alabaster-and-cobalt architectural Toy-Cinema rooms where crimson crystalline bots shatter cleanly into faceted ruby shards, ending every room with a thrilling Real-Time Speed Playback Camera!",
       "controls": "Desktop: WASD move (advances time) + Mouse aim + Left-Click Shoot/Punch + Right-Click Throw/Catch | Mobile: Thumbstick + Aim/Fire/Throw buttons",
       "playUrl": "./games/crucible-game-88-chronofreeze-fps/index.html",
       "coverUrl": "./covers/66.jpg",
-      "webZipKb": 181
+      "webZipKb": 186
     },
     {
       "id": 67,
@@ -934,13 +934,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 11",
       "folder": "crucible-game-54-scrapbot-survivor",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Boss Hitstop+DPR+Zero-Ov \u00b7 15/15 Vitest \u00b7 33 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Chunky customizable Toy-Cinema Scrap-Bot heroes (Toaster-Bot, Buzzsaw-Bot, Tesla-Bot, Magnet-Bot) where all 6 equipped weapons physically orbit your chassis and visually fuse into Mythic Gold Tier-4 beams.",
       "controls": "Desktop: WASD/Arrows move (auto-aim or optional Mouse manual aim) + click between-wave Shop | Mobile: One-thumb floating joystick + clean card shop",
       "playUrl": "./games/crucible-game-54-scrapbot-survivor/index.html",
       "coverUrl": "./covers/67.jpg",
-      "webZipKb": 186
+      "webZipKb": 195
     },
     {
       "id": 68,
@@ -948,13 +948,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 15",
       "folder": "crucible-game-72-deadmall-fps",
-      "qaScore": "9.4/10",
+      "qaScore": "9.7/10",
       "qaSummary": "v3.0 DPR Lock+Mobile Zero-Ov \u00b7 17/17 Vitest \u00b7 46 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Bright retro-arcade PG-13 'Slime-Zombie Toybots' invading a sunlit skylight food court with a glowing Pack-a-Punch Blaster Forge, Escalator Kiting Loops, and Wave 10/20 Mecha-Mascot Bosses.",
       "controls": "Desktop: WASD + Mouse aim/shoot + E Repair/Buy Door/Box + R Reload + Shift Sprint | Mobile: Twin-stick auto-fire + Context Buy/Repair button",
       "playUrl": "./games/crucible-game-72-deadmall-fps/index.html",
       "coverUrl": "./covers/68.jpg",
-      "webZipKb": 182
+      "webZipKb": 190
     },
     {
       "id": 69,
@@ -962,13 +962,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 17",
       "folder": "crucible-game-85-irontread-tank",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov \u00b7 22/22 Vitest \u00b7 45 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit birchwood tabletop diorama arenas with destructible cork-block walls, 8 distinct AI tank personalities (Sniper, Twin-Bounce, Stealth, Mortar), and Boss Mega-Dreadnought duels.",
       "controls": "Desktop 1P: WASD drive + Mouse aim/shoot + Space Drop Mine | Local 2P: P1 WASD+F vs P2 Arrows+Enter | Mobile: Left drive stick + Right aim/shoot stick",
       "playUrl": "./games/crucible-game-85-irontread-tank/index.html",
       "coverUrl": "./covers/69.jpg",
-      "webZipKb": 183
+      "webZipKb": 197
     },
     {
       "id": 70,
@@ -976,13 +976,13 @@
       "bucket": "Shooters, Sniper & Horde Survivors",
       "buildWave": "Wave 14",
       "folder": "crucible-game-68-bowmaster-ragdoll",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 WindRibbons+ShockRing+HeadshotVignette+Covers \u00b7 19/19 Vitest \u00b7 52 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit floating stone-arch sky arenas with 12 wacky arrow types (Plunger-Yank, Balloon-Lift, Triple-Split, Anvil-Drop, Boomerang), snapping rope bridges, and native Local 2P Duel mode.",
       "controls": "Desktop 1P: Mouse drag-aim & release + 1-4 Arrow select | Local 2P: P1 WASD+F vs P2 Arrows+Enter | Mobile: Direct drag-back slingshot aim",
       "playUrl": "./games/crucible-game-68-bowmaster-ragdoll/index.html",
       "coverUrl": "./covers/70.jpg",
-      "webZipKb": 182
+      "webZipKb": 191
     },
     {
       "id": 71,
@@ -990,13 +990,13 @@
       "bucket": "Board, Card & Tabletop Classics",
       "buildWave": "Wave 15",
       "folder": "crucible-game-73-crownwood-chess",
-      "qaScore": "9.4/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 Capture Coins+DPR Lock+Zero-Ov \u00b7 18/18 Vitest \u00b7 46 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile sunlit walnut-and-marble 3D tabletop with weighted piece captures, post-game Move-Accuracy Recap, and an optional 'Crown Blitz' arcade mode featuring glowing Power Squares (Shield/Swap).",
       "controls": "Desktop: Click-to-move or drag pieces + optional 2D/3D camera toggle | Mobile: Crisp single-tap piece & highlighted legal-move squares",
       "playUrl": "./games/crucible-game-73-crownwood-chess/index.html",
       "coverUrl": "./covers/71.jpg",
-      "webZipKb": 191
+      "webZipKb": 195
     },
     {
       "id": 72,
@@ -1004,13 +1004,13 @@
       "bucket": "Board, Card & Tabletop Classics",
       "buildWave": "Wave 17",
       "folder": "crucible-game-82-royal-ludo",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 BONK/Crown Coins+DPR+Zero-Ov \u00b7 21/21 Vitest \u00b7 41 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile sunlit 3D carved wooden tabletop with real physics dice tumbles, animated hopping toy pawns that comically bonk captured rivals off the board, plus 5-min 'Quick Ludo' Express mode and Local 2P-4P Pass-and-Play.",
       "controls": "Desktop: Click/Space roll physics dice + click highlighted pawn | Mobile: Single-tap dice tray & pawn hop",
       "playUrl": "./games/crucible-game-82-royal-ludo/index.html",
       "coverUrl": "./covers/72.jpg",
-      "webZipKb": 189
+      "webZipKb": 197
     },
     {
       "id": 73,
@@ -1018,13 +1018,13 @@
       "bucket": "Board, Card & Tabletop Classics",
       "buildWave": "Wave 12",
       "folder": "crucible-game-59-velvet-solitaire",
-      "qaScore": "9.4/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 Combo Badge+DPR+Zero-Ov \u00b7 15/15 Vitest \u00b7 24 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit emerald-velvet 3D card table with silky arc-flight card animations, Speed-Combo Multiplier streaks, classic bouncing 3D card-waterfall victory fireworks, and relaxing procedural acoustic ambience.",
       "controls": "Desktop: Click smart-move or drag stacks + Z Undo + H Hint + Space Deal | Mobile: Single-tap auto-move or drag with generous hitboxes",
       "playUrl": "./games/crucible-game-59-velvet-solitaire/index.html",
       "coverUrl": "./covers/73.jpg",
-      "webZipKb": 181
+      "webZipKb": 187
     },
     {
       "id": 74,
@@ -1032,13 +1032,13 @@
       "bucket": "Board, Card & Tabletop Classics",
       "buildWave": "Wave 13",
       "folder": "crucible-game-65-jade-mahjong",
-      "qaScore": "9.5/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 Lantern Flow Coins+DPR+Zero-Ov \u00b7 17/17 Vitest \u00b7 32 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit Kyoto garden pavilion tabletop with tactile beveled ivory-and-jade 3D tiles, crystal-clear free-tile depth shading, Lantern Combo Chains, and Zen vs Timed Rush modes.",
       "controls": "Desktop: Left-Click matching free tiles + subtle mouse-tilt parallax | Mobile: Crisp single-tap tile matching with optional pinch-zoom",
       "playUrl": "./games/crucible-game-65-jade-mahjong/index.html",
       "coverUrl": "./covers/74.jpg",
-      "webZipKb": 180
+      "webZipKb": 193
     },
     {
       "id": 75,
@@ -1046,13 +1046,13 @@
       "bucket": "Board, Card & Tabletop Classics",
       "buildWave": "Wave 20",
       "folder": "crucible-game-97-harbor-battleship",
-      "qaScore": "9.5/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Uncropped Mobile Cam+Sunk Coins+DPR \u00b7 21/21 Vitest \u00b7 43 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Stylized sunlit 3D Toy-Cinema ocean war-table with arcing mortar shells, dynamic splash plumes, glowing radar grids, and optional 'Admiral Salvo' tactical abilities (Sonar Ping, 3-Shot Line, Radar Sweep).",
       "controls": "Desktop: Drag/R-rotate ships to deploy + click grid coordinates to fire | Mobile: Tap/rotate deploy + single-tap grid salvo",
       "playUrl": "./games/crucible-game-97-harbor-battleship/index.html",
       "coverUrl": "./covers/75.jpg",
-      "webZipKb": 189
+      "webZipKb": 197
     },
     {
       "id": 76,
@@ -1060,13 +1060,13 @@
       "bucket": "Board, Card & Tabletop Classics",
       "buildWave": "Wave 19",
       "folder": "crucible-game-93-tavern-bones",
-      "qaScore": "9.5/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 Hot Dice Coins+DPR+Zero-Ov \u00b7 19/19 Vitest \u00b7 43 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Warm sunlit oak tavern table with 3D leather shaker cups, clattering ivory/brass physics dice, expressive rival character tells (sweating/smirking), and High-Roller Tournament Cups.",
       "controls": "Desktop: Click Roll/Shake, click dice to Hold/Bank or place Bid/Call Liar | Mobile: Single-tap dice locks, big Bank/Roll/Bluff buttons",
       "playUrl": "./games/crucible-game-93-tavern-bones/index.html",
       "coverUrl": "./covers/76.jpg",
-      "webZipKb": 190
+      "webZipKb": 199
     },
     {
       "id": 77,
@@ -1074,13 +1074,13 @@
       "bucket": "Word, Trivia & Daily Streak Brain",
       "buildWave": "Wave 14",
       "folder": "crucible-game-67-wordtower-climb",
-      "qaScore": "9.4/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 disableKeyP Verified+DPR+Zero-Ov \u00b7 17/17 Vitest \u00b7 27 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Every solved 5-letter word physically builds a glowing 3D ceramic floor onto a sunlit skyscraper Word Tower with combo streak multipliers, Timed 90-Second Blitz mode, and tactile 3D flip-tile physics.",
       "controls": "Desktop: Physical keyboard typing + Enter/Backspace (or mouse clicks) | Mobile: Crisp custom on-screen QWERTY with color-coded keys",
       "playUrl": "./games/crucible-game-67-wordtower-climb/index.html",
       "coverUrl": "./covers/77.jpg",
-      "webZipKb": 215
+      "webZipKb": 219
     },
     {
       "id": 78,
@@ -1088,13 +1088,13 @@
       "bucket": "Word, Trivia & Daily Streak Brain",
       "buildWave": "Wave 15",
       "folder": "crucible-game-74-linkfour-sort",
-      "qaScore": "9.4/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 DPR Lock+Zero-Ov \u00b7 16/16 Vitest \u00b7 43 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile 3D beveled studio word-tiles that physically hop and lock into brass category trays, a 60-Second Blitz Rush mode, and a zero-backend Custom Puzzle URL Maker so streamers can play viewer-made boards!",
       "controls": "Desktop: Click 4 tiles + Enter/Submit + Space Shuffle | Mobile: Crisp 4x4 thumb-tap grid + Shuffle/Deselect/Submit bar",
       "playUrl": "./games/crucible-game-74-linkfour-sort/index.html",
       "coverUrl": "./covers/78.jpg",
-      "webZipKb": 181
+      "webZipKb": 187
     },
     {
       "id": 79,
@@ -1102,13 +1102,13 @@
       "bucket": "Word, Trivia & Daily Streak Brain",
       "buildWave": "Wave 17",
       "folder": "crucible-game-84-higher-lower",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 DPR Lock+Mobile Zero-Ov \u00b7 20/20 Vitest \u00b7 41 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Glossy 3D neon TV game-show split stage with suspenseful spinning odometer number reveals, 6 curated Decks (Video Games, Pop Culture, World Population, Box Office, Tech/Cars, Ultimate Mix), and Daily 10-Card Seeded Sprint.",
       "controls": "Desktop: Click HIGHER / LOWER or Up/Down arrows | Mobile: Giant split-screen HIGHER / LOWER thumb buttons",
       "playUrl": "./games/crucible-game-84-higher-lower/index.html",
       "coverUrl": "./covers/79.jpg",
-      "webZipKb": 189
+      "webZipKb": 196
     },
     {
       "id": 80,
@@ -1116,13 +1116,13 @@
       "bucket": "Word, Trivia & Daily Streak Brain",
       "buildWave": "Wave 18",
       "folder": "crucible-game-90-atlas-sprint",
-      "qaScore": "9.4/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 Streak Escalation+DPR+Zero-Ov \u00b7 18/18 Vitest \u00b7 48 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Interactive spinning sunlit 3D miniature Earth globe that zooms smoothly onto every guessed country and arcs glowing distance beams across the planet, pairing Daily Mystery Country with 60-Second Flag Blitz.",
       "controls": "Desktop: Type country autocomplete + Mouse spin 3D globe + click Flag Blitz answers | Mobile: Fast fuzzy-search keyboard + 4-choice Flag Blitz tap",
       "playUrl": "./games/crucible-game-90-atlas-sprint/index.html",
       "coverUrl": "./covers/80.jpg",
-      "webZipKb": 189
+      "webZipKb": 198
     },
     {
       "id": 81,
@@ -1130,13 +1130,13 @@
       "bucket": "Word, Trivia & Daily Streak Brain",
       "buildWave": "Wave 19",
       "folder": "crucible-game-94-millionaire-quiz",
-      "qaScore": "9.4/10",
+      "qaScore": "9.9/10",
       "qaSummary": "v3.0 Per-Rung Coins+SafeHaven Confetti+DPR \u00b7 21/21 Vitest \u00b7 58 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Glossy sunlit-to-spotlight 3D TV quiz-show studio with animated host podiums, dramatic heartbeat tension risers on $100K+ tiers, 1,500+ vetted zero-API offline questions, and Local 2P Buzzer Showdown.",
       "controls": "Desktop: Click A/B/C/D or keys 1-4 (2P: P1 A-D vs P2 J-L buzz) | Mobile: Crisp 4-panel tap + 3 Lifeline buttons",
       "playUrl": "./games/crucible-game-94-millionaire-quiz/index.html",
       "coverUrl": "./covers/81.jpg",
-      "webZipKb": 196
+      "webZipKb": 206
     },
     {
       "id": 82,
@@ -1144,13 +1144,13 @@
       "bucket": "Word, Trivia & Daily Streak Brain",
       "buildWave": "Wave 12",
       "folder": "crucible-game-60-lexirogue",
-      "qaScore": "9.4/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 disableKeyP Verified+Combo Coins+DPR \u00b7 18/18 Vitest \u00b7 49 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tactile 3D walnut-and-brass letter-tile tray where forged words physically ignite Multiplier Relics along the rim, triggering cascading 2x -> 16x -> 128x score explosions across snappy 12-round browser runs.",
       "controls": "Desktop: Type letters or click/drag tiles + Enter Play Word + Space Swap | Mobile: Tap tiles onto play rail + big Score & Swap buttons",
       "playUrl": "./games/crucible-game-60-lexirogue/index.html",
       "coverUrl": "./covers/82.jpg",
-      "webZipKb": 251
+      "webZipKb": 257
     },
     {
       "id": 83,
@@ -1158,13 +1158,13 @@
       "bucket": "Deep Logic & Spatial Puzzles",
       "buildWave": "Wave 12",
       "folder": "crucible-game-57-elixir-pour",
-      "qaScore": "9.3/10",
+      "qaScore": "10/10",
       "qaSummary": "v3.0 DPR Lock+Shortcut Tut \u00b7 15/15 Vitest \u00b7 20 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit crystal-clear 3D alchemist flasks with glossy dynamic pouring arcs, sloshing surface ripples, sparkly cork-pop seals on completed colors, and Mystery-Layer Challenge levels.",
       "controls": "Desktop: Left-Click source flask then target flask + Z Undo + R Reset | Mobile: Effortless 1-tap source & destination pouring",
       "playUrl": "./games/crucible-game-57-elixir-pour/index.html",
       "coverUrl": "./covers/83.jpg",
-      "webZipKb": 178
+      "webZipKb": 183
     },
     {
       "id": 84,
@@ -1172,13 +1172,13 @@
       "bucket": "Deep Logic & Spatial Puzzles",
       "buildWave": "Wave 16",
       "folder": "crucible-game-80-cedar-unblock",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 DPR Lock+PC/Mob Tut \u00b7 15/15 Vitest \u00b7 38 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Warm sunlit handcrafted cedarwood & brushed-brass 3D puzzle box (with unlockable Toy Traffic & Harbor Boat skins!), Par-Move 3-Star mastery, animated Step-by-Step Hint Ghost, and Daily Grandmaster Board.",
       "controls": "Desktop: Click-and-drag blocks along slide axis (or arrow keys) | Mobile: Silky single-finger direct block slide",
       "playUrl": "./games/crucible-game-80-cedar-unblock/index.html",
       "coverUrl": "./covers/84.jpg",
-      "webZipKb": 186
+      "webZipKb": 193
     },
     {
       "id": 85,
@@ -1186,13 +1186,13 @@
       "bucket": "Deep Logic & Spatial Puzzles",
       "buildWave": "Wave 17",
       "folder": "crucible-game-83-voxel-sweep",
-      "qaScore": "9.3/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Cascade/Nonogram Coins+DPR \u00b7 20/20 Vitest \u00b7 31 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Chunky sunlit 3D clay-and-ceramic tiles that flip in domino waves, chord-clear cleanly, and transform completed Nonograms into rotating 3D miniature voxel sculptures on your Gallery Shelf!",
       "controls": "Desktop: Left-Click Reveal/Fill, Right-Click Flag/Cross, Middle/Chord-Click fast clear | Mobile: Tap Reveal/Fill + instant Flag-Mode toggle",
       "playUrl": "./games/crucible-game-83-voxel-sweep/index.html",
       "coverUrl": "./covers/85.jpg",
-      "webZipKb": 189
+      "webZipKb": 192
     },
     {
       "id": 86,
@@ -1200,13 +1200,13 @@
       "bucket": "Deep Logic & Spatial Puzzles",
       "buildWave": "Wave 18",
       "folder": "crucible-game-89-circuit-flow",
-      "qaScore": "9.3/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Pair-Surge Coins+DPR \u00b7 19/19 Vitest \u00b7 20 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit brushed-aluminum circuit board with glossy translucent glass conduits that surge with animated electric energy pulses upon connection, introducing Bridge Overpasses, Portal Nodes, and Timed Blitz.",
       "controls": "Desktop: Click-and-drag smooth path from node to node | Mobile: Direct finger trace with magnetic grid snap",
       "playUrl": "./games/crucible-game-89-circuit-flow/index.html",
       "coverUrl": "./covers/86.jpg",
-      "webZipKb": 180
+      "webZipKb": 186
     },
     {
       "id": 87,
@@ -1214,13 +1214,13 @@
       "bucket": "Deep Logic & Spatial Puzzles",
       "buildWave": "Wave 14",
       "folder": "crucible-game-69-zen-bloom-match",
-      "qaScore": "9.3/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+PC/Mob Tut \u00b7 17/17 Vitest \u00b7 49 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit botanical porcelain tiles embossed with crisp high-contrast 3D icons (citrus, koi, lotus, teacups, acorns) floating smoothly into a carved bamboo tray while earned blooms decorate a serene 3D Tea Garden.",
       "controls": "Desktop: Single-click free tiles into bamboo tray | Mobile: Effortless 1-tap selection with auto-sort tray grouping",
       "playUrl": "./games/crucible-game-69-zen-bloom-match/index.html",
       "coverUrl": "./covers/87.jpg",
-      "webZipKb": 187
+      "webZipKb": 191
     },
     {
       "id": 88,
@@ -1228,13 +1228,13 @@
       "bucket": "Deep Logic & Spatial Puzzles",
       "buildWave": "Wave 20",
       "folder": "crucible-game-96-polycraft-tangram",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Snap Spark Burst+Hover Lift+Coins+DPR \u00b7 19/19 Vitest \u00b7 40 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Glossy sunlit magnetic wooden-and-acrylic beveled pieces that snap cleanly into recessed studio boards with crisp ASMR clacks, offering both Casual Zero-Rotate and Pro-Rotate Daily Speed-Fit ladders.",
       "controls": "Desktop: Click-drag block, R/Right-Click rotate (Pro mode) | Mobile: Single-finger drag + tap-to-rotate",
       "playUrl": "./games/crucible-game-96-polycraft-tangram/index.html",
       "coverUrl": "./covers/88.jpg",
-      "webZipKb": 179
+      "webZipKb": 194
     },
     {
       "id": 89,
@@ -1242,13 +1242,13 @@
       "bucket": "Streamer & X-Viral Trend Hits",
       "buildWave": "Wave 11",
       "folder": "crucible-game-53-blaster-roulette",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Pre-Warm 0-Leak Fix+Mobile Tut+DPR \u00b7 19/19 Vitest \u00b7 32 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "100% PG-13 neon arcade-parlor 'Toy Foam-Blaster Duel' vs a smug articulated Robot Dealer (zero gore/real firearms\u2014hits pop colorful foam splats & shatter neon Heart Bulbs!), packed with 8 wild Gadgets (X-Ray Lens, 2x Mega-Nozzle, Skip-Cuffs, Eject-Soda, Steal-Claw, Polarity-Flip) + Double-or-Nothing Endless Streak.",
       "controls": "Desktop: Click Gadgets on tabletop, click Dealer or Self to aim & fire | Mobile: Crisp single-tap gadget use & target selection",
       "playUrl": "./games/crucible-game-53-blaster-roulette/index.html",
       "coverUrl": "./covers/89.jpg",
-      "webZipKb": 193
+      "webZipKb": 197
     },
     {
       "id": 90,
@@ -1256,13 +1256,13 @@
       "bucket": "Streamer & X-Viral Trend Hits",
       "buildWave": "Wave 12",
       "folder": "crucible-game-58-skyclimb-rage",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 DPR Lock+PC/Mob Camera Tut \u00b7 15/15 Vitest \u00b7 54 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Crisp responsive ledge-mantle physics + Live 'Heartbreak Fall-Cam' banner ('LOST 312 METERS!') + Frame-1 toggle between Casual Portal Mode (optional checkpoint flags for high portal completion) and Streamer Pure-Rage Mode (zero checkpoints + live Speedrun Split Timer).",
       "controls": "Desktop: WASD + Mouse orbit + Space Jump/Ledge-Mantle + Shift Sprint + C Checkpoint Flag (Casual) | Mobile: Left stick + Right camera drag + Jump/Mantle button",
       "playUrl": "./games/crucible-game-58-skyclimb-rage/index.html",
       "coverUrl": "./covers/90.jpg",
-      "webZipKb": 179
+      "webZipKb": 185
     },
     {
       "id": 91,
@@ -1270,13 +1270,13 @@
       "bucket": "Streamer & X-Viral Trend Hits",
       "buildWave": "Wave 13",
       "folder": "crucible-game-63-melondrop-plush",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Chain Coins+DPR Shadow Lock+Zero-Ov \u00b7 16/16 Vitest \u00b7 33 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Expressive glossy 3D Toy-Cinema plush-fruits with blinking faces that sweat nervously near the red overflow line, a tactile 1-use 'Box Shake' physics nudge, and 5 unlockable Evolution Themes (Fruit, Planets, Sushi, Boba Pearls, Cute Cats).",
       "controls": "Desktop: Mouse/A-D slide drop claw + Click/Space release + E Box Shake | Mobile: Drag finger to aim drop line, release to drop",
       "playUrl": "./games/crucible-game-63-melondrop-plush/index.html",
       "coverUrl": "./covers/91.jpg",
-      "webZipKb": 181
+      "webZipKb": 199
     },
     {
       "id": 92,
@@ -1284,13 +1284,13 @@
       "bucket": "Streamer & X-Viral Trend Hits",
       "buildWave": "Wave 19",
       "folder": "crucible-game-95-pricetag-panic",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Bullseye Coins+DPR Lock+Zero-Ov \u00b7 18/18 Vitest \u00b7 46 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Vibrant 3D retro TV auction turntable displaying stylized 3D mini-props (Golden Toaster, Rare Sneakers, Gaming PC, Private Yacht) with a simulated 'Chat Poll' bar, Risk-It Bonus Wheel, and Local 2P-4P Party Showdown.",
       "controls": "Desktop: Slide/type price dial + Enter Lock Bid | Mobile: Crisp price slider + quick +/- buttons & Lock Bid",
       "playUrl": "./games/crucible-game-95-pricetag-panic/index.html",
       "coverUrl": "./covers/92.jpg",
-      "webZipKb": 192
+      "webZipKb": 199
     },
     {
       "id": 93,
@@ -1298,13 +1298,13 @@
       "bucket": "Streamer & X-Viral Trend Hits",
       "buildWave": "Wave 15",
       "folder": "crucible-game-71-memelab-merge",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Shiny/Discovery Coins+DPR Lock \u00b7 18/18 Vitest \u00b7 36 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "100% original Crucible comedy 3D toy-mascots (Espresso-Shark, Croissant-Crab, Toast-Wizard, Disco-Pigeon, Quantum-Banana) with hilarious procedural synth-gibberish voice barks on every merge, Shiny Golden Mutants, and a 32-Slot Museum Shelf.",
       "controls": "Desktop: Click Spawn Capsule + drag matching mascots to merge | Mobile: Single-finger tap spawn & drag-merge",
       "playUrl": "./games/crucible-game-71-memelab-merge/index.html",
       "coverUrl": "./covers/93.jpg",
-      "webZipKb": 182
+      "webZipKb": 187
     },
     {
       "id": 94,
@@ -1312,13 +1312,13 @@
       "bucket": "Streamer & X-Viral Trend Hits",
       "buildWave": "Wave 16",
       "folder": "crucible-game-77-splitsecond-gauntlet",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Fixed Recursion Crash+Best% Coins+DPR \u00b7 15/15 Vitest \u00b7 25 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Crisp sunlit 2.5D toy-diorama rooms with instant <0.08s zero-friction respawn, a comedic 'Troll Moment' freeze-zoom flash, live Death Counter, and a Daily 10-Room Blind Gauntlet for streamer/X low-death bragging rights.",
       "controls": "Desktop: A/D or Arrows + Space/W Jump + R instant restart (plus 1-Button Auto-Run Challenge mode) | Mobile: Left/Right + Jump thumb buttons",
       "playUrl": "./games/crucible-game-77-splitsecond-gauntlet/index.html",
       "coverUrl": "./covers/94.jpg",
-      "webZipKb": 178
+      "webZipKb": 179
     },
     {
       "id": 95,
@@ -1326,13 +1326,13 @@
       "bucket": "Classic Arcade Reimagined 3D",
       "buildWave": "Wave 13",
       "folder": "crucible-game-64-brickrogue",
-      "qaScore": "9.4/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 DPR Shadow Lock+Mobile Zero-Ov \u00b7 17/17 Vitest \u00b7 35 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Sunlit crystal-and-ceramic 3D tabletop court where bricks burst into tumbling voxel chips, Boss Fortresses fire dodgeable laser sweeps, and juggling 40+ simultaneous multiballs triggers exhilarating Chain Fever.",
       "controls": "Desktop: Smooth Mouse horizontal paddle or A/D + Space Launch/Laser | Mobile: Direct finger slide below paddle (zero thumb occlusion)",
       "playUrl": "./games/crucible-game-64-brickrogue/index.html",
       "coverUrl": "./covers/95.jpg",
-      "webZipKb": 180
+      "webZipKb": 185
     },
     {
       "id": 96,
@@ -1340,13 +1340,13 @@
       "bucket": "Classic Arcade Reimagined 3D",
       "buildWave": "Wave 19",
       "folder": "crucible-game-92-turbotilt-pinball",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Multiball/Ramp Coins+DPR Lock \u00b7 18/18 Vitest \u00b7 53 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Three distinct Toy-Cinema 3D tables packed into one <1.2 MB WebGL cabinet (Cosmic Diner, Volcano Vault, Cyber Harbor) with animated LED dot-matrix mission chains pushing score multipliers up to x12.",
       "controls": "Desktop: A/Left & D/Right (or Z/Slash) Flippers + Space Plunger/Nudge | Mobile: Left-half & Right-half screen taps + Pull plunger",
       "playUrl": "./games/crucible-game-92-turbotilt-pinball/index.html",
       "coverUrl": "./covers/96.jpg",
-      "webZipKb": 189
+      "webZipKb": 197
     },
     {
       "id": 97,
@@ -1354,13 +1354,13 @@
       "bucket": "Classic Arcade Reimagined 3D",
       "buildWave": "Wave 20",
       "folder": "crucible-game-99-airglide-hockey",
-      "qaScore": "9.5/10",
+      "qaScore": "9.6/10",
       "qaSummary": "v3.0 2P Legend Strip+Goal Coins+DPR \u00b7 17/17 Vitest \u00b7 54 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Glossy beveled 3D arcade rink with charged flame-trail power-smashes, dynamic Rink Chaos Modifiers (Twin-Puck Madness, Moving Bumper Pillars, Shrinking Goals), and zero-latency mouse/touch tracking.",
       "controls": "Desktop 1P: Smooth Mouse paddle | Local 2P: P1 WASD vs P2 Arrows (or Mouse vs Keys) | Mobile: Ultra-responsive 1P drag & 2P split-screen face-to-face",
       "playUrl": "./games/crucible-game-99-airglide-hockey/index.html",
       "coverUrl": "./covers/97.jpg",
-      "webZipKb": 181
+      "webZipKb": 189
     },
     {
       "id": 98,
@@ -1368,13 +1368,13 @@
       "bucket": "Classic Arcade Reimagined 3D",
       "buildWave": "Wave 18",
       "folder": "crucible-game-87-grabvault-claw",
-      "qaScore": "9.4/10",
+      "qaScore": "9.8/10",
       "qaSummary": "v3.0 Catch-Streak Coins+PC/Mob Tut Fix \u00b7 16/16 Vitest \u00b7 52 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Real spring-tension 3D claw physics with instant Front/Side Alignment Cam toggle, upgradeable Claw Grip Strength & Magnet Boost, blind-box Capsule Pop reveals, and 5 themed Arcade Machines.",
       "controls": "Desktop: WASD/Arrows move claw + Space Drop + C Side-View Cam | Mobile: Arcade joystick + giant DROP & Camera Angle buttons",
       "playUrl": "./games/crucible-game-87-grabvault-claw/index.html",
       "coverUrl": "./covers/98.jpg",
-      "webZipKb": 186
+      "webZipKb": 193
     },
     {
       "id": 99,
@@ -1382,13 +1382,13 @@
       "bucket": "Classic Arcade Reimagined 3D",
       "buildWave": "Wave 20",
       "folder": "crucible-game-98-chomper-maze",
-      "qaScore": "9.5/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 DPR Shadow Lock+Restart+PC/Mob Tut \u00b7 17/17 Vitest \u00b7 50 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Tilted sunlit-to-twilight 3D Toy-Cinema labyrinth with a snappy Dash-Slide corner-cut move, Warp-Tunnel Ambush Combos, and Roguelike Perk Drafts (Pellet Magnet, Freeze EMP, Speed Boots) every 3 mazes.",
       "controls": "Desktop: WASD/Arrows buffered crisp turns + Space Dash-Slide | Mobile: Responsive swipe-anywhere or floating 4-way D-pad + Dash button",
       "playUrl": "./games/crucible-game-98-chomper-maze/index.html",
       "coverUrl": "./covers/99.jpg",
-      "webZipKb": 178
+      "webZipKb": 183
     },
     {
       "id": 100,
@@ -1396,13 +1396,13 @@
       "bucket": "Classic Arcade Reimagined 3D",
       "buildWave": "Wave 20",
       "folder": "crucible-game-100-whack-a-bot",
-      "qaScore": "9.5/10",
+      "qaScore": "10.0/10",
       "qaSummary": "v3.0 Hub Coin Sync+60Hz Guard+DPR Lock \u00b7 18/18 Vitest \u00b7 50 dc \u00b7 0/0 ov \u00b7 0 leaks",
       "viralTwist20": "Glossy Toy-Factory 3D repair cabinet with Hardhat Bots (2-hit), Golden Crown Bots (5x jackpot), Boss Drill-Bots, upgradeable Shockwave Mallets, and Local 2P Split-Grid Speed Showdown!",
       "controls": "Desktop: Instant Mouse click smash or 3x3 Numpad/QWE-ASD-ZXC keys (2P: QWE-ASD vs UIO-JKL) | Mobile: Multi-finger rapid tap directly on popping bots",
       "playUrl": "./games/crucible-game-100-whack-a-bot/index.html",
       "coverUrl": "./covers/100.jpg",
-      "webZipKb": 190
+      "webZipKb": 197
     }
   ]
 }

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="federal-gold-mint-plate">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#fbf1de" />
+    <meta name="theme-color" content="#134e32" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315803d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23facc15'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' font-weight='900' fill='%2314532d'%3E%24%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23134e32'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23e8b843'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='900' fill='%23134e32'%3E%24%3C/text%3E%3C/svg%3E"
     />
     <title>CoinMint Press: Money Printer Idle</title>
 
-    <script type="module" crossorigin src="./assets/app-8b8eafb3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-b0aaa28f.css">
+    <script type="module" crossorigin src="./assets/app-b6f86f47.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8ed6bf3b.css">
   </head>
-  <body>
+  <body data-v4-theme="federal-gold-mint-plate">
     <div id="app">
-      <canvas id="game-canvas" aria-label="CoinMint Press 3D Treasury Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="CoinMint Press 3D Federal Gold-Mint Hall"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
@@ -27,11 +27,11 @@
         <div id="mk-hook-text" class="mk-hook">UPGRADING A $1 PRESS TO A $10K DIAMOND VAULT!</div>
       </div>
 
-      <!-- Top-Left Treasury HUD (kept strictly clear of StudioHubKit top-right bar) -->
+      <!-- Top-Left Engraved Federal Treasury Cash & Pressure Gauge HUD -->
       <header id="hud-top">
         <div class="hud-row">
           <div class="hud-chip cash-chip">
-            <span class="chip-icon">🏦</span>
+            <span class="chip-seal">$</span>
             <div class="chip-stack">
               <span id="hud-cash" class="chip-val">$0</span>
               <span id="hud-cps" class="chip-sub">$2/s · Stamp $5</span>
@@ -40,19 +40,49 @@
           <div id="hud-prestige-chip" class="hud-chip prestige-chip hidden">
             <span id="hud-prestige-val" class="chip-val">★×2</span>
           </div>
-          <button id="btn-howto" class="hud-icon-btn" type="button" aria-label="How to Play" title="How to Play (?)">
-            ?
-          </button>
         </div>
 
-        <!-- Tactile Overclock Heat Gauge -->
+        <!-- Tactile Brass Overclock Heat & Bullion-Rush Fever Gauge -->
         <div id="heat-wrap" class="heat-wrap" aria-label="Press Overclock Heat Gauge">
           <div id="heat-fill" class="heat-fill"></div>
-          <span id="heat-label" class="heat-label">HEAT 0% · TAP FOR GOLDEN FEVER ×4</span>
+          <span id="heat-label" class="heat-label">HEAT 0% · TAP FOR FEVER ×4</span>
         </div>
+
+        <!-- Golden Inspection Audit Live Bonus Trigger -->
+        <button id="audit-chip" class="audit-chip hidden" type="button" aria-label="Claim Golden Inspection Audit">
+          <span class="audit-ico">🔍</span>
+          <span id="audit-label">GOLDEN AUDIT! TAP FOR ×2.5 BONUS</span>
+        </button>
       </header>
 
-      <!-- Compact Bottom Art-Deco Upgrade & Stamp Dock -->
+      <!-- Live Treasury Quota Contract Mission Plate ([data-v4-mission]) -->
+      <aside id="v4-mission" class="v4-mission" data-v4-mission="1" aria-label="Treasury Quota Contract">
+        <div class="mission-head">
+          <span id="mission-reserve" class="mission-badge">RES I · QUOTA 1/12</span>
+          <span id="mission-reward" class="mission-reward">+$40 · +20🪙</span>
+        </div>
+        <div id="mission-title" class="mission-title">Mint $45 in Fresh Currency</div>
+        <div class="mission-bar-wrap">
+          <div id="mission-bar" class="mission-bar"></div>
+        </div>
+        <div id="mission-sub" class="mission-sub">Click/Space to stamp Gold Coins &amp; boost press speed</div>
+      </aside>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial Ribbon ([data-v4-tutorial]) -->
+      <section id="v4-tutorial" class="v4-tut hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-steps">
+          <span class="tut-dot active" data-tut-dot="0">1</span>
+          <span class="tut-dot" data-tut-dot="1">2</span>
+          <span class="tut-dot" data-tut-dot="2">3</span>
+        </div>
+        <div class="tut-copy">
+          <div id="tut-headline" class="tut-headline">Click / Tap the Heavy Mint Press (or Space)</div>
+          <div id="tut-detail" class="tut-detail">Stamp 3 glistening 24K Gold Coins (0/3)</div>
+        </div>
+        <button id="tut-skip" class="tut-skip" type="button">Skip</button>
+      </section>
+
+      <!-- Engraved Brass & Emerald Bottom Upgrade & Stamp Dock -->
       <section id="bottom-dock" class="bottom-dock" aria-label="Mint Factory Upgrades">
         <div class="dock-header">
           <div class="dock-tabs" role="tablist">

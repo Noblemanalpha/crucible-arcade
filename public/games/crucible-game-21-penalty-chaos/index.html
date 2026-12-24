@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="stadium-broadcast-matchday">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#38b85c" />
+    <meta name="theme-color" content="#15803d" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffffff' stroke='%231e2436' stroke-width='4'/%3E%3Cpolygon points='32,14 44,24 39,39 25,39 20,24' fill='%231e2436'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffffff' stroke='%2315803d' stroke-width='4'/%3E%3Cpolygon points='32,14 44,24 39,39 25,39 20,24' fill='%230f172a'/%3E%3C/svg%3E"
     />
     <title>Penalty Chaos: Ragdoll Keeper 2P</title>
 
-    <script type="module" crossorigin src="./assets/app-c40129e1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-a8db65f7.css">
+    <script type="module" crossorigin src="./assets/app-6c993c6f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-a3cad26e.css">
   </head>
-  <body>
+  <body data-v4-theme="stadium-broadcast-matchday">
     <div id="app">
       <canvas id="game-canvas" aria-label="Penalty Chaos 3D Stadium Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,17 +27,29 @@
         <div id="mk-hook-text" class="mk-hook">BEND IT AROUND 2 RAGDOLL KEEPERS!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Bespoke Stadium Broadcast Matchday Menu Overlay (Live Unblurred 3D Stadium Behind!) -->
+      <div id="v4-matchday-menu" class="v4-matchday-menu hidden" aria-label="Matchday Broadcast Hub"></div>
+
+      <!-- Bespoke Broadcast Drawer (Kit Shop / Controls Guide / Pause) -->
+      <div id="v4-drawer-backdrop" class="v4-drawer-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="v4-drawer-card" class="v4-drawer-card"></div>
+      </div>
+
+      <!-- In-Game Champions TV Broadcast Top Scorebug -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="scoreboard-card" aria-label="Shootout Scoreboard">
+            <div class="sb-header">
+              <span id="sb-stage-badge" class="sb-stage-badge">STAGE 1/5</span>
+              <span id="sb-rival-name" class="sb-rival-name">ROOKIE VILLA</span>
+            </div>
             <div class="team-row">
               <span class="team-badge p1-badge" id="p1-label">YOU</span>
               <div class="kick-pips" id="p1-pips"></div>
               <span class="team-score" id="p1-score">0</span>
             </div>
             <div class="team-row">
-              <span class="team-badge p2-badge" id="p2-label">CPU</span>
+              <span class="team-badge p2-badge" id="p2-label">VIL</span>
               <div class="kick-pips" id="p2-pips"></div>
               <span class="team-score" id="p2-score">0</span>
             </div>
@@ -56,14 +68,14 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Toggle 1P Cup / 2P Local">
-            <span id="mode-label">1P CUP</span>
-          </button>
           <button id="btn-golden-aim" class="hud-btn ad-chip-btn" type="button" title="Watch Ad: Golden Curve Aim (3 Kicks)">
             <span>&#10024; AIM</span>
           </button>
-          <button id="btn-trophy-pack" class="hud-btn ad-chip-btn" type="button" title="Watch Ad: Unlock Meteor Ball & 2x Trophies">
-            <span>&#128293; PACK</span>
+          <button id="btn-trophy-pack" class="hud-btn ad-chip-btn" type="button" title="Watch Ad: Unlock Meteor Ball &amp; 2x Trophies">
+            <span>&#128293; 2X</span>
+          </button>
+          <button id="btn-shop" class="hud-btn" type="button" title="Club Kit Shop">
+            <span>&#127912;</span>
           </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Match" title="Instant Rematch (R)">
             &#8635;
@@ -71,12 +83,16 @@
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-menu" class="hud-btn menu-btn" type="button" title="Match Menu (Esc)">
+            &#9776;
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">DRAG ON GOAL TO AIM &amp; CURVE &bull; RELEASE TO SHOOT!</span>
+      <!-- Live Broadcast Mission HUD -->
+      <div id="v4-mission-hud" class="v4-mission-hud hidden" data-v4-mission="1">
+        <span class="v4-mission-tag">CUP MISSION</span>
+        <span id="v4-mission-text" class="v4-mission-text">WIN ROUND 1/5 VS ROOKIE VILLA TO ADVANCE!</span>
       </div>
 
       <!-- Wind Indicator Pill (shown during Hurricane Wind Gust chaos) -->
@@ -85,22 +101,62 @@
         <span id="wind-text">CROSSWIND</span>
       </div>
 
-      <!-- Compact Dive Controls Bar (visible when Player controls Keeper) -->
-      <div id="keeper-bar" class="keeper-bar hidden">
-        <button id="btn-dive-left" class="dive-btn" type="button">&#11013; DIVE LEFT (A)</button>
-        <button id="btn-dive-center" class="dive-btn center" type="button">&#11014; STAY / JUMP (W)</button>
-        <button id="btn-dive-right" class="dive-btn" type="button">DIVE RIGHT (D) &#10145;</button>
+      <!-- Diegetic Shootout Power & Curve Meter (shown while aiming/charging) -->
+      <div id="shot-meter-bar" class="shot-meter-bar hidden">
+        <div class="meter-row">
+          <span class="meter-label">POWER</span>
+          <div class="meter-track">
+            <div class="meter-zone chip"></div>
+            <div class="meter-zone sweet"></div>
+            <div id="power-fill" class="meter-fill"></div>
+          </div>
+          <span id="shot-style-tag" class="shot-style-tag">PLACED</span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-label">CURVE</span>
+          <div class="curve-track">
+            <div class="curve-center-tick"></div>
+            <div id="curve-thumb" class="curve-thumb"></div>
+          </div>
+          <span id="curve-val-tag" class="shot-style-tag">0%</span>
+        </div>
       </div>
 
-      <!-- Instant Match Complete / Sudden Death Overlay (<0.35s Rematch) -->
+      <!-- 6-Zone Skill Goalkeeper Dive Pad (visible when Player controls Keeper) -->
+      <div id="keeper-bar" class="keeper-bar hidden" aria-label="Goalkeeper 6-Zone Dive Controls">
+        <div class="keeper-prompt" id="keeper-prompt-text">READ TELEGRAPH &bull; CLICK GOAL ZONE OR PRESS A/D + W/S TO DIVE!</div>
+        <div class="keeper-grid">
+          <button class="dive-btn" type="button" data-dive="left_high">&#8598; TOP LEFT (Q / A+W)</button>
+          <button class="dive-btn" type="button" data-dive="right_high">TOP RIGHT (E / D+W) &#8599;</button>
+          <button class="dive-btn" type="button" data-dive="left_mid">&#11013; MID LEFT (A)</button>
+          <button class="dive-btn" type="button" data-dive="right_mid">MID RIGHT (D) &#10145;</button>
+          <button class="dive-btn" type="button" data-dive="left_low">&#8601; LOW LEFT (Z / A+S)</button>
+          <button class="dive-btn" type="button" data-dive="right_low">LOW RIGHT (C / D+S) &#8600;</button>
+        </div>
+      </div>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial Bar -->
+      <div id="v4-tutorial-bar" class="v4-tutorial-bar hidden" data-v4-tutorial="1">
+        <div class="v4-tut-left">
+          <div class="v4-tut-top">
+            <span id="v4-tut-kicker" class="v4-tut-kicker">STEP 1 OF 3 &bull; SHOOTING</span>
+            <div id="v4-tut-dots" class="v4-tut-dots"></div>
+          </div>
+          <div id="v4-tut-title" class="v4-tut-title">AIM &amp; CURVE YOUR SHOT</div>
+          <div id="v4-tut-body" class="v4-tut-body">Point over the goal &amp; drag left/right to bend spin, then release to strike!</div>
+        </div>
+        <button id="btn-tut-skip" class="v4-tut-skip" type="button">SKIP</button>
+      </div>
+
+      <!-- Instant Match Complete / Cup Trophy Broadcast Modal (<0.35s Next / Rematch) -->
       <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
         <div class="result-card">
-          <div id="result-kicker" class="result-kicker">CUP SHOOTOUT COMPLETE</div>
+          <div id="result-kicker" class="result-kicker">GOLDEN BOOT CUP &bull; ROUND OF 16</div>
           <h2 id="result-title" class="result-title">YOU WIN!</h2>
           <div id="result-scoreline" class="result-scoreline">4 - 2</div>
-          <div id="result-sub" class="result-sub">TOP-BINS STREAK: 2 &bull; TROPHIES: 1</div>
+          <div id="result-sub" class="result-sub">TOP-BINS STREAK: 2 &bull; CUP TROPHIES: 1</div>
           <div class="result-actions">
-            <button id="btn-rematch" class="primary-btn" type="button">NEXT MATCH (SPACE / R)</button>
+            <button id="btn-rematch" class="primary-btn" type="button">NEXT ROUND (SPACE / R)</button>
             <button id="btn-ad-extra-kick" class="reward-btn hidden" type="button">
               &#127916; SUDDEN DEATH EXTRA KICK (AD)
             </button>
@@ -117,7 +173,7 @@
         <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- Broadcast Toast Feedback -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

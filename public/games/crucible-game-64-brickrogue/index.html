@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="shatter-prism-brick-cabinet">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf3e6" />
+    <meta name="theme-color" content="#141824" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23212942'/%3E%3Crect x='10' y='14' width='20' height='11' rx='4' fill='%23ff6b35'/%3E%3Crect x='34' y='14' width='20' height='11' rx='4' fill='%2338e8ff'/%3E%3Crect x='16' y='46' width='32' height='8' rx='4' fill='%23facc15'/%3E%3Ccircle cx='32' cy='35' r='6' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181c26'/%3E%3Crect x='10' y='14' width='20' height='11' rx='4' fill='%23ff6b35'/%3E%3Crect x='34' y='14' width='20' height='11' rx='4' fill='%2338e8ff'/%3E%3Crect x='16' y='46' width='32' height='8' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='35' r='6' fill='%23ffffff'/%3E%3C/svg%3E"
     />
     <title>BrickRogue: Shatter Breaker 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-ed2a63ff.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-cb5c2324.css">
+    <script type="module" crossorigin src="./assets/app-34aea111.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-9f71898a.css">
   </head>
-  <body>
+  <body data-v4-theme="shatter-prism-brick-cabinet">
     <div id="app">
       <canvas id="game-canvas" aria-label="BrickRogue 3D Game Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,16 +27,85 @@
         <div id="mk-hook-text" class="mk-hook">DRAFT x3 SPLIT + LASERS -&gt; 30-BALL BOSS SHATTER!</div>
       </div>
 
-      <!-- Top-Left Compact HUD (Leaves top-right clear for StudioHubKit Shop/Menu & Stage Badge) -->
-      <header id="hud-top">
+      <!-- Bespoke v4.0 Shatter-Prism Arcade Brick Cabinet Menu (Docked beside/below live 3D arena!) -->
+      <aside id="cabinet-hub" class="cab-dock" aria-label="BrickRogue Arcade Cabinet Menu">
+        <div class="cab-bezel">
+          <span class="cab-screw tl" aria-hidden="true"></span>
+          <span class="cab-screw tr" aria-hidden="true"></span>
+          <span class="cab-screw bl" aria-hidden="true"></span>
+          <span class="cab-screw br" aria-hidden="true"></span>
+
+          <div class="cab-marquee-plate">
+            <div class="cab-kicker">SHATTER-PRISM ARCADE CABINET &middot; SERIES 95</div>
+            <h1 class="cab-title">BRICKROGUE</h1>
+            <div class="cab-subtitle">SHATTER BREAKER 3D &middot; ROGUELITE PRISM ARENA</div>
+          </div>
+
+          <!-- Backlit LED Score-Strip Readout -->
+          <div class="cab-led-strip">
+            <div class="cab-led-cell">
+              <span class="led-lbl">HI-SCORE</span>
+              <span id="led-best" class="led-val amber">000000</span>
+            </div>
+            <div class="cab-led-cell">
+              <span class="led-lbl">CREDITS</span>
+              <span id="led-coins" class="led-val cyan">160</span>
+            </div>
+            <div class="cab-led-cell">
+              <span class="led-lbl">STREAK</span>
+              <span id="led-streak" class="led-val">1D</span>
+            </div>
+            <button id="btn-cab-daily" class="cab-daily-chip" type="button">🎁 +75 DAILY</button>
+          </div>
+
+          <!-- 4 Escalating Arcade Chapters -->
+          <div class="cab-section">
+            <div class="cab-sec-head">
+              <span>SELECT ARCADE CHAPTER</span>
+              <div class="cab-mode-pills">
+                <button id="btn-mode-campaign" class="cab-mode-pill active" type="button">🏆 12-Wave</button>
+                <button id="btn-mode-chaos" class="cab-mode-pill" type="button">⚡ Chaos &times;3</button>
+              </div>
+            </div>
+            <div id="cab-chapters" class="cab-chapters"></div>
+          </div>
+
+          <!-- 6 Live-Preview Paddle & Prism Finishes -->
+          <div class="cab-section">
+            <div class="cab-sec-head">
+              <span>PADDLE &amp; PRISM FINISH</span>
+              <span class="cab-live-tag">● LIVE 3D PREVIEW</span>
+            </div>
+            <div id="cab-swatches" class="cab-swatches"></div>
+            <div id="cab-swatch-detail" class="cab-swatch-detail"></div>
+          </div>
+
+          <!-- Chunky Concave Glowing Amber-Coral Arcade Push-Button CTA -->
+          <button id="btn-cab-play" class="cab-cta-btn" data-v4-play type="button">
+            <span class="cab-cta-coin">●</span>
+            <span>INSERT COIN &bull; PLAY</span>
+          </button>
+
+          <!-- Tactile Concave Utility Switches -->
+          <div class="cab-util-row">
+            <button class="cab-util-btn" data-cab-music type="button">🎵 Music: ON</button>
+            <button class="cab-util-btn" data-cab-sfx type="button">🔊 SFX: ON</button>
+            <button class="cab-util-btn" data-cab-quality type="button">⚡ GFX: Auto</button>
+            <button id="btn-cab-guide" class="cab-util-btn" type="button">? Tutorial</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- In-Game Top-Left Score/Lives/Balls Readout + Live [data-v4-mission] Arcade Marquee -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
-          <div class="hud-chip">
+          <div class="hud-chip led-score-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
           </div>
           <div class="hud-chip hud-chip-compact">
             <span class="chip-label">STAGE</span>
-            <span id="hud-stage" class="chip-val">1/20</span>
+            <span id="hud-stage" class="chip-val">1/12</span>
           </div>
           <div class="hud-chip hud-chip-compact">
             <span class="chip-label">LIVES</span>
@@ -50,9 +119,23 @@
             <span id="hud-combo" class="chip-val">&times;1</span>
           </div>
         </div>
+
+        <!-- Live Arcade Marquee Mission HUD (Visible from Second 1!) -->
+        <div id="v4-mission" class="v4-mission-marquee" data-v4-mission aria-live="polite">
+          <span id="mission-chapter-tag" class="mission-chap-tag">CH 1 &middot; PRISM FOUNDRY</span>
+          <span id="mission-goal-text" class="mission-goal-text">Stage 1/12 &bull; Shatter all 28 Prism Bricks &amp; claim a Roguelite Relic!</span>
+        </div>
       </header>
 
-      <!-- Boss Fortress Health Bar (Only visible on Stages 5, 10, 15, 20) -->
+      <!-- In-Game Top-Right Concave Arcade Utility Bar -->
+      <nav id="arcade-topbar" class="arcade-topbar hidden" aria-label="Arcade Controls">
+        <button id="btn-top-help" class="cab-mini-btn" type="button" title="Replay 3-Beat Tutorial">?</button>
+        <button class="cab-mini-btn" data-cab-music data-cab-compact="1" type="button" title="Toggle Arcade Music">🎵</button>
+        <button class="cab-mini-btn" data-cab-sfx data-cab-compact="1" type="button" title="Toggle Shatter SFX">🔊</button>
+        <button id="btn-top-pause" class="cab-mini-btn cab-mini-pause" type="button" title="Pause Cabinet">☰</button>
+      </nav>
+
+      <!-- Boss Fortress Health Bar (Visible on Boss Stages 3, 6, 9, 12+) -->
       <div id="boss-bar-wrap" class="boss-bar-wrap hidden" aria-live="polite">
         <div class="boss-bar-head">
           <span id="boss-name" class="boss-name">AEGIS MONOLITH</span>
@@ -63,14 +146,27 @@
         </div>
       </div>
 
-      <!-- Non-Blocking Diegetic Launch Cue -->
+      <!-- Interactive Non-Blocking 3-Beat Tutorial Coach Card -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial role="status" aria-live="polite">
+        <div class="tut-icon-wrap"><span id="tut-beat-icon">🎯</span></div>
+        <div class="tut-body">
+          <div class="tut-top">
+            <span id="tut-beat-badge" class="tut-badge">BEAT 1/3 &middot; AIM &amp; LAUNCH</span>
+            <div id="tut-beat-dots" class="tut-dots"></div>
+          </div>
+          <div id="tut-beat-desc" class="tut-desc">Slide the Magnetic Arc-Paddle and Click / Tap / Space to launch!</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+      </div>
+
+      <!-- Non-Blocking Diegetic Launch Cue (when tutorial already done) -->
       <div id="cue-pill" class="cue-pill hidden">
         <span id="cue-text">DRAG TO AIM &middot; CLICK / SPACE TO LAUNCH</span>
       </div>
 
       <!-- Bottom Compact Dock: Active Relics + Opt-In Rewarded Ad Boosts -->
-      <footer id="hud-bottom">
-        <div id="relic-strip" class="relic-strip" aria-label="Active Roguelike Relics"></div>
+      <footer id="hud-bottom" class="hidden">
+        <div id="relic-strip" class="relic-strip" aria-label="Active Roguelite Relics"></div>
         <div class="boost-row">
           <button id="btn-ad-storm" class="boost-btn boost-storm" type="button" title="Watch Rewarded Ad for Instant x5 Multiball Storm">
             &#127916; &times;5 Storm
@@ -84,12 +180,36 @@
         </div>
       </footer>
 
-      <!-- Between-Stage & Golden Capsule 3-Card Roguelike Relic Draft Modal -->
+      <!-- Pause Cabinet Drawer -->
+      <section id="cabinet-pause" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+        <div class="cab-modal-panel">
+          <div class="modal-kicker">CABINET PAUSED</div>
+          <h2 class="modal-title">BRICKROGUE 3D</h2>
+          <p class="modal-sub">Adjust synth audio, graphics quality, or replay the interactive tutorial.</p>
+          <div class="pause-grid">
+            <button id="btn-pause-resume" class="cab-cta-btn pause-resume-btn" type="button">&#9654; RESUME RUN</button>
+            <div class="pause-row">
+              <button id="btn-pause-restart" class="cab-util-btn" type="button">&#8635; Restart Stage 1</button>
+              <button id="btn-pause-tutorial" class="cab-util-btn" type="button">? Replay Tutorial</button>
+            </div>
+            <div class="pause-row">
+              <button class="cab-util-btn" data-cab-music type="button">🎵 Music: ON</button>
+              <button class="cab-util-btn" data-cab-sfx type="button">🔊 SFX: ON</button>
+            </div>
+            <div class="pause-row">
+              <button class="cab-util-btn" data-cab-quality type="button">⚡ GFX: Auto</button>
+              <button id="btn-pause-hub" class="cab-util-btn" type="button">🕹️ Cabinet Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Between-Stage & Golden Capsule 3-Card Roguelite Relic Draft Modal -->
       <section id="draft-modal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
         <div class="draft-panel">
-          <div id="draft-kicker" class="modal-kicker">&#10024; STAGE CLEARED &middot; ROGUELIKE DRAFT</div>
-          <h2 id="draft-title" class="modal-title">Choose 1 Relic Upgrade</h2>
-          <p id="draft-sub" class="modal-sub">Stack synergies to unleash 40-ball plasma storms!</p>
+          <div id="draft-kicker" class="modal-kicker">&#10024; STAGE CLEARED &middot; ROGUELITE DRAFT</div>
+          <h2 id="draft-title" class="modal-title">Draft 1 Prism Relic</h2>
+          <p id="draft-sub" class="modal-sub">Stack synergies to unleash chaotic multi-ball cascades!</p>
           <div id="draft-cards" class="draft-cards"></div>
           <div class="draft-footer">
             <button id="btn-draft-reroll" class="btn-secondary-pill" type="button">
@@ -106,16 +226,16 @@
           <h2 id="end-title" class="modal-title">Arena Cleared!</h2>
           <div class="end-stats">
             <div class="end-stat"><span>SCORE</span><strong id="end-score">0</strong></div>
-            <div class="end-stat"><span>STAGE</span><strong id="end-stage">1</strong></div>
+            <div class="end-stat"><span>STAGE</span><strong id="end-stage">1/12</strong></div>
             <div class="end-stat"><span>MAX COMBO</span><strong id="end-combo">&times;1</strong></div>
-            <div class="end-stat"><span>COINS</span><strong id="end-coins">+0</strong></div>
+            <div class="end-stat"><span>CREDITS</span><strong id="end-coins">+0</strong></div>
           </div>
           <button id="btn-end-revive" class="btn-revive" type="button">
             &#127916; Second Chance Revive + Twin Lasers
           </button>
           <div class="end-actions">
             <button id="btn-end-retry" class="btn-primary" type="button">&#8635; Play Again</button>
-            <button id="btn-end-hub" class="btn-secondary" type="button">&#127968; Hub</button>
+            <button id="btn-end-hub" class="btn-secondary" type="button">&#128377;&#65039; Cabinet</button>
           </div>
         </div>
       </section>

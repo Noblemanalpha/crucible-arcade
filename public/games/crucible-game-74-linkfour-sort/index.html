@@ -1,87 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="magazine-category-print">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf3e6" />
+    <meta name="theme-color" content="#f4ebda" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23276B53'/%3E%3Crect x='10' y='12' width='44' height='9' rx='4' fill='%23F6C945'/%3E%3Crect x='10' y='24' width='44' height='9' rx='4' fill='%2357C278'/%3E%3Crect x='10' y='36' width='44' height='9' rx='4' fill='%235CA4F5'/%3E%3Crect x='10' y='48' width='44' height='9' rx='4' fill='%23B07AF2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF4E8' stroke='%231E1A16' stroke-width='4'/%3E%3Crect x='11' y='12' width='42' height='8' rx='4' fill='%23F3C94B'/%3E%3Crect x='11' y='24' width='42' height='8' rx='4' fill='%2364C995'/%3E%3Crect x='11' y='36' width='42' height='8' rx='4' fill='%235FA2EB'/%3E%3Crect x='11' y='48' width='42' height='8' rx='4' fill='%23AD7CE6'/%3E%3C/svg%3E"
     />
     <title>LinkFour: Category Sort Daily</title>
 
-    <script type="module" crossorigin src="./assets/app-b427fe5f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-46c7d129.css">
+    <script type="module" crossorigin src="./assets/app-76241d72.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-d33ded07.css">
   </head>
-  <body>
+  <body data-v4-theme="magazine-category-print">
     <div id="app">
-      <canvas id="game-canvas" aria-label="LinkFour 3D Puzzle Tabletop"></canvas>
+      <canvas id="game-canvas" aria-label="LinkFour 3D Editorial Puzzle Desk"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">LINKFOUR DAILY</div>
-        <div id="mk-hook-text" class="mk-hook">CAN YOU SPOT THE PURPLE TRAP?!</div>
+        <div id="mk-pill" class="mk-pill">LINKFOUR SUNDAY EDITION</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU SPOT THE PLUM WORDPLAY?!</div>
       </div>
 
-      <!-- Top-Left Compact HUD (leaves top-right completely clear for StudioHubKit bar!) -->
+      <!-- Editorial Magazine Cover Card Dock (Docked Left on Desktop / Bottom Sheet on Mobile beside live 3D desk) -->
+      <div id="ed-cover-dock" class="ed-cover-dock"></div>
+
+      <!-- Gameplay Top Bar: Editorial Stats + Live [data-v4-mission] Goal Ticker + Top-Right Editorial Toolbar -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip board-chip">
             <span id="hud-mode-label" class="chip-label">DAILY</span>
             <span id="hud-board-name" class="chip-val">#1</span>
           </div>
-          <div class="hud-chip streak-chip">
+          <div class="hud-chip streak-chip" title="Solved Streak">
             <span class="chip-ico" aria-hidden="true">🔥</span>
             <span id="hud-streak" class="chip-val">0</span>
           </div>
-          <div class="hud-chip hearts-chip">
-            <span class="chip-ico" aria-hidden="true">❤️</span>
+          <div class="hud-chip hearts-chip" title="Mistakes Remaining">
+            <span class="chip-ico" aria-hidden="true">♥</span>
             <span id="hud-hearts" class="chip-val">4</span>
           </div>
           <div id="hud-blitz-chip" class="hud-chip blitz-chip hidden">
-            <span class="chip-ico" aria-hidden="true">⏱️</span>
+            <span class="chip-ico" aria-hidden="true">⏱</span>
             <span id="hud-blitz" class="chip-val">60s</span>
           </div>
         </div>
+
+        <!-- Live Editorial Goal Banner -->
+        <div id="mission-banner" class="mission-banner" data-v4-mission="true" role="status">
+          <span class="mission-dots" id="mission-dots" aria-hidden="true">
+            <i data-tier="0"></i><i data-tier="1"></i><i data-tier="2"></i><i data-tier="3"></i>
+          </span>
+          <span id="mission-text" class="mission-text">Issue I • Puzzle 1 • Find 4 Hidden Groups of 4 Words (0/4 Solved • 4 Mistakes Left)</span>
+        </div>
+
+        <!-- Compact Editorial Toolbar (Top-Right) -->
+        <div id="ed-toolbar" class="ed-toolbar hidden">
+          <button id="btn-ed-help" class="ed-tool-btn" type="button" title="Replay 3-Beat Walkthrough">?</button>
+          <button id="btn-ed-music" class="ed-tool-btn" type="button" title="Toggle Sunday Cafe Piano Music">♪</button>
+          <button id="btn-ed-editions" class="ed-tool-btn ed-tool-wide" type="button" title="Desk &amp; Tile Editions">🎨 Desk</button>
+          <button id="btn-ed-menu" class="ed-tool-btn ed-tool-wide" type="button" title="Menu &amp; Pause (Esc)">☰ Menu</button>
+        </div>
       </header>
 
-      <!-- Optional Revealed Theme Hint Ribbon -->
+      <!-- Optional Revealed Theme Clue Ribbon -->
       <div id="theme-hint-pill" class="theme-hint-pill hidden" role="status">
-        <span id="theme-hint-text">💡 THEME</span>
+        <span id="theme-hint-text">💡 CATEGORY CLUE</span>
       </div>
 
-      <!-- Tactile Bottom Action Dock -->
+      <!-- Concise Hands-On 3-Beat Interactive Tutorial -->
+      <aside id="ed-tutorial" class="ed-tutorial hidden" data-v4-tutorial="true" aria-label="Interactive Tutorial"></aside>
+
+      <!-- Tactile Editorial Bottom Action Dock -->
       <nav id="action-dock" class="action-dock" aria-label="Puzzle Controls">
         <button id="btn-shuffle" class="dock-btn" type="button" title="Shuffle Tiles (S)">
-          <span class="dock-ico">🔀</span><span class="dock-lbl">Shuffle</span>
+          <span class="dock-ico">⇄</span><span class="dock-lbl">Shuffle</span>
         </button>
-        <button id="btn-deselect" class="dock-btn" type="button" title="Deselect All (D)">
+        <button id="btn-deselect" class="dock-btn" type="button" title="Clear Selection (D)">
           <span class="dock-ico">✕</span><span class="dock-lbl">Clear</span>
         </button>
-        <button id="btn-hint-spark" class="dock-btn dock-ad" type="button" title="Spark 2 Matching Tiles (Ad)">
-          <span class="dock-ico">✨</span><span class="dock-lbl">Hint</span>
+        <button id="btn-hint-spark" class="dock-btn dock-ad" type="button" title="Highlight 2 Linked Tiles (Ad)">
+          <span class="dock-ico">✦</span><span class="dock-lbl">Hint</span>
         </button>
         <button id="btn-hint-theme" class="dock-btn dock-ad" type="button" title="Reveal Category Name (Ad)">
           <span class="dock-ico">💡</span><span class="dock-lbl">Theme</span>
         </button>
-        <button id="btn-extra-hearts" class="dock-btn dock-ad hidden" type="button" title="Get +2 Extra Hearts (Ad)">
-          <span class="dock-ico">❤️</span><span class="dock-lbl">+2</span>
+        <button id="btn-extra-hearts" class="dock-btn dock-ad hidden" type="button" title="Get +2 Mistake Pips (Ad)">
+          <span class="dock-ico">♥</span><span class="dock-lbl">+2</span>
         </button>
-        <button id="btn-submit" class="dock-btn dock-submit" type="button" disabled title="Submit 4 Tiles (Enter)">
+        <button id="btn-submit" class="dock-btn dock-submit" type="button" disabled title="Submit 4 Selected Tiles (Enter)">
           ✓ SUBMIT <span id="submit-count">(0/4)</span>
         </button>
       </nav>
 
-      <!-- Board Complete / Out of Hearts Modal -->
+      <!-- Editorial Editions / How-To / Pause Sheet -->
+      <div id="ed-sheet-backdrop" class="ed-sheet-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="ed-sheet-card" class="ed-sheet-card"></div>
+      </div>
+
+      <!-- Editorial Puzzle Complete / Out of Mistakes Card -->
       <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
         <div class="result-card">
-          <div id="res-kicker" class="res-kicker">★ PARLOR SOLVE</div>
-          <h2 id="res-title" class="res-title">Board Cleared!</h2>
-          <p id="res-sub" class="res-sub">Flawless category sorting!</p>
+          <div class="sheet-top-rule"></div>
+          <div id="res-kicker" class="res-kicker">✦ SUNDAY EDITION SOLVE</div>
+          <h2 id="res-title" class="res-title">Puzzle Complete</h2>
+          <p id="res-sub" class="res-sub">All four hidden categories neatly filed.</p>
           <pre id="res-grid" class="res-grid"></pre>
           <div class="res-stats">
             <div><span>STREAK</span><b id="res-streak">1</b></div>
@@ -89,7 +117,7 @@
             <div><span>SCORE</span><b id="res-score">0</b></div>
           </div>
           <button id="btn-res-revive" class="res-btn res-btn-ad hidden" type="button">
-            🎬 Watch Ad for +2 Extra Hearts
+            🎬 Watch Quick Boost for +2 Mistake Pips
           </button>
           <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">
             ▶ Next Puzzle
@@ -109,6 +137,7 @@
 
       <!-- Toast Feedback -->
       <div id="toast" class="toast hidden" role="status"></div>
+      <div id="ed-toast" class="ed-toast hidden" role="status"></div>
     </div>
 
   

@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="coastal-terracotta-parkour">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#49A8F6" />
+    <meta name="theme-color" content="#E05A34" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3b4e'/%3E%3Cpath d='M16 44 L32 16 L48 44 L38 44 L32 32 L26 44 Z' fill='%23ffd22b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E05A34'/%3E%3Cpath d='M16 44 L32 16 L48 44 L38 44 L32 32 L26 44 Z' fill='%23FFF8EB'/%3E%3C/svg%3E"
     />
-    <title>One-Tap Roof Vault</title>
+    <title>One-Tap Roof Vault — Coastal Courier Tour</title>
 
-    <script type="module" crossorigin src="./assets/app-23b8721e.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-3ccf6d71.css">
+    <script type="module" crossorigin src="./assets/app-707477f1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-caf2df33.css">
   </head>
-  <body>
+  <body data-v4-theme="coastal-terracotta-parkour">
     <div id="app">
       <canvas id="game-canvas" aria-label="One-Tap Roof Vault 3D Game Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,16 +27,12 @@
         <div id="mk-hook-text" class="mk-hook">12 PERFECT VAULTS IN A ROW!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Bespoke Coastal Terracotta Gameplay HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
-          </div>
-          <div class="hud-chip dist-chip">
-            <span class="chip-label">DIST</span>
-            <span id="hud-dist" class="chip-val">0m</span>
           </div>
           <div id="hud-flow-chip" class="hud-chip flow-chip">
             <div class="flow-row">
@@ -53,15 +49,35 @@
           </div>
         </div>
 
+        <!-- Live Rooftop Courier District Mission HUD ([data-v4-mission]) -->
+        <div id="hud-mission" class="mission-hud" data-v4-mission="true">
+          <div class="mission-top-row">
+            <span id="mission-district" class="mission-district">D1 · TERRACOTTA QUAY</span>
+            <span id="mission-goal" class="mission-goal">BANNER 120m</span>
+          </div>
+          <div class="mission-track">
+            <div id="mission-fill" class="mission-fill"></div>
+          </div>
+        </div>
+
         <div class="hud-right">
+          <button
+            id="btn-tut-replay"
+            class="hud-btn icon-btn"
+            type="button"
+            aria-label="Replay 3-Beat Tutorial"
+            title="Replay 3-Beat Tutorial"
+          >
+            ?
+          </button>
           <button
             id="btn-hud-skin"
             class="hud-btn perk-btn"
             type="button"
-            aria-label="Golden Traceur Hoodie"
-            title="Unlock or Equip Golden Traceur Hoodie"
+            aria-label="Runner Locker"
+            title="Open Runner Skin Locker"
           >
-            &#9733; GOLD
+            🧥 SKINS
           </button>
           <button
             id="btn-reset"
@@ -81,51 +97,59 @@
           >
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button
+            id="btn-pause"
+            class="hud-btn icon-btn"
+            type="button"
+            aria-label="Pause Menu"
+            title="Pause Menu (Esc)"
+          >
+            &#9776;
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP / SPACE ON CYAN RING TO VAULT &bull; HOLD TO GLIDE &bull; S / SWIPE DOWN TO ROLL</span>
-      </div>
-
-      <!-- Zero-Dead-End Run Over Card (<0.20s Instant Retry + 3 Opt-In Rewarded Ads) -->
+      <!-- Zero-Dead-End Coastal Terracotta Run Over Card (<0.20s Instant Retry + 3 Opt-In Rewarded Ads) -->
       <div id="run-over-overlay" class="run-over-overlay hidden" role="dialog" aria-label="Run Over">
         <div class="run-over-card">
-          <div class="ro-badge" id="ro-reason">ROOFTOP WIPEOUT!</div>
-          <div class="ro-stats">
-            <div class="ro-stat">
-              <span class="ro-stat-label">SCORE</span>
-              <span class="ro-stat-val" id="ro-score">0</span>
+          <div class="ctp-tile-crest" aria-hidden="true"></div>
+          <div class="ro-inner">
+            <div class="ro-badge" id="ro-reason">ROOFTOP WIPEOUT!</div>
+            <div class="ro-district-line" id="ro-district">DISTRICT 1 · TERRACOTTA QUAY</div>
+            <div class="ro-stats">
+              <div class="ro-stat">
+                <span class="ro-stat-label">SCORE</span>
+                <span class="ro-stat-val" id="ro-score">0</span>
+              </div>
+              <div class="ro-stat">
+                <span class="ro-stat-label">DIST</span>
+                <span class="ro-stat-val" id="ro-dist">0m</span>
+              </div>
+              <div class="ro-stat">
+                <span class="ro-stat-label">BEST</span>
+                <span class="ro-stat-val" id="ro-best">0</span>
+              </div>
+              <div class="ro-stat">
+                <span class="ro-stat-label">VAULTS</span>
+                <span class="ro-stat-val" id="ro-vaults">0</span>
+              </div>
             </div>
-            <div class="ro-stat">
-              <span class="ro-stat-label">DIST</span>
-              <span class="ro-stat-val" id="ro-dist">0m</span>
-            </div>
-            <div class="ro-stat">
-              <span class="ro-stat-label">BEST</span>
-              <span class="ro-stat-val" id="ro-best">0</span>
-            </div>
-            <div class="ro-stat">
-              <span class="ro-stat-label">VAULTS</span>
-              <span class="ro-stat-val" id="ro-vaults">0</span>
-            </div>
-          </div>
 
-          <button id="btn-retry" class="ro-btn primary-btn" type="button">
-            INSTANT RETRY (SPACE / R)
-          </button>
+            <button id="btn-retry" class="ro-btn primary-btn" type="button">
+              INSTANT RETRY (SPACE / R)
+            </button>
 
-          <div class="ro-ads-grid">
-            <button id="btn-ad-revive" class="ro-btn ad-revive-btn" type="button">
-              <span class="ad-tag">AD</span> ZIP-LINE REVIVE (&times;2 FLOW)
-            </button>
-            <button id="btn-ad-overdrive" class="ro-btn ad-boost-btn" type="button">
-              <span class="ad-tag">AD</span> START AT &times;3 FLOW + SHIELD
-            </button>
-            <button id="btn-ad-skin" class="ro-btn ad-skin-btn" type="button">
-              <span class="ad-tag">AD</span> UNLOCK GOLDEN HOODIE
-            </button>
+            <div class="ro-ads-grid">
+              <button id="btn-ad-revive" class="ro-btn ad-revive-btn" type="button">
+                <span class="ad-tag">AD</span> ZIP-LINE REVIVE (&times;2 FLOW)
+              </button>
+              <button id="btn-ad-overdrive" class="ro-btn ad-boost-btn" type="button">
+                <span class="ad-tag">AD</span> START AT &times;3 FLOW + SHIELD
+              </button>
+              <button id="btn-ad-skin" class="ro-btn ad-skin-btn" type="button">
+                <span class="ad-tag">AD</span> UNLOCK SOLAR GOLD 24K
+              </button>
+            </div>
           </div>
         </div>
       </div>

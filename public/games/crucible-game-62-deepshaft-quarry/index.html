@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="subterranean-drill-console">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#2d2420" />
+    <meta name="theme-color" content="#1e1714" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb703'/%3E%3Cpolygon points='32,54 14,18 50,18' fill='%232563eb'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d97706'/%3E%3Cpolygon points='32,54 14,16 50,16' fill='%231e293b'/%3E%3Cpolygon points='32,48 20,20 44,20' fill='%23ffb703'/%3E%3C/svg%3E"
     />
     <title>DeepShaft Quarry: Drill Empire</title>
 
-    <script type="module" crossorigin src="./assets/app-97ee79fc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-98bbdd1b.css">
+    <script type="module" crossorigin src="./assets/app-d85705b9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-c0305293.css">
   </head>
-  <body>
+  <body data-v4-theme="subterranean-drill-console">
     <div id="app">
       <canvas id="game-canvas" aria-label="DeepShaft Quarry 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,17 +24,17 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">DEEPSHAFT QUARRY</div>
-        <div id="mk-hook-text" class="mk-hook">DIGGING 500M TO THE DIAMOND CORE!</div>
+        <div id="mk-hook-text" class="mk-hook">DIGGING 1200M TO THE DIAMOND HEART!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (leaves Top-Right completely clear for StudioHubKit bar & stratum badge!) -->
+      <!-- Industrial Quarry Top-Left Telemetry Chips -->
       <header id="hud-top">
         <div class="hud-chip cash-chip">
           <span class="chip-label">CASH</span>
           <span id="hud-cash" class="chip-val">$35</span>
         </div>
         <div class="hud-chip cargo-chip">
-          <span class="chip-label">CARGO</span>
+          <span class="chip-label">HOPPER</span>
           <span id="hud-cargo" class="chip-val">0/12</span>
         </div>
         <div class="hud-chip depth-chip">
@@ -42,7 +42,7 @@
           <span id="hud-depth" class="chip-val">0m</span>
         </div>
         <div id="hud-income-chip" class="hud-chip income-chip hidden">
-          <span class="chip-label">AUTO</span>
+          <span class="chip-label">CREW</span>
           <span id="hud-income" class="chip-val">$0/s</span>
         </div>
         <div id="hud-stars-chip" class="hud-chip stars-chip hidden">
@@ -51,12 +51,31 @@
         </div>
       </header>
 
+      <!-- Live 5-Strata Deep-Core Expedition Objective Strip ([data-v4-mission]) -->
+      <section id="mission-strip" class="v4-mission" data-v4-mission="1" aria-label="Deep-Core Expedition Objective">
+        <div class="mission-row">
+          <span id="mission-stage" class="mission-stage">STRATUM 1/5 · COPPER VEIN</span>
+          <span id="mission-relics" class="mission-relics">💎 0/6 RELICS</span>
+          <span id="mission-depth-target" class="mission-target">0m / 50m</span>
+        </div>
+        <div class="mission-track">
+          <div id="mission-progress-fill" class="mission-fill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Strata Breakthrough Celebration Banner -->
+      <div id="breakthrough-banner" class="breakthrough-banner hidden" role="status" aria-live="polite">
+        <div class="bt-kicker">⛏ STRATA BREAKTHROUGH!</div>
+        <div id="bt-title" class="bt-title">COPPER VEIN REACHED · 50M</div>
+        <div id="bt-reward" class="bt-reward">+$180 CASH · +15 COINS</div>
+      </div>
+
       <!-- Active Rewarded Boost Timer Pill -->
       <div id="boost-active-pill" class="boost-active-pill hidden">⚡ TURBO 45s</div>
 
-      <!-- Action Controls Rail (Left side above Upgrade Dock) -->
+      <!-- Action Controls Rail above Upgrade Dock -->
       <div id="action-rail">
-        <button id="btn-turbo" class="act-btn turbo-btn" type="button" title="Hold Space for Diamond Turbo-Bore">
+        <button id="btn-turbo" class="act-btn turbo-btn" type="button" title="Hold Space for Turbo Overdrive">
           <span class="act-main">⚡ TURBO</span>
           <span class="heat-track"><span id="turbo-heat-fill" class="heat-fill"></span></span>
         </button>
@@ -91,11 +110,11 @@
         </button>
       </div>
 
-      <!-- Bottom Compact Tycoon Upgrade Dock -->
+      <!-- Bottom Industrial Copper-Riveted Quarry Upgrade Console -->
       <nav id="upgrade-dock" aria-label="Quarry Upgrades">
         <button id="upg-drill" class="upg-card" type="button">
           <span class="upg-title">🔩 DRILL</span>
-          <span id="upg-drill-sub" class="upg-sub">Lv.1 Iron</span>
+          <span id="upg-drill-sub" class="upg-sub">T1 Iron</span>
           <span id="upg-drill-cost" class="upg-cost">$160</span>
         </button>
         <button id="upg-cargo" class="upg-card" type="button">
@@ -104,13 +123,13 @@
           <span id="upg-cargo-cost" class="upg-cost">$55</span>
         </button>
         <button id="upg-lift" class="upg-card" type="button">
-          <span class="upg-title">🏗️ LIFT</span>
+          <span class="upg-title">🏗️ LIFT+COOL</span>
           <span id="upg-lift-sub" class="upg-sub">×1.0 Sell</span>
           <span id="upg-lift-cost" class="upg-cost">$75</span>
         </button>
         <button id="upg-drone" class="upg-card" type="button">
-          <span class="upg-title">🤖 DRONE</span>
-          <span id="upg-drone-sub" class="upg-sub">0/6 Crew</span>
+          <span class="upg-title">🤖 CREW</span>
+          <span id="upg-drone-sub" class="upg-sub">0/6 Drones</span>
           <span id="upg-drone-cost" class="upg-cost">$95</span>
         </button>
         <button id="upg-tnt" class="upg-card" type="button">

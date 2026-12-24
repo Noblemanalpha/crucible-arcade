@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="spotlight-tv-quiz-stage">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#14245C" />
+    <meta name="theme-color" content="#0A1948" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='%23facc15'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='22' font-weight='900' fill='%2310204a' font-family='sans-serif'%3E$%3C/text%3E%3C/svg%3E"
     />
     <title>Millionaire Quiz: Studio Showdown</title>
 
-    <script type="module" crossorigin src="./assets/app-a0f9e0ad.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-f53ecdf3.css">
+    <script type="module" crossorigin src="./assets/app-87d46a61.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-e53c41cd.css">
   </head>
-  <body>
+  <body data-v4-theme="spotlight-tv-quiz-stage">
     <div id="app">
       <canvas id="game-canvas" aria-label="Millionaire Quiz 3D Broadcast Studio Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,8 +27,12 @@
         <div id="mk-hook-text" class="mk-hook">WOULD YOU RISK $500,000 ON THIS?</div>
       </div>
 
-      <!-- Top-Left Studio Broadcast HUD (guaranteed zero overlap with StudioHubKit top-right bar) -->
+      <!-- Top-Left Studio Broadcast HUD -->
       <header id="hud-top-left" class="hud-top-left hidden">
+        <div class="hud-chip live-chip">
+          <span class="live-dot"></span>
+          <span class="live-txt">ON AIR</span>
+        </div>
         <div class="hud-chip prize-chip">
           <span id="hud-q-num" class="chip-kicker">Q1/15</span>
           <span id="hud-prize" class="chip-val">$100</span>
@@ -43,6 +47,41 @@
         </button>
       </header>
 
+      <!-- Live Broadcast Mission HUD (v4.0 Pillar 5) -->
+      <div id="v4-mission-hud" class="v4-mission-hud hidden" data-v4-mission="1" role="status">
+        Q1/15 • Playing for $100 • Reach $1,000 Safe Haven &amp; Climb to $1,000,000!
+      </div>
+
+      <!-- Charismatic Host "Reginald Gold" Speech Callout Banner (v4.0 Pillar 1) -->
+      <div id="host-callout" class="host-callout hidden" data-tone="gold" aria-live="polite">
+        <div class="host-avatar" aria-hidden="true">🎙️</div>
+        <div class="host-copy">
+          <div class="host-head-row">
+            <span id="host-speaker" class="host-speaker">REGINALD GOLD</span>
+            <span id="host-tag" class="host-tag">HOT SEAT</span>
+          </div>
+          <div id="host-line" class="host-line">"Lights down! For $100, let's get this studio roaring!"</div>
+        </div>
+      </div>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial (v4.0 Pillar 5) -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" role="region" aria-label="Show Tutorial">
+        <div class="tut-top">
+          <span id="tut-step-badge" class="tut-step-badge">GUIDE 1/3</span>
+          <div class="tut-dots" id="tut-dots">
+            <span class="tut-dot act"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <div id="tut-text" class="tut-text">Pick Answer A/B/C/D (or Keys 1–4) &amp; Lock In Your Final Answer!</div>
+        <div class="tut-foot">
+          <span id="tut-hint" class="tut-hint">Tap any choice below or press 1–4</span>
+          <button id="btn-tut-next" class="tut-next-btn" type="button">Next →</button>
+        </div>
+      </div>
+
       <!-- 15-Rung Broadcast Money Ladder (Right Rail on Desktop, Slide Drawer on Mobile) -->
       <aside id="ladder-rail" class="ladder-rail hidden" aria-label="Prize Money Ladder">
         <div class="ladder-head">
@@ -52,27 +91,27 @@
         <ol id="ladder-list" class="ladder-list"></ol>
       </aside>
 
-      <!-- Bottom Broadcast Quiz Console (Flex Column = Zero Overlaps on Desktop & 540x960 Mobile!) -->
+      <!-- Bottom Broadcast Quiz Console (Flex Column = Zero Overlaps on Desktop & Mobile!) -->
       <section id="quiz-console" class="quiz-console hidden" aria-label="Quiz Broadcast Console">
-        <!-- Lifeline Visual Output (Ask Studio Bar Chart OR Call Expert Card) -->
+        <!-- Lifeline Visual Output (Ask-the-Audience Bar Chart OR Phone-a-Genius Card) -->
         <div id="lifeline-popover" class="lifeline-popover hidden" aria-live="polite"></div>
 
         <!-- Lifelines & Walk Away Row -->
         <div id="lifeline-row" class="lifeline-row">
-          <button id="btn-ll-5050" class="ll-btn" type="button" title="50:50 — Remove 2 wrong answers">
+          <button id="btn-ll-5050" class="ll-btn" type="button" title="50:50 — Zap away 2 wrong answers">
             <span class="ll-ico">✂️</span><span class="ll-lbl">50:50</span>
           </button>
-          <button id="btn-ll-poll" class="ll-btn" type="button" title="Ask The Studio Audience">
-            <span class="ll-ico">📊</span><span class="ll-lbl">Studio</span>
+          <button id="btn-ll-poll" class="ll-btn" type="button" title="Ask the Live Studio Audience">
+            <span class="ll-ico">📊</span><span class="ll-lbl">Audience</span>
           </button>
-          <button id="btn-ll-expert" class="ll-btn" type="button" title="Call A Studio Expert">
-            <span class="ll-ico">📞</span><span class="ll-lbl">Expert</span>
+          <button id="btn-ll-expert" class="ll-btn" type="button" title="Phone a Genius Hotline">
+            <span class="ll-ico">📞</span><span class="ll-lbl">Genius</span>
           </button>
           <button id="btn-ll-swap" class="ll-btn ll-ad" type="button" title="Watch Rewarded Ad to Swap Tough Question">
             <span class="ll-ico">🔄</span><span class="ll-lbl">Swap 🎬</span>
           </button>
-          <button id="btn-walk-away" class="ll-btn ll-walk" type="button" title="Bank your current winnings safely">
-            <span class="ll-ico">💼</span><span id="walk-away-lbl" class="ll-lbl">Walk $0</span>
+          <button id="btn-walk-away" class="ll-btn ll-walk" type="button" title="Walk Away unlocks after Tier 5 ($1,000 Safe Haven)">
+            <span class="ll-ico">💼</span><span id="walk-away-lbl" class="ll-lbl">Walk (Q5+)</span>
           </button>
         </div>
 
@@ -89,16 +128,16 @@
         <!-- 4 Tactile A/B/C/D Broadcast Answer Lozenges -->
         <div id="answers-grid" class="answers-grid" role="group" aria-label="Answer Choices">
           <button class="ans-btn" data-idx="0" type="button">
-            <span class="ans-badge">◆ A</span><span class="ans-text">Option A</span>
+            <span class="ans-badge">◆ A</span><span class="ans-text">Option A</span><span class="ans-key">1</span>
           </button>
           <button class="ans-btn" data-idx="1" type="button">
-            <span class="ans-badge">◆ B</span><span class="ans-text">Option B</span>
+            <span class="ans-badge">◆ B</span><span class="ans-text">Option B</span><span class="ans-key">2</span>
           </button>
           <button class="ans-btn" data-idx="2" type="button">
-            <span class="ans-badge">◆ C</span><span class="ans-text">Option C</span>
+            <span class="ans-badge">◆ C</span><span class="ans-text">Option C</span><span class="ans-key">3</span>
           </button>
           <button class="ans-btn" data-idx="3" type="button">
-            <span class="ans-badge">◆ D</span><span class="ans-text">Option D</span>
+            <span class="ans-badge">◆ D</span><span class="ans-text">Option D</span><span class="ans-key">4</span>
           </button>
         </div>
       </section>

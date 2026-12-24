@@ -1,103 +1,133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="sticker-bombed-memelab-zine">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#fff4de" />
+    <meta name="theme-color" content="#ffe838" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4d8d'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ffd43b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffe838' stroke='%23161426' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ff2e93'/%3E%3C/svg%3E"
     />
     <title>MemeLab: Brainrot Evolution Merge</title>
 
-    <script type="module" crossorigin src="./assets/app-9548dfeb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-53688f07.css">
+    <script type="module" crossorigin src="./assets/app-413f8393.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-24a3ade5.css">
   </head>
-  <body>
+  <body data-v4-theme="sticker-bombed-memelab-zine">
     <div id="app">
       <canvas id="game-canvas" aria-label="MemeLab 3D Evolution Laboratory Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">MEMELAB 3D</div>
-        <div id="mk-hook-text" class="mk-hook">MERGING ESPRESSO BEAN INTO GIGA-CROWN!!</div>
+        <div id="mk-pill" class="mk-pill">MEMELAB 3D · 14 CREATURES</div>
+        <div id="mk-hook-text" class="mk-hook">MERGING TOAST-NUGGET INTO 24K GIGACAPYBARA!!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (Leaves Top-Right Clear for StudioHubKit Shop/Menu Bar) -->
+      <!-- Top-Left Comic-Zine HUD -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip clout-chip" title="Total Lab Clout">
-            <span class="chip-ico">⚡</span>
+          <div class="hud-chip views-chip" title="Total Viral Views">
+            <span class="chip-ico">👁️</span>
             <div class="chip-stack">
-              <span class="chip-label">CLOUT</span>
-              <span id="hud-clout" class="chip-val">0</span>
+              <span class="chip-label">VIEWS</span>
+              <span id="hud-views" class="chip-val">0</span>
             </div>
           </div>
-          <div class="hud-chip rate-chip" title="Passive Clout per Second">
-            <span id="hud-rate" class="chip-val rate-val">+8/s</span>
+          <div class="hud-chip rate-chip" title="Views per Second">
+            <span id="hud-rate" class="chip-val rate-val">+16/s</span>
           </div>
-          <div class="hud-chip codex-chip" title="Specimens Discovered">
-            <span class="chip-ico">🧬</span>
-            <span id="hud-codex-count" class="chip-val">1/12</span>
+          <div class="hud-chip subs-chip" title="Viral Channel Subscribers">
+            <span class="chip-ico">📺</span>
+            <span id="hud-subs" class="chip-val">100</span>
           </div>
-          <div id="hud-stars-chip" class="hud-chip stars-chip hidden" title="Viral Stars (+50% Clout/sec each)">
-            <span class="chip-ico">⭐</span>
-            <span id="hud-stars" class="chip-val">0</span>
+          <div class="hud-chip gems-chip" title="Memedex Gems">
+            <span class="chip-ico">💎</span>
+            <span id="hud-gems" class="chip-val">0</span>
           </div>
+          <button id="hud-dex-chip" class="hud-chip codex-chip" type="button" title="Open 14-Creature Memedex">
+            <span class="chip-ico">📖</span>
+            <span id="hud-codex-count" class="chip-val">1/14</span>
+          </button>
           <div id="hud-boost-chip" class="hud-chip boost-chip hidden">
-            <span id="hud-boost-text" class="chip-val">🔥 3× 60s</span>
+            <span id="hud-boost-text" class="chip-val">🔥 2× FEVER 20s</span>
           </div>
+        </div>
+
+        <!-- Live Mission Story Ribbon -->
+        <div id="mission-hud" class="mission-hud" data-v4-mission>
+          <span class="mission-tag">🎬 LIVE GOAL</span>
+          <span id="mission-text" class="mission-text">Studio 1/4: Bedroom Stream Desk • Evolve Tier 4 Cactus-Cat (1/14 Memedex) &amp; Hit 1,000 Views!</span>
         </div>
       </header>
 
-      <!-- Dramatic Non-Blocking Discovery Spotlight Pop-Up -->
+      <!-- Dramatic Non-Blocking Discovery Spotlight Banner -->
       <div id="discovery-banner" class="discovery-banner hidden" role="status" aria-live="polite">
-        <div class="disc-kicker">✨ NEW SPECIMEN DISCOVERED!</div>
+        <div class="disc-kicker">✨ NEW MEMEDEX DISCOVERY! (+GEMS READY!)</div>
         <div class="disc-row">
-          <span id="disc-emoji" class="disc-emoji">🦈</span>
+          <span id="disc-emoji" class="disc-emoji">🐸</span>
           <div class="disc-meta">
-            <div id="disc-title" class="disc-title">Tier 2 · Cappuccino Shark</div>
-            <div id="disc-sub" class="disc-sub">"SNEAKER-FIN CHOMP!" · +6 Clout/s</div>
+            <div id="disc-title" class="disc-title">Tier 2 · Scream-Frog</div>
+            <div id="disc-sub" class="disc-sub">"REEEE-RIBBIT!" · +12 Views/s · Claim +15 💎</div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Action Dock (Thumb-Friendly Desktop + Mobile) -->
-      <nav id="bottom-dock" class="bottom-dock" aria-label="Lab Controls">
-        <button id="btn-capsule" class="dock-btn capsule-btn" type="button" title="Spawn Mystery Capsule (Space)">
+      <!-- Hands-On 3-Beat Interactive Tutorial Speech Bubble -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial role="status" aria-live="polite">
+        <div class="tut-steps">
+          <span class="tut-dot active" data-step="1">1</span>
+          <span class="tut-dot" data-step="2">2</span>
+          <span class="tut-dot" data-step="3">3</span>
+        </div>
+        <div class="tut-body">
+          <div id="tut-title" class="tut-title">BEAT 1/3 · POP THE VIRAL POD!</div>
+          <div id="tut-desc" class="tut-desc">Click the glowing Tube Dispenser, press Space, or tap SPAWN POD to pop goofy 3D Meme-Creatures!</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip" type="button" aria-label="Skip Tutorial">Skip ✕</button>
+      </div>
+
+      <!-- Bottom Comic-Zine Action Dock (Thumb-Friendly Desktop + Mobile) -->
+      <nav id="bottom-dock" class="bottom-dock" aria-label="MemeLab Controls">
+        <button id="btn-capsule" class="dock-btn capsule-btn" type="button" title="Pop Viral Pod (Space)">
           <span class="cap-fill" id="capsule-fill"></span>
           <span class="cap-content">
-            <span class="cap-ico">💊</span>
+            <span class="cap-ico">🧪</span>
             <span class="cap-labels">
-              <strong>CAPSULE</strong>
+              <strong>SPAWN POD</strong>
               <small id="capsule-meta">T1 · 4/16</small>
             </span>
           </span>
         </button>
 
-        <button id="btn-upgrades" class="dock-btn" type="button" title="Lab Upgrades">
+        <button id="btn-automerge" class="dock-btn automerge-btn" type="button" title="Instant Auto-Merge Matching Pair (M)">
           <span class="dock-ico">⚡</span>
-          <span class="dock-lbl">Upgrades</span>
+          <span class="dock-lbl">AUTO-MERGE</span>
+        </button>
+
+        <button id="btn-fever" class="dock-btn fever-btn" type="button" title="Viral Hype Fever (2× Views + Disco Strobe!)">
+          <span class="fever-fill" id="fever-fill"></span>
+          <span class="dock-ico">🔥</span>
+          <span id="fever-lbl" class="dock-lbl">FEVER 60%</span>
+        </button>
+
+        <button id="btn-upgrades" class="dock-btn" type="button" title="Upgrades & 4 Studio Labs">
+          <span class="dock-ico">🏗️</span>
+          <span class="dock-lbl">Studio</span>
           <span id="badge-upgrades" class="dock-badge hidden">!</span>
         </button>
 
-        <button id="btn-codex" class="dock-btn" type="button" title="Specimen Codex & Prestige">
-          <span class="dock-ico">🧬</span>
-          <span class="dock-lbl">Codex</span>
-          <span id="badge-prestige" class="dock-badge prestige-dot hidden">★</span>
-        </button>
-
-        <button id="btn-boosts" class="dock-btn boost-dock-btn" type="button" title="Viral Boosts (Rewarded Ads)">
-          <span class="dock-ico">🎬</span>
-          <span class="dock-lbl">Boosts</span>
+        <button id="btn-codex" class="dock-btn" type="button" title="14-Creature Memedex & Boosts">
+          <span class="dock-ico">📖</span>
+          <span class="dock-lbl">Memedex</span>
+          <span id="badge-dex" class="dock-badge prestige-dot hidden">💎</span>
         </button>
       </nav>
 
-      <!-- Clean Slide-Up Drawer for Upgrades / Codex+Prestige / Boosts -->
+      <!-- Comic-Zine Lab Drawer (Upgrades / 4 Studios / 14-Creature Memedex / Viral Boosts) -->
       <div id="drawer-backdrop" class="drawer-backdrop hidden">
         <section id="lab-drawer" class="lab-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
           <div class="drawer-head">
@@ -107,8 +137,9 @@
             </div>
             <div class="drawer-tabs">
               <button class="dtab" data-tab="upgrades" type="button">⚡ Upgrades</button>
-              <button class="dtab" data-tab="codex" type="button">🧬 Codex</button>
-              <button class="dtab" data-tab="boosts" type="button">🎬 Boosts</button>
+              <button class="dtab" data-tab="studios" type="button">🎬 4 Studios</button>
+              <button class="dtab" data-tab="codex" type="button">📖 Memedex</button>
+              <button class="dtab" data-tab="boosts" type="button">🚀 Boosts</button>
             </div>
           </div>
           <div id="drawer-body" class="drawer-body"></div>
@@ -118,7 +149,7 @@
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Viral Boost...</div>
       </div>
 
       <!-- Toast Feedback -->

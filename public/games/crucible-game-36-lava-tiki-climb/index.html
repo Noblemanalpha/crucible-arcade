@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="carved-bamboo-volcano-totem">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -11,23 +11,23 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4e1a'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23ffd43b'/%3E%3Ccircle cx='32' cy='36' r='8' fill='%232b7bff'/%3E%3C/svg%3E"
     />
-    <title>Lava Tiki Climb 2P</title>
+    <title>Lava Tiki Climb</title>
 
-    <script type="module" crossorigin src="./assets/app-c2305a43.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-7e397f79.css">
+    <script type="module" crossorigin src="./assets/app-3e065f3b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-d7b1137d.css">
   </head>
   <body>
     <div id="app">
-      <canvas id="game-canvas" aria-label="Lava Tiki Climb 2P 3D Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Lava Tiki Climb 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">LAVA TIKI CLIMB 2P</div>
+        <div id="mk-pill" class="mk-pill">LAVA TIKI CLIMB</div>
         <div id="mk-hook-text" class="mk-hook">DON&apos;T TOUCH THE RISING LAVA!!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Carved Teak & Bamboo HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip alt-chip">
@@ -38,6 +38,10 @@
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
+          </div>
+          <div id="hud-timer-chip" class="hud-chip timer-chip">
+            <span class="chip-label">TIME</span>
+            <span id="hud-timer" class="chip-val">0.0s</span>
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;2</span>
@@ -50,8 +54,8 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Toggle 1P vs AI / Local 2P">
-            <span id="mode-label">1P vs AI</span>
+          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Cycle Mode: 1P Solo / 1P vs Rival AI / 2P Local">
+            <span id="mode-label">1P SOLO</span>
           </button>
           <button id="btn-rocket-ad" class="hud-btn boost-btn" type="button" title="Watch Rewarded Boost for +30m Rocket Head-Start">
             &#128640; +30m
@@ -68,20 +72,46 @@
         </div>
       </header>
 
+      <!-- Volcano Escape Mission HUD -->
+      <div id="mission-hud" class="mission-hud" data-v4-mission="emerald-summit-idol" aria-live="polite">
+        <span class="mission-icon">&#127755;</span>
+        <div class="mission-body">
+          <span id="mission-text" class="mission-text">Climb 150m to the Emerald Summit Idol before the Magma Surges!</span>
+          <div class="mission-bar-track">
+            <div id="mission-bar-fill" class="mission-bar-fill"></div>
+          </div>
+        </div>
+        <span id="mission-tag" class="mission-tag">SOLO TRIAL</span>
+      </div>
+
+      <!-- 3-Beat Interactive Volcano Tutorial -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="3-beat" role="region" aria-label="Interactive Climbing Tutorial">
+        <div class="tut-pips">
+          <span id="tut-pip-0" class="tut-pip active">1</span>
+          <span id="tut-pip-1" class="tut-pip">2</span>
+          <span id="tut-pip-2" class="tut-pip">3</span>
+        </div>
+        <div class="tut-content">
+          <div id="tut-title" class="tut-title">BEAT 1/3 · JUMP &amp; DOUBLE-JUMP</div>
+          <div id="tut-desc" class="tut-desc">Move with A/D &amp; press W / SPACE twice in mid-air to reach high ledges!</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip &times;</button>
+      </div>
+
       <!-- Compact Vertical Altitude Race Rail (Right Edge) -->
       <aside id="race-rail" aria-label="Climb Progress">
-        <div class="rail-crown" title="150m Golden Volcano Crown">&#128081;</div>
+        <div class="rail-crown" title="150m Emerald Summit Idol">&#128142;</div>
         <div class="rail-track">
           <div id="rail-lava" class="rail-lava"></div>
-          <div id="rail-p2" class="rail-marker rail-p2" title="P2 / Rival">2</div>
+          <div id="rail-p2" class="rail-marker rail-p2 hidden" title="P2 / Rival">2</div>
           <div id="rail-p1" class="rail-marker rail-p1" title="P1">1</div>
         </div>
         <div class="rail-base">0m</div>
       </aside>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
+      <!-- Non-Blocking Frame-1 Cue Pill (compat slot) -->
       <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">P1: A/D + W/SPACE &bull; RACE TO 150m CROWN!</span>
+        <span id="cue-text">A/D + W/SPACE (DOUBLE-JUMP!) &bull; REACH THE 150m EMERALD IDOL!</span>
       </div>
 
       <!-- Mobile Touch Controls (auto-shown on coarse pointer / narrow portrait) -->
@@ -95,11 +125,12 @@
         </div>
       </div>
 
-      <!-- End-of-Run / Summit Victory / Lava Rescue Card -->
+      <!-- End-of-Run / Summit Victory / Lava Rescue Carved Plaque -->
       <section id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
         <div class="result-card">
-          <div id="result-badge" class="result-badge">VOLCANO RACE</div>
-          <h2 id="result-title" class="result-title">P1 REACHED THE CROWN!</h2>
+          <div class="result-leaf-trim"></div>
+          <div id="result-badge" class="result-badge">VOLCANO ASCENT</div>
+          <h2 id="result-title" class="result-title">EMERALD IDOL CLAIMED!</h2>
           <p id="result-sub" class="result-sub">You outclimbed the rising magma!</p>
           <div class="result-stats">
             <div class="stat-box">
@@ -107,8 +138,8 @@
               <span id="stat-p1-alt" class="stat-val">0m</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">RIVAL ALT</span>
-              <span id="stat-p2-alt" class="stat-val">0m</span>
+              <span id="stat-second-label" class="stat-label">TIME</span>
+              <span id="stat-p2-alt" class="stat-val">0.0s</span>
             </div>
             <div class="stat-box">
               <span class="stat-label">SCORE</span>
@@ -122,7 +153,7 @@
 
           <div class="result-actions">
             <button id="btn-rematch" class="primary-btn" type="button">
-              PLAY AGAIN <span class="key-hint">(R / SPACE)</span>
+              CLIMB AGAIN <span class="key-hint">(R / SPACE)</span>
             </button>
             <button id="btn-revive-ad" class="reward-btn revive-btn hidden" type="button">
               &#128737; MAGMA SHIELD REVIVE (AD)

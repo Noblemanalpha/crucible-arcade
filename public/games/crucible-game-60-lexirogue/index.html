@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="tabletop-letter-relic-felt">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#1e3a34" />
+    <meta name="theme-color" content="#3a0f1c" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a34'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23f6eedc' stroke='%23e5b24b' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='32' fill='%2324180f'%3EL%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c1122'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23f7ebd2' stroke='%23e3b24c' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='34' fill='%2329140a'%3EL%3C/text%3E%3C/svg%3E"
     />
     <title>LexiRogue: Word Combo Deckbuilder</title>
 
-    <script type="module" crossorigin src="./assets/app-fd51dfa9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-3072c82a.css">
+    <script type="module" crossorigin src="./assets/app-6eb99a6d.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2a018f68.css">
   </head>
-  <body>
+  <body data-v4-theme="tabletop-letter-relic-felt">
     <div id="app">
       <canvas id="game-canvas" aria-label="LexiRogue 3D Word Deckbuilder Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,44 +27,76 @@
         <div id="mk-hook-text" class="mk-hook">1 WORD &times; 6 RELICS = 12,800 PTS!</div>
       </div>
 
-      <!-- Top-Left Blind Progress & Hand Counter HUD (strictly clear of top-right StudioHubKit bar) -->
-      <section id="hud-blind" class="hud-blind" aria-label="Stage Blind Status">
+      <!-- Top-Left Ante Boss Blind Mission Plaque ([data-v4-mission]) -->
+      <section id="hud-blind" class="hud-blind" data-v4-mission="true" aria-label="Ante Blind Objective">
         <div class="blind-row-top">
           <span id="hud-ante-badge" class="ante-pill">ANTE 1</span>
-          <span id="hud-stage-name" class="stage-name">SCRIBE DESK</span>
-          <button id="btn-mute" class="mini-icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <span id="hud-stage-name" class="stage-name">PARLOR TABLE</span>
+          <button id="btn-mute" class="mini-icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Lounge Audio">
             <span id="mute-icon">&#128266;</span>
           </button>
         </div>
+
+        <div id="hud-mission-goal" class="mission-goal-line">Score 300+ Pts in 4 Hands!</div>
 
         <div class="blind-bar-wrap">
           <div id="hud-blind-fill" class="blind-bar-fill" style="width: 0%"></div>
           <div class="blind-bar-text">
             <span id="hud-blind-score">0</span>
             <span class="blind-slash">/</span>
-            <span id="hud-blind-target">80</span>
+            <span id="hud-blind-target">300</span>
           </div>
         </div>
 
         <div class="blind-meta-row">
           <span class="meta-pill hands-pill">HANDS <b id="hud-hands">4</b></span>
-          <span class="meta-pill disc-pill">DISCARD <b id="hud-discards">3</b></span>
-          <span id="hud-twist-pill" class="twist-pill hidden">TWIST</span>
+          <span class="meta-pill disc-pill">REDRAW <b id="hud-discards">3</b></span>
+          <span id="hud-ante-pips" class="ante-pips" aria-label="4-Ante Run Progress">
+            <i class="pip cur">I</i><i class="pip">II</i><i class="pip">III</i><i class="pip boss">IV</i>
+          </span>
         </div>
+        <div id="hud-twist-pill" class="twist-pill hidden">TWIST</div>
       </section>
 
-      <!-- Live Balatro-Style Chips x Mult Formula Bar -->
+      <!-- Live Balatro-Style Chips x Mult = Total Plaque -->
       <section id="formula-bar" class="formula-bar" aria-live="polite">
-        <div id="formula-word" class="formula-word">PICK TILES OR TYPE A WORD</div>
+        <div id="formula-word" class="formula-word">CARVE A 3+ LETTER WORD</div>
         <div class="formula-math">
-          <span id="formula-chips" class="math-box chips-box">0</span>
+          <div class="math-col">
+            <span class="math-lbl">CHIPS</span>
+            <span id="formula-chips" class="math-box chips-box">0</span>
+          </div>
           <span class="math-op">&times;</span>
-          <span id="formula-mult" class="math-box mult-box">1</span>
+          <div class="math-col">
+            <span class="math-lbl">MULT</span>
+            <span id="formula-mult" class="math-box mult-box">1</span>
+          </div>
           <span class="math-op">=</span>
-          <span id="formula-total" class="math-box total-box">0</span>
+          <div class="math-col">
+            <span class="math-lbl">TOTAL</span>
+            <span id="formula-total" class="math-box total-box">0</span>
+          </div>
         </div>
         <div id="relic-strip" class="relic-strip"></div>
       </section>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial ([data-v4-tutorial]) -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-head">
+          <span id="tut-beat-pill" class="tut-beat-pill">STEP 1 / 3</span>
+          <strong id="tut-title" class="tut-title">Spell on the Brass Tray</strong>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <p id="tut-body" class="tut-body">
+          Tap 3+ carved tiles (or type A–Z!) to spell an English word. Slots #2 &amp; #4 trigger <b>2&times;L</b> and <b>3&times;W</b> bonuses!
+        </p>
+        <div class="tut-dots">
+          <span id="tut-dot-1" class="tut-dot active"></span>
+          <span id="tut-dot-2" class="tut-dot"></span>
+          <span id="tut-dot-3" class="tut-dot"></span>
+          <button id="btn-tut-done" class="tut-done-btn hidden" type="button">Got It!</button>
+        </div>
+      </aside>
 
       <!-- Bottom Tactile Action Dock -->
       <footer id="action-dock" class="action-dock">
@@ -77,21 +109,41 @@
         <button id="btn-play" class="dock-btn dock-play" type="button" disabled title="Play Word (Enter)">
           &#9654; PLAY WORD
         </button>
-        <button id="btn-discard" class="dock-btn dock-warn" type="button" title="Discard Selected Tiles">
-          &#9851; DISCARD
+        <button id="btn-discard" class="dock-btn dock-warn" type="button" title="Redraw Selected Tiles">
+          &#9851; REDRAW
         </button>
-        <button id="btn-boost" class="dock-btn dock-gold" type="button" title="Free Wild Tile or Extra Hands">
+        <button id="btn-boost" class="dock-btn dock-gold" type="button" title="Free Wild Prism or Extra Hands">
           &#127916; BOOST
         </button>
       </footer>
 
-      <!-- Relic Draft Modal (after clearing each Ante Blind) -->
-      <div id="draft-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Draft a Score Relic">
+      <!-- Between-Round 3-Choice Relic & Tile-Enhancement Shop -->
+      <div id="draft-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Parlor Relic Shop">
         <div class="lexi-card draft-card">
           <div id="draft-kicker" class="modal-kicker">&#127942; BLIND SHATTERED!</div>
-          <h2 id="draft-title" class="modal-title">Draft 1 Score Relic</h2>
-          <p id="draft-sub" class="modal-sub">+50 Coins earned! Mount a new brass Relic onto your walnut tray:</p>
+          <h2 id="draft-title" class="modal-title">Parlor Relic Shop</h2>
+          <p id="draft-sub" class="modal-sub">+50 Coins earned! Mount a sculpted 3D Relic onto your pedestal:</p>
           <div id="draft-grid" class="draft-grid"></div>
+
+          <!-- Bonus Tile-Enhancement Forge Station -->
+          <div class="shop-foil-station">
+            <div class="shop-foil-head">
+              <span>&#10024; BONUS FOIL STATION (FREE 1 PER SHOP)</span>
+              <small id="shop-foil-status">Pick 1 tile enhancement for your next rack</small>
+            </div>
+            <div class="shop-foil-row">
+              <button id="btn-foil-gold" class="foil-btn foil-gold" type="button" data-foil="gold">
+                <b>24K Foil</b><small>+12 Chips</small>
+              </button>
+              <button id="btn-foil-ruby" class="foil-btn foil-ruby" type="button" data-foil="ruby">
+                <b>Crimson</b><small>&times;1.5 Mult</small>
+              </button>
+              <button id="btn-foil-glass" class="foil-btn foil-glass" type="button" data-foil="glass">
+                <b>Crystal</b><small>&times;2.5 Mult</small>
+              </button>
+            </div>
+          </div>
+
           <div class="draft-footer">
             <button id="btn-reroll-coins" class="modal-btn modal-sec" type="button">
               &#129689; Reroll (25)
@@ -109,9 +161,9 @@
       <!-- Opt-In Rewarded Ad Boost Drawer -->
       <div id="boost-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Sponsor Boosts">
         <div class="lexi-card boost-card">
-          <div class="modal-kicker">&#10024; OPTIONAL REWARDED BOOSTS</div>
+          <div class="modal-kicker">&#10024; OPTIONAL PARLOR BOOSTS</div>
           <h2 class="modal-title">Supercharge Your Rack</h2>
-          <p class="modal-sub">Choose an optional sponsor boost to ignite massive combo cascades:</p>
+          <p class="modal-sub">Choose an optional sponsor boost to ignite massive CHIPS &times; MULT cascades:</p>
           <div class="boost-list">
             <button id="btn-ad-wild" class="boost-option" type="button">
               <span class="boost-ico">&#9733;</span>
@@ -124,22 +176,22 @@
             <button id="btn-ad-hands" class="boost-option" type="button">
               <span class="boost-ico">&#128293;</span>
               <span class="boost-copy">
-                <b>+2 Extra Hands &amp; +2 Discards</b>
+                <b>+2 Extra Hands &amp; +2 Redraws</b>
                 <small>Extend your Blind attempt for clutch boss shatters!</small>
               </span>
               <span class="boost-tag">&#127916; FREE</span>
             </button>
           </div>
-          <button id="btn-boost-close" class="modal-btn modal-sec" type="button">Back to Desk</button>
+          <button id="btn-boost-close" class="modal-btn modal-sec" type="button">Back to Table</button>
         </div>
       </div>
 
-      <!-- Run Over / Ante 10 Victory Modal -->
+      <!-- Run Over / Grand Boss Victory Modal -->
       <div id="end-modal" class="lexi-modal hidden" role="dialog" aria-modal="true" aria-label="Run Summary">
         <div class="lexi-card end-card">
           <div id="end-kicker" class="modal-kicker">RUN COMPLETE</div>
           <h2 id="end-title" class="modal-title">Out of Hands!</h2>
-          <p id="end-sub" class="modal-sub">Every Ante brings wilder Relic synergies.</p>
+          <p id="end-sub" class="modal-sub">Every Ante unlocks wilder 3D Relic synergies.</p>
           <div class="end-stats">
             <div class="stat-pill"><span>ANTE</span><b id="end-ante">1</b></div>
             <div class="stat-pill"><span>TOTAL SCORE</span><b id="end-score">0</b></div>
@@ -152,7 +204,7 @@
             &#127916; Clutch Rescue: +2 Hands &amp; Wild &#9733;
           </button>
           <button id="btn-end-endless" class="modal-btn modal-prim hidden" type="button">
-            &#9889; CONTINUE TO ENDLESS ANTE 11!
+            &#9889; CONTINUE TO MASTER ANTES!
           </button>
         </div>
       </div>

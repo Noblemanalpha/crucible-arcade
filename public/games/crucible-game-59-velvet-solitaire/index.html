@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="velvet-parlor-card-table">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -9,14 +9,14 @@
     <meta name="theme-color" content="#144232" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23184E3B'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='%23F9F7F2' stroke='%23E5B94C' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23D12438'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23184E3B'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='%23F9F7F2' stroke='%23E5B94C' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23B91C2E'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
     />
     <title>Velvet Klondike &amp; Spider Solitaire</title>
 
-    <script type="module" crossorigin src="./assets/app-be674bcf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-6f47a734.css">
+    <script type="module" crossorigin src="./assets/app-4f10bae9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-47d58761.css">
   </head>
-  <body>
+  <body data-v4-theme="velvet-parlor-card-table">
     <div id="app">
       <canvas id="game-canvas" aria-label="Velvet Klondike and Spider Solitaire 3D Table"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
         <div id="mk-hook-text" class="mk-hook">CLEARING VELVET SOLITAIRE IN 90 SECONDS!</div>
       </div>
 
-      <!-- Top-Left Luxury Stat HUD (Top-Right stays 100% open for StudioHubKit Shop/Menu + Mode Badge!) -->
+      <!-- Top-Left Heirloom Stat HUD + Live Parlor Trophy Goal ([data-v4-mission]) -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip">
@@ -44,67 +44,80 @@
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;2</span>
-            <span class="chip-label">SPEED</span>
+            <span class="chip-label">CHAIN</span>
           </div>
-          <div id="hud-crown-chip" class="hud-chip crown-chip" title="Daily Crown Streak">
-            <span class="chip-crown">&#128081;</span>
-            <span id="hud-streak" class="chip-val">0</span>
+
+          <!-- Parlor Trophy Goal HUD ([data-v4-mission]) -->
+          <div id="parlor-mission" class="mission-plaque" data-v4-mission="true" title="Parlor Trophy Challenge">
+            <span class="mission-suits" id="mission-suits" aria-label="Foundations completed">♠ ♥ ♣ ♦</span>
+            <span class="mission-sep">·</span>
+            <span id="mission-foundations" class="mission-val">0/4</span>
+            <span class="mission-sep mission-desktop-only">·</span>
+            <span id="mission-stars" class="mission-stars mission-desktop-only" title="Move Efficiency">★★★</span>
+            <span class="mission-sep mission-desktop-only">·</span>
+            <span id="mission-rank" class="mission-rank mission-desktop-only">Novice</span>
+            <span class="mission-sep">·</span>
+            <span class="mission-streak" title="Win Streak">👑 <b id="hud-streak">0</b></span>
           </div>
         </div>
       </header>
 
-      <!-- Bottom Luxury Action Dock -->
+      <!-- Bottom Heirloom Mahogany & Brass Action Dock -->
       <nav id="action-dock" aria-label="Solitaire Controls">
         <button id="btn-undo" class="dock-btn" type="button" title="Undo Move (Z)">
           <span class="dock-ico">&#8617;</span>
           <span class="dock-lbl">Undo</span>
         </button>
         <button id="btn-hint" class="dock-btn" type="button" title="Smart Hint (H)">
-          <span class="dock-ico">&#128161;</span>
+          <span class="dock-ico">&#10022;</span>
           <span class="dock-lbl">Hint</span>
         </button>
         <button id="btn-autocomplete" class="dock-btn dock-btn-gold hidden" type="button" title="Auto-Complete Cascade">
           <span class="dock-ico">&#10024;</span>
           <span class="dock-lbl">Auto-Win</span>
         </button>
-        <button id="btn-boosts" class="dock-btn dock-btn-boost" type="button" title="Free Sponsor Boosts">
-          <span class="dock-ico">&#127916;</span>
-          <span class="dock-lbl">Boosts</span>
+        <button id="btn-boosts" class="dock-btn dock-btn-boost" type="button" title="Free Parlor Assists">
+          <span class="dock-ico">&#9733;</span>
+          <span class="dock-lbl">Assists</span>
+        </button>
+        <button id="btn-music" class="dock-btn dock-btn-music" type="button" title="Toggle Lounge Jazz Music">
+          <span class="dock-ico">&#9834;</span>
+          <span id="btn-music-lbl" class="dock-lbl">Jazz</span>
         </button>
         <button id="btn-new" class="dock-btn" type="button" title="New Winnable Deal (R)">
-          <span class="dock-ico">&#127183;</span>
-          <span class="dock-lbl">New</span>
+          <span class="dock-ico">&#9824;</span>
+          <span class="dock-lbl">Deal</span>
         </button>
       </nav>
 
       <!-- Opt-In Rewarded Ad Boosts Drawer -->
-      <div id="boost-drawer" class="modal-backdrop hidden" role="dialog" aria-label="Free Boosts">
+      <div id="boost-drawer" class="modal-backdrop hidden" role="dialog" aria-label="Parlor Assists">
         <div class="velvet-panel">
-          <div class="panel-kicker">&#127916; OPTIONAL FREE BOOSTS</div>
-          <h2 class="panel-title">Velvet VIP Assists</h2>
-          <p class="panel-sub">Watch a quick sponsor clip to unlock a royal advantage:</p>
+          <div class="panel-kicker">✦ PARLOR VIP ASSISTS ✦</div>
+          <h2 class="panel-title">Table Concierge</h2>
+          <p class="panel-sub">Watch a brief sponsor card to unlock a royal parlor assist:</p>
           <div class="boost-list">
             <button id="boost-solver" class="boost-card" type="button">
-              <span class="boost-ico">&#129504;</span>
+              <span class="boost-ico">♠</span>
               <span class="boost-copy">
-                <b>Smart Solver Hint + Auto-Step</b>
-                <small>Highlights &amp; executes the strongest winning move</small>
+                <b>Master Solver Move</b>
+                <small>Highlights &amp; plays the strongest winning card</small>
               </span>
               <span class="boost-tag">FREE AD</span>
             </button>
             <button id="boost-undo5" class="boost-card" type="button">
-              <span class="boost-ico">&#9194;</span>
+              <span class="boost-ico">↩</span>
               <span class="boost-copy">
                 <b>Rewind 5 Moves Free</b>
-                <small>Step back 5 turns cleanly + 20 bonus coins</small>
+                <small>Step back 5 turns cleanly + 20 bonus chips</small>
               </span>
               <span class="boost-tag">FREE AD</span>
             </button>
             <button id="boost-shuffle" class="boost-card" type="button">
-              <span class="boost-ico">&#127744;</span>
+              <span class="boost-ico">♦</span>
               <span class="boost-copy">
                 <b>Deadlock Rescue Shuffle</b>
-                <small>Reshuffles hidden deck cards to open fresh paths</small>
+                <small>Reshuffles hidden stock cards to open fresh lines</small>
               </span>
               <span class="boost-tag">FREE AD</span>
             </button>
@@ -113,30 +126,30 @@
         </div>
       </div>
 
-      <!-- Victory Celebration Panel (Slides in cleanly while 3D Bouncing Card Waterfall plays behind!) -->
+      <!-- Victory Celebration Panel (Slides in cleanly while 3D Bouncing Card Cascade plays behind!) -->
       <div id="win-panel" class="win-banner hidden" role="dialog" aria-label="Victory">
         <div class="velvet-panel win-card">
-          <div class="panel-kicker">&#128081; GRAND WATERFALL VICTORY</div>
+          <div class="panel-kicker">👑 GRAND VICTORY CASCADE 👑</div>
           <h2 id="win-title" class="panel-title">BOARD CLEARED!</h2>
           <div id="win-stars" class="win-stars">&#9733;&#9733;&#9733;</div>
           <div class="win-stats">
             <div class="win-stat"><small>SCORE</small><b id="win-score">0</b></div>
             <div class="win-stat"><small>TIME</small><b id="win-time">0:00</b></div>
             <div class="win-stat"><small>COINS</small><b id="win-coins">+100</b></div>
-            <div class="win-stat"><small>STREAK</small><b id="win-streak">&#128081; 1</b></div>
+            <div class="win-stat"><small>STREAK</small><b id="win-streak">👑 1</b></div>
           </div>
           <div class="win-actions">
-            <button id="win-next" class="velvet-btn velvet-btn-prim" type="button">&#9654; Next Winnable Deal</button>
-            <button id="win-double" class="velvet-btn velvet-btn-gold" type="button">&#127916; Claim 2&times; Win Coins</button>
+            <button id="win-next" class="velvet-btn velvet-btn-prim" type="button">♠ Deal Next Hand</button>
+            <button id="win-double" class="velvet-btn velvet-btn-gold" type="button">✦ Claim 2&times; Coins</button>
           </div>
-          <button id="win-modes" class="velvet-btn velvet-btn-sec" type="button">&#127183; Switch Mode / Shop</button>
+          <button id="win-modes" class="velvet-btn velvet-btn-sec" type="button">♦ Modes &amp; Card Boutique</button>
         </div>
       </div>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Parlor Assist...</div>
       </div>
 
       <!-- Toast Feedback -->

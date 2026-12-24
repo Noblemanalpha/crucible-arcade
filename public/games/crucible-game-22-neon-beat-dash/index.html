@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="synthwave-equalizer-deck">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#1d2554" />
+    <meta name="theme-color" content="#16113e" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d2554'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='%23ffd43b'/%3E%3Cpolygon points='32,16 48,32 32,48 16,32' fill='%2300e5ff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316113e'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='%2300e5ff'/%3E%3Cpolygon points='32,18 46,32 32,46 18,32' fill='%23ff2a85'/%3E%3C/svg%3E"
     />
     <title>Neon Beat Dash: Polarity Flip</title>
 
-    <script type="module" crossorigin src="./assets/app-7272ee01.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-e6bb49ee.css">
+    <script type="module" crossorigin src="./assets/app-6bdad1cb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-698c7577.css">
   </head>
-  <body>
+  <body data-v4-theme="synthwave-equalizer-deck">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Neon Beat Dash 3D Speedway Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Neon Beat Dash 3D Synthwave Highway Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">NEON BEAT DASH</div>
-        <div id="mk-hook-text" class="mk-hook">MATCH THE COLOR OR SHATTER!</div>
+        <div id="mk-hook-text" class="mk-hook">FLIP CYAN / MAGENTA ON THE BEAT!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Cinema Synth HUD -->
+      <!-- Sleek Top Synthwave HUD with Integrated Mission Strip & Polarity Indicator -->
       <header id="hud-top">
         <div class="hud-left">
           <button id="btn-level" class="hud-btn level-btn" type="button" title="Switch Track (1-5)">
-            <span id="hud-level-badge" class="level-badge">LVL 1</span>
-            <span id="hud-bpm" class="level-bpm">118 BPM</span>
+            <span id="hud-level-badge" class="level-badge">TRK 1</span>
+            <span id="hud-bpm" class="level-bpm">112 BPM</span>
           </button>
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
@@ -44,21 +44,25 @@
         </div>
 
         <div class="hud-center">
-          <div class="progress-wrap">
-            <div class="progress-meta">
-              <span id="hud-track-name" class="track-name">SOLAR PULSE</span>
-              <span id="hud-progress-pct" class="progress-pct">0%</span>
+          <div id="mission-hud" class="mission-wrap" data-v4-mission="true">
+            <div class="mission-top">
+              <span id="hud-mission-text" class="mission-text">Track 1/5: Pulse Awakening (112 BPM) &bull; Progress 0% &bull; Phase 6 Gates (0/6)</span>
             </div>
-            <div class="progress-track">
-              <div id="hud-progress-fill" class="progress-fill gold"></div>
+            <div class="progress-bars-row">
+              <div class="progress-track">
+                <div id="hud-progress-fill" class="progress-fill cyan"></div>
+              </div>
+              <div class="fever-track" title="Fever Overdrive Meter">
+                <div id="hud-fever-fill" class="fever-fill"></div>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="hud-right">
-          <div class="hud-chip attempt-chip">
-            <span class="chip-label">ATT</span>
-            <span id="hud-attempt" class="chip-val">1</span>
+          <div id="hud-polarity-pill" class="polarity-pill cyan" title="Current Polarity (Shift / Right-Click to Flip)">
+            <span id="hud-polarity-icon" class="pol-ico">&#9670;</span>
+            <span id="hud-polarity-name" class="pol-name">CYAN</span>
           </div>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Instant Restart" title="Instant Restart (R)">
             &#8635;
@@ -66,23 +70,39 @@
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-skins" class="hud-btn deck-btn" type="button" title="Runner Core Skins">&#10022; Skins</button>
+          <button id="btn-deck" class="hud-btn deck-btn" type="button" title="Synthwave Deck &amp; Pause (Esc)">&#9776; Deck</button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">SPACE / TAP LEFT: JUMP &nbsp;&bull;&nbsp; SHIFT / RIGHT-CLICK: FLIP POLARITY</span>
-      </div>
+      <!-- Hands-On 3-Beat Interactive Tutorial Strip -->
+      <aside id="v4-tutorial" class="v4-tut hidden" data-v4-tutorial="true" aria-label="Interactive Beat Tutorial">
+        <div class="tut-steps">
+          <div id="tut-step-1" class="tut-step active">
+            <span class="tut-badge">1</span>
+            <span class="tut-copy"><b>SPACE / LEFT</b> Jump Spikes</span>
+          </div>
+          <div id="tut-step-2" class="tut-step">
+            <span class="tut-badge">2</span>
+            <span class="tut-copy"><b>SHIFT / R-CLICK</b> Flip <b>&#9670; Cyan &harr; &raquo; Magenta</b></span>
+          </div>
+          <div id="tut-step-3" class="tut-step">
+            <span class="tut-badge">3</span>
+            <span class="tut-copy">Match Gate to <b>Phase &amp; Ignite Fever</b></span>
+          </div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip" type="button">SKIP</button>
+      </aside>
 
-      <!-- Bottom Action & Opt-In Rewarded Boost Dock -->
+      <!-- Bottom Action Pads & Compact Practice Boosts -->
       <footer id="hud-bottom">
         <button id="btn-jump" class="action-btn jump-btn" type="button" aria-label="Jump">
-          <span class="action-kicker">SPACE</span>
-          <span class="action-title">JUMP</span>
+          <span class="action-kicker">SPACE / LEFT TAP</span>
+          <span class="action-title">&#9650; JUMP</span>
         </button>
 
         <div class="boost-dock" aria-label="Optional Practice Boosts">
-          <button id="btn-ad-checkpoint" class="boost-btn" type="button" title="Watch Rewarded Boost for Practice Checkpoint Flag + Shield">
+          <button id="btn-ad-checkpoint" class="boost-btn" type="button" title="Watch Rewarded Boost for Practice Checkpoint + Shield">
             <span class="ad-tag">AD</span>
             <span id="label-checkpoint">&#9873; CHECKPOINT</span>
           </button>
@@ -90,31 +110,28 @@
             <span class="ad-tag">AD</span>
             <span id="label-slowmo">&#9201; 0.85&times; GROOVE</span>
           </button>
-          <button id="btn-ad-skin" class="boost-btn" type="button" title="Watch Rewarded Boost to Unlock Neon Prism Skin">
-            <span class="ad-tag">AD</span>
-            <span id="label-skin">&#10022; PRISM SKIN</span>
-          </button>
         </div>
 
-        <button id="btn-flip" class="action-btn flip-btn gold" type="button" aria-label="Flip Polarity">
+        <button id="btn-flip" class="action-btn flip-btn cyan" type="button" aria-label="Flip Polarity">
           <span class="action-kicker">SHIFT / R-CLICK</span>
-          <span id="flip-label" class="action-title">SOLAR GOLD</span>
+          <span id="flip-label" class="action-title">&#9670; ELECTRIC CYAN</span>
         </button>
       </footer>
 
-      <!-- Level Complete Victory Card (Zero Dead-End, <0.2s Next/Retry) -->
+      <!-- Track Complete Victory Card (Zero Dead-End, <0.2s Next/Retry) -->
       <div id="victory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Track Complete">
         <div class="victory-card">
           <div class="victory-kicker">TRACK CLEARED</div>
-          <h2 id="victory-title" class="victory-title">SOLAR PULSE</h2>
+          <h2 id="victory-title" class="victory-title">PULSE AWAKENING</h2>
+          <div id="victory-stars" class="victory-stars">&#9733;&#9733;&#9733;</div>
           <div class="victory-stats">
             <div class="stat-box">
               <span class="stat-label">SCORE</span>
               <span id="victory-score" class="stat-val">0</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">ATTEMPTS</span>
-              <span id="victory-attempts" class="stat-val">1</span>
+              <span class="stat-label">GATES</span>
+              <span id="victory-gates" class="stat-val">6/6</span>
             </div>
             <div class="stat-box">
               <span class="stat-label">MAX COMBO</span>
@@ -125,9 +142,12 @@
             <button id="btn-next-level" class="primary-cta" type="button">NEXT TRACK (SPACE)</button>
             <button id="btn-replay-level" class="secondary-cta" type="button">REPLAY (R)</button>
           </div>
-          <button id="btn-victory-skin" class="reward-cta" type="button">
-            <span class="ad-tag">AD</span> UNLOCK NEON PRISM SKIN
-          </button>
+          <div class="victory-sub-actions">
+            <button id="btn-victory-deck" class="ghost-cta" type="button">&#128252; TRACK DECK</button>
+            <button id="btn-victory-skin" class="reward-cta" type="button">
+              <span class="ad-tag">AD</span> UNLOCK PRISM SKIN
+            </button>
+          </div>
         </div>
       </div>
 

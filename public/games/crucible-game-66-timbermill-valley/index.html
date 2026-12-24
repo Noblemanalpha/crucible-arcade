@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="timbermill-cedar-plaque">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#b8e4f9" />
+    <meta name="theme-color" content="#7ec8f2" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235ca85b'/%3E%3Cpolygon points='32,10 52,44 12,44' fill='%23ffffff'/%3E%3Crect x='27' y='44' width='10' height='12' rx='3' fill='%23c97b42'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233f8f4b'/%3E%3Cpolygon points='32,10 52,44 12,44' fill='%23ffffff'/%3E%3Crect x='27' y='44' width='10' height='12' rx='3' fill='%23a65d2a'/%3E%3C/svg%3E"
     />
     <title>Timbermill Valley: Idle Lumber</title>
 
-    <script type="module" crossorigin src="./assets/app-cb40b5da.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-10a7a942.css">
+    <script type="module" crossorigin src="./assets/app-82e79acd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-df3fdb99.css">
   </head>
-  <body>
+  <body data-v4-theme="timbermill-cedar-plaque">
     <div id="app">
       <canvas id="game-canvas" aria-label="Timbermill Valley 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,39 +27,67 @@
         <div id="mk-hook-text" class="mk-hook">1 PINE TREE &rarr; MEGA TIMBER EMPIRE!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (keeps top-right clear for StudioHubKit Shop/Menu/Tier!) -->
+      <!-- Warm Cedar & Parchment Top Mission & Supply-Chain HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip cash-chip">
-            <span class="chip-ico">🪵</span>
+            <span class="chip-ico">🪙</span>
             <div class="chip-stack">
-              <span id="hud-cash" class="chip-val">$35</span>
-              <span id="hud-rate" class="chip-sub">$4/s · ×1.0</span>
+              <span id="hud-cash" class="chip-val">$38</span>
+              <span id="hud-rate" class="chip-sub">$5/s · ×1.0</span>
             </div>
           </div>
 
-          <div class="hud-chip contract-chip" id="hud-contract-chip">
-            <div class="chip-stack">
-              <span id="hud-contract-title" class="chip-label">ORDER · 0/6 PLANKS</span>
-              <div class="contract-bar-track">
-                <div id="hud-contract-fill" class="contract-bar-fill"></div>
+          <!-- Live Mission & Contract Ribbon (data-v4-mission) -->
+          <div class="hud-chip mission-chip" id="hud-mission-chip" data-v4-mission="true">
+            <div class="mission-main">
+              <div class="mission-top-row">
+                <span id="hud-mission-text" class="mission-title">Biome 1/4: Pine Valley • Contract #1: Fell &amp; Mill 8 Pine Planks (0/8) → Unlock Debarker Boost!</span>
+              </div>
+              <div class="mission-bar-row">
+                <div class="contract-bar-track">
+                  <div id="hud-contract-fill" class="contract-bar-fill"></div>
+                </div>
+                <span id="hud-contract-reward" class="contract-reward">+$120</span>
               </div>
             </div>
-            <span id="hud-contract-reward" class="contract-reward">+$135</span>
+          </div>
+
+          <!-- Compact Supply-Chain Stock & Golden Surge Chip -->
+          <div class="hud-chip chain-chip" id="hud-chain-chip">
+            <span id="hud-chain-logs" class="chain-stat" title="Logs in Flume & Yard">🪵 3</span>
+            <span id="hud-chain-planks" class="chain-stat" title="Planed Cedar Planks Ready">🪚 2</span>
+            <span id="hud-surge-pill" class="surge-pill" title="Golden Redwood Surge Meter">✨ 0%</span>
           </div>
 
           <div id="hud-boost-pill" class="hud-chip boost-chip hidden">
-            <span id="hud-boost-text" class="chip-val">2× CASH 60s</span>
+            <span id="hud-boost-text" class="chip-val">✨ SURGE 18s</span>
           </div>
         </div>
       </header>
 
-      <!-- Collapsible Boosts & Prestige Drawer (3 Opt-In Rewarded Ads + New Valley Deed) -->
-      <aside id="boost-drawer" class="boost-drawer hidden" aria-label="Sawmill Boosts and Prestige">
-        <div class="drawer-head">
-          <span class="drawer-title">🎬 SAWMILL BOOSTS &amp; DEED</span>
-          <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="Close Boosts">✕</button>
+      <!-- Hands-On 3-Beat Interactive Foreman Tutorial Clipboard (data-v4-tutorial) -->
+      <section id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-badge" id="tut-step-badge">STEP 1/3</div>
+        <div class="tut-body">
+          <b id="tut-title">Chop Glowing Pine Trees!</b>
+          <span id="tut-desc">Click or Tap any pine tree (or press Space) to topple logs into the turquoise river flume.</span>
         </div>
+        <div class="tut-actions">
+          <button id="btn-tut-next" class="tut-next-btn hidden" type="button">Got It ✓</button>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+      </section>
+
+      <!-- Collapsible Foremen, Boosts & Prestige Drawer -->
+      <aside id="boost-drawer" class="boost-drawer hidden" aria-label="Foremen, Sawmill Boosts and Prestige">
+        <div class="drawer-head">
+          <span class="drawer-title">🪵 FOREMEN, BOOSTS &amp; VALLEY DEED</span>
+          <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="Close Drawer">✕</button>
+        </div>
+
+        <div class="foremen-row" id="foremen-list"></div>
+
         <div class="drawer-grid">
           <button id="btn-ad-cash" class="boost-card" type="button">
             <span class="boost-ico">💰</span>
@@ -69,17 +97,18 @@
           </button>
           <button id="btn-ad-golden" class="boost-card" type="button">
             <span class="boost-ico">✨</span>
-            <span class="boost-name">Golden Grove</span>
-            <span class="boost-desc">4 Golden Redwoods + Cash</span>
+            <span class="boost-name">Golden Surge</span>
+            <span class="boost-desc">5 Redwoods + Surge + Cash</span>
             <span class="boost-tag">🎬 FREE DROP</span>
           </button>
           <button id="btn-ad-overdrive" class="boost-card" type="button">
             <span class="boost-ico">⚙️</span>
-            <span class="boost-name">Saw Overdrive</span>
-            <span class="boost-desc">3× Saws &amp; Trucks · 45s</span>
+            <span class="boost-name">Mill Overdrive</span>
+            <span class="boost-desc">3× Saws, Lifts &amp; Trucks · 45s</span>
             <span class="boost-tag">🎬 FREE TURBO</span>
           </button>
         </div>
+
         <div class="prestige-row">
           <div class="prestige-info">
             <b id="prestige-title">📜 New Valley Deed (+50% Permanent)</b>
@@ -89,12 +118,12 @@
         </div>
       </aside>
 
-      <!-- Bottom Compact Upgrade Dock -->
+      <!-- Bottom Handcrafted Cedar Upgrade Dock -->
       <nav id="upgrade-dock" class="upgrade-dock" aria-label="Sawmill Upgrades">
         <div id="upgrade-cards" class="upgrade-cards"></div>
-        <button id="btn-boost-drawer" class="dock-boost-btn" type="button" title="Rewarded Boosts & Prestige">
-          <span class="dock-boost-ico">🎬</span>
-          <span class="dock-boost-lbl">BOOSTS</span>
+        <button id="btn-boost-drawer" class="dock-boost-btn" type="button" title="Foremen, Boosts & Prestige">
+          <span class="dock-boost-ico">👷</span>
+          <span class="dock-boost-lbl">CREW &amp; BOOSTS</span>
         </button>
       </nav>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="birchwood-tank-blueprint">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -9,14 +9,14 @@
     <meta name="theme-color" content="#e5c9a1" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D6BFF'/%3E%3Crect x='14' y='24' width='36' height='22' rx='6' fill='%23ffffff'/%3E%3Crect x='26' y='16' width='26' height='9' rx='4' fill='%23FACC15'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Crect x='14' y='24' width='36' height='22' rx='6' fill='%23FBF4E4'/%3E%3Crect x='26' y='16' width='26' height='9' rx='4' fill='%23FACC15'/%3E%3C/svg%3E"
     />
     <title>IronTread: Ricochet Tank Arena</title>
 
-    <script type="module" crossorigin src="./assets/app-f70be5c3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-909c3668.css">
+    <script type="module" crossorigin src="./assets/app-49500fbc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-f7fe50db.css">
   </head>
-  <body>
+  <body data-v4-theme="birchwood-tank-blueprint">
     <div id="app">
       <canvas id="game-canvas" aria-label="IronTread 3D Tank Arena Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
         <div id="mk-hook-text" class="mk-hook">TRIPLE-WALL BANK SHOT SNIPE!</div>
       </div>
 
-      <!-- Compact Left-Aligned Toy-Card HUD (strictly clears StudioHubKit top-right bar!) -->
+      <!-- Birchwood Drafting-Card Top-Left HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip mission-chip">
@@ -36,7 +36,7 @@
           </div>
           <div class="hud-chip">
             <span class="chip-label">TANKS</span>
-            <span id="hud-enemies" class="chip-val">2</span>
+            <span id="hud-enemies" class="chip-val">3</span>
           </div>
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
@@ -51,10 +51,18 @@
             <span id="hud-laser" class="chip-val">3×</span>
           </div>
         </div>
+
+        <!-- Live Mission Objective Strip ([data-v4-mission]) -->
+        <div id="mission-strip" class="mission-strip" data-v4-mission="true">
+          <span class="ms-dot">★</span>
+          <span id="mission-strip-text" class="ms-text"
+            >Mission 1/20: Birchwood Boot Camp • Destroy 3 Enemy Tanks (0/3) • Bank Shots ×2 Bonus!</span
+          >
+        </div>
       </header>
 
-      <!-- Bottom Quick Boost Bar (compact opt-in Rewarded Boost pills during play on desktop/tablet) -->
-      <div id="boost-bar" class="boost-bar">
+      <!-- Bottom Quick Boost Bar (compact parchment-brass opt-in Rewarded Boost pills) -->
+      <div id="boost-bar" class="boost-bar hidden">
         <button id="btn-boost-laser" class="boost-pill" type="button" title="Watch rewarded boost for 3-Bounce Laser Sight">
           🎯 3× Laser Sight
         </button>
@@ -75,11 +83,12 @@
         </div>
       </div>
 
-      <!-- Mission Clear / Tank Garage Upgrades / Defeat / 2P Result Modal -->
+      <!-- Birchwood Blueprint Mission Clear / Tank Garage Upgrades / Defeat Modal -->
       <div id="result-modal" class="result-backdrop hidden" role="dialog" aria-modal="true">
         <div class="result-card">
           <div id="res-kicker" class="res-kicker">★ MISSION COMPLETE</div>
-          <h2 id="res-title" class="res-title">Timber Courtyard Cleared!</h2>
+          <div id="res-stars" class="res-stars">★★★</div>
+          <h2 id="res-title" class="res-title">Birchwood Boot Camp Cleared!</h2>
           <p id="res-sub" class="res-sub">+85 Coins · 2 Bank Shots</p>
 
           <div id="res-stats" class="res-stats">
@@ -90,7 +99,7 @@
 
           <!-- Between-Mission Tank Garage Upgrades -->
           <div id="garage-panel" class="garage-panel">
-            <div class="garage-head">🔧 TANK GARAGE UPGRADES</div>
+            <div class="garage-head">🔧 WORKSHOP TANK GARAGE</div>
             <div id="garage-grid" class="garage-grid"></div>
           </div>
 

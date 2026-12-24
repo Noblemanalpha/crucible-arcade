@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="toy-foam-arena-visor">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#6ec1ff" />
+    <meta name="theme-color" content="#2e9bff" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a36'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffe033' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a1f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffe033' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
     />
     <title>VoxelBlitz: Toy-Foam Arena FPS</title>
 
-    <script type="module" crossorigin src="./assets/app-b2ce2f5f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-9cea5ee7.css">
+    <script type="module" crossorigin src="./assets/app-8df7140e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-3d2b3068.css">
   </head>
-  <body>
+  <body data-v4-theme="toy-foam-arena-visor">
     <div id="app">
       <canvas id="game-canvas" aria-label="VoxelBlitz 3D Arena Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Sniper Scope & Hit/Speed Vignettes -->
+      <!-- Rail Scope & Hit/Speed Vignettes -->
       <div id="sniper-scope" class="sniper-scope hidden" aria-hidden="true">
         <div class="scope-ring"></div>
         <div class="scope-line-h"></div>
@@ -31,7 +31,7 @@
       <div id="damage-vignette" class="damage-vignette" aria-hidden="true"></div>
       <div id="jetpack-vignette" class="jetpack-vignette" aria-hidden="true"></div>
 
-      <!-- Dynamic Central Crosshair & Hitmarker -->
+      <!-- Single-Cursor 1:1 Dynamic Central Crosshair, Hitmarker & Headshot Crit Ring -->
       <div id="crosshair" class="crosshair hidden" aria-hidden="true">
         <span class="ch-tick ch-top"></span>
         <span class="ch-tick ch-bottom"></span>
@@ -39,41 +39,53 @@
         <span class="ch-tick ch-right"></span>
         <span class="ch-dot"></span>
         <div id="hitmarker" class="hitmarker"></div>
+        <div id="crit-ring" class="crit-ring"></div>
       </div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">VOXELBLITZ FPS</div>
+        <div id="mk-pill" class="mk-pill">VOXELBLITZ PRO LEAGUE</div>
         <div id="mk-hook-text" class="mk-hook">120 MPH SLIDE-HOP FOAM-DART ARENA!</div>
       </div>
 
-      <!-- Compact Top-Left Match Scoreboard (zero overlap with StudioHubKit top-right bar) -->
+      <!-- Top-Left Athletic Jersey Scoreboard -->
       <div id="hud-scorebar" class="hud-scorebar hidden">
         <div class="vb-chip vb-ko-chip">
-          <span class="vb-lbl">KOs</span>
-          <span id="hud-kills" class="vb-val">0<small>/20</small></span>
+          <span class="vb-lbl">ELIMS</span>
+          <span id="hud-kills" class="vb-val">0<small>/15</small></span>
         </div>
         <div class="vb-chip">
-          <span class="vb-lbl">TIME</span>
+          <span class="vb-lbl">CLOCK</span>
           <span id="hud-timer" class="vb-val">2:30</span>
         </div>
         <div id="hud-streak-chip" class="vb-chip vb-streak-chip hidden">
           <span class="vb-lbl">STREAK</span>
-          <span id="hud-streak" class="vb-val">🔥3</span>
+          <span id="hud-streak" class="vb-val">🔥2×</span>
         </div>
       </div>
 
-      <!-- Compact Killstreak Gadget Meter -->
+      <!-- Top-Center Live League Mission Objective HUD (`[data-v4-mission]`) -->
+      <div id="hud-mission" class="v4-mission hidden" data-v4-mission="true">
+        <div class="v4-mission-row">
+          <span id="mission-arena-tag" class="v4-mission-tag">ARENA 1/3</span>
+          <span id="mission-text" class="v4-mission-text">Toybox Yard • Score 15 Eliminations to Win Trophy (0/15)</span>
+        </div>
+        <div class="v4-mission-bar">
+          <div id="mission-fill" class="v4-mission-fill"></div>
+        </div>
+      </div>
+
+      <!-- Compact Killstreak Gadget Strip (right below mission bar) -->
       <div id="hud-killstreak" class="hud-killstreak hidden">
-        <span id="ks-3" class="ks-node">3⚡ JET</span>
+        <span id="ks-3" class="ks-node">3⚡ JETPACK</span>
         <span id="ks-5" class="ks-node">5🎉 BOMB</span>
-        <span id="ks-8" class="ks-node">8⭐ GOLD</span>
+        <span id="ks-8" class="ks-node">8⭐ GOLD GATLING</span>
       </div>
 
       <!-- Killfeed Stack -->
       <div id="killfeed" class="killfeed hidden" aria-live="polite"></div>
 
-      <!-- Bottom-Left Health / Shield / Slide-Hop Speed -->
+      <!-- Bottom-Left Athletic Vitals & Slide-Hop Speedometer -->
       <div id="hud-vitals" class="hud-vitals hidden">
         <div class="hp-row">
           <span class="hp-icon">🛡️</span>
@@ -84,12 +96,12 @@
           <span id="hp-text" class="hp-text">100</span>
         </div>
         <div class="speed-row">
-          <span id="speed-pill" class="speed-pill">11 m/s</span>
-          <span id="map-pill" class="map-pill">SUNLIT COURTYARD</span>
+          <span id="speed-pill" class="speed-pill">0 m/s</span>
+          <span id="map-pill" class="map-pill">TOYBOX YARD</span>
         </div>
       </div>
 
-      <!-- Bottom-Right Blaster Loadout & Ammo + Opt-In Golden Gatling Boost -->
+      <!-- Bottom-Right Blaster Loadout & Rotary Drum Ammo -->
       <div id="hud-weapons" class="hud-weapons hidden">
         <div class="gadget-row">
           <button id="btn-grenade" class="vb-action-pill hidden" type="button">
@@ -101,15 +113,15 @@
         </div>
         <div class="ammo-card">
           <div class="ammo-info">
-            <span id="weapon-name" class="weapon-name">DART SMG</span>
-            <span id="reload-badge" class="reload-badge hidden">RELOADING...</span>
+            <span id="weapon-name" class="weapon-name">DART CARBINE</span>
+            <span id="reload-badge" class="reload-badge hidden">RELOADING DRUM...</span>
           </div>
           <div id="ammo-val" class="ammo-val">28<small>/28</small></div>
         </div>
         <div class="slot-row">
-          <button class="slot-btn active" data-slot="smg" type="button"><b>1</b> SMG</button>
+          <button class="slot-btn active" data-slot="smg" type="button"><b>1</b> CARBINE</button>
           <button class="slot-btn" data-slot="scatter" type="button"><b>2</b> SCATTER</button>
-          <button class="slot-btn" data-slot="sniper" type="button"><b>3</b> SNIPER</button>
+          <button class="slot-btn" data-slot="sniper" type="button"><b>3</b> RAIL</button>
           <button id="slot-gatling" class="slot-btn gold hidden" data-slot="gatling" type="button"><b>4</b> GOLD</button>
         </div>
       </div>
@@ -129,11 +141,11 @@
         </div>
       </div>
 
-      <!-- Brief Respawn Card (with Opt-In Full Shield + Instant Respawn Rewarded Ad) -->
+      <!-- Brief Respawn Card -->
       <div id="respawn-overlay" class="respawn-overlay hidden">
         <div class="respawn-card">
           <div class="respawn-kicker">🎉 FOAM-TAGGED!</div>
-          <div id="respawn-by" class="respawn-by">Tagged by BOT-SPARK</div>
+          <div id="respawn-by" class="respawn-by">Tagged by RIVAL-SPARK</div>
           <div id="respawn-cd" class="respawn-cd">Respawning in 2.0s...</div>
           <button id="btn-ad-respawn" class="vb-modal-btn vb-btn-gold" type="button">
             🎬 Instant Respawn + 150 Shield
@@ -141,26 +153,27 @@
         </div>
       </div>
 
-      <!-- Match Complete Summary Modal (instant <0.35s Play Again + 2x Coins Rewarded Ad) -->
+      <!-- Match Complete Championship Summary Modal -->
       <div id="match-modal" class="match-modal hidden">
         <div class="match-card">
-          <div id="match-kicker" class="match-kicker">🏆 ARENA VICTORY!</div>
-          <h2 id="match-title" class="match-title">FIRST TO 20 KOs!</h2>
+          <div class="match-stripe"></div>
+          <div id="match-kicker" class="match-kicker">🏆 ARENA TROPHY WON!</div>
+          <h2 id="match-title" class="match-title">FIRST TO 15 ELIMINATIONS!</h2>
           <div class="match-stats">
-            <div class="m-stat"><span>KOs</span><b id="ms-kills">20</b></div>
-            <div class="m-stat"><span>BEST STREAK</span><b id="ms-streak">8</b></div>
-            <div class="m-stat"><span>COINS</span><b id="ms-coins">+240</b></div>
+            <div class="m-stat"><span>ELIMS</span><b id="ms-kills">15</b></div>
+            <div class="m-stat"><span>BEST STREAK</span><b id="ms-streak">6</b></div>
+            <div class="m-stat"><span>COINS</span><b id="ms-coins">+260</b></div>
           </div>
-          <div id="ms-rank-line" class="ms-rank-line">RANK 2 · DART STRIKER</div>
-          <button id="btn-match-play" class="vb-modal-btn vb-btn-green" type="button">
-            ▶ PLAY NEXT MATCH (SPACE)
+          <div id="ms-rank-line" class="ms-rank-line">RANK 2 · TOYBOX YARD TROPHY</div>
+          <button id="btn-match-play" class="vb-modal-btn vb-btn-orange" type="button">
+            ▶ NEXT LEAGUE ARENA (SPACE)
           </button>
           <div class="match-btn-row">
             <button id="btn-match-2x" class="vb-modal-btn vb-btn-gold" type="button">
               🎬 2× Match Coins
             </button>
-            <button id="btn-match-hub" class="vb-modal-btn vb-btn-dark" type="button">
-              🎨 Shop / Maps
+            <button id="btn-match-hub" class="vb-modal-btn vb-btn-navy" type="button">
+              🎨 Armory / Maps
             </button>
           </div>
         </div>

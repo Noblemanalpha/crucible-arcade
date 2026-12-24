@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="lantern-nightmarket-banner">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#3b3b78" />
+    <meta name="theme-color" content="#1c1130" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a5f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffd166'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c92a2a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ffd166'/%3E%3C/svg%3E"
     />
     <title>StreetFood Night Market Tycoon</title>
 
-    <script type="module" crossorigin src="./assets/app-2b7d181c.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-8218ae7d.css">
+    <script type="module" crossorigin src="./assets/app-1dd8eda5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-facb8ad4.css">
   </head>
-  <body>
+  <body data-v4-theme="lantern-nightmarket-banner">
     <div id="app">
       <canvas id="game-canvas" aria-label="StreetFood Night Market Tycoon 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,16 +24,16 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">STREETFOOD NIGHT MARKET</div>
-        <div id="mk-hook-text" class="mk-hook">1 RAMEN CART &rarr; MILLION-DOLLAR NIGHT MARKET!</div>
+        <div id="mk-hook-text" class="mk-hook">1 TAKOYAKI CART &rarr; 6-STALL DRAGON PARADE EMPIRE!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (leaves Top-Right completely clear for StudioHubKit Shop/Menu/Tier) -->
+      <!-- Bespoke Top-Left Night-Market HUD (leaves Top-Right clear for LanternMarketHub Decor/Market pills) -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip cash-chip">
             <span class="chip-ico" aria-hidden="true">&#129689;</span>
             <div class="chip-stack">
-              <span id="hud-cash" class="chip-val">$30</span>
+              <span id="hud-cash" class="chip-val">$35</span>
               <span id="hud-rate" class="chip-sub">$0/s</span>
             </div>
           </div>
@@ -41,33 +41,58 @@
           <div class="hud-chip district-chip">
             <span class="chip-ico" aria-hidden="true">&#127982;</span>
             <div class="chip-stack">
-              <span id="hud-district" class="chip-val sm">Kyoto Lane</span>
-              <span id="hud-synergy" class="chip-sub">Prestige &times;1.0</span>
+              <span id="hud-district" class="chip-val sm">Kyoto Lantern Lane</span>
+              <span id="hud-synergy" class="chip-sub">Synergy +0% &middot; &times;1.0</span>
             </div>
           </div>
 
+          <!-- Dragon Parade Fever Gauge & Launch Button -->
+          <button id="btn-dragon-parade" class="hud-chip dragon-chip" type="button" title="Fill gauge by tapping stalls, then unleash 3x Dragon Parade!">
+            <span class="chip-ico" aria-hidden="true">&#128009;</span>
+            <div class="dragon-stack">
+              <span id="hud-dragon-label" class="chip-val sm">Parade 0%</span>
+              <div class="dragon-bar-track"><div id="hud-dragon-fill" class="dragon-bar-fill"></div></div>
+            </div>
+          </button>
+
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">HOT &times;2</span>
+            <span id="hud-combo" class="chip-val">SIZZLE &times;2</span>
           </div>
 
           <div id="hud-boost-chip" class="hud-chip boost-chip hidden">
             <span id="hud-boost-text" class="chip-val sm">VIP 3&times; 60s</span>
           </div>
         </div>
+
+        <!-- Live Festival Story & Mission HUD -->
+        <div id="mission-hud" class="mission-hud" data-v4-mission="1" role="status">
+          <span id="mission-stars" class="mission-stars">&#9734;&#9734;&#9734;</span>
+          <span id="mission-text" class="mission-text">City 1/4: Kyoto Lantern Lane &bull; Open Tonkotsu Ramen Bar &amp; Trigger Your First Dragon Parade!</span>
+        </div>
       </header>
 
-      <!-- Slim Bottom Night-Market Management Dock -->
-      <section id="bottom-dock" aria-label="Night Market Stall Upgrades">
+      <!-- Hands-On 3-Beat Interactive Tutorial Strip -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-badge" id="tut-step-badge">STEP 1/3</div>
+        <div class="tut-copy">
+          <strong id="tut-title">Tap Your Sizzling Takoyaki Cart!</strong>
+          <span id="tut-desc">Click the 3D Takoyaki Cart (or press 1 / Space) to serve tourists faster &amp; build Sizzle Combos!</span>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip" type="button">Skip &times;</button>
+      </aside>
+
+      <!-- Bespoke Vermilion-Gold Bottom Night-Market Management Dock (6 Stalls + Boosts & 4-City Tour) -->
+      <section id="bottom-dock" aria-label="Night Market 6-Stall Avenue Upgrades">
         <div class="dock-bar">
           <div class="dock-tabs">
-            <button id="tab-stalls" class="dock-tab active" type="button">&#127836; Stalls</button>
-            <button id="tab-boosts" class="dock-tab" type="button">&#9889; Boosts &amp; Prestige</button>
+            <button id="tab-stalls" class="dock-tab active" type="button">&#127836; 6 Stalls</button>
+            <button id="tab-boosts" class="dock-tab" type="button">&#128009; Boosts &amp; 4 Cities</button>
           </div>
           <div class="dock-actions">
-            <button id="btn-lantern" class="dock-mini-btn lantern-btn" type="button" title="Upgrade Lantern Decor">
-              &#127982; <span id="lantern-label">Lv.1 · $75</span>
+            <button id="btn-lantern" class="dock-mini-btn lantern-btn" type="button" title="Upgrade Overhead Paper Lanterns">
+              &#127982; <span id="lantern-label">Lv.1 &middot; $70</span>
             </button>
-            <button id="btn-howto" class="dock-mini-btn icon-only" type="button" aria-label="How to Play" title="How to Play (?)">?</button>
+            <button id="btn-howto" class="dock-mini-btn icon-only" type="button" aria-label="Chef's Guide" title="Chef's Guide">?</button>
             <button id="btn-mute" class="dock-mini-btn icon-only" type="button" aria-label="Toggle Sound" title="Toggle Sound">
               <span id="mute-icon">&#128266;</span>
             </button>
@@ -91,14 +116,14 @@
 
           <button id="ad-free-upgrade" class="boost-card ad-card" type="button">
             <span class="boost-badge">&#127916; REWARD</span>
-            <span class="boost-title">&#11088; Instant Free Upgrade</span>
+            <span class="boost-title">&#11088; Free Stall Upgrade</span>
             <span class="boost-desc">+1 Recipe Star or Unlock Stall</span>
           </button>
 
           <button id="btn-prestige" class="boost-card prestige-card" type="button">
-            <span id="prestige-badge" class="boost-badge">LOCKED</span>
-            <span class="boost-title">&#127961; City Franchise</span>
-            <span id="prestige-desc" class="boost-desc">Earn $5.0K for +50% Permanent!</span>
+            <span id="prestige-badge" class="boost-badge">CITY 1/4</span>
+            <span class="boost-title">&#127961; Next Festival City</span>
+            <span id="prestige-desc" class="boost-desc">Earn $2.5K for Taipei Plaza (+50%)!</span>
           </button>
         </div>
       </section>

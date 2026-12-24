@@ -1,47 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="celestial-star-orrery">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#141b4d" />
+    <meta name="theme-color" content="#0a112c" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231d568f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%234cc9f0'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%23ffb703' stroke-width='4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230b1334' stroke='%23d8ae5e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f5c451'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='9' fill='none' stroke='%23f3d284' stroke-width='2.5'/%3E%3C/svg%3E"
     />
     <title>StarSeed: Cosmic Evolution Clicker</title>
 
-    <script type="module" crossorigin src="./assets/app-de9fcc0a.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-4707ffe3.css">
+    <script type="module" crossorigin src="./assets/app-8251c525.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-304961f3.css">
   </head>
-  <body>
+  <body data-v4-theme="celestial-star-orrery">
     <div id="app">
-      <canvas id="game-canvas" aria-label="StarSeed 3D Cosmic Planet Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="StarSeed 3D Celestial Brass Orrery Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">STARSEED 3D</div>
-        <div id="mk-hook-text" class="mk-hook">1 TINY STAR SEED &rarr; FULL 3D DYSON SPHERE!</div>
+        <div id="mk-pill" class="mk-pill">STARSEED ORRERY 3D</div>
+        <div id="mk-hook-text" class="mk-hook">1 PROTOSTAR SEED &rarr; LIVING 3D SOLAR ORRERY!</div>
       </div>
 
-      <!-- Top-Left Cosmic Resource HUD (strictly left of StudioHubKit top-right bar) -->
+      <!-- Top-Left Celestial Resource Plaque & Live Star-Atlas Evolution Contract -->
       <header id="hud-left-cluster">
         <div class="hud-stats-row">
           <div class="stat-pill primary-stat" id="stat-stardust-pill">
-            <span class="stat-icon" aria-hidden="true">&#10024;</span>
+            <span class="stat-icon" aria-hidden="true">&#10022;</span>
             <div class="stat-stack">
               <span id="hud-stardust" class="stat-val">0</span>
-              <span id="hud-sps" class="stat-sub">0 / sec &middot; +1/tap</span>
+              <span id="hud-sps" class="stat-sub">0/s &middot; +1/tap</span>
             </div>
           </div>
           <div class="stat-pill dm-pill hidden" id="stat-dm-pill" title="Dark Matter Crystals (+100% Stardust each)">
             <span class="stat-icon" aria-hidden="true">&#128142;</span>
             <span id="hud-dm" class="dm-val">0</span>
           </div>
-          <button id="btn-howto" class="hud-help-btn" type="button" aria-label="How to Play" title="How to Play (?)">
+          <button
+            id="btn-howto"
+            class="hud-help-btn"
+            type="button"
+            aria-label="Replay Tutorial & Guide"
+            title="Replay Interactive Tutorial (?)"
+          >
             ?
           </button>
         </div>
@@ -54,24 +60,62 @@
           <span class="fever-label" id="fever-label">SUPERNOVA FEVER &times;5</span>
         </div>
 
+        <!-- Live Star-Atlas Evolution Contract ([data-v4-mission]) -->
+        <section class="mission-contract" id="mission-contract" data-v4-mission="1" aria-label="Star-Atlas Evolution Contract">
+          <div class="mission-top">
+            <span class="mission-epoch" id="mission-epoch">EPOCH I &middot; IGNITION</span>
+            <span class="mission-stage" id="mission-stage">Protostar Nebula</span>
+          </div>
+          <div class="mission-goal-inset">
+            <div class="mission-goal-title" id="mission-goal-title">Forge First Solar Collector</div>
+            <div class="mission-goal-detail" id="mission-goal-detail">0 / 20 &#10022; &middot; Awakens Volcanic World</div>
+            <div class="mission-bar"><div class="mission-bar-fill" id="mission-bar-fill"></div></div>
+          </div>
+          <div class="mission-meta-row">
+            <span id="mission-constellations">&#10022; Constellations 0/12</span>
+            <span id="mission-worlds">&#9737; Worlds 0/4</span>
+          </div>
+        </section>
+
         <!-- Active 5x Ad Rush Badge -->
         <div class="rush-pill hidden" id="rush-pill">
           &#128293; SUPERNOVA RUSH &times;5 &middot; <span id="rush-timer">60s</span>
         </div>
       </header>
 
-      <!-- Clickable Golden Comet Catch Banner (only visible while comet streaks across sky) -->
+      <!-- Clickable Golden Comet Catch Banner -->
       <button id="btn-comet-catch" class="comet-pill hidden" type="button">
         &#9732; CATCH GOLDEN COMET (&times;10!)
       </button>
 
-      <!-- Compact Upgrade, Evolution, Tech & Boosts Drawer -->
-      <aside id="upgrade-drawer" class="upgrade-drawer" aria-label="Cosmic Upgrades">
+      <!-- Hands-On 3-Beat Interactive Tutorial ([data-v4-tutorial]) -->
+      <div class="v4-tutorial hidden" id="v4-tutorial" data-v4-tutorial="1" role="status" aria-live="polite">
+        <div class="tut-head">
+          <span class="tut-step-pill" id="tut-step-pill">BEAT 1 OF 3</span>
+          <div class="tut-dots" id="tut-dots">
+            <span class="tut-dot active"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button" aria-label="Skip Tutorial">Skip &times;</button>
+        </div>
+        <div class="tut-title" id="tut-title">Ignite the Glowing Star Core</div>
+        <p class="tut-body" id="tut-body">
+          Click/Tap the central Star (or press Space) to pulse Starlight &amp; shower comets.
+        </p>
+        <div class="tut-foot">
+          <span class="tut-prog-text" id="tut-prog-text">0 / 3 Starlight Pulses</span>
+          <button id="btn-tut-next" class="tut-next-btn" type="button">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Celestial Star-Atlas Upgrade, Evolution, Tech & Boosts Drawer -->
+      <aside id="upgrade-drawer" class="upgrade-drawer" aria-label="Celestial Star-Atlas Upgrades">
         <div class="drawer-header">
           <div class="drawer-tabs" role="tablist">
-            <button class="dtab active" data-tab="build" type="button" role="tab">⚡ Build</button>
-            <button class="dtab" data-tab="tech" type="button" role="tab">✨ Tech</button>
-            <button class="dtab" data-tab="boosts" type="button" role="tab">🎬 Boosts</button>
+            <button class="dtab active" data-tab="build" type="button" role="tab">&#10022; Forge</button>
+            <button class="dtab" data-tab="tech" type="button" role="tab">&#9737; Atlas</button>
+            <button class="dtab" data-tab="boosts" type="button" role="tab">&#127916; Boosts</button>
           </div>
           <button id="btn-drawer-toggle" class="drawer-toggle-btn" type="button" aria-label="Toggle Drawer">
             &#9662;
@@ -79,12 +123,12 @@
         </div>
 
         <div class="drawer-body" id="drawer-body">
-          <!-- TAB 1: ERA EVOLUTION + GENERATORS -->
+          <!-- TAB 1: ERA EVOLUTION + ORBITAL FORGE -->
           <section class="tab-panel" id="panel-build">
             <button id="btn-evolve-era" class="evolve-card" type="button">
               <div class="evolve-top">
-                <span class="evolve-kicker" id="evolve-kicker">NEXT ERA EVOLUTION</span>
-                <span class="evolve-cost" id="evolve-cost">75 ✨</span>
+                <span class="evolve-kicker" id="evolve-kicker">NEXT COSMIC EVOLUTION</span>
+                <span class="evolve-cost" id="evolve-cost">75 &#10022;</span>
               </div>
               <div class="evolve-name" id="evolve-name">Molten Core (&times;1.6)</div>
               <div class="evolve-bar"><div class="evolve-bar-fill" id="evolve-bar-fill"></div></div>
@@ -93,18 +137,18 @@
             <div class="gen-list" id="gen-list"></div>
           </section>
 
-          <!-- TAB 2: COSMIC TECH MILESTONES + BIG-BANG REBIRTH PRESTIGE -->
+          <!-- TAB 2: BIG-BANG ASCENSION PRESTIGE + COSMIC TECH + CONSTELLATIONS -->
           <section class="tab-panel hidden" id="panel-tech">
             <div class="prestige-card" id="prestige-card">
               <div class="prestige-head">
-                <span class="prestige-title">&#127756; BIG-BANG REBIRTH</span>
+                <span class="prestige-title">&#10022; BIG-BANG ASCENSION</span>
                 <span class="prestige-mult" id="prestige-mult">&times;1.0</span>
               </div>
               <p class="prestige-desc" id="prestige-desc">
-                Reach 2.5K Stardust to trigger a Big Bang for permanent Dark Matter Crystals (+100% Stardust/sec each).
+                Reach 2.5K Stardust to trigger Big-Bang Ascension for permanent Dark Matter Crystals (+100% Stardust each).
               </p>
               <button id="btn-big-bang" class="bigbang-btn" type="button" disabled>
-                &#128142; Rebirth (+0 Dark Matter)
+                &#128142; Ascend (+0 Dark Matter)
               </button>
             </div>
 
@@ -120,7 +164,7 @@
                   <b>Supernova 5&times; Stardust Rush</b>
                   <span>5&times; ALL Tap &amp; Idle Stardust for 60 seconds!</span>
                 </div>
-                <span class="boost-cta">🎬 FREE</span>
+                <span class="boost-cta">&#127916; FREE</span>
               </button>
 
               <button class="boost-card" id="btn-ad-comets" type="button">
@@ -129,16 +173,16 @@
                   <b>Golden Comet Shower</b>
                   <span>Summons 4 Golden Jackpot Comets right now!</span>
                 </div>
-                <span class="boost-cta">🎬 FREE</span>
+                <span class="boost-cta">&#127916; FREE</span>
               </button>
 
               <button class="boost-card" id="btn-ad-gen" type="button">
                 <span class="boost-ico">&#128752;&#65039;</span>
                 <div class="boost-info">
-                  <b>Instant Free Generator Boost</b>
-                  <span>Grants free orbital upgrades for your top tier!</span>
+                  <b>Instant Orbital Forge Boost</b>
+                  <span>Grants free collectors for your highest unlocked tier!</span>
                 </div>
-                <span class="boost-cta">🎬 FREE</span>
+                <span class="boost-cta">&#127916; FREE</span>
               </button>
             </div>
           </section>

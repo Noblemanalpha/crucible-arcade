@@ -1,45 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="editorial-newspaper-column">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#2d92e6" />
+    <meta name="theme-color" content="#3e87c9" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322b46b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b8451'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23f6e7c4' stroke-width='2.5'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='36' fill='%23fbf4e4'%3EW%3C/text%3E%3C/svg%3E"
     />
-    <title>WordTower: 5-Letter Speed Climb</title>
+    <title>The Daily WordTower: 5-Letter Speed Climb</title>
 
-    <script type="module" crossorigin src="./assets/app-db72fd2f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-37dc86a7.css">
+    <script type="module" crossorigin src="./assets/app-fde66bd6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-aab7c352.css">
   </head>
-  <body>
+  <body data-v4-theme="editorial-newspaper-column">
     <div id="app">
-      <canvas id="game-canvas" aria-label="WordTower 3D Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="WordTower 3D Letterpress Spire Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">WORDTOWER 3D</div>
-        <div id="mk-hook-text" class="mk-hook">HOW HIGH CAN YOUR 5-LETTER TOWER CLIMB?</div>
+        <div id="mk-pill" class="mk-pill">THE DAILY WORDTOWER</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU CLIMB ALL 10 FLOORS TO THE PENTHOUSE?</div>
       </div>
 
-      <!-- Compact Left-Aligned HUD (Right corner owned cleanly by StudioHubKit .chub-bar!) -->
-      <header id="hud-top">
+      <!-- Editorial Broadsheet Top-Left HUD (hidden during Hub Menu) -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
           <div class="hud-chip floor-chip">
             <span class="chip-label" id="hud-floor-label">FLOOR</span>
-            <span id="hud-floor" class="chip-val">1</span>
+            <span id="hud-floor" class="chip-val">1/10</span>
           </div>
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
           </div>
           <div id="hud-timer-chip" class="hud-chip timer-chip hidden">
-            <span class="chip-label">TIME</span>
+            <span class="chip-label">BLITZ</span>
             <span id="hud-timer" class="chip-val">90s</span>
           </div>
           <div id="hud-streak-chip" class="hud-chip streak-chip hidden">
@@ -48,7 +48,7 @@
         </div>
       </header>
 
-      <!-- Bottom Boost Strip + Responsive Tactile QWERTY Keyboard -->
+      <!-- Bottom Brass-Trimmed Boost Strip + Warm Ivory Letterpress QWERTY Keyboard -->
       <section id="keyboard-dock" class="keyboard-dock hidden" aria-label="WordTower Controls">
         <div class="boost-strip">
           <button id="btn-boost-hint" class="boost-pill" type="button" title="Watch rewarded boost to reveal 1 Green letter">
@@ -64,14 +64,17 @@
         <div id="qwerty-board" class="qwerty-board" role="group" aria-label="On-screen QWERTY Keyboard"></div>
       </section>
 
-      <!-- Instant Floor Clear / Run Over Card (<0.35s Next / Retry + Share + Rewarded Save) -->
+      <!-- Editorial Front-Page Special Edition Result Card (<0.35s Next / Retry + Share + Rewarded Save) -->
       <div id="result-modal" class="result-backdrop hidden" role="dialog" aria-modal="true">
         <div class="result-card">
-          <div id="res-badge" class="res-badge">FLOOR CLEARED!</div>
+          <div class="res-masthead-line">THE DAILY WORDTOWER · SPECIAL EDITION</div>
+          <div class="res-rule-double"></div>
+          <div id="res-badge" class="res-badge">EXTRA! FLOOR CLEARED!</div>
           <h2 id="res-title" class="res-title">CRANE</h2>
+          <div id="res-stars" class="res-stars" aria-label="3 Stars">★★★</div>
           <p id="res-sub" class="res-sub">Solved in 3 guesses · +240 pts · +28 🪙</p>
           <div id="res-stats" class="res-stats">
-            <div class="res-stat"><b id="stat-floor">1</b><span>Floor</span></div>
+            <div class="res-stat"><b id="stat-floor">1/10</b><span>Floor</span></div>
             <div class="res-stat"><b id="stat-streak">1</b><span>Streak</span></div>
             <div class="res-stat"><b id="stat-best">1</b><span>Best Fl</span></div>
           </div>
@@ -80,7 +83,7 @@
             <button id="btn-res-save" class="res-btn res-btn-ad hidden" type="button">🎬 Save Climb (+1 Row)</button>
             <div class="res-btn-row">
               <button id="btn-res-share" class="res-btn res-btn-sec" type="button">📋 Copy Grid</button>
-              <button id="btn-res-hub" class="res-btn res-btn-sec" type="button">🏰 Hub</button>
+              <button id="btn-res-hub" class="res-btn res-btn-sec" type="button">📰 Front Page</button>
             </div>
           </div>
         </div>
@@ -92,7 +95,7 @@
         <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- Editorial Press Toast Feedback -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

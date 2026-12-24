@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="miniature-diorama-wartable">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#7ec8f8" />
+    <meta name="theme-color" content="#3b95ea" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b7bff'/%3E%3Cpath d='M16 46V24l6 4 10-12 10 12 6-4v22z' fill='%23ffd43b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f5fe6'/%3E%3Cpath d='M16 46V24l6 4 10-12 10 12 6-4v22z' fill='%23ffc633'/%3E%3C/svg%3E"
     />
     <title>Swarm Bastion: Mini Legion</title>
 
-    <script type="module" crossorigin src="./assets/app-f1c2ef7a.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-ea623950.css">
+    <script type="module" crossorigin src="./assets/app-61c25158.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-4b04d0c4.css">
   </head>
-  <body>
+  <body data-v4-theme="miniature-diorama-wartable">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Swarm Bastion 3D Game Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Swarm Bastion 3D Miniature War-Table"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Virtual Joystick Visual Indicator (Mobile Touch / Pointer Drag) -->
@@ -29,28 +29,28 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">SWARM BASTION</div>
-        <div id="mk-hook-text" class="mk-hook">HOLD THE KEEP AGAINST 150 GOBLINS!</div>
+        <div id="mk-hook-text" class="mk-hook">DEFEND THE KEEP WITH YOUR MINI LEGION!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Bespoke Parchment & Brass War-Table Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip wave-chip">
             <span class="chip-label">WAVE</span>
-            <span id="hud-wave" class="chip-val">1/15</span>
+            <span id="hud-wave" class="chip-val">1/8</span>
           </div>
           <div class="hud-chip gold-chip">
             <span class="coin-dot" aria-hidden="true"></span>
-            <span id="hud-gold" class="chip-val">45</span>
+            <span id="hud-gold" class="chip-val">54</span>
           </div>
           <div class="hud-chip keep-chip" title="Royal Keep Integrity">
             <span class="chip-label">KEEP</span>
             <div class="hp-track">
               <div id="hud-keep-bar" class="hp-fill" style="width: 100%"></div>
             </div>
-            <span id="hud-keep-hp" class="chip-val chip-sm">200</span>
+            <span id="hud-keep-hp" class="chip-val chip-sm">240</span>
           </div>
-          <div class="hud-chip legion-chip" title="Mini Legion Squad">
+          <div class="hud-chip legion-chip" title="Cobalt Mini-Legion Troops">
             <span class="chip-label">LEGION</span>
             <span id="hud-legion" class="chip-val">4</span>
           </div>
@@ -61,54 +61,104 @@
 
         <div class="hud-right">
           <div class="hud-chip kills-chip">
-            <span class="chip-label">KILLS</span>
+            <span class="chip-label">SLAIN</span>
             <span id="hud-kills" class="chip-val">0</span>
           </div>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
+          <button id="btn-cam-left" class="hud-btn icon-btn cam-btn" type="button" aria-label="Orbit Camera Left" title="Orbit Left (Q)">
+            &#8634;
+          </button>
+          <button id="btn-cam-right" class="hud-btn icon-btn cam-btn" type="button" aria-label="Orbit Camera Right" title="Orbit Right (E)">
             &#8635;
+          </button>
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Siege" title="Restart (R)">
+            &#10227;
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-wartable-menu" class="hud-btn menu-btn" type="button" aria-label="War-Table Menu" title="War-Table Menu (Esc)">
+            &#9776; TABLE
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">MOVE: WASD / DRAG &bull; STEP ON GOLD PADS TO BUILD &bull; SPACE: RALLY CHARGE</span>
+      <!-- Live Kingdom Defense Mission Banner (data-v4-mission) -->
+      <div id="mission-hud" class="mission-hud" data-v4-mission="true" role="status">
+        <span class="mission-crest" aria-hidden="true">⚔</span>
+        <span id="mission-text">Meadow Keep • Wave 1/8 • Build 2 Defenses & Defeat Raiders (0/8)</span>
       </div>
 
-      <!-- Bottom Tactical Action Bar (Rally Charge + Wave Call + Opt-In Rewarded Boosts) -->
-      <div id="hud-bottom">
-        <button id="btn-rally" class="action-btn rally-btn" type="button" title="Legion Charge! (Space)">
-          <span class="btn-icon">&#9876;</span>
-          <span class="btn-copy">
-            <span class="btn-title">RALLY CHARGE</span>
-            <span id="rally-sub" class="btn-sub">READY [SPACE]</span>
-          </span>
-        </button>
+      <!-- Hands-On 3-Beat Interactive Tutorial Banner (data-v4-tutorial) -->
+      <div id="tutorial-banner" class="tutorial-banner" data-v4-tutorial="true">
+        <div class="tut-pips">
+          <span id="tut-pip-1" class="tut-pip active">1</span>
+          <span id="tut-pip-2" class="tut-pip">2</span>
+          <span id="tut-pip-3" class="tut-pip">3</span>
+        </div>
+        <div class="tut-copy">
+          <div id="tut-title" class="tut-title">STEP 1/3 • RAISE A DEFENSE</div>
+          <div id="tut-body" class="tut-body">Walk onto a Glowing Gold Build Pad (or Tap a Tower Card below) to build a Watchtower!</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
+      </div>
 
-        <button id="btn-next-wave" class="action-btn wave-call-btn hidden" type="button" title="Call Next Wave Early (+15g)">
-          <span class="btn-icon">&#9873;</span>
-          <span class="btn-copy">
-            <span class="btn-title">CALL WAVE</span>
-            <span id="next-wave-sub" class="btn-sub">+15 GOLD</span>
-          </span>
-        </button>
+      <!-- Bottom War-Table Command Dock: Rally Horn + 4 Miniature Build Cards + Wave Call + Opt-In Boosts -->
+      <div id="hud-bottom">
+        <div class="cmd-left">
+          <button id="btn-rally" class="action-btn rally-btn" type="button" title="Golden Rally Horn! +Attack Speed & +Heal (Space)">
+            <span class="btn-icon">&#128239;</span>
+            <span class="btn-copy">
+              <span class="btn-title">RALLY HORN</span>
+              <span id="rally-sub" class="btn-sub">READY [SPACE]</span>
+            </span>
+          </button>
+
+          <button id="btn-next-wave" class="action-btn wave-call-btn hidden" type="button" title="Start Next Wave Early (+Bonus Gold)">
+            <span class="btn-icon">&#9873;</span>
+            <span class="btn-copy">
+              <span class="btn-title">START WAVE</span>
+              <span id="next-wave-sub" class="btn-sub">+19 GOLD</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Clean Tactile Tower Build Cards (Alternative to Walking onto Pads!) -->
+        <div id="build-deck" class="build-deck" aria-label="Bastion Tower Cards">
+          <button type="button" class="build-card" data-build-kind="watchtower">
+            <span class="bc-ico">🗼</span>
+            <span class="bc-name">WATCH</span>
+            <span id="bc-cost-watchtower" class="bc-cost">18g</span>
+          </button>
+          <button type="button" class="build-card" data-build-kind="barracks">
+            <span class="bc-ico">🛡</span>
+            <span class="bc-name">KNIGHTS</span>
+            <span id="bc-cost-barracks" class="bc-cost">20g</span>
+          </button>
+          <button type="button" class="build-card" data-build-kind="archer">
+            <span class="bc-ico">🏹</span>
+            <span class="bc-name">ARCHER</span>
+            <span id="bc-cost-archer" class="bc-cost">22g</span>
+          </button>
+          <button type="button" class="build-card" data-build-kind="cannon">
+            <span class="bc-ico">💣</span>
+            <span class="bc-name">CANNON</span>
+            <span id="bc-cost-cannon" class="bc-cost">28g</span>
+          </button>
+        </div>
 
         <div class="reward-strip">
           <button id="btn-ad-gold" class="reward-pill" type="button" title="Watch short boost for 2x Gold & +60 Gold">
             <span class="ad-tag">AD</span>
-            <span>2&times; GOLD +60</span>
+            <span>2&times; GOLD</span>
           </button>
-          <button id="btn-ad-legion" class="reward-pill reward-pill-blue" type="button" title="Watch short boost for 4 Golden Champions">
+          <button id="btn-ad-legion" class="reward-pill reward-pill-blue" type="button" title="Watch short boost for 4 Royal Champions">
             <span class="ad-tag">AD</span>
-            <span>+4 ROYAL KNIGHTS</span>
+            <span>+4 KNIGHTS</span>
           </button>
         </div>
       </div>
 
-      <!-- Run Over / Victory Overlay (<0.35s Instant Retry + Opt-In Rewarded Revive/2x Vault) -->
+      <!-- Run Over / Victory Parchment Overlay (<0.35s Instant Retry + Next Fortress) -->
       <div id="end-overlay" class="end-overlay hidden" role="dialog" aria-modal="true">
         <div class="end-card">
           <div id="end-badge" class="end-badge">KEEP FALLEN</div>
@@ -116,10 +166,10 @@
           <div class="end-stats">
             <div class="end-stat">
               <span class="stat-lbl">WAVE</span>
-              <span id="end-wave" class="stat-num">1</span>
+              <span id="end-wave" class="stat-num">1/8</span>
             </div>
             <div class="end-stat">
-              <span class="stat-lbl">KILLS</span>
+              <span class="stat-lbl">SLAIN</span>
               <span id="end-kills" class="stat-num">0</span>
             </div>
             <div class="end-stat">
@@ -127,18 +177,21 @@
               <span id="end-towers" class="stat-num">0</span>
             </div>
             <div class="end-stat">
-              <span class="stat-lbl">BEST WAVE</span>
-              <span id="end-best" class="stat-num">1</span>
+              <span class="stat-lbl">BEST</span>
+              <span id="end-best" class="stat-num">1/8</span>
             </div>
           </div>
 
           <div class="end-actions">
             <button id="btn-retry-now" class="end-btn primary-btn" type="button">
-              PLAY AGAIN [SPACE / R]
+              DEFEND AGAIN [SPACE / R]
             </button>
             <button id="btn-ad-revive" class="end-btn revive-btn" type="button">
               <span class="ad-tag">AD</span>
               <span id="btn-ad-revive-label">REVIVE KEEP + HOLY NOVA</span>
+            </button>
+            <button id="btn-end-table" class="end-btn table-btn" type="button">
+              CHOOSE FORTRESS REALM
             </button>
           </div>
         </div>

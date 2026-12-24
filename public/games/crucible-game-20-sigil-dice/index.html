@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="illuminated-dungeon-grimoire">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#231814" />
+    <meta name="theme-color" content="#231610" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5b42' stroke='%23e3b448' stroke-width='5'/%3E%3Ccircle cx='22' cy='22' r='5' fill='%23ffd966'/%3E%3Ccircle cx='42' cy='22' r='5' fill='%23ffd966'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ff4d6d'/%3E%3Ccircle cx='22' cy='42' r='5' fill='%23ffd966'/%3E%3Ccircle cx='42' cy='42' r='5' fill='%23ffd966'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c1d2e' stroke='%23e3b448' stroke-width='5'/%3E%3Cpath d='M32 14 L46 28 L32 50 L18 28 Z' fill='%23f6e4bc' stroke='%23c89228' stroke-width='3'/%3E%3C/svg%3E"
     />
     <title>Sigil Dice Dungeon</title>
 
-    <script type="module" crossorigin src="./assets/app-be190b1a.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-7d4f41ff.css">
+    <script type="module" crossorigin src="./assets/app-390c68fa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-592333fb.css">
   </head>
-  <body>
+  <body data-v4-theme="illuminated-dungeon-grimoire">
     <div id="app">
       <canvas id="game-canvas" aria-label="Sigil Dice Dungeon 3D Tabletop Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,79 +27,145 @@
         <div id="mk-hook-text" class="mk-hook">TRIPLE GOLDEN SIXES &rarr; ONE-SHOT BOSS!</div>
       </div>
 
-      <!-- Top Compact Tabletop HUD -->
+      <!-- Top Illuminated Grimoire HUD -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip floor-chip">
-            <span class="chip-label">FLOOR</span>
-            <span id="hud-floor" class="chip-val">1/12</span>
-          </div>
-          <div class="hud-chip hp-chip">
-            <span class="chip-label">HP</span>
+          <div class="hud-chip hp-chip" title="Hero Health & Active Block Ward">
+            <span class="chip-ico">&#10084;</span>
             <span id="hud-hp" class="chip-val">65/65</span>
             <span id="hud-shield" class="shield-pill hidden">&#128737;0</span>
           </div>
-          <div class="hud-chip score-chip">
+          <div class="hud-chip gold-chip" title="Gold Earned This Run">
+            <span class="chip-ico">&#129689;</span>
+            <span id="hud-gold" class="chip-val">0</span>
+          </div>
+          <div class="hud-chip score-chip" title="Dungeon Score">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
           </div>
         </div>
 
-        <div class="enemy-banner" id="enemy-banner">
-          <div class="enemy-head-row">
-            <span id="enemy-name" class="enemy-name">Goblin Skirmisher</span>
-            <span id="enemy-intent" class="enemy-intent" title="Enemy counter-attack damage">&#9876; 8</span>
+        <!-- 3-Chapter Dungeon Spire Campaign Mission Tracker -->
+        <div id="mission-bar" class="mission-bar" data-v4-mission="true" aria-label="Spire Campaign Progress">
+          <div class="mission-head">
+            <span id="mission-chapter" class="mission-chapter">CHAPTER I &bull; MOSSY CRYPT</span>
+            <span id="hud-floor" class="mission-floor">FL 1/12</span>
           </div>
-          <div class="enemy-hp-track">
-            <div id="enemy-hp-fill" class="enemy-hp-fill" style="width: 100%"></div>
-            <span id="enemy-hp-text" class="enemy-hp-text">68 / 68</span>
+          <div class="mission-pips" id="mission-pips">
+            <span class="mpip active" data-ch="1">I. Crypt</span>
+            <span class="mpip" data-ch="2">II. Armory</span>
+            <span class="mpip" data-ch="3">III. Throne</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Run" title="Restart (R)">
-            &#8635;
+          <button id="btn-tutorial" class="hud-btn icon-btn" type="button" aria-label="Replay Interactive Tutorial" title="Replay 3-Step Tutorial (?)">
+            ?
           </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <button id="btn-armory-top" class="hud-btn icon-btn" type="button" aria-label="Artisan Dice Armory" title="Artisan Dice Sets">
+            &#127922;
+          </button>
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Music & SFX">
             <span id="mute-icon">&#128266;</span>
+          </button>
+          <button id="btn-menu-top" class="hud-btn menu-btn" type="button" aria-label="Open Grimoire Menu" title="Menu (Esc)">
+            &#9776;
           </button>
         </div>
       </header>
 
+      <!-- Bold Enemy Next-Turn Intent & Health Banner Floating Above Monster -->
+      <div class="enemy-banner" id="enemy-banner" aria-live="polite">
+        <div class="enemy-head-row">
+          <span id="enemy-name" class="enemy-name">GOBLIN RAIDER</span>
+          <span id="enemy-intent" class="enemy-intent danger" title="What the enemy will do when you Resolve Turn">
+            &#9876; ATTACKING FOR 8 DMG!
+          </span>
+        </div>
+        <div class="enemy-hp-track">
+          <div id="enemy-hp-fill" class="enemy-hp-fill" style="width: 100%"></div>
+          <span id="enemy-hp-text" class="enemy-hp-text">68 / 68 HP</span>
+        </div>
+      </div>
+
       <!-- Active Drafted Relics Strip -->
       <div id="relic-bar" class="relic-bar hidden" aria-label="Active Sigil Relics"></div>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP DICE TO LOCK &bull; SPACE TO ROLL &bull; ENTER TO STRIKE</span>
-      </div>
+      <!-- Hands-On 3-Beat Interactive Tutorial Scroll -->
+      <aside id="v4-tutorial" class="v4-tut-card" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-seal" id="tut-step-badge">1/3</div>
+        <div class="tut-body">
+          <div class="tut-title" id="tut-title">STEP 1: ROLL YOUR SIGIL DICE</div>
+          <div class="tut-desc" id="tut-desc">
+            Click <b>ROLL DICE</b> (or tap a die below) to cast your 5 enchanted Sigil Dice!
+          </div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+      </aside>
 
-      <!-- Bottom Tabletop Dice & Action Dock -->
+      <!-- Rich Die Face Hover Tooltip -->
+      <div id="die-tooltip" class="die-tooltip hidden" role="tooltip"></div>
+
+      <!-- Bottom Illuminated Tabletop Action Dock -->
       <section id="action-dock" aria-label="Combat Controls">
         <div class="hand-preview-bar">
           <div class="hand-title-wrap">
             <span id="hand-name" class="hand-name">PAIR</span>
-            <span id="hand-math" class="hand-math">34 &times; 2.3</span>
+            <span id="hand-math" class="hand-math">34 &times; 1.5</span>
+            <span id="hand-total" class="hand-total">&#9876; 51 DMG</span>
           </div>
-          <div id="hand-total" class="hand-total">78 DMG</div>
+          <div class="defense-preview-wrap">
+            <span id="block-preview" class="block-pill">&#128737; BLOCK 0/8</span>
+            <span id="heal-preview" class="heal-pill hidden">&#128154; +0 HP</span>
+          </div>
         </div>
 
-        <div id="dice-chip-row" class="dice-chip-row" role="group" aria-label="Quick Lock Dice">
-          <button class="die-chip" data-die="0" type="button"><span class="dc-key">1</span><span class="dc-val">4</span><span class="dc-lock"></span></button>
-          <button class="die-chip" data-die="1" type="button"><span class="dc-key">2</span><span class="dc-val">2</span><span class="dc-lock"></span></button>
-          <button class="die-chip" data-die="2" type="button"><span class="dc-key">3</span><span class="dc-val">5</span><span class="dc-lock"></span></button>
-          <button class="die-chip" data-die="3" type="button"><span class="dc-key">4</span><span class="dc-val">6</span><span class="dc-lock"></span></button>
-          <button class="die-chip" data-die="4" type="button"><span class="dc-key">5</span><span class="dc-val">6</span><span class="dc-lock"></span></button>
+        <div id="dice-chip-row" class="dice-chip-row" role="group" aria-label="Slot or Lock Sigil Dice">
+          <button class="die-chip" data-die="0" type="button">
+            <span class="dc-key">1</span>
+            <span class="dc-ench"></span>
+            <span class="dc-face"><span class="dc-ico">&#9876;</span><span class="dc-val">4</span></span>
+            <span class="dc-role">SWORD</span>
+            <span class="dc-slot">TAP SLOT</span>
+          </button>
+          <button class="die-chip" data-die="1" type="button">
+            <span class="dc-key">2</span>
+            <span class="dc-ench"></span>
+            <span class="dc-face"><span class="dc-ico">&#128154;</span><span class="dc-val">2</span></span>
+            <span class="dc-role">HEAL</span>
+            <span class="dc-slot">TAP SLOT</span>
+          </button>
+          <button class="die-chip" data-die="2" type="button">
+            <span class="dc-key">3</span>
+            <span class="dc-ench"></span>
+            <span class="dc-face"><span class="dc-ico">&#128737;</span><span class="dc-val">3</span></span>
+            <span class="dc-role">SHIELD</span>
+            <span class="dc-slot">TAP SLOT</span>
+          </button>
+          <button class="die-chip" data-die="3" type="button">
+            <span class="dc-key">4</span>
+            <span class="dc-ench"></span>
+            <span class="dc-face"><span class="dc-ico">&#9889;</span><span class="dc-val">5</span></span>
+            <span class="dc-role">MANA</span>
+            <span class="dc-slot">TAP SLOT</span>
+          </button>
+          <button class="die-chip" data-die="4" type="button">
+            <span class="dc-key">5</span>
+            <span class="dc-ench"></span>
+            <span class="dc-face"><span class="dc-ico">&#128081;</span><span class="dc-val">6</span></span>
+            <span class="dc-role">CRIT</span>
+            <span class="dc-slot">TAP SLOT</span>
+          </button>
         </div>
 
         <div class="action-btn-row">
           <button id="btn-roll" class="act-btn roll-btn" type="button">
-            <span class="btn-main-label">ROLL DICE</span>
+            <span class="btn-main-label">&#127922; ROLL DICE</span>
             <span id="roll-count" class="btn-sub-label">2 LEFT &bull; SPACE</span>
           </button>
           <button id="btn-strike" class="act-btn strike-btn" type="button">
-            <span class="btn-main-label">STRIKE!</span>
-            <span id="strike-sub" class="btn-sub-label">78 DMG &bull; ENTER</span>
+            <span class="btn-main-label">&#9876; RESOLVE TURN</span>
+            <span id="strike-sub" class="btn-sub-label">51 DMG &bull; ENTER</span>
           </button>
         </div>
 
@@ -109,12 +175,22 @@
         </div>
       </section>
 
-      <!-- Between-Floor Relic Draft Modal -->
+      <!-- Bespoke Illuminated Parchment Dungeon Grimoire Title / Armory / Pause Hub -->
+      <div id="grimoire-hub-backdrop" class="gr-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sigil Dice Dungeon Grimoire">
+        <div id="grimoire-hub-card" class="gr-page"></div>
+      </div>
+      <div id="grimoire-hub-toast" class="gr-hub-toast hidden" role="status"></div>
+
+      <!-- Between-Floor Relic Draft Modal (Illuminated Parchment Theme) -->
       <div id="relic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Choose a Sigil Relic">
-        <div class="modal-card relic-modal-card">
-          <div class="modal-badge">FLOOR CLEARED &bull; +10 HP</div>
+        <div class="modal-card relic-modal-card gr-page">
+          <div class="gr-corner gr-tl"></div>
+          <div class="gr-corner gr-tr"></div>
+          <div class="gr-corner gr-bl"></div>
+          <div class="gr-corner gr-br"></div>
+          <div class="modal-badge">FLOOR CLEARED &bull; +10 HP RESTORED</div>
           <h2 class="modal-title">FORGE A SIGIL RELIC</h2>
-          <p class="modal-subtitle">Pick 1 relic or die enchantment for the next dungeon floor</p>
+          <p class="modal-subtitle">Choose 1 ancient relic or die enchantment for your climb up the Spire</p>
           <div id="relic-choices" class="relic-choices"></div>
           <div class="modal-footer-row">
             <button id="btn-ad-reroll-draft" class="boost-btn modal-boost-btn" type="button">
@@ -126,7 +202,11 @@
 
       <!-- Victory / Defeat Modal with <0.35s Instant Retry + Rewarded Revive -->
       <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dungeon Run Summary">
-        <div class="modal-card result-modal-card">
+        <div class="modal-card result-modal-card gr-page">
+          <div class="gr-corner gr-tl"></div>
+          <div class="gr-corner gr-tr"></div>
+          <div class="gr-corner gr-bl"></div>
+          <div class="gr-corner gr-br"></div>
           <div id="result-badge" class="modal-badge">DUNGEON DEFEAT</div>
           <h2 id="result-title" class="modal-title">FALLEN ON FLOOR 3</h2>
           <div class="result-stats">

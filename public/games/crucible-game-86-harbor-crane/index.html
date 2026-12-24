@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="maritime-shipping-manifest">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#7ec8f8" />
+    <meta name="theme-color" content="#0e294b" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a5f'/%3E%3Cpath d='M16 48V18h28v8H24v22h-8zm24-18h10v14H40V30z' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e294b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23d99b26' stroke-width='3'/%3E%3Cpath d='M16 48V18h30v8H24v22h-8zm24-18h10v14H40V30z' fill='%23ff5a1f'/%3E%3C/svg%3E"
     />
     <title>Harbor Crane: Cargo Port Idle</title>
 
-    <script type="module" crossorigin src="./assets/app-20c9d9da.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-41f94f9c.css">
+    <script type="module" crossorigin src="./assets/app-f3536460.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-8955c4c9.css">
   </head>
-  <body>
+  <body data-v4-theme="maritime-shipping-manifest">
     <div id="app">
       <canvas id="game-canvas" aria-label="Harbor Crane 3D Maritime Port"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,53 +27,100 @@
         <div id="mk-hook-text" class="mk-hook">UNLOADING A 100-CRATE MEGA-SHIP!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (Top-Right is reserved cleanly for StudioHubKit) -->
+      <!-- Bespoke Maritime Shipping-Manifest HUD (Top-Left Treasury + Live Mission Banner) -->
       <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip cash-chip" id="hud-cash-chip">
-            <span class="chip-ico" aria-hidden="true">💰</span>
+        <div class="hud-top-row">
+          <div class="manifest-chip cash-chip" id="hud-cash-chip">
+            <span class="chip-ico" aria-hidden="true">⚓</span>
             <div class="chip-stack">
               <span id="hud-cash" class="chip-val">$60</span>
-              <span id="hud-cps" class="chip-sub">$7/s</span>
+              <span id="hud-cps" class="chip-sub">$14/s</span>
             </div>
           </div>
-          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">×2</span>
-            <span class="chip-label">STACK</span>
+          <div id="hud-combo-chip" class="manifest-chip combo-chip hidden">
+            <span id="hud-combo" class="chip-val">×3</span>
+            <span class="chip-label">PRECISION</span>
           </div>
-          <div id="hud-boost-chip" class="hud-chip boost-chip hidden">
+          <div id="hud-boost-chip" class="manifest-chip boost-chip hidden">
             <span id="hud-boost" class="chip-val">2× 60s</span>
+          </div>
+        </div>
+
+        <!-- Live Maritime Shipping Manifest Mission Tracker -->
+        <div id="hud-mission" class="mission-slip" data-v4-mission="true" role="status" aria-live="polite">
+          <div class="mission-slip-top">
+            <span id="mission-port-tag" class="mission-port-tag">PORT 1/4 · COASTAL PIER</span>
+            <span id="mission-reward-tag" class="mission-reward-tag">+$280</span>
+          </div>
+          <div id="mission-text" class="mission-text">
+            Manifest #1: Unload 8 Containers (0/8) &amp; Dispatch 1 Freight Train (0/1)
+          </div>
+          <div class="mission-bar-track">
+            <div id="mission-bar-fill" class="mission-bar-fill" style="width: 0%"></div>
           </div>
         </div>
       </header>
 
-      <!-- Compact Bottom Slide-Up Drawer (Upgrades / Rewarded Boosts & Prestige) -->
+      <!-- Hands-On 3-Beat Interactive Harbor Master Tutorial -->
+      <aside id="v4-tutorial" class="maritime-tutorial hidden" data-v4-tutorial="true" aria-label="Harbor Tutorial">
+        <div class="tut-header">
+          <span id="tut-step-badge" class="tut-badge">STEP 1/3</span>
+          <span id="tut-title" class="tut-title">PRECISION MAGNET DROP</span>
+          <button id="btn-tut-skip" class="tut-skip" type="button">Skip ✕</button>
+        </div>
+        <p id="tut-desc" class="tut-desc">
+          Click the port, press <strong>SPACE</strong>, or tap <strong>🧲 MAGNET DROP</strong> when the needle hits the GOLD ×3 zone!
+        </p>
+        <div class="tut-footer">
+          <div class="tut-dots" aria-hidden="true">
+            <span class="tut-dot active" data-dot="0"></span>
+            <span class="tut-dot" data-dot="1"></span>
+            <span class="tut-dot" data-dot="2"></span>
+          </div>
+          <button id="btn-tut-next" class="tut-action-btn" type="button">Got It →</button>
+        </div>
+      </aside>
+
+      <!-- Active Precision Magnet-Drop Timing Bar (Above Bottom Console) -->
+      <div id="precision-bar-wrap" class="precision-wrap" aria-label="Precision Magnet Timing">
+        <div class="precision-label-row">
+          <span class="precision-tag">🧲 MAGNET TARGET</span>
+          <span id="precision-status" class="precision-status">HIT GOLD FOR ×3 STACK!</span>
+        </div>
+        <div class="precision-track">
+          <div class="precision-zone-good"></div>
+          <div class="precision-zone-gold">×3</div>
+          <div id="precision-needle" class="precision-needle" style="left: 50%"></div>
+        </div>
+      </div>
+
+      <!-- Compact Slide-Up Maritime Clipboard Drawer (Upgrades / Ports & Boosts) -->
       <section id="port-drawer" class="port-drawer hidden" aria-label="Port Management Drawer">
         <div class="drawer-header">
-          <span id="drawer-title" class="drawer-title">🏗️ PORT UPGRADES</span>
+          <span id="drawer-title" class="drawer-title">📋 PORT UPGRADES</span>
           <button id="btn-drawer-close" class="drawer-close" type="button" aria-label="Close Drawer">✕</button>
         </div>
         <div id="drawer-body" class="drawer-body"></div>
       </section>
 
-      <!-- Compact Bottom Action Dock -->
+      <!-- Compact Bottom Maritime Gantry Control Console -->
       <nav id="port-dock" class="port-dock" aria-label="Harbor Controls">
         <button id="btn-hoist" class="dock-btn dock-primary" type="button">
-          <span class="dock-ico">⚡</span>
-          <span class="dock-lbl">HOIST</span>
+          <span class="dock-ico">🧲</span>
+          <span id="hoist-lbl" class="dock-lbl">MAGNET DROP</span>
         </button>
-        <button id="btn-dispatch" class="dock-btn dock-ship" type="button">
-          <span class="dock-ico">🚢</span>
-          <span id="dispatch-lbl" class="dock-lbl">SHIP 0/4</span>
+        <button id="btn-dispatch" class="dock-btn dock-train" type="button">
+          <span class="dock-ico">🚂</span>
+          <span id="dispatch-lbl" class="dock-lbl">TRAIN 0/4</span>
         </button>
         <button id="btn-upgrades" class="dock-btn dock-upg" type="button">
-          <span class="dock-ico">⬆️</span>
+          <span class="dock-ico">📋</span>
           <span class="dock-lbl">UPGRADES</span>
           <span id="upg-badge" class="dock-badge hidden">1</span>
         </button>
         <button id="btn-boosts" class="dock-btn dock-boost" type="button">
-          <span class="dock-ico">🎬</span>
-          <span class="dock-lbl">BOOSTS</span>
+          <span class="dock-ico">🌍</span>
+          <span class="dock-lbl">PORTS</span>
         </button>
       </nav>
 
@@ -83,7 +130,7 @@
         <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- Stamped Nautical Toast Feedback -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

@@ -1,173 +1,278 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="retro-airmail-manifest">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#5eb8ff" />
+    <meta name="theme-color" content="#3fa4f8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6a3d'/%3E%3Crect x='12' y='24' width='40' height='22' rx='8' fill='%23fff7ea'/%3E%3Ccircle cx='22' cy='48' r='6' fill='%23232634'/%3E%3Ccircle cx='44' cy='48' r='6' fill='%23232634'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23fdf7ea' stroke='%23d93829' stroke-width='4'/%3E%3Crect x='14' y='24' width='36' height='20' rx='6' fill='%23d93829'/%3E%3Ccircle cx='22' cy='46' r='5' fill='%231f2433'/%3E%3Ccircle cx='42' cy='46' r='5' fill='%231f2433'/%3E%3C/svg%3E"
     />
-    <title>Jetpack Delivery Van</title>
+    <title>Jetpack Delivery Van — Express Air-Mail</title>
 
-    <script type="module" crossorigin src="./assets/app-e0ae0236.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-39d058db.css">
+    <script type="module" crossorigin src="./assets/app-7a6bd973.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-e3a408df.css">
   </head>
-  <body>
+  <body data-v4-theme="retro-airmail-manifest">
     <div id="app">
       <canvas id="game-canvas" aria-label="Jetpack Delivery Van 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">JETPACK DELIVERY VAN</div>
-        <div id="mk-hook-text" class="mk-hook">LAND ALL 4 PARCELS WITHOUT CRASHING!</div>
+        <div id="mk-pill" class="mk-pill">PRIORITY AIR-MAIL EXPRESS</div>
+        <div id="mk-hook-text" class="mk-hook">DELIVER EVERY ROOFTOP PARCEL ON TIME!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
-      <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip district-chip">
-            <span class="chip-label">DISTRICT</span>
-            <span id="hud-district" class="chip-val">1/16</span>
-          </div>
-          <div class="hud-chip coin-chip">
-            <span class="chip-label">TIPS</span>
-            <span id="hud-coins" class="chip-val">$0</span>
-          </div>
-          <div class="hud-chip parcel-chip">
-            <span class="chip-label">PARCELS</span>
-            <span id="hud-parcels" class="chip-val">4/4</span>
-          </div>
-          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">&times;1</span>
-            <span class="chip-label">STREAK</span>
-          </div>
-        </div>
-
-        <div class="hud-center">
-          <div class="fuel-bar-shell" aria-label="Jetpack Fuel">
-            <span class="fuel-icon">&#9981;</span>
-            <div class="fuel-track">
-              <div id="fuel-fill" class="fuel-fill" style="width: 100%"></div>
+      <!-- BESPOKE LEFT-DOCKED RETRO AIR-MAIL COURIER MANIFEST (NO DARK BLUR MODAL!) -->
+      <aside id="dispatch-hub" class="dispatch-hub" aria-label="Retro Air-Mail Courier Manifest">
+        <div class="airmail-envelope">
+          <div class="airmail-inner">
+            <div class="manifest-top-row">
+              <div class="airmail-brand">
+                <span class="airmail-wing">✈</span>
+                <div>
+                  <div class="airmail-kicker">PAR AVION • EXPRESS COURIER</div>
+                  <h1 class="airmail-title">JETPACK DELIVERY VAN</h1>
+                </div>
+              </div>
+              <div class="priority-stamp">PRIORITY<br />AIR MAIL</div>
             </div>
-            <span id="fuel-pct" class="fuel-pct">100%</span>
+
+            <p class="airmail-tagline">
+              Blast twin jetpacks across sunlit rooftops, drop fragile parcels on glowing beacons &amp; beat the clock!
+            </p>
+
+            <!-- Courier Wallet & Progress Parcel Strip -->
+            <div class="manifest-ledger">
+              <div class="ledger-tag">
+                <span class="ledger-lbl">TIPS</span>
+                <span id="hub-coins" class="ledger-val gold">$0</span>
+              </div>
+              <div class="ledger-tag">
+                <span class="ledger-lbl">ROUTES</span>
+                <span id="hub-routes-cleared" class="ledger-val cobalt">0/6</span>
+              </div>
+              <div class="ledger-tag">
+                <span class="ledger-lbl">LIVERY</span>
+                <span id="hub-livery-name" class="ledger-val">Classic Air-Mail</span>
+              </div>
+            </div>
+
+            <!-- 6-Route Express Dispatch Selector -->
+            <div class="section-stamp-hdr">
+              <span>SELECT EXPRESS ROUTE (6 SHIFTS)</span>
+              <span id="hub-selected-meta" class="hdr-sub">3 Drops • 0:58</span>
+            </div>
+            <div id="hub-route-grid" class="route-grid" role="list"></div>
+
+            <!-- Primary Bold Cobalt-Vermilion Launch CTA -->
+            <button id="btn-launch-route" class="launch-cta" data-v4-play="true" type="button">
+              ✈ LAUNCH DELIVERY ROUTE
+            </button>
+
+            <!-- Secondary Courier Actions -->
+            <div class="hub-action-row">
+              <button id="btn-hub-garage" class="parcel-btn" type="button">
+                🔧 COURIER GARAGE
+                <span id="hub-garage-dot" class="upgrade-dot hidden"></span>
+              </button>
+              <button id="btn-hub-sound" class="parcel-btn" type="button">
+                🔊 Sound: ON
+              </button>
+              <button id="btn-hub-brief" class="parcel-btn icon-brief" type="button" title="Replay 3-Step Flight Brief">
+                ? Brief
+              </button>
+            </div>
           </div>
-          <div id="hud-stability" class="stability-pill safe">LANDING READY</div>
+        </div>
+      </aside>
+
+      <!-- LIVE MISSION HUD (Active Gameplay Only) -->
+      <header id="hud-top" class="hidden">
+        <div class="hud-row-main">
+          <div class="hud-left">
+            <div class="hud-chip timer-chip" id="hud-timer-chip">
+              <span class="chip-label">TIME</span>
+              <span id="hud-timer" class="chip-val">0:58</span>
+            </div>
+            <div class="hud-chip stops-chip">
+              <span class="chip-label">STOPS</span>
+              <span id="hud-stops" class="chip-val">0/3</span>
+            </div>
+            <div class="hud-chip coin-chip">
+              <span class="chip-label">TIPS</span>
+              <span id="hud-coins" class="chip-val">$0</span>
+            </div>
+            <div class="hud-chip fragile-chip">
+              <span class="chip-label">CARGO</span>
+              <span id="hud-fragile" class="chip-val">100%</span>
+            </div>
+            <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+              <span id="hud-combo" class="chip-val">&times;2</span>
+              <span class="chip-label">STREAK</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="fuel-bar-shell" aria-label="Jetpack Fuel">
+              <span class="fuel-icon">⛽</span>
+              <div class="fuel-track">
+                <div id="fuel-fill" class="fuel-fill" style="width: 100%"></div>
+              </div>
+              <span id="fuel-pct" class="fuel-pct">100%</span>
+            </div>
+            <div id="hud-wind" class="wind-pill hidden">💨 WIND CALM</div>
+          </div>
+
+          <div class="hud-right">
+            <button id="btn-garage" class="hud-btn upgrade-btn" type="button" title="Courier Garage & Liveries">
+              <span>🔧</span>
+              <span class="btn-text">GARAGE</span>
+              <span id="garage-dot" class="upgrade-dot hidden"></span>
+            </button>
+            <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Route" title="Restart (R)">
+              &#8635;
+            </button>
+            <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+              <span id="mute-icon">🔊</span>
+            </button>
+            <button id="btn-menu" class="hud-btn icon-btn" type="button" aria-label="Dispatch Menu" title="Dispatch Menu (Esc)">
+              ☰
+            </button>
+          </div>
         </div>
 
-        <div class="hud-right">
-          <button id="btn-garage" class="hud-btn upgrade-btn" type="button" title="Upgrades & Gold Van">
-            <span class="btn-emoji">&#128295;</span>
-            <span class="btn-text">UPGRADES</span>
-            <span id="garage-dot" class="upgrade-dot hidden"></span>
-          </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
-            &#8635;
-          </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span id="mute-icon">&#128266;</span>
-          </button>
+        <!-- Live Air-Mail Mission Strip (data-v4-mission) -->
+        <div id="mission-bar" class="mission-bar" data-v4-mission="true">
+          <span class="mission-stamp">AIR-MAIL</span>
+          <span id="mission-text" class="mission-text">
+            Route 1/6: Sunny Suburbs • Deliveries 0/3 • Fuel 100% • Follow the Golden Beacon!
+          </span>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">HOLD SPACE / BOOST TO FLY &bull; A/D TILT &bull; E AIR-DROP</span>
-      </div>
-
-      <!-- Target Helipad Off-Screen Direction Indicator -->
+      <!-- Active Stop Compass Beacon Indicator -->
       <div id="pad-beacon" class="pad-beacon hidden">
         <span class="pad-beacon-dot"></span>
-        <span id="pad-beacon-text">HELIPAD 34m &rarr;</span>
+        <span id="pad-beacon-text">NEXT DROP 26m ▶</span>
+      </div>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial Card (data-v4-tutorial) -->
+      <div id="tutorial-card" class="tutorial-card hidden" data-v4-tutorial="true" role="status">
+        <div class="tut-head">
+          <span id="tut-step-badge" class="tut-step-badge">FLIGHT BRIEF 1/3</span>
+          <div class="tut-dots">
+            <span id="tut-dot-1" class="tut-dot active"></span>
+            <span id="tut-dot-2" class="tut-dot"></span>
+            <span id="tut-dot-3" class="tut-dot"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <div id="tut-body" class="tut-body">
+          Hold <b>SPACE / W</b> (or <b>THRUST</b>) to Ignite Jetpacks &amp; Fly Toward the Glowing Beacon!
+        </div>
       </div>
 
       <!-- Intuitive Touch / Click Flight Controls -->
-      <div id="flight-controls" class="flight-controls">
+      <div id="flight-controls" class="flight-controls hidden">
         <div class="flight-left">
-          <button id="ctrl-tilt-left" class="ctrl-pad tilt-pad" type="button" aria-label="Tilt Left">
+          <button id="ctrl-tilt-left" class="ctrl-pad tilt-pad" type="button" aria-label="Steer Left">
             <span class="ctrl-arrow">&#9664;</span>
-            <span class="ctrl-sub">TILT</span>
+            <span class="ctrl-sub">LEFT</span>
           </button>
-          <button id="ctrl-tilt-right" class="ctrl-pad tilt-pad" type="button" aria-label="Tilt Right">
+          <button id="ctrl-tilt-right" class="ctrl-pad tilt-pad" type="button" aria-label="Steer Right">
             <span class="ctrl-arrow">&#9654;</span>
-            <span class="ctrl-sub">TILT</span>
+            <span class="ctrl-sub">RIGHT</span>
           </button>
         </div>
         <div class="flight-right">
-          <button id="ctrl-drop" class="ctrl-pad drop-pad" type="button" aria-label="Air-Drop Parcel">
-            <span class="ctrl-icon">&#128230;</span>
-            <span class="ctrl-sub">DROP (E)</span>
+          <button id="ctrl-drop" class="ctrl-pad drop-pad" type="button" aria-label="Drop Parcel">
+            <span class="ctrl-icon">📦</span>
+            <span class="ctrl-sub">DROP! (E)</span>
           </button>
-          <button id="ctrl-boost" class="ctrl-pad boost-pad" type="button" aria-label="Jetpack Boost">
-            <span class="ctrl-icon">&#128640;</span>
-            <span class="ctrl-sub">BOOST</span>
+          <button id="ctrl-boost" class="ctrl-pad boost-pad" type="button" aria-label="Jetpack Thrust">
+            <span class="ctrl-icon">🚀</span>
+            <span class="ctrl-sub">THRUST</span>
           </button>
         </div>
       </div>
 
-      <!-- Delivery Complete Card -->
-      <div id="win-modal" class="result-overlay hidden" role="dialog" aria-label="Delivery Complete">
-        <div class="result-card win-card">
-          <div id="win-stars" class="result-stars">&#9733;&#9733;&#9733;</div>
-          <h2 id="win-title" class="result-title">EXPRESS DELIVERED!</h2>
-          <p id="win-subtitle" class="result-sub">Sunbeam Bakery &bull; Smooth Touchdown!</p>
-          <div id="win-breakdown" class="breakdown-grid"></div>
+      <!-- Route Complete Postal Stamp Modal -->
+      <div id="win-modal" class="result-overlay hidden" role="dialog" aria-label="Route Complete">
+        <div class="airmail-envelope modal-envelope">
+          <div class="result-card win-card">
+            <div class="postal-cleared-stamp">DELIVERED!</div>
+            <div id="win-stars" class="result-stars">&#9733;&#9733;&#9733;</div>
+            <h2 id="win-title" class="result-title">ROUTE COMPLETE!</h2>
+            <p id="win-subtitle" class="result-sub">Sunny Suburbs Express • 3/3 Stops Delivered</p>
+            <div id="win-breakdown" class="breakdown-grid"></div>
 
-          <div class="quick-upgrades-label">QUICK GARAGE UPGRADES</div>
-          <div id="win-upgrades" class="quick-upgrades-row"></div>
+            <div class="quick-upgrades-label">QUICK COURIER GARAGE</div>
+            <div id="win-upgrades" class="quick-upgrades-row"></div>
 
-          <div class="result-actions">
-            <button id="btn-next-district" class="cta-btn primary-cta" type="button">
-              NEXT DISTRICT (SPACE) &rarr;
-            </button>
-            <button id="btn-ad-double" class="cta-btn ad-cta" type="button">
-              &#127916; 2&times; EXPRESS TIPS
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Crash / Out of Fuel Instant Retry + Rescue Card -->
-      <div id="crash-modal" class="result-overlay hidden" role="dialog" aria-label="Delivery Crashed">
-        <div class="result-card crash-card">
-          <div class="crash-badge">PARCEL SPILL!</div>
-          <h2 class="result-title">ROUGH LANDING</h2>
-          <p id="crash-reason" class="result-sub">Feather the jetpack to cushion landing.</p>
-          <div class="result-actions">
-            <button id="btn-retry-now" class="cta-btn primary-cta" type="button">
-              &#8635; INSTANT RETRY (SPACE)
-            </button>
-            <button id="btn-ad-rescue" class="cta-btn ad-cta" type="button">
-              &#127916; MID-AIR RESCUE + FULL TANK
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Upgrade Garage & Supersonic Gold Van Drawer -->
-      <div id="garage-modal" class="result-overlay hidden" role="dialog" aria-label="Van Upgrade Garage">
-        <div class="result-card garage-card">
-          <div class="garage-header">
-            <div>
-              <h2 class="result-title">VAN GARAGE</h2>
-              <p id="garage-district-name" class="result-sub">District 1: Sunbeam Bakery</p>
+            <div class="result-actions">
+              <button id="btn-next-route" class="cta-btn primary-cta" type="button">
+                NEXT ROUTE (SPACE) &rarr;
+              </button>
+              <button id="btn-ad-double" class="cta-btn ad-cta" type="button">
+                🎬 2&times; EXPRESS TIPS
+              </button>
             </div>
-            <button id="btn-close-garage" class="hud-btn icon-btn" type="button" aria-label="Close Garage">&times;</button>
           </div>
+        </div>
+      </div>
 
-          <div id="garage-grid" class="garage-grid"></div>
+      <!-- Crash / Time Up Instant Retry + Mid-Air Rescue Modal -->
+      <div id="crash-modal" class="result-overlay hidden" role="dialog" aria-label="Delivery Interrupted">
+        <div class="airmail-envelope modal-envelope">
+          <div class="result-card crash-card">
+            <div class="crash-badge">RETURN TO SENDER!</div>
+            <h2 class="result-title">SHIFT INTERRUPTED</h2>
+            <p id="crash-reason" class="result-sub">Feather the jetpack to cushion landing.</p>
+            <div class="result-actions">
+              <button id="btn-retry-now" class="cta-btn primary-cta" type="button">
+                &#8635; INSTANT RETRY (SPACE)
+              </button>
+              <button id="btn-ad-rescue" class="cta-btn ad-cta" type="button">
+                🎬 MID-AIR RESCUE + FULL TANK &amp; +18s
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <button id="btn-ad-goldvan" class="cta-btn gold-cta" type="button">
-            &#127916; UNLOCK SUPERSONIC GOLD VAN (+16% THRUST &amp; +25% TIPS)
-          </button>
+      <!-- Courier Garage & 6 Retro Van Liveries Modal -->
+      <div id="garage-modal" class="result-overlay hidden" role="dialog" aria-label="Courier Upgrade Garage">
+        <div class="airmail-envelope modal-envelope garage-envelope">
+          <div class="result-card garage-card">
+            <div class="garage-header">
+              <div>
+                <div class="airmail-kicker">EXPRESS WORKSHOP</div>
+                <h2 class="result-title">COURIER GARAGE</h2>
+                <p id="garage-wallet-sub" class="result-sub">Tips Balance: $0</p>
+              </div>
+              <button id="btn-close-garage" class="hud-btn icon-btn" type="button" aria-label="Close Garage">&times;</button>
+            </div>
 
-          <div class="district-picker-wrap">
-            <div class="quick-upgrades-label">SKYLINE DISTRICTS (1-16)</div>
-            <div id="district-pills" class="district-pills"></div>
+            <div class="garage-tabs">
+              <button id="tab-upgrades" class="garage-tab active" type="button">🔧 VAN UPGRADES</button>
+              <button id="tab-liveries" class="garage-tab" type="button">🎨 6 RETRO LIVERIES</button>
+            </div>
+
+            <div id="garage-upgrades-pane">
+              <div id="garage-grid" class="garage-grid"></div>
+              <button id="btn-ad-goldboost" class="cta-btn gold-cta" type="button">
+                🎬 ACTIVATE TURBO OVERDRIVE (+14% THRUST &amp; +20% TIPS)
+              </button>
+            </div>
+
+            <div id="garage-liveries-pane" class="hidden">
+              <div id="livery-grid" class="livery-grid"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -175,7 +280,7 @@
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Express Boost...</div>
       </div>
 
       <!-- Toast Feedback -->

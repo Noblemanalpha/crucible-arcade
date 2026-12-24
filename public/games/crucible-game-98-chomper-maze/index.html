@@ -1,60 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="crt-retro-maze-cabinet">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#141d3d" />
+    <meta name="theme-color" content="#081028" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ffd43b'/%3E%3Cpolygon points='32,32 62,14 62,50' fill='%23141d3d'/%3E%3Ccircle cx='34' cy='18' r='4.5' fill='%23141d3d'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ffd43b'/%3E%3Cpolygon points='32,32 62,14 62,50' fill='%23081028'/%3E%3Ccircle cx='34' cy='18' r='4.5' fill='%23081028'/%3E%3C/svg%3E"
     />
     <title>Chomper Maze: Neon Pac-Dash 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-9b9f3104.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-84e03382.css">
+    <script type="module" crossorigin src="./assets/app-baea5dd0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-625fa750.css">
   </head>
-  <body>
+  <body data-v4-theme="crt-retro-maze-cabinet" class="hub-open">
     <div id="app">
       <canvas id="game-canvas" aria-label="Chomper Maze 3D Game Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <!-- Subtle CRT Corner Bezel Vignette (pointer-events: none) -->
+      <div class="crt-vignette" aria-hidden="true"></div>
+
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">CHOMPER MAZE 3D</div>
-        <div id="mk-hook-text" class="mk-hook">CORNERED BY ALL 4 GHOST-BOTS?!</div>
+        <div id="mk-hook-text" class="mk-hook">CORNERED BY ALL 4 PHANTOMS?!</div>
       </div>
 
-      <!-- Compact Top-Left Gameplay HUD (top-right reserved for StudioHubKit Shop + Menu) -->
+      <!-- Bespoke 1984 CRT Arcade Live Mission & LED Score Header -->
       <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip score-chip">
-            <span class="chip-label">SCORE</span>
-            <span id="hud-score" class="chip-val">0</span>
+        <div class="hud-led-bar">
+          <div class="led-group">
+            <div class="led-cell led-1up">
+              <span class="led-lbl">1UP</span>
+              <span id="hud-score" class="led-val">0</span>
+            </div>
+            <div class="led-cell led-hi">
+              <span class="led-lbl">HIGH SCORE</span>
+              <span id="hud-best" class="led-val">0</span>
+            </div>
+            <div class="led-cell led-lives" aria-label="Lives">
+              <span class="led-lbl">LIVES</span>
+              <span id="hud-lives" class="lives-icons">🟡🟡🟡</span>
+            </div>
+            <div id="hud-power-chip" class="led-cell led-power hidden">
+              <span class="led-lbl">FEVER</span>
+              <span id="hud-power-text" class="led-val">★ 8.0s</span>
+            </div>
           </div>
-          <div class="hud-chip stage-chip">
-            <span class="chip-label">STAGE</span>
-            <span id="hud-stage" class="chip-val">1</span>
+
+          <div class="hud-mission-box" data-v4-mission>
+            <div class="mission-row">
+              <span id="mission-stage-tag" class="mission-tag">MAZE I</span>
+              <span id="mission-goal-text" class="mission-text">Neon Downtown • Pellets 0/162 • Chomp Blue Ghosts!</span>
+              <span id="mission-stars" class="mission-stars" aria-label="Stage Stars">☆☆☆</span>
+            </div>
+            <div class="mission-bar-track">
+              <div id="mission-bar-fill" class="mission-bar-fill" style="width: 0%"></div>
+            </div>
           </div>
-          <div class="hud-chip lives-chip" aria-label="Lives">
-            <span id="hud-lives" class="lives-icons">🟡🟡🟡</span>
-          </div>
-          <div id="hud-power-chip" class="hud-chip power-chip hidden">
-            <span id="hud-power-text" class="chip-val">★ 8.0s</span>
+
+          <div class="hud-tools">
+            <button id="btn-hud-tut" class="arc-tool-btn" type="button" title="Replay 3-Beat Tutorial" aria-label="Tutorial">?</button>
+            <button id="btn-hud-music" class="arc-tool-btn active" type="button" title="Toggle Arcade Music" aria-label="Toggle Music">♫</button>
+            <button id="btn-hud-sfx" class="arc-tool-btn active" type="button" title="Toggle SFX" aria-label="Toggle SFX">🔊</button>
+            <button id="btn-hud-pause" class="arc-tool-btn arc-menu-btn" type="button" title="Pause / Cabinet Menu" aria-label="Pause Menu">❚❚</button>
           </div>
         </div>
       </header>
 
-      <!-- Bottom Gameplay Action Bar (Turbo Dash + Opt-in Rewarded Super Power-Star) -->
+      <!-- Non-Blocking Interactive 3-Beat Tutorial Coachmark -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial aria-live="polite">
+        <div class="tut-beat-badge" id="tut-beat-badge">BEAT 1/3</div>
+        <div class="tut-body">
+          <strong id="tut-title" class="tut-title">STEER &amp; PRE-BUFFER CORNERS</strong>
+          <p id="tut-desc" class="tut-desc">Use WASD / Arrows / Swipe — press turns slightly early before corners so Chomper glides smoothly!</p>
+        </div>
+        <div class="tut-actions">
+          <button id="btn-tut-next" class="tut-btn tut-btn-next" type="button">NEXT ›</button>
+          <button id="btn-tut-skip" class="tut-btn tut-btn-skip" type="button">SKIP</button>
+        </div>
+      </aside>
+
+      <!-- Bottom Gameplay Action Bar (Turbo Dash + Opt-in Rewarded Super Power-Orb) -->
       <div id="hud-bottom">
         <button id="btn-dash" class="action-pill dash-pill ready" type="button" aria-label="Turbo Dash (Space)">
           <span class="dash-fill" id="dash-fill"></span>
-          <span class="dash-content">⚡ DASH <kbd>SPACE</kbd></span>
+          <span class="dash-content">⚡ TURBO DASH <kbd>SPACE</kbd></span>
         </button>
-        <button id="btn-ad-star" class="action-pill ad-star-pill" type="button" aria-label="Watch Ad for 10s Super Power-Star">
-          🎬 10s POWER-STAR
+        <button id="btn-ad-star" class="action-pill ad-star-pill" type="button" aria-label="Watch Ad for 10s Power-Orb Fever">
+          🎬 10s POWER ORB
         </button>
       </div>
 
@@ -66,18 +104,100 @@
         <button class="dpad-btn dpad-down" data-dir="DOWN" type="button" aria-label="Move Down">▼</button>
       </div>
 
+      <!-- Bespoke 1984 CRT Retro Maze Cabinet Start Menu (Docked Right on PC / Bottom on Mobile) -->
+      <section id="crt-cabinet-menu" class="crt-menu-dock" aria-label="Chomper Maze Arcade Cabinet Menu">
+        <div class="crt-bezel-card">
+          <div class="crt-scanlines" aria-hidden="true"></div>
+
+          <!-- Top Glowing Arcade LED Strip -->
+          <div class="crt-led-strip">
+            <div class="crt-led-item">
+              <span class="crt-led-lbl">1UP HI-SCORE</span>
+              <span id="menu-hi-score" class="crt-led-num">000000</span>
+            </div>
+            <div class="crt-led-item crt-led-coins">
+              <span class="crt-led-lbl">ARCADE COINS</span>
+              <span id="menu-coins" class="crt-led-num">🪙 150</span>
+            </div>
+            <button id="btn-daily-bonus" class="crt-daily-chip" type="button" title="Claim Daily Arcade Bonus">
+              🎁 +75
+            </button>
+          </div>
+
+          <!-- Golden-Amber 1984 Tokyo Arcade Marquee -->
+          <div class="crt-marquee">
+            <div class="crt-marquee-kicker">1984 TOKYO NEON TABLETOP • 4 ARENAS</div>
+            <h1 class="crt-marquee-title">CHOMPER MAZE</h1>
+            <div class="crt-marquee-sub">NEON PAC-DASH 3D</div>
+          </div>
+
+          <!-- 4-Maze Arena Selector Grid -->
+          <div class="crt-section">
+            <div class="crt-sec-head">
+              <span>SELECT MAZE ARENA</span>
+              <span id="menu-arena-fruit" class="crt-sec-pill">🍒 Arcade Cherry</span>
+            </div>
+            <div id="arena-grid" class="arena-grid"></div>
+          </div>
+
+          <!-- 6 Live-Preview Cabinet Theme Swatches -->
+          <div class="crt-section">
+            <div class="crt-sec-head">
+              <span>CABINET THEME <em id="menu-theme-name">1984 Tokyo Cobalt</em></span>
+              <button id="btn-theme-unlock" class="crt-unlock-mini hidden" type="button">UNLOCK</button>
+            </div>
+            <div id="theme-swatch-row" class="theme-swatch-row"></div>
+          </div>
+
+          <!-- Primary Arcade Yellow CTA -->
+          <button id="btn-start-1p" class="crt-play-cta" data-v4-play type="button">
+            <span class="cta-icon">▶</span>
+            <span class="cta-text">START 1P MAZE</span>
+            <span class="cta-coin">CREDIT 01</span>
+          </button>
+
+          <!-- Compact Tactile Arcade Switches -->
+          <div class="crt-switch-row">
+            <button id="btn-menu-music" class="crt-switch active" type="button">♫ MUSIC: ON</button>
+            <button id="btn-menu-sfx" class="crt-switch active" type="button">🔊 SFX: ON</button>
+            <button id="btn-menu-quality" class="crt-switch" type="button">⚡ AUTO</button>
+            <button id="btn-menu-howto" class="crt-switch" type="button">? GUIDE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Pause / Arcade Guide Overlay -->
+      <div id="pause-modal" class="end-modal hidden" role="dialog" aria-modal="true" aria-label="Arcade Pause Menu">
+        <div class="end-card crt-modal-card">
+          <div class="end-badge">GAME PAUSED</div>
+          <h2 id="pause-arena-title" class="end-title">Maze I: Neon Downtown Classic</h2>
+          <div class="pause-controls-grid">
+            <div class="pause-tip"><strong>🕹️ Corner Buffer</strong><span>Press turns early before intersections</span></div>
+            <div class="pause-tip"><strong>⚡ Speed &amp; Dash</strong><span>Space / Button triggers shockwave dash</span></div>
+            <div class="pause-tip"><strong>🔵 Power Orbs</strong><span>Chomp Blue Ghosts for 200→1600!</span></div>
+          </div>
+          <div class="end-actions">
+            <button id="btn-pause-resume" class="end-btn crt-btn-yellow" type="button">▶ RESUME MAZE</button>
+            <button id="btn-pause-restart" class="end-btn end-btn-ad" type="button">↻ RESTART ARENA</button>
+            <button id="btn-pause-tutorial" class="end-btn end-btn-ghost" type="button">? REPLAY 3-BEAT TUTORIAL</button>
+            <button id="btn-pause-cabinet" class="end-btn end-btn-ghost" type="button">🕹️ CABINET MENU (ARENAS &amp; THEMES)</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Stage Clear / Game Over Modal (Instant <0.35s Next/Retry + Opt-In Rewarded Ads) -->
       <div id="end-modal" class="end-modal hidden" role="dialog" aria-modal="true">
-        <div class="end-card">
+        <div class="end-card crt-modal-card">
           <div id="end-badge" class="end-badge">STAGE CLEAR!</div>
-          <h2 id="end-title" class="end-title">Neon Classic Plaza Cleared</h2>
+          <h2 id="end-title" class="end-title">Maze I: Neon Downtown Cleared</h2>
+          <div id="end-stars-row" class="end-stars-row">★★★</div>
           <div class="end-stats">
             <div class="end-stat">
-              <span>SCORE</span>
+              <span>1UP SCORE</span>
               <strong id="end-score">0</strong>
             </div>
             <div class="end-stat">
-              <span>BEST</span>
+              <span>HIGH SCORE</span>
               <strong id="end-best">0</strong>
             </div>
             <div class="end-stat">
@@ -86,7 +206,7 @@
             </div>
           </div>
           <div class="end-actions">
-            <button id="btn-end-primary" class="end-btn end-btn-primary" type="button">
+            <button id="btn-end-primary" class="end-btn crt-btn-yellow" type="button">
               ▶ PLAY AGAIN
             </button>
             <button id="btn-end-revive" class="end-btn end-btn-ad hidden" type="button">
@@ -94,6 +214,9 @@
             </button>
             <button id="btn-end-double" class="end-btn end-btn-gold" type="button">
               🎬 2× ARCADE COINS
+            </button>
+            <button id="btn-end-cabinet" class="end-btn end-btn-ghost" type="button">
+              🕹️ CABINET MENU
             </button>
           </div>
           <div class="end-hint">Press SPACE or ENTER for instant continue</div>

@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="high-voltage-beat-gauntlet">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#fb923c" />
+    <meta name="theme-color" content="#0b0d13" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5e62'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='%23ffd166'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0d13'/%3E%3Cpolygon points='12,50 32,12 52,50' fill='%23ffb800'/%3E%3C/svg%3E"
     />
     <title>SplitSecond: 1-Button Impossible Gauntlet</title>
 
-    <script type="module" crossorigin src="./assets/app-d9992a96.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-6b496b0c.css">
+    <script type="module" crossorigin src="./assets/app-819173cb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-993ded34.css">
   </head>
-  <body>
+  <body data-v4-theme="high-voltage-beat-gauntlet">
     <div id="app">
       <canvas id="game-canvas" aria-label="SplitSecond 3D Rhythm Runner Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,80 +24,193 @@
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">SPLITSECOND 3D</div>
-        <div id="mk-hook-text" class="mk-hook">1 BUTTON. 145 BPM. 98% FAIL AT 42%!</div>
+        <div id="mk-pill" class="mk-pill">SPLITSECOND 3D · V4.0</div>
+        <div id="mk-hook-text" class="mk-hook">1 BUTTON. 146 BPM. 98% FAIL AT 42%!</div>
       </div>
 
-      <!-- Compact Zero-Overlap Gameplay HUD (Top-Right reserved cleanly for StudioHubKit!) -->
-      <header id="hud-top" class="hidden">
+      <!-- BESPOKE V4.0 HIGH-VOLTAGE BEAT-GAUNTLET MENU (Docked over LIVE unblurred 3D World!) -->
+      <section id="v4-menu" class="v4-menu" aria-label="SplitSecond Launch Deck">
+        <div class="v4-menu-top">
+          <div class="v4-brand-cluster">
+            <div class="v4-brand-tag">SPLITSECOND // V4.0</div>
+            <h1 class="v4-brand-title">BEAT GAUNTLET</h1>
+            <div class="v4-eq-strip" aria-hidden="true">
+              <div id="v4-eq-bars" class="v4-eq-bars">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span id="v4-menu-bpm" class="v4-bpm-badge">124 BPM</span>
+            </div>
+          </div>
+
+          <div class="v4-top-controls">
+            <div class="v4-wallet-chip" title="Star Coins">
+              <span class="v4-star-ico">★</span>
+              <span id="v4-menu-coins">150</span>
+            </div>
+            <button id="btn-menu-music" class="v4-util-btn" type="button" title="Toggle Music">♫ ON</button>
+            <button id="btn-menu-sfx" class="v4-util-btn" type="button" title="Toggle SFX">⚡ ON</button>
+            <button id="btn-menu-help" class="v4-util-btn" type="button" title="How to Play / Tutorial">?</button>
+          </div>
+        </div>
+
+        <div class="v4-menu-dock">
+          <div class="v4-chevron-trim" aria-hidden="true"></div>
+
+          <!-- 4-World Track Selector Cards -->
+          <div id="v4-track-grid" class="v4-track-grid" role="radiogroup" aria-label="Select 3D World Track"></div>
+
+          <!-- Telemetry Controls Row: Mode + 6 Live-Preview Prism Skins + LAUNCH RUN CTA -->
+          <div class="v4-deck-controls">
+            <div class="v4-mode-group">
+              <span class="v4-ctrl-label">RUN MODE</span>
+              <div class="v4-mode-toggle" role="group" aria-label="Game Mode">
+                <button id="btn-mode-normal" class="v4-mode-btn active" type="button">NORMAL</button>
+                <button id="btn-mode-practice" class="v4-mode-btn" type="button">PRACTICE</button>
+              </div>
+            </div>
+
+            <div class="v4-skin-group">
+              <div class="v4-skin-header">
+                <span class="v4-ctrl-label">RUNNER PRISM</span>
+                <span id="v4-skin-active-name" class="v4-skin-name">VOLT STRIKER</span>
+              </div>
+              <div id="v4-skin-row" class="v4-skin-row" aria-label="Runner Prism Skins"></div>
+            </div>
+
+            <div class="v4-cta-group">
+              <button id="btn-launch-run" class="v4-launch-btn" data-v4-play="true" type="button">
+                <span class="v4-launch-icon">▶</span>
+                <span class="v4-launch-copy">
+                  <strong>LAUNCH RUN</strong>
+                  <small id="v4-launch-sub">SOLAR VELOCITY · 124 BPM</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE GAMEPLAY HUD (Beat-Strip Mission Progress + 3 Star Coins + Audio/Menu) -->
+      <header id="hud-top" class="hud-top hidden">
         <div class="hud-left">
           <div class="hud-chip attempt-chip">
-            <span id="hud-attempt" class="chip-val">ATTEMPT #1</span>
+            <span id="hud-attempt" class="chip-val">ATT #1</span>
           </div>
-          <div class="hud-chip coin-chip">
-            <span class="chip-ico" aria-hidden="true">🪙</span>
-            <span id="hud-coins" class="chip-val">150</span>
+          <div id="hud-mode-chip" class="hud-chip mode-chip">
+            <span id="hud-mode-label" class="chip-val">NORMAL</span>
+          </div>
+          <div class="hud-chip coin-chip" title="Track Secret Star Coins">
+            <span id="hud-star-pips" class="star-pips">★ ★ ★</span>
           </div>
           <div id="hud-shield-chip" class="hud-chip shield-chip hidden">
             <span class="chip-val">🛡 80%</span>
           </div>
         </div>
 
-        <div class="hud-progress-wrap" aria-label="Track Progress">
+        <div class="hud-mission-wrap" data-v4-mission="true" aria-label="Track Progress and Mission">
           <div class="hud-progress-meta">
-            <span id="hud-track-name" class="progress-title">SUNBURST SPRINT</span>
+            <span id="hud-track-name" class="progress-title">01 SOLAR VELOCITY · 124 BPM</span>
             <span id="hud-percent" class="progress-pct">0%</span>
           </div>
           <div class="hud-progress-bar">
             <div id="hud-progress-fill" class="hud-progress-fill"></div>
             <div id="hud-best-tick" class="hud-best-tick hidden" title="Best Progress"></div>
           </div>
+          <div id="hud-mission-text" class="hud-mission-text">
+            Reach 100% on Track 1: Solar Velocity &amp; grab 3 Star Coins!
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-tut" class="hud-icon-btn" type="button" title="Replay 3-Beat Tutorial">?</button>
+          <button id="btn-hud-music" class="hud-icon-btn" type="button" title="Toggle Music">♫</button>
+          <button id="btn-hud-sfx" class="hud-icon-btn" type="button" title="Toggle SFX">⚡</button>
+          <button id="btn-hud-pause" class="hud-icon-btn hud-menu-btn" type="button" title="Pause / Tracks (Esc)">≡</button>
         </div>
       </header>
 
+      <!-- INTERACTIVE NON-BLOCKING 3-BEAT TUTORIAL TICKER -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="v4-tut-steps" aria-hidden="true">
+          <span id="tut-pip-1" class="tut-pip active">1</span>
+          <span id="tut-pip-2" class="tut-pip">2</span>
+          <span id="tut-pip-3" class="tut-pip">3</span>
+        </div>
+        <div id="v4-tut-text" class="v4-tut-text">
+          BEAT 1/3 · TAP / CLICK / SPACE to vault the first spike (hold to chain jumps!)
+        </div>
+        <button id="btn-tut-skip" class="v4-tut-skip" type="button">SKIP</button>
+      </aside>
+
       <!-- Compact Non-Blocking Bottom Action Dock -->
-      <footer id="hud-bottom" class="hidden">
+      <footer id="hud-bottom" class="hud-bottom hidden">
         <button id="btn-practice" class="dock-btn" type="button" title="Toggle Practice Checkpoints">
-          ⚑ Practice: OFF
+          ⚑ PRACTICE: OFF
         </button>
         <button id="btn-place-cp" class="dock-btn dock-emerald hidden" type="button" title="Drop Checkpoint (C)">
-          + Flag (C)
+          + FLAG (C)
         </button>
         <button id="btn-ad-shield" class="dock-btn dock-gold" type="button" title="Rewarded Ad: 80% Slow-Mo + 1-Hit Shield">
-          🎬 80% Shield
+          🎬 80% SHIELD
         </button>
         <button id="btn-ad-revive" class="dock-btn dock-cyan hidden" type="button" title="Rewarded Ad: Respawn at Best Flag">
-          🎬 Flag Revive
+          🎬 FLAG REVIVE
         </button>
         <button id="btn-retry" class="dock-btn" type="button" title="Instant Restart (R)">
-          ↻ Retry
+          ↻ RETRY
         </button>
       </footer>
 
-      <!-- Track Clear Celebration Card (Instant Next Track + Opt-In 2x Coins Rewarded Ad) -->
-      <div id="clear-overlay" class="clear-overlay hidden" role="dialog" aria-modal="true">
-        <div class="clear-card">
-          <div class="clear-kicker">★ 100% GAUNTLET CLEARED ★</div>
-          <h2 id="clear-title" class="clear-h2">Sunburst Sprint</h2>
+      <!-- Bespoke Pause / Telemetry Modal -->
+      <div id="pause-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="telemetry-card">
+          <div class="v4-chevron-trim" aria-hidden="true"></div>
+          <div class="modal-kicker">SYSTEM PAUSED</div>
+          <h2 id="pause-track-title" class="modal-h2">SOLAR VELOCITY</h2>
+          <div class="pause-toggles">
+            <button id="btn-pause-music" class="pause-chip-btn" type="button">♫ MUSIC: ON</button>
+            <button id="btn-pause-sfx" class="pause-chip-btn" type="button">⚡ SFX: ON</button>
+            <button id="btn-pause-quality" class="pause-chip-btn" type="button">⚙ GFX: AUTO</button>
+          </div>
+          <button id="btn-pause-resume" class="modal-btn modal-btn-prim" type="button">▶ RESUME RUN</button>
+          <div class="modal-row">
+            <button id="btn-pause-restart" class="modal-btn modal-btn-sec" type="button">↻ RESTART</button>
+            <button id="btn-pause-menu" class="modal-btn modal-btn-sec" type="button">⌂ TRACK DECK</button>
+          </div>
+          <button id="btn-pause-tut" class="modal-btn modal-btn-ghost" type="button">? REPLAY 3-BEAT TUTORIAL</button>
+        </div>
+      </div>
+
+      <!-- Track Clear Celebration Card -->
+      <div id="clear-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="telemetry-card clear-card">
+          <div class="v4-chevron-trim" aria-hidden="true"></div>
+          <div class="modal-kicker">★ 100% TRACK CLEARED ★</div>
+          <h2 id="clear-title" class="modal-h2">SOLAR VELOCITY</h2>
           <div class="clear-stats">
             <div class="clear-stat">
               <span class="cs-lbl">ATTEMPTS</span>
               <span id="clear-attempts" class="cs-val">1</span>
             </div>
             <div class="clear-stat">
-              <span class="cs-lbl">STAR COINS</span>
-              <span id="clear-coins" class="cs-val">+40 🪙</span>
+              <span class="cs-lbl">SECRET STARS</span>
+              <span id="clear-stars" class="cs-val">★ ★ ★</span>
+            </div>
+            <div class="clear-stat">
+              <span class="cs-lbl">REWARD</span>
+              <span id="clear-coins" class="cs-val">+50 ★</span>
             </div>
           </div>
-          <button id="btn-next-track" class="clear-btn clear-btn-prim" type="button">
+          <button id="btn-next-track" class="modal-btn modal-btn-prim" type="button">
             ▶ NEXT TRACK (SPACE)
           </button>
-          <button id="btn-ad-double" class="clear-btn clear-btn-gold" type="button">
+          <button id="btn-ad-double" class="modal-btn modal-btn-gold" type="button">
             🎬 WATCH AD: 2× STAR COINS!
           </button>
-          <div class="clear-row">
-            <button id="btn-clear-replay" class="clear-btn clear-btn-sec" type="button">↻ Replay</button>
-            <button id="btn-clear-hub" class="clear-btn clear-btn-sec" type="button">⌂ Tracks</button>
+          <div class="modal-row">
+            <button id="btn-clear-replay" class="modal-btn modal-btn-sec" type="button">↻ REPLAY</button>
+            <button id="btn-clear-hub" class="modal-btn modal-btn-sec" type="button">⌂ TRACKS</button>
           </div>
         </div>
       </div>

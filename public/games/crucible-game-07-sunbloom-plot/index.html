@@ -1,40 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="botanical-greenhouse-journal">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#3ea6e8" />
+    <meta name="theme-color" content="#4a7c59" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b9ef0'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fde047'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fb7185'/%3E%3Cpath d='M32 50c0-8 6-12 12-12-2 8-6 12-12 12z' fill='%2334d399'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234a7c59'/%3E%3Ccircle cx='32' cy='30' r='16' fill='%23f6c945'/%3E%3Ccircle cx='32' cy='30' r='8' fill='%23e85d75'/%3E%3Cpath d='M32 52c0-9 7-13 13-13-2 9-6 13-13 13z' fill='%2386efac'/%3E%3C/svg%3E"
     />
     <title>SUNBLOOM PLOT: MUTANT GARDEN IDLE</title>
 
-    <script type="module" crossorigin src="./assets/app-bfe79a5e.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-5d4f5ea7.css">
+    <script type="module" crossorigin src="./assets/app-4d9e0eab.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-43bd86b8.css">
   </head>
-  <body>
+  <body data-v4-theme="botanical-greenhouse-journal">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Sunbloom Plot Mutant Garden 3D Island"></canvas>
+      <canvas id="game-canvas" aria-label="Sunbloom Plot Victorian Botanical Conservatory 3D"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden in normal play; enabled only in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div class="mk-pill">SUNBLOOM PLOT: MUTANT GARDEN</div>
-        <div id="mk-hook-text" class="mk-hook">RAINBOW STORM = 10x GIANT MUTATION!</div>
+        <div class="mk-pill">SUNBLOOM PLOT • MUTANT CONSERVATORY</div>
+        <div id="mk-hook-text" class="mk-hook">STARLIGHT ECLIPSE = 5× COSMIC RAINBOW!</div>
       </div>
 
-      <!-- Compact Frame-1 Sunlit Top HUD -->
+      <!-- Top Botanical Parchment HUD -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip coin-chip" title="Garden Gold">
+          <div class="hud-chip coin-chip" title="Conservatory Gold">
             <span class="chip-icon gold-star">&#9733;</span>
             <span id="hud-coins" class="chip-val">$50</span>
           </div>
-          <div class="hud-chip basket-chip" title="Harvest Basket">
+          <div class="hud-chip basket-chip" title="Woven Harvest Basket">
             <span class="chip-label">BASKET</span>
             <span id="hud-basket" class="chip-val">0/12</span>
             <span id="hud-basket-val" class="chip-sub">$0</span>
@@ -46,63 +46,99 @@
         </div>
 
         <div class="hud-center">
-          <div id="weather-pill" class="weather-pill weather-sunburst" title="Live Sky Weather Mutation">
+          <div id="weather-pill" class="weather-pill weather-sunburst" title="Live Conservatory Sky Weather Mutation">
             <span id="weather-icon" class="weather-icon">&#9728;</span>
             <div class="weather-meta">
-              <span id="weather-name" class="weather-name">SUNBURST</span>
-              <span id="weather-effect" class="weather-effect">1.5&times; SPEED &bull; GOLDEN</span>
+              <span id="weather-name" class="weather-name">GOLDEN SUNBURST</span>
+              <span id="weather-effect" class="weather-effect">1.45&times; GROW &bull; 2&times; SOLAR GOLD</span>
             </div>
             <span id="weather-timer" class="weather-timer">28s</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-sell-top" class="hud-btn sell-btn" type="button" title="Sell Harvest Basket">
-            <span class="btn-emoji">&#128176;</span>
+          <button id="btn-sell-top" class="hud-btn sell-btn" type="button" title="Sell Harvest Basket (S / Enter)">
+            <span class="btn-emoji">&#129530;</span>
             <span id="sell-btn-label" class="btn-txt">SELL $0</span>
           </button>
-          <button id="btn-upgrades" class="hud-btn upgrade-btn" type="button" title="Garden Upgrades">
-            <span class="btn-emoji">&#9881;</span>
+          <button id="btn-almanac" class="hud-btn almanac-btn" type="button" title="Botanical Almanac & Mutant Collection (A)">
+            <span class="btn-emoji">&#128214;</span>
+            <span id="almanac-btn-label" class="btn-txt">ALMANAC 0/32</span>
+          </button>
+          <button id="btn-upgrades" class="hud-btn upgrade-btn" type="button" title="Conservatory Upgrades (U)">
+            <span class="btn-emoji">&#127807;</span>
             <span class="btn-txt">UPGRADES</span>
           </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Music & SFX (M)">
             <span id="mute-icon">&#128266;</span>
           </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Diegetic Hint Pill (Auto-fades after first harvest/plant) -->
-      <div id="hint-pill" class="hint-pill">
-        <span class="hint-dot"></span>
-        <span id="hint-text">TAP RIPE CROPS TO HARVEST &bull; TAP EMPTY SOIL TO PLANT</span>
+      <!-- Live Greenhouse Restoration Mission HUD -->
+      <section id="mission-hud" class="mission-hud" data-v4-mission="1" aria-label="Conservatory Goal">
+        <div class="mission-row">
+          <span id="mission-title" class="mission-title">Goal 1/8: Plant &amp; Harvest 3 Sun-Berries (0/3)</span>
+          <span id="mission-reward" class="mission-reward">+$45</span>
+        </div>
+        <div class="mission-bar-track">
+          <div id="mission-bar-fill" class="mission-bar-fill" style="width: 0%"></div>
+        </div>
+        <div id="mission-hint" class="mission-hint">&rarr; Unlock Star-Melon &amp; Trigger Your First Weather Mutation!</div>
+      </section>
+
+      <!-- Animated Floating Weather Event Banner -->
+      <div id="weather-banner" class="weather-banner hidden" aria-live="polite">
+        <span id="wb-icon" class="wb-icon">&#9728;</span>
+        <div class="wb-copy">
+          <strong id="wb-title">GOLDEN SUNBURST!</strong>
+          <small id="wb-sub">2&times; Solar Gold Mutations Active!</small>
+        </div>
       </div>
 
-      <!-- Compact Right-Side Opt-In Rewarded Ad Boost Rail (3 Rewarded CTAs!) -->
-      <aside id="reward-rail" class="reward-rail" aria-label="Garden Boosts">
+      <!-- Hands-On 3-Beat Interactive Tutorial Coach -->
+      <div id="tutorial-coach" class="tutorial-coach" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-steps">
+          <span id="tut-pill-1" class="tut-step active">1. Plant</span>
+          <span id="tut-pill-2" class="tut-step">2. Water</span>
+          <span id="tut-pill-3" class="tut-step">3. Harvest</span>
+        </div>
+        <div class="tut-body">
+          <span id="tut-icon" class="tut-icon">&#127793;</span>
+          <div class="tut-copy">
+            <strong id="tut-headline">Step 1/3: Click a Highlighted Empty Bed to Plant a Seed!</strong>
+            <small id="tut-sub">Smart 1-Click Beds: Empty = Plant &bull; Growing = Water &bull; Glowing = Harvest!</small>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+      </div>
+
+      <!-- Compact Right-Side Opt-In Rewarded Ad Boost Rail -->
+      <aside id="reward-rail" class="reward-rail" aria-label="Conservatory Boosts">
         <button id="btn-ad-rainbow" class="boost-pill rainbow-pill" type="button">
           <span class="ad-tag">AD</span>
           <span class="boost-text">
             <strong>RAINBOW STORM</strong>
-            <small>90s &bull; 10&times; MUTANTS</small>
+            <small>90s &bull; 10&times; PRISM GIANT</small>
           </span>
         </button>
         <button id="btn-ad-double" class="boost-pill gold-pill" type="button">
           <span class="ad-tag">AD</span>
           <span class="boost-text">
-            <strong>2&times; HARVEST PAY</strong>
+            <strong>2&times; MARKET PAY</strong>
             <small>120s DOUBLE SELL</small>
           </span>
         </button>
         <button id="btn-ad-prism" class="boost-pill prism-pill" type="button">
           <span class="ad-tag">AD</span>
           <span class="boost-text">
-            <strong>FREE PRISM SEED</strong>
-            <small>MYTHIC DRAGONFRUIT</small>
+            <strong>FREE SUNBLOOM</strong>
+            <small>MYTHIC GIANT SEED</small>
           </span>
         </button>
       </aside>
 
-      <!-- Bottom Quick-Action Dock: Seed Stand Tray + Harvest/Plant All -->
+      <!-- Bottom Quick-Action Dock & 8-Species Botanical Seed Stand -->
       <footer id="bottom-dock" class="bottom-dock">
         <div class="quick-actions">
           <button id="btn-harvest-all" class="action-pill harvest-pill" type="button">
@@ -112,16 +148,19 @@
           <button id="btn-plant-all" class="action-pill plant-pill" type="button">
             <span>&#127793; PLANT ALL</span>
           </button>
+          <button id="btn-totem-shift" class="action-pill totem-pill hidden" type="button">
+            <span id="totem-shift-label">&#129517; SHIFT WEATHER</span>
+          </button>
         </div>
-        <div id="seed-bar" class="seed-bar" role="listbox" aria-label="Seed Stand"></div>
+        <div id="seed-bar" class="seed-bar" role="listbox" aria-label="Botanical Seed Stand"></div>
       </footer>
 
-      <!-- Garden Upgrades Drawer (4 Live-3D Persistent Upgrades!) -->
-      <div id="upgrades-modal" class="overlay-card upgrades-card hidden" role="dialog" aria-label="Garden Upgrades">
+      <!-- Conservatory Upgrades Modal -->
+      <div id="upgrades-modal" class="overlay-card upgrades-card hidden" role="dialog" aria-label="Conservatory Upgrades">
         <div class="modal-header">
           <div>
-            <div class="card-badge">SUNBLOOM WORKSHOP</div>
-            <h2 class="card-title">GARDEN UPGRADES</h2>
+            <div class="card-badge">CONSERVATORY WORKSHOP</div>
+            <h2 class="card-title">Garden Upgrades</h2>
           </div>
           <div class="modal-header-right">
             <div class="hud-chip coin-chip">
@@ -133,17 +172,36 @@
         </div>
         <div id="upgrades-grid" class="upgrades-grid"></div>
         <div class="modal-footer-stats">
-          <span>TOTAL HARVESTED: <strong id="stat-harvested">0</strong></span>
-          <span>MUTANTS FOUND: <strong id="stat-mutants">0</strong></span>
-          <span>BEST CROP: <strong id="stat-best">$0</strong></span>
+          <span>BEDS: <strong id="stat-beds">6/12</strong></span>
+          <span>HARVESTED: <strong id="stat-harvested">0</strong></span>
+          <span>MUTANTS: <strong id="stat-mutants">0</strong></span>
+          <span>BEST BLOOM: <strong id="stat-best">$0</strong></span>
         </div>
       </div>
 
-      <!-- Milestone / Big Sale Celebration Toast Banner (Non-Blocking!) -->
+      <!-- Botanical Almanac / Mutant Discovery Collection Modal -->
+      <div id="almanac-modal" class="overlay-card almanac-card hidden" role="dialog" aria-label="Botanical Almanac">
+        <div class="modal-header">
+          <div>
+            <div class="card-badge">PRESSED-LEAF COLLECTION</div>
+            <h2 class="card-title">Botanical Almanac</h2>
+          </div>
+          <div class="modal-header-right">
+            <span id="almanac-progress-pill" class="almanac-pill">0 / 32 SPECIMENS</span>
+            <button id="btn-almanac-close" class="hud-btn icon-btn" type="button" aria-label="Close Almanac">&times;</button>
+          </div>
+        </div>
+        <p class="almanac-intro">
+          Harvest crops during <strong>Golden Sunburst (2&times;)</strong>, <strong>Crystal Rainstorm (3&times;)</strong>, and <strong>Starlight Eclipse (5&times;)</strong> to discover new mutant strains and earn Almanac Discovery Gold!
+        </p>
+        <div id="almanac-grid" class="almanac-grid"></div>
+      </div>
+
+      <!-- Milestone / Almanac Discovery Celebration Banner -->
       <div id="milestone-banner" class="milestone-banner hidden" aria-live="polite">
-        <div id="milestone-badge" class="ms-badge">MUTANT HARVEST!</div>
-        <div id="milestone-title" class="ms-title">RAINBOW GIANT DRAGONFRUIT</div>
-        <div id="milestone-sub" class="ms-sub">+$38,000 VALUE!</div>
+        <div id="milestone-badge" class="ms-badge">ALMANAC DISCOVERY!</div>
+        <div id="milestone-title" class="ms-title">SOLAR GOLD SUN-BERRY</div>
+        <div id="milestone-sub" class="ms-sub">+$35 DISCOVERY BONUS!</div>
       </div>
 
       <!-- Mandatory 3-Step Ad Lock Overlay -->

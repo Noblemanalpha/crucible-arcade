@@ -1,53 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="crystal-terrarium-grimoire">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#eef8f3" />
+    <meta name="theme-color" content="#f8f2e4" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310b981'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%235eead4'/%3E%3Ccircle cx='26' cy='34' r='3' fill='%231b1729'/%3E%3Ccircle cx='38' cy='34' r='3' fill='%231b1729'/%3E%3C/svg%3E"
     />
-    <title>SlimeAlchemy: Vial Merge Clicker</title>
+    <title>SlimeAlchemy: Crystal Terrarium Merge</title>
 
-    <script type="module" crossorigin src="./assets/app-4f9ddefb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-8c42cb9d.css">
+    <script type="module" crossorigin src="./assets/app-610917cb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-f39cfd0a.css">
   </head>
-  <body>
+  <body data-v4-theme="crystal-terrarium-grimoire">
     <div id="app">
-      <canvas id="game-canvas" aria-label="SlimeAlchemy 3D Apothecary Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="SlimeAlchemy 3D Crystal Terrarium Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">SLIMEALCHEMY</div>
-        <div id="mk-hook-text" class="mk-hook">MERGE 12 TIERS OF JELLY SLIMES!</div>
+        <div id="mk-hook-text" class="mk-hook">EVOLVE 16 SQUISHY JEWEL SLIMES!</div>
       </div>
 
-      <!-- Top-Left Essence & Fever HUD (keeps Top-Right completely clear for StudioHubKit Shop/Menu bar!) -->
+      <!-- Top-Left Illuminated Apothecary HUD (keeps Top-Right clear for Grimoire Skins/Menu pills) -->
       <header id="hud-top">
-        <div class="hud-left">
+        <div class="hud-row">
           <div class="hud-chip essence-chip">
             <span class="chip-icon" aria-hidden="true">💧</span>
             <div class="chip-stack">
               <span class="chip-label">ESSENCE</span>
               <span id="hud-essence" class="chip-val">0</span>
             </div>
-            <span id="hud-eps" class="chip-sub">+3/s</span>
+            <span id="hud-eps" class="chip-sub">+3.6/s</span>
           </div>
 
-          <div id="hud-stones-chip" class="hud-chip stone-chip hidden">
+          <div class="hud-chip gem-chip" title="Alchemydex Discovery Gems (+5% Essence each)">
             <span class="chip-icon" aria-hidden="true">💎</span>
+            <span id="hud-gems" class="chip-val">0</span>
+          </div>
+
+          <div id="hud-stones-chip" class="hud-chip stone-chip hidden" title="Philosopher's Stone Prestige Multiplier">
+            <span class="chip-icon" aria-hidden="true">✦</span>
             <span id="hud-stones" class="chip-val">×1</span>
+          </div>
+        </div>
+
+        <!-- Live Apprentice-to-Grand-Alchemist Mission HUD -->
+        <div id="mission-hud" class="mission-hud" data-v4-mission="1">
+          <div class="mission-top">
+            <span class="mission-dot" aria-hidden="true">✦</span>
+            <span id="mission-text" class="mission-text">Chapter 1/4: Moss Conservatory • Discover Tier 4 Berry Fizz (1/16 Alchemydex)</span>
+          </div>
+          <div class="mission-bar-track">
+            <div id="mission-bar-fill" class="mission-bar-fill"></div>
           </div>
         </div>
 
         <div class="hud-meters">
           <div id="fever-pill" class="fever-pill">
-            <span id="fever-label" class="fever-label">STIR FEVER</span>
+            <span id="fever-label" class="fever-label">FRENZY</span>
             <div class="meter-track">
               <div id="fever-fill" class="meter-fill"></div>
             </div>
@@ -56,57 +72,78 @@
         </div>
       </header>
 
-      <!-- Bottom Compact Action Dock -->
-      <nav id="bottom-dock" aria-label="Alchemy Controls">
-        <button id="btn-brew" class="dock-btn dock-primary" type="button">
-          <span class="dock-ico">🧪</span>
+      <!-- Hands-On 3-Beat Interactive Tutorial Card -->
+      <aside id="tutorial-card" class="v4-tut hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-badge-row">
+          <span id="tut-step-pill" class="tut-step-pill">STEP 1 / 3</span>
+          <div class="tut-dots">
+            <span class="tut-dot act" data-dot="0"></span>
+            <span class="tut-dot" data-dot="1"></span>
+            <span class="tut-dot" data-dot="2"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip" type="button">Skip</button>
+        </div>
+        <div class="tut-body">
+          <span id="tut-ico" class="tut-ico" aria-hidden="true">⚗️</span>
+          <div class="tut-copy">
+            <b id="tut-title">Tap the Bubbling Cauldron!</b>
+            <span id="tut-desc">Click/Tap the brass cauldron (or press Space) to pop a squishy Jelly Slime onto your terrarium.</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom Illuminated Brass Action Dock -->
+      <nav id="bottom-dock" aria-label="Alchemy Lab Controls">
+        <button id="btn-spawn" class="dock-btn dock-primary" type="button" title="Pop Slime from Cauldron (Space)">
+          <span class="dock-ico">⚗️</span>
           <span class="dock-text">
-            <b>Brew Vial</b>
-            <small id="brew-sub">0%</small>
+            <b>Cauldron</b>
+            <small id="spawn-sub">Pop Slime</small>
           </span>
           <span id="brew-bar" class="brew-bar"></span>
         </button>
 
-        <button id="btn-merge" class="dock-btn dock-merge" type="button" title="Merge Matching Pair (Space)">
-          <span class="dock-ico">✨</span>
+        <button id="btn-merge" class="dock-btn dock-merge" type="button" title="Auto-Merge Wand Pulse (M)">
+          <span class="dock-ico">🪄</span>
           <span class="dock-text">
             <b>Merge</b>
-            <small id="merge-sub">Ready</small>
+            <small id="merge-sub">Pair!</small>
           </span>
         </button>
 
         <button id="btn-upgrades" class="dock-btn" type="button">
           <span class="dock-ico">⬆️</span>
           <span class="dock-text">
-            <b>Upgrades</b>
-            <small id="upg-badge">5</small>
+            <b>Lab</b>
+            <small id="upg-badge">Shop</small>
           </span>
         </button>
 
         <button id="btn-codex" class="dock-btn" type="button">
           <span class="dock-ico">📖</span>
           <span class="dock-text">
-            <b>Codex</b>
-            <small id="codex-count">1/12</small>
+            <b>Dex</b>
+            <small id="codex-count">1/16</small>
           </span>
         </button>
 
-        <button id="btn-boosts" class="dock-btn dock-gold" type="button">
-          <span class="dock-ico">⚡</span>
+        <button id="btn-domes" class="dock-btn dock-gold" type="button">
+          <span class="dock-ico">🌿</span>
           <span class="dock-text">
-            <b>Boosts</b>
-            <small id="prestige-dot">3× Free</small>
+            <b>Domes</b>
+            <small id="domes-sub">1/4</small>
           </span>
         </button>
       </nav>
 
-      <!-- Compact Slide-Up Drawer (Upgrades / Codex / Boosts + Prestige) -->
-      <section id="drawer-panel" class="drawer hidden" aria-label="Alchemy Workshop Drawer">
+      <!-- Illuminated Grimoire Slide-Up Drawer (Lab Upgrades / 16-Species Alchemydex / 4 Terrarium Domes / Boosts & Prestige) -->
+      <section id="drawer-panel" class="drawer hidden" aria-label="Alchemy Grimoire Drawer">
         <div class="drawer-head">
           <div class="drawer-tabs">
-            <button class="drawer-tab act" data-tab="upgrades" type="button">⬆️ Upgrades</button>
-            <button class="drawer-tab" data-tab="codex" type="button">📖 Grimoire</button>
-            <button class="drawer-tab" data-tab="boosts" type="button">⚡ Boosts &amp; Prestige</button>
+            <button class="drawer-tab act" data-tab="upgrades" type="button">⬆️ Lab</button>
+            <button class="drawer-tab" data-tab="codex" type="button">📖 Alchemydex</button>
+            <button class="drawer-tab" data-tab="domes" type="button">🌿 Domes</button>
+            <button class="drawer-tab" data-tab="boosts" type="button">⚡ Boosts</button>
           </div>
           <button id="btn-drawer-close" class="drawer-close" type="button" aria-label="Close Drawer">✕</button>
         </div>
@@ -116,7 +153,7 @@
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Brewing Rewarded Elixir...</div>
       </div>
 
       <!-- Toast Feedback -->

@@ -1,56 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="cloudpark-extreme-bmx-poster">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#5cc4ff" />
+    <meta name="theme-color" content="#38bdf8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5447'/%3E%3Ccircle cx='20' cy='42' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='44' cy='42' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M20 42 L30 22 L44 42 M26 26 L40 26' stroke='%23ffd43b' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b00'/%3E%3Ccircle cx='20' cy='42' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='44' cy='42' r='10' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M20 42 L30 22 L44 42 M26 26 L40 26' stroke='%23ffd43b' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
     />
-    <title>Bike Obby: Cloud Mega-Ramp</title>
+    <title>Bike Obby: Cloud Mega-Ramp — Sky-Park Pro Tour</title>
 
-    <script type="module" crossorigin src="./assets/app-4c904ac1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-3784fa67.css">
+    <script type="module" crossorigin src="./assets/app-40f785a9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-69be903b.css">
   </head>
-  <body>
+  <body data-v4-theme="cloudpark-extreme-bmx-poster">
     <div id="app">
       <canvas id="game-canvas" aria-label="Bike Obby Cloud Mega-Ramp 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">BIKE OBBY</div>
-        <div id="mk-hook-text" class="mk-hook">1-FOOT SKY BEAM &rarr; DOUBLE BACKFLIP!</div>
+        <div id="mk-pill" class="mk-pill">BIKE OBBY PRO TOUR</div>
+        <div id="mk-hook-text" class="mk-hook">CLOUD MEGA-RAMP &rarr; DOUBLE BACKFLIP!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
-      <header id="hud-top">
+      <!-- BESPOKE LEFT-ANCHORED "CLOUD-PARK EXTREME BMX POSTER" HUB MENU -->
+      <section id="poster-hub" class="poster-hub" aria-label="Cloud-Park Extreme BMX Pro Tour Menu">
+        <div class="poster-card">
+          <div class="poster-stripe-top">
+            <span class="poster-stamp">SKY-PARK PRO TOUR &middot; 5 COURSES</span>
+            <div class="poster-badges">
+              <span class="poster-stat star-stat" id="hub-stars">&#9733; 0/15</span>
+              <span class="poster-stat coin-stat" id="hub-coins">0</span>
+            </div>
+          </div>
+
+          <div class="poster-hero">
+            <h1 class="poster-title">BIKE OBBY</h1>
+            <div class="poster-subtitle-ribbon">CLOUD MEGA-RAMP</div>
+            <p class="poster-desc">
+              Carve birchwood sky-decks, pull mid-air Backflips &amp; Tailwhips, and race for the Golden Cloud Trophy!
+            </p>
+          </div>
+
+          <!-- 5-Course Tour Selector -->
+          <div class="tour-section">
+            <div class="tour-header">
+              <span>SELECT COURSE</span>
+              <span id="hub-course-goal" class="tour-goal-chip">PAR 26s &middot; 3 RINGS</span>
+            </div>
+            <div id="course-list" class="course-list"></div>
+          </div>
+
+          <!-- Chunky Electric-Tangerine Drop-In CTA -->
+          <button id="btn-drop-in" class="poster-cta" data-v4-play="true" type="button">
+            DROP IN &mdash; COURSE 1
+          </button>
+
+          <!-- Secondary Poster Row -->
+          <div class="poster-actions">
+            <button id="btn-hub-garage" class="poster-sec-btn" type="button">
+              GARAGE (<span id="hub-bikes-count">1/6</span>)
+            </button>
+            <button id="btn-hub-howto" class="poster-sec-btn" type="button">
+              CONTROLS
+            </button>
+            <button id="btn-hub-sound" class="poster-sec-btn" type="button">
+              SOUND: ON
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVE GAMEPLAY TOP HUD & LIVE MISSION STRIP -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
-          <div class="hud-chip cp-chip">
-            <span class="chip-label">CP</span>
-            <span id="hud-cp" class="chip-val">1/18</span>
-            <div class="cp-bar-track"><div id="hud-cp-fill" class="cp-bar-fill"></div></div>
+          <div id="mission-hud" class="mission-pill" data-v4-mission="true">
+            <span class="mission-dot"></span>
+            <span id="mission-text">Course 1/5: Cloudline Warmup &bull; Checkpoint 1/4 &bull; Rings 0/3 &bull; Reach the Cloud Finish Arch!</span>
           </div>
-          <div class="hud-chip">
-            <span class="chip-label">COINS</span>
-            <span id="hud-coins" class="chip-val gold-val">0</span>
-          </div>
-          <div class="hud-chip score-chip">
-            <span class="chip-label">SCORE</span>
-            <span id="hud-score" class="chip-val">0</span>
-          </div>
-          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">&times;2</span>
-            <span class="chip-label">STUNT</span>
+          <div class="hud-chip-row">
+            <div class="hud-chip">
+              <span class="chip-label">TIME</span>
+              <span id="hud-time" class="chip-val">00.0s</span>
+            </div>
+            <div class="hud-chip">
+              <span class="chip-label">FLIPS</span>
+              <span id="hud-tricks" class="chip-val">0</span>
+            </div>
+            <div class="hud-chip">
+              <span class="chip-label">COINS</span>
+              <span id="hud-coins" class="chip-val gold-val">0</span>
+            </div>
+            <div class="hud-chip score-chip">
+              <span class="chip-label">SCORE</span>
+              <span id="hud-score" class="chip-val">0</span>
+            </div>
+            <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
+              <span id="hud-combo" class="chip-val">&times;2</span>
+              <span class="chip-label">COMBO</span>
+            </div>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-garage" class="hud-btn pill-btn" type="button" title="Stunt Bikes">
+          <button id="btn-garage" class="hud-btn pill-btn" type="button" title="BMX Bike Garage">
             BIKES
           </button>
           <button id="btn-boosts" class="hud-btn pill-btn boost-pill-btn" type="button" title="Free Rewarded Boosts">
@@ -62,46 +119,92 @@
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-menu" class="hud-btn pill-btn menu-pill-btn" type="button" title="Tour Menu (Esc)">
+            &#9776; TOUR
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">W/&#8593; GAS &middot; A/D STEER &middot; SPACE HOP/TRICK &middot; SHIFT TURBO</span>
-      </div>
+      <!-- HANDS-ON 3-BEAT INTERACTIVE TUTORIAL CARD -->
+      <aside id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-head">
+          <span id="tut-step-badge" class="tut-badge">STEP 1/3</span>
+          <span id="tut-title" class="tut-title">PEDAL &amp; CARVE</span>
+          <button id="btn-tut-skip" class="tut-skip" type="button">SKIP</button>
+        </div>
+        <div id="tut-body" class="tut-body">
+          Hold <strong>W / &uarr;</strong> to accelerate &amp; <strong>A / D</strong> to carve along the sunlit sky-deck!
+        </div>
+        <div class="tut-dots">
+          <span class="tut-dot active" data-dot="0"></span>
+          <span class="tut-dot" data-dot="1"></span>
+          <span class="tut-dot" data-dot="2"></span>
+        </div>
+      </aside>
 
-      <!-- Optional Skip Stage Assist Chip (appears smoothly after 2 falls on a stage) -->
+      <!-- Optional Skip Checkpoint Assist Chip (appears smoothly after 2 falls on a checkpoint) -->
       <button id="btn-quick-skip" class="quick-skip-btn hidden" type="button">
-        &#9889; SKIP OBSTACLE (FREE BOOST)
+        &#9889; SKIP CHECKPOINT (FREE BOOST)
       </button>
 
-      <!-- Bottom Slim Nitro & Speed Strip -->
-      <div id="nitro-hud" class="nitro-hud">
+      <!-- Bottom Speed, Trick Status & Turbo Meter -->
+      <div id="nitro-hud" class="nitro-hud hidden">
         <div class="nitro-label-row">
-          <span id="hud-stage-name" class="stage-name">SKY START</span>
+          <span id="hud-stage-name" class="stage-name">CLOUDLINE START</span>
           <span id="hud-speed" class="speed-readout">0 KM/H</span>
         </div>
         <div class="nitro-track">
           <div id="hud-nitro-fill" class="nitro-fill"></div>
         </div>
+        <div class="nitro-hint">SPACE: HOP &middot; Q: BACKFLIP &middot; E: TAILWHIP &middot; SHIFT: TURBO &middot; R: CHECKPOINT</div>
       </div>
 
-      <!-- Compact Bike Garage Drawer -->
-      <aside id="garage-drawer" class="drawer-card hidden" aria-label="Stunt Bike Garage">
+      <!-- BMX Bike Garage Drawer (6 Custom BMX Frames & Trails) -->
+      <aside id="garage-drawer" class="drawer-card hidden" aria-label="BMX Bike Garage">
         <div class="drawer-head">
-          <span class="drawer-title">STUNT BIKE GARAGE</span>
+          <span class="drawer-title">BMX GARAGE &middot; 6 FRAMES &amp; TRAILS</span>
           <button id="btn-close-garage" class="drawer-close" type="button">&times;</button>
         </div>
+        <div class="drawer-sub">Earn Pro-Tour Stars or Coins to unlock custom frames &amp; spark trails!</div>
         <div id="bike-list" class="bike-list"></div>
         <button id="btn-ad-superbike" class="reward-btn gold-reward" type="button">
-          &#9733; TRY GOLDEN SUPER-BIKE (REWARDED AD)
+          &#9733; TRY CLOUD CROWN GOLD BMX (FREE AD)
         </button>
       </aside>
 
-      <!-- Compact Rewarded Boosts Drawer (3 Opt-In Rewarded Ads) -->
+      <!-- Controls / How To Play Drawer -->
+      <aside id="howto-drawer" class="drawer-card hidden" aria-label="BMX Controls Guide">
+        <div class="drawer-head">
+          <span class="drawer-title">PRO-TOUR CONTROLS &amp; STUNTS</span>
+          <button id="btn-close-howto" class="drawer-close" type="button">&times;</button>
+        </div>
+        <div class="howto-list">
+          <div class="howto-item">
+            <strong>W / S &amp; A / D (or Arrows)</strong>
+            <span>Pedal sprint, brake &amp; carve cleanly with forgiving ramp rail grip.</span>
+          </div>
+          <div class="howto-item">
+            <strong>SPACE — Springy Bunny-Hop</strong>
+            <span>0.15s coyote-time &amp; jump-buffer leaps over sweepers and beam gaps.</span>
+          </div>
+          <div class="howto-item">
+            <strong>Q (Backflip) / E (Tailwhip) / SPACE Mid-Air</strong>
+            <span>Pull crisp flips in mid-air! Release before touchdown to auto-level &amp; ignite Perfect Landing Turbo!</span>
+          </div>
+          <div class="howto-item">
+            <strong>SHIFT (Turbo) &middot; R (Instant Respawn)</strong>
+            <span>Blast mega-ramps &amp; earn 3 Stars per course (Finish, Rings &amp; Flips, Par Time).</span>
+          </div>
+        </div>
+        <button id="btn-replay-tut" class="poster-sec-btn full-btn" type="button">
+          REPLAY 3-STEP TUTORIAL
+        </button>
+      </aside>
+
+      <!-- Free Rewarded Boosts Drawer -->
       <aside id="boosts-drawer" class="drawer-card hidden" aria-label="Free Rewarded Boosts">
         <div class="drawer-head">
-          <span class="drawer-title">SKY BOOSTS</span>
+          <span class="drawer-title">SKY-PARK BOOSTS</span>
           <button id="btn-close-boosts" class="drawer-close" type="button">&times;</button>
         </div>
         <div class="boost-actions">
@@ -109,37 +212,46 @@
             &#9889; SKIP TO NEXT CHECKPOINT
           </button>
           <button id="btn-ad-superbike-2" class="reward-btn gold-reward" type="button">
-            &#9733; GOLDEN TURBO SUPER-BIKE (1 RUN)
+            &#9733; CLOUD CROWN GOLD BMX (1 RUN)
           </button>
           <button id="btn-ad-magnet" class="reward-btn sky-reward" type="button">
-            &#129522; 2&times; COIN MAGNET BOOST
+            &#129522; 2&times; COIN MAGNET VACUUM
           </button>
         </div>
       </aside>
 
-      <!-- Summit Finish Banner (Instant <0.25s Replay + Opt-In Rewarded Ad) -->
+      <!-- Course Complete / Trophy Finish Modal -->
       <section id="victory-card" class="victory-card hidden" aria-live="polite">
-        <div class="victory-badge">CLOUD SUMMIT CLEARED!</div>
+        <div id="victory-badge" class="victory-badge">COURSE 1 CLEARED!</div>
+        <div id="victory-stars" class="victory-stars">&#9733;&#9733;&#9733;</div>
+        <div id="victory-goals" class="victory-goals"></div>
         <div class="victory-stats">
           <div class="v-stat"><span class="v-lbl">TIME</span><span id="v-time" class="v-val">00.0s</span></div>
-          <div class="v-stat"><span class="v-lbl">TRICKS</span><span id="v-tricks" class="v-val">0</span></div>
+          <div class="v-stat"><span class="v-lbl">RINGS</span><span id="v-rings" class="v-val">0/3</span></div>
+          <div class="v-stat"><span class="v-lbl">FLIPS</span><span id="v-tricks" class="v-val">0</span></div>
           <div class="v-stat"><span class="v-lbl">SCORE</span><span id="v-score" class="v-val">0</span></div>
         </div>
+        <div id="victory-unlock" class="victory-unlock hidden"></div>
         <div class="victory-actions">
-          <button id="btn-play-again" class="primary-cta" type="button">RIDE AGAIN (SPACE)</button>
+          <button id="btn-next-course" class="poster-cta small-cta" type="button">NEXT COURSE (SPACE)</button>
+          <div class="victory-row">
+            <button id="btn-play-again" class="poster-sec-btn" type="button">RETRY (R)</button>
+            <button id="btn-victory-tour" class="poster-sec-btn" type="button">TOUR MENU</button>
+          </div>
           <button id="btn-victory-2x" class="reward-btn gold-reward" type="button">2&times; COINS BONUS (AD)</button>
         </div>
       </section>
 
       <!-- Responsive Mobile Touch Controls -->
-      <div id="mobile-controls" class="mobile-controls" aria-label="Mobile Touch Controls">
+      <div id="mobile-controls" class="mobile-controls hidden" aria-label="Mobile Touch Controls">
         <div class="touch-left">
           <button id="touch-left" class="touch-btn" type="button" aria-label="Steer Left">&#9664;</button>
           <button id="touch-right" class="touch-btn" type="button" aria-label="Steer Right">&#9654;</button>
         </div>
         <div class="touch-right">
-          <button id="touch-boost" class="touch-btn turbo-btn" type="button" aria-label="Turbo">NITRO</button>
-          <button id="touch-jump" class="touch-btn jump-btn" type="button" aria-label="Hop and Trick">HOP</button>
+          <button id="touch-whip" class="touch-btn whip-btn" type="button" aria-label="Tailwhip">WHIP</button>
+          <button id="touch-boost" class="touch-btn turbo-btn" type="button" aria-label="Turbo">TURBO</button>
+          <button id="touch-jump" class="touch-btn jump-btn" type="button" aria-label="Hop and Backflip">HOP</button>
           <button id="touch-gas" class="touch-btn gas-btn" type="button" aria-label="Gas">GAS</button>
         </div>
       </div>

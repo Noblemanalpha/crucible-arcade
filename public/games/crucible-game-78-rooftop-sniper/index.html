@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="rooftop-rangefinder-dossier">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#7ec8f2" />
+    <meta name="theme-color" content="#c84b31" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2323395b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ff4d4d'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb703'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172a45'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23c84b31'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23faf3e4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23c28e33'/%3E%3C/svg%3E"
     />
     <title>Rooftop Sight: Trick-Shot Sniper</title>
 
-    <script type="module" crossorigin src="./assets/app-1899186f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-0e83c22b.css">
+    <script type="module" crossorigin src="./assets/app-a12f4405.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-548610f0.css">
   </head>
   <body>
     <div id="app">
       <canvas id="game-canvas" aria-label="Rooftop Sight 3D Game Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Precision Optical Scope Overlay (visible only while zoomed in) -->
+      <!-- Precision Brass Rangefinder Optical Scope Overlay (visible only while zoomed in) -->
       <div id="scope-overlay" class="scope-overlay hidden" aria-hidden="true">
         <svg class="scope-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="scopeLensGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="rgba(186,230,253,0.03)" />
-              <stop offset="82%" stop-color="rgba(14,25,45,0.08)" />
-              <stop offset="96%" stop-color="rgba(8,14,28,0.52)" />
-              <stop offset="100%" stop-color="rgba(5,10,20,0.96)" />
+              <stop offset="0%" stop-color="rgba(255,248,230,0.03)" />
+              <stop offset="80%" stop-color="rgba(23,42,69,0.08)" />
+              <stop offset="95%" stop-color="rgba(12,24,42,0.56)" />
+              <stop offset="100%" stop-color="rgba(8,15,28,0.97)" />
             </radialGradient>
             <mask id="scopeMask">
               <rect x="0" y="0" width="1000" height="1000" fill="white" />
@@ -37,31 +37,36 @@
             </mask>
           </defs>
           <!-- Outer dark optic housing -->
-          <rect x="0" y="0" width="1000" height="1000" fill="rgba(7,12,24,0.93)" mask="url(#scopeMask)" />
-          <circle cx="500" cy="500" r="355" fill="url(#scopeLensGrad)" stroke="rgba(148,163,184,0.55)" stroke-width="5" />
-          <circle cx="500" cy="500" r="342" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="2" />
-          <!-- Precision Mil-Dot Crosshair -->
-          <line x1="150" y1="500" x2="478" y2="500" stroke="rgba(15,23,42,0.85)" stroke-width="2.5" />
-          <line x1="522" y1="500" x2="850" y2="500" stroke="rgba(15,23,42,0.85)" stroke-width="2.5" />
-          <line x1="500" y1="150" x2="500" y2="478" stroke="rgba(15,23,42,0.85)" stroke-width="2.5" />
-          <line x1="500" y1="522" x2="500" y2="850" stroke="rgba(15,23,42,0.85)" stroke-width="2.5" />
-          <!-- Elevation & Windage Ticks -->
-          <line x1="484" y1="548" x2="516" y2="548" stroke="#0f172a" stroke-width="2.5" />
-          <line x1="488" y1="596" x2="512" y2="596" stroke="#0f172a" stroke-width="2.5" />
-          <line x1="490" y1="644" x2="510" y2="644" stroke="#0f172a" stroke-width="2.5" />
-          <line x1="452" y1="488" x2="452" y2="512" stroke="#0f172a" stroke-width="2.5" />
-          <line x1="404" y1="490" x2="404" y2="510" stroke="#0f172a" stroke-width="2.5" />
-          <line x1="548" y1="488" x2="548" y2="512" stroke="#0f172a" stroke-width="2.5" />
-          <line x1="596" y1="490" x2="596" y2="510" stroke="#0f172a" stroke-width="2.5" />
-          <!-- Center Illuminated Red Dot -->
-          <circle cx="500" cy="500" r="18" fill="none" stroke="rgba(239,68,68,0.55)" stroke-width="2" />
-          <circle cx="500" cy="500" r="4.5" fill="#ff4d4d" />
+          <rect x="0" y="0" width="1000" height="1000" fill="rgba(10,18,32,0.94)" mask="url(#scopeMask)" />
+          <!-- Burnished brass inner bezel -->
+          <circle cx="500" cy="500" r="355" fill="url(#scopeLensGrad)" stroke="rgba(194,142,51,0.78)" stroke-width="6" />
+          <circle cx="500" cy="500" r="340" fill="none" stroke="rgba(250,243,228,0.28)" stroke-width="1.5" stroke-dasharray="6 10" />
+          <!-- Precision Brass/Navy Mil-Dot Crosshair -->
+          <line x1="150" y1="500" x2="478" y2="500" stroke="rgba(20,34,56,0.88)" stroke-width="2.4" />
+          <line x1="522" y1="500" x2="850" y2="500" stroke="rgba(20,34,56,0.88)" stroke-width="2.4" />
+          <line x1="500" y1="150" x2="500" y2="478" stroke="rgba(20,34,56,0.88)" stroke-width="2.4" />
+          <line x1="500" y1="522" x2="500" y2="850" stroke="rgba(20,34,56,0.88)" stroke-width="2.4" />
+          <!-- Rangefinder Elevation & Windage Ticks -->
+          <line x1="482" y1="548" x2="518" y2="548" stroke="#172a45" stroke-width="2.5" />
+          <line x1="486" y1="596" x2="514" y2="596" stroke="#172a45" stroke-width="2.5" />
+          <line x1="490" y1="644" x2="510" y2="644" stroke="#172a45" stroke-width="2.5" />
+          <line x1="452" y1="486" x2="452" y2="514" stroke="#172a45" stroke-width="2.5" />
+          <line x1="404" y1="489" x2="404" y2="511" stroke="#172a45" stroke-width="2.5" />
+          <line x1="548" y1="486" x2="548" y2="514" stroke="#172a45" stroke-width="2.5" />
+          <line x1="596" y1="489" x2="596" y2="511" stroke="#172a45" stroke-width="2.5" />
+          <!-- Center Illuminated Ruby Optic Dot -->
+          <circle cx="500" cy="500" r="19" fill="none" stroke="rgba(200,75,49,0.72)" stroke-width="2" />
+          <circle cx="500" cy="500" r="4.2" fill="#e63946" />
         </svg>
         <div id="scope-readout" class="scope-readout">4.5&times; OPTIC &middot; WIND 0.0</div>
       </div>
 
-      <!-- Subtle Hip-Fire Center Reticle + Tactile Hitmarker -->
+      <!-- Crisp Single Hip-Fire Center Reticle (100% locked to camera ray; OS cursor hidden!) -->
       <div id="hip-reticle" class="hip-reticle" aria-hidden="true">
+        <span class="hip-tick hip-t"></span>
+        <span class="hip-tick hip-b"></span>
+        <span class="hip-tick hip-l"></span>
+        <span class="hip-tick hip-r"></span>
         <div class="hip-dot"></div>
       </div>
       <div id="hitmarker" class="hitmarker" aria-hidden="true"></div>
@@ -69,7 +74,7 @@
 
       <!-- Bullet-Cam Banner -->
       <div id="bullet-cam-badge" class="bullet-cam-badge hidden" aria-hidden="true">
-        &#9889; BULLET CAM &middot; 0.22&times; SLOW-MO
+        &#9889; BULLET CAM &middot; SLOW-MO KILLSHOT
       </div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
@@ -78,12 +83,19 @@
         <div id="mk-hook-text" class="mk-hook">1 DART. 2 RICOCHETS. PIANO DROP!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (Top-Right stays 100% clear for StudioHubKit Shop + Menu!) -->
+      <!-- Top-Left Bespoke Mediterranean Contract Dossier HUD (Top-Right clear for Armory + Dossier) -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip mission-chip">
-            <span id="hud-mission" class="chip-label">M1</span>
-            <span id="hud-targets" class="chip-val">&#127919; 3</span>
+          <div id="hud-mission-card" class="hud-mission-card" data-v4-mission="1">
+            <div class="mission-top-row">
+              <span id="hud-mission" class="mission-code">CONTRACT 01</span>
+              <span id="hud-mission-name" class="mission-name">Clockwork Lookout</span>
+            </div>
+            <div class="mission-sub-row">
+              <span id="hud-targets" class="mission-stat">&#127919; 0/3</span>
+              <span class="mission-sep">&middot;</span>
+              <span id="hud-par" class="mission-par">&#9733; PAR &le;3</span>
+            </div>
           </div>
           <div class="hud-chip ammo-chip">
             <span class="chip-label">DARTS</span>
@@ -91,14 +103,33 @@
           </div>
           <div class="hud-chip wind-chip">
             <span class="chip-label">WIND</span>
-            <span id="hud-wind" class="chip-val">0.0</span>
+            <span id="hud-wind" class="chip-val">&middot; 0.0</span>
           </div>
         </div>
       </header>
 
-      <!-- Mission Hint Toast Pill (auto-fades cleanly) -->
+      <!-- 3-Beat Interactive Rangefinder Tutorial Strip (with Skip button!) -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" role="region" aria-label="Interactive Tutorial">
+        <div class="v4-tut-step-dots" id="v4-tut-dots">
+          <span class="tut-dot active"></span>
+          <span class="tut-dot"></span>
+          <span class="tut-dot"></span>
+        </div>
+        <div class="v4-tut-body">
+          <div id="v4-tut-kicker" class="v4-tut-kicker">STEP 1/3 &middot; AIM &amp; OPTIC ZOOM</div>
+          <div id="v4-tut-text" class="v4-tut-text">Move mouse to aim &mdash; Right-Click / Z to zoom 4&times; scope!</div>
+        </div>
+        <button id="btn-tut-skip" class="v4-tut-skip" type="button">SKIP</button>
+      </div>
+
+      <!-- Subtle Desktop Optic Lock Hint (auto-hides once pointer-locked or on mobile) -->
+      <div id="aim-lock-hint" class="aim-lock-hint hidden" aria-hidden="true">
+        CLICK CANVAS TO LOCK OPTIC &middot; RMB/Z ZOOM &middot; SPACE SLOW-MO &middot; ESC PAUSE
+      </div>
+
+      <!-- Mission Hint Toast Pill (auto-fades cleanly when tutorial is done) -->
       <div id="hint-pill" class="hint-pill hidden">
-        <span id="hint-text">Aim at the Bullseye Bots &amp; Golden Balloons!</span>
+        <span id="hint-text">Aim at the Bandit Bullseyes &amp; Golden Balloons!</span>
       </div>
 
       <!-- Bottom-Left Score & Opt-In Laser Sight Rewarded Boost -->
@@ -129,17 +160,20 @@
         </button>
       </div>
 
-      <!-- Contract Clear / Out-of-Darts / Armory Upgrades Modal -->
+      <!-- Contract Debrief / Out-of-Darts / Rifle & Scope Armory Modal -->
       <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
         <div class="result-card">
-          <div id="res-kicker" class="res-kicker">CONTRACT COMPLETE</div>
-          <h2 id="res-title" class="res-title">Terracotta Warm-Up</h2>
+          <div class="rd-top-strip">
+            <span id="res-kicker" class="rd-coords">CONTRACT 01 CLEARED</span>
+            <span class="rd-stamp">DEBRIEF</span>
+          </div>
+          <h2 id="res-title" class="res-title">Clockwork Lookout</h2>
           <div id="res-stars" class="res-stars">&#9733; &#9733; &#9733;</div>
           <div id="res-summary" class="res-summary">+65 Coins &middot; Trick Bonus +150</div>
 
           <div class="armory-box">
             <div class="armory-head">
-              <span>&#128295; RIFLE &amp; SCOPE ARMORY</span>
+              <span>&#128295; RIFLE &amp; OPTIC ARMORY</span>
               <span id="armory-wallet">&#129689; 150</span>
             </div>
             <div id="armory-grid" class="armory-grid"></div>
@@ -148,7 +182,7 @@
           <div class="res-actions">
             <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">&#9654; NEXT CONTRACT</button>
             <button id="btn-res-ad" class="res-btn res-btn-ad" type="button">&#127916; 2&times; BOUNTY</button>
-            <button id="btn-res-retry" class="res-btn res-btn-sec" type="button">&#8635; REPLAY</button>
+            <button id="btn-res-retry" class="res-btn res-btn-sec" type="button">&#8635; REPLAY CONTRACT</button>
           </div>
         </div>
       </div>

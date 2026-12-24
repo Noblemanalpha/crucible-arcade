@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="splitflap-airport-departure-board">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#59b5ff" />
+    <meta name="theme-color" content="#38bdf8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2359b5ff'/%3E%3Cpath d='M12 38l18-6 4-18 6 0 2 16 12-2 4 4-4 4-12-2-2 16-6 0-4-18-18-6z' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23232c3a'/%3E%3Cpath d='M12 38l18-6 4-18 6 0 2 16 12-2 4 4-4 4-12-2-2 16-6 0-4-18-18-6z' fill='%23ffd23f'/%3E%3C/svg%3E"
     />
     <title>SkyGate Terminal: Airport Tycoon</title>
 
-    <script type="module" crossorigin src="./assets/app-8a86bd02.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-389713e0.css">
+    <script type="module" crossorigin src="./assets/app-206ce8e4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-aaaa5459.css">
   </head>
-  <body>
+  <body data-v4-theme="splitflap-airport-departure-board">
     <div id="app">
       <canvas id="game-canvas" aria-label="SkyGate Terminal 3D Canvas"></canvas>
+
+      <!-- World-projected clickable pad prices & plane boarding bars -->
+      <div id="world-labels" aria-hidden="false"></div>
+
+      <!-- Floating Juice Popups -->
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
@@ -27,14 +32,14 @@
         <div id="mk-hook-text" class="mk-hook">TINY STRIP TO SUPERSONIC MEGA-AIRPORT!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (keeps Top-Right completely clear for StudioHubKit bar!) -->
+      <!-- Aviation Top-Left HUD (keeps Top-Right clear for Livery / Tower controls) -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip cash-chip">
             <span class="chip-ico" aria-hidden="true">💵</span>
             <div class="chip-stack">
               <span class="chip-label">CASH</span>
-              <span id="hud-cash" class="chip-val">$120</span>
+              <span id="hud-cash" class="chip-val">$65</span>
             </div>
           </div>
           <div class="hud-chip rate-chip">
@@ -55,21 +60,39 @@
         </div>
       </header>
 
-      <!-- Active Alert Banner (Luggage Jam or Gate Ready Quick-Tap) -->
+      <!-- Live Aviation Mission Banner (4 International Hubs Story!) -->
+      <div id="mission-hud" class="mission-hud" data-v4-mission="1" role="status">
+        <div class="mission-top">
+          <span class="mission-badge">✈ MISSION</span>
+          <span id="mission-text" class="mission-text">Hub 1/4: Island Airstrip • Dispatch 2 Flights (0/2) → Hire Check-In Staff!</span>
+        </div>
+        <div class="mission-bar-track">
+          <div id="mission-bar-fill" class="mission-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial Strip (with Skip!) -->
+      <div id="tutorial-strip" class="v4-tut" data-v4-tutorial="1" role="status">
+        <span id="tut-step-badge" class="tut-step">1/3</span>
+        <span id="tut-text" class="tut-text">Walk onto the Sky-Blue Check-In Pad (WASD / Click) to stamp boarding passes!</span>
+        <button id="btn-tut-skip" class="tut-skip" type="button">Skip</button>
+      </div>
+
+      <!-- Active Alert Banner (VIP Concorde Rush / Luggage Jam / Ready Gate Launch) -->
       <button id="alert-pill" class="alert-pill hidden" type="button">
         <span id="alert-text">🛫 GATE 1 READY — TAP TO LAUNCH!</span>
       </button>
 
-      <!-- Bottom Compact Dock: Tabs (Upgrades | Boosts | Empire) + Quick Action Strip -->
+      <!-- Bottom Split-Flap Operations Dock -->
       <section id="bottom-dock" aria-label="Airport Controls">
         <div class="dock-header">
           <div class="dock-tabs" role="tablist">
-            <button id="tab-upgrades" class="dock-tab active" type="button" data-tab="upgrades">🏗️ Upgrades</button>
-            <button id="tab-boosts" class="dock-tab" type="button" data-tab="boosts">⚡ VIP Boosts</button>
-            <button id="tab-empire" class="dock-tab" type="button" data-tab="empire">🌍 Franchise</button>
+            <button id="tab-upgrades" class="dock-tab active" type="button" data-tab="upgrades">🏗️ Terminal</button>
+            <button id="tab-boosts" class="dock-tab" type="button" data-tab="boosts">👑 VIP Charters</button>
+            <button id="tab-empire" class="dock-tab" type="button" data-tab="empire">🌍 4 Hubs</button>
           </div>
           <div class="dock-actions">
-            <button id="btn-express" class="dock-quick-btn" type="button" title="Express Check-In / Launch (Space)">
+            <button id="btn-express" class="dock-quick-btn" type="button" title="Express Check-In / Dispatch (Space)">
               ⚡ Express
             </button>
             <button id="btn-dock-toggle" class="dock-min-btn" type="button" aria-label="Collapse panel" title="Toggle Panel">

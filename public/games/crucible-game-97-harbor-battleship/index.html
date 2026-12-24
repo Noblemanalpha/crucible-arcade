@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="naval-admiral-chart">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#d4eefc" />
+    <meta name="theme-color" content="#0d2238" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b6ca8'/%3E%3Cpath d='M12 38h40l-6 12H18z' fill='%23f0f4f8'/%3E%3Crect x='24' y='24' width='16' height='14' rx='3' fill='%23ff5a36'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102a45'/%3E%3Cpath d='M12 38h40l-6 12H18z' fill='%23f4ead2'/%3E%3Crect x='24' y='24' width='16' height='14' rx='3' fill='%23e6a832'/%3E%3C/svg%3E"
     />
     <title>Harbor Fleet: Battleship Tactics</title>
 
-    <script type="module" crossorigin src="./assets/app-dd3659b6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-85b0e186.css">
+    <script type="module" crossorigin src="./assets/app-9a9a9669.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-9bcff377.css">
   </head>
-  <body>
+  <body data-v4-theme="naval-admiral-chart">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Harbor Fleet 3D Tactical Table"></canvas>
+      <canvas id="game-canvas" aria-label="Harbor Fleet 3D Maritime Naval Arena"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
@@ -27,10 +27,10 @@
         <div id="mk-hook-text" class="mk-hook">1 HIT LEFT — BLIND CROSS-SALVO SUNK THE CARRIER!</div>
       </div>
 
-      <!-- Top-Left Compact Naval HUD (leaves Top-Right completely clear for StudioHubKit!) -->
+      <!-- Top Naval Command & Admiral Orders Mission HUD (leaves Top-Right clear for Admiral Utility Bar) -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip">
+          <div class="hud-chip score-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
           </div>
@@ -43,11 +43,54 @@
           </div>
         </div>
 
+        <!-- Live Admiral Orders Mission HUD ([data-v4-mission]) -->
+        <div id="mission-hud" class="mission-hud" data-v4-mission="1" aria-live="polite">
+          <div class="mission-sea-tag" id="mission-sea-name">SEA 1 · CALM HARBOR</div>
+          <div class="mission-metrics">
+            <span class="mission-metric">
+              <span class="mm-lbl">ENEMY</span>
+              <span id="mission-enemy-pips" class="enemy-pips" aria-label="Enemy ships remaining"></span>
+              <span id="mission-enemy-count" class="mm-val">5/5</span>
+            </span>
+            <span class="mission-sep">·</span>
+            <span class="mission-metric">
+              <span class="mm-lbl">ACC</span>
+              <span id="mission-acc" class="mm-val">0%</span>
+            </span>
+            <span class="mission-sep">·</span>
+            <span class="mission-metric">
+              <span class="mm-lbl">ORD</span>
+              <span id="mission-ord" class="mm-val">📡1 💥0/2</span>
+            </span>
+          </div>
+        </div>
+
         <div id="hud-turn-pill" class="turn-pill your-turn" aria-live="polite">
           <span id="turn-dot" class="turn-dot"></span>
           <span id="turn-text">YOUR SALVO — TAP ENEMY SEA</span>
         </div>
       </header>
+
+      <!-- Hands-On 3-Beat Interactive Naval Tutorial ([data-v4-tutorial]) -->
+      <aside id="v4-tutorial" class="v4-tut hidden" data-v4-tutorial="1" role="region" aria-label="Interactive Naval Tutorial">
+        <div class="tut-head">
+          <span id="tut-beat-badge" class="tut-beat-badge">BEAT 1/3 · DEPLOY FLEET</span>
+          <div class="tut-dots" id="tut-dots">
+            <span class="tut-dot active"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <div class="tut-body">
+          <span id="tut-icon" class="tut-icon">⚓</span>
+          <div class="tut-copy">
+            <div id="tut-title" class="tut-title">Position &amp; Rotate (R) Your Fleet</div>
+            <div id="tut-desc" class="tut-desc">Tap a ship on your left harbor or click Auto-Deploy, then confirm Battle Stations (or click Enemy Sea directly)!</div>
+          </div>
+          <button id="btn-tut-action" class="tut-act-btn" type="button">⚓ Battle Stations</button>
+        </div>
+      </aside>
 
       <!-- Bottom Tactical Command Dock -->
       <nav id="action-dock" class="action-dock" aria-label="Naval Command Actions">
@@ -56,6 +99,9 @@
         </button>
         <button id="btn-rotate" class="dock-btn dock-deploy" type="button" title="Rotate Selected Ship (R)">
           <span>↻</span><span class="dock-lbl">Rotate</span>
+        </button>
+        <button id="btn-ready-battle" class="dock-btn dock-deploy dock-ready-cta" type="button" title="Lock Fleet &amp; Sound Battle Stations">
+          <span>⚓</span><span class="dock-lbl">Ready!</span>
         </button>
 
         <button id="btn-sonar" class="dock-btn dock-ordnance" type="button" title="3x3 Radar Sonar Ping (1)">
@@ -79,11 +125,11 @@
           <div class="card-kicker">⚓ LOCAL 2P PASS &amp; PLAY</div>
           <h2 id="pass-title" class="card-title">Pass to Admiral 2</h2>
           <p id="pass-sub" class="card-sub">Keep fleets hidden until the next Admiral takes command.</p>
-          <button id="btn-pass-ready" class="card-btn prim" type="button">▶ READY TO COMMAND</button>
+          <button id="btn-pass-ready" class="card-btn prim" type="button">⚓ READY TO COMMAND</button>
         </div>
       </div>
 
-      <!-- Victory / Defeat Match Summary Card (<0.3s Instant Retry + Opt-in 2x Medals Rewarded Ad) -->
+      <!-- Victory / Defeat Match Summary Card (<0.3s Instant Retry + Next Campaign Sea + Opt-in 2x Medals) -->
       <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="naval-card">
           <div id="res-kicker" class="card-kicker">★ FLEET VICTORY</div>
@@ -108,9 +154,10 @@
             </div>
           </div>
           <div id="res-rank-line" class="res-rank-line">⚓ Ensign · 0 Medals</div>
+          <button id="btn-res-next-sea" class="card-btn amber hidden" type="button">⚓ ADVANCE TO NEXT SEA</button>
           <button id="btn-res-retry" class="card-btn prim" type="button">▶ PLAY AGAIN (SPACE)</button>
           <button id="btn-res-double" class="card-btn gold" type="button">🎬 2× ADMIRAL MEDALS &amp; COINS</button>
-          <button id="btn-res-shop" class="card-btn sec" type="button">🎨 FLEET SHOP</button>
+          <button id="btn-res-shop" class="card-btn sec" type="button">🎨 FLEET LIVERIES</button>
         </div>
       </div>
 

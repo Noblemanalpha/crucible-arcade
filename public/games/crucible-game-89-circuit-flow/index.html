@@ -1,104 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="brushed-pcb-workbench">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf2e4" />
+    <meta name="theme-color" content="#0d563e" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d8a642'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23ff4d6d'/%3E%3Ccircle cx='44' cy='42' r='8' fill='%2300c9d4'/%3E%3Cpath d='M20 22 H44 V42' stroke='%23ffffff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d563e' stroke='%23e0ae46' stroke-width='4'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23ff3860'/%3E%3Ccircle cx='44' cy='42' r='8' fill='%2300d8f5'/%3E%3Cpath d='M20 22 H44 V42' stroke='%23ffe169' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
     <title>Circuit Flow: Neon Pipe Connect</title>
 
-    <script type="module" crossorigin src="./assets/app-300c3b90.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-2e8130a2.css">
+    <script type="module" crossorigin src="./assets/app-8096e080.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2750035d.css">
   </head>
-  <body>
+  <body data-v4-theme="brushed-pcb-workbench" class="hub-open">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Circuit Flow 3D Motherboard"></canvas>
+      <canvas id="game-canvas" aria-label="Circuit Flow 3D Hardware PCB Workbench"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">CIRCUIT FLOW</div>
-        <div id="mk-hook-text" class="mk-hook">CAN YOU FILL 100% OF THE CIRCUIT?</div>
+        <div id="mk-pill" class="mk-pill">CIRCUIT FLOW · REV 4.0</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU POWER 100% OF THE CIRCUIT?</div>
       </div>
 
-      <!-- Compact Top-Left Game Status HUD (Strictly clear of top-right StudioHubKit bar!) -->
+      <!-- BESPOKE BRUSHED-PCB WORKBENCH HUB PLACARD (Docked Left on PC / Bottom on Mobile beside LIVE 3D PCB!) -->
+      <aside id="pcb-hub-dock" class="pcb-hub-dock" aria-label="Circuit Flow Hardware Workbench Hub">
+        <div class="pcb-placard">
+          <span class="pcb-rivet tl"></span>
+          <span class="pcb-rivet tr"></span>
+          <span class="pcb-rivet bl"></span>
+          <span class="pcb-rivet br"></span>
+
+          <div class="pcb-silk-header">
+            <span class="pcb-rev-tag">REV 4.0 · BOARD #86</span>
+            <div class="pcb-stats-inline">
+              <span class="pcb-stat-tag" id="hub-rank-val">ENG LV.1</span>
+              <span class="pcb-stat-tag gold">🪙 <b id="hub-coins-val">150</b></span>
+              <span class="pcb-stat-tag fire">🔥 <b id="hub-streak-val">1d</b></span>
+            </div>
+          </div>
+
+          <div class="pcb-title-block">
+            <h1 class="pcb-title">CIRCUIT FLOW</h1>
+            <p class="pcb-subtitle">Neon Pipe Connect · 60 Hardware PCB Boards</p>
+          </div>
+
+          <button id="btn-hub-daily" class="pcb-daily-strip" type="button">
+            🎁 Claim +75 Lab Credits (Day 1)
+          </button>
+
+          <div class="pcb-section-lbl">SELECT HARDWARE LAB TIER</div>
+          <div id="hub-tier-grid" class="pcb-tier-grid"></div>
+
+          <div class="pcb-section-lbl">PCB SOLDER-MASK EDITION (LIVE 3D PREVIEW)</div>
+          <div id="hub-swatch-grid" class="pcb-swatch-grid"></div>
+
+          <button id="btn-hub-play" class="pcb-cta-btn primary launch" data-v4-play="1" type="button">
+            <span>⚡</span><span>POWER UP THE BOARD</span>
+          </button>
+
+          <div class="pcb-util-row">
+            <button id="btn-hub-music" class="pcb-util-btn" type="button">🎹 Synth: ON</button>
+            <button id="btn-hub-sound" class="pcb-util-btn" type="button">🔊 SFX: ON</button>
+            <button id="btn-hub-quality" class="pcb-util-btn" type="button">⚡ Auto</button>
+            <button id="btn-hub-tutorial" class="pcb-util-btn" type="button">? Guide</button>
+          </div>
+
+          <!-- Iconic Gold-Plated Edge Connector Finger Trim -->
+          <div class="pcb-gold-fingers" aria-hidden="true"></div>
+        </div>
+      </aside>
+
+      <!-- Top-Left Gameplay Status HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip level-chip" title="Current Circuit Board">
             <span id="hud-level-badge" class="chip-val">LVL 1</span>
             <span id="hud-tier-sub" class="chip-label">5×5</span>
           </div>
-          <div class="hud-chip" title="Connected Color Pairs">
-            <span class="chip-label">FLOW</span>
+          <div class="hud-chip" title="Powered Color Pairs">
+            <span class="chip-label">PAIRS</span>
             <span id="hud-pairs" class="chip-val">0/5</span>
           </div>
-          <div id="hud-fill-chip" class="hud-chip" title="Board Coverage">
+          <div id="hud-fill-chip" class="hud-chip" title="PCB Pad Coverage (100% = 3 Gold Stars)">
             <span class="chip-label">FILL</span>
             <span id="hud-fill" class="chip-val">0%</span>
+          </div>
+          <div class="hud-chip moves-chip" title="Moves">
+            <span class="chip-label">MOVES</span>
+            <span id="hud-moves" class="chip-val">0</span>
+          </div>
+          <div id="hud-stars-chip" class="hud-chip stars-chip" title="3-Star Perfect Fill Target">
+            <span id="hud-stars-preview" class="chip-stars">☆☆☆</span>
           </div>
         </div>
       </header>
 
-      <!-- Partial Fill Helper Chip (only appears if all pairs connected with <100% tiles filled) -->
+      <!-- Top-Right Compact Workbench Controls -->
+      <div id="pcb-top-actions" class="pcb-top-actions hidden">
+        <button id="btn-top-shop" class="pcb-top-btn" type="button" title="PCB Solder-Mask Skins">🎨 PCB</button>
+        <button id="btn-top-menu" class="pcb-top-btn" type="button" title="Workbench Menu">☰ Bench</button>
+      </div>
+
+      <!-- LIVE CIRCUIT LAB OBJECTIVE BAR ([data-v4-mission]) -->
+      <div id="v4-mission-bar" class="pcb-mission-bar" data-v4-mission="1" role="status">
+        <span class="mission-led" id="mission-led"></span>
+        <span id="mission-text" class="mission-text">
+          Tier I Prototype • Board 1/60 • Link All 5 Power Pairs &amp; Fill 100% of PCB Pads (0/5 Powered)
+        </span>
+      </div>
+
+      <!-- HANDS-ON 3-BEAT INTERACTIVE TUTORIAL ([data-v4-tutorial]) -->
+      <div id="pcb-tutorial-banner" class="pcb-tutorial-card hidden" data-v4-tutorial="1" role="region" aria-label="Interactive Circuit Guide">
+        <div class="tut-head">
+          <span id="tut-step-badge" class="tut-step-badge">BEAT 1 / 3</span>
+          <div id="tut-dots" class="tut-dots">
+            <span class="tut-dot active"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <div class="tut-content">
+          <div>
+            <div id="tut-title" class="tut-title">Trace a Live Copper Conduit</div>
+            <div id="tut-body" class="tut-body">Click &amp; Drag from any glowing Terminal Pin (A–H) across empty PCB pads.</div>
+          </div>
+          <button id="btn-tut-next" class="tut-next-btn" type="button">Next ›</button>
+        </div>
+      </div>
+
+      <!-- Partial Fill Helper Chip -->
       <div id="partial-banner" class="partial-banner hidden">
-        <span>All pairs linked! Fill 100% for ★★★</span>
+        <span>All pairs powered! Fill 100% of pads for ★★★</span>
         <button id="btn-finish-partial" class="mini-gold-btn" type="button">Finish ★★</button>
       </div>
 
-      <!-- Tier & Level Quick Switcher Drawer (toggles cleanly above bottom dock) -->
-      <div id="tier-drawer" class="tier-drawer hidden" role="dialog" aria-label="Select Circuit Pack">
+      <!-- Tier & Level Quick Switcher Drawer -->
+      <div id="tier-drawer" class="tier-drawer hidden" role="dialog" aria-label="Select Hardware Tier">
         <div class="tier-tabs" id="tier-tabs">
-          <button class="tier-tab active" data-tier="starter" type="button">5×5 Starter</button>
-          <button class="tier-tab" data-tier="clever" type="button">6×6 Clever</button>
-          <button class="tier-tab" data-tier="expert" type="button">7×7 Expert</button>
-          <button class="tier-tab" data-tier="master" type="button">8×8 Master</button>
+          <button class="tier-tab active" data-tier="starter" type="button">I · 5×5 Prototype</button>
+          <button class="tier-tab" data-tier="clever" type="button">II · 6×6 Bridges</button>
+          <button class="tier-tab" data-tier="expert" type="button">III · 7×7 Matrix</button>
+          <button class="tier-tab" data-tier="master" type="button">IV · 8×8 Quantum</button>
           <button class="tier-tab daily" data-tier="daily" type="button">★ Daily</button>
         </div>
-        <div id="tier-progress-note" class="tier-note">Select pack or jump levels below</div>
+        <div id="tier-progress-note" class="tier-note">Select Hardware Lab Tier or switch boards below</div>
       </div>
 
-      <!-- Compact Bottom Action Dock -->
-      <nav id="hud-bottom" aria-label="Circuit Controls">
-        <button id="btn-tier" class="dock-btn tier-btn" type="button" title="Switch Grid Pack (5×5 - 8×8 / Daily)">
-          <span>⊞</span><span id="btn-tier-label">5×5</span>
+      <!-- Compact Bottom PCB Workbench Action Dock -->
+      <nav id="hud-bottom" aria-label="Circuit Workbench Controls">
+        <button id="btn-tier" class="dock-btn tier-btn" type="button" title="Switch Hardware Tier (I–IV / Daily)">
+          <span>⊞</span><span id="btn-tier-label">I · 5×5</span>
         </button>
-        <button id="btn-prev" class="dock-btn icon-only" type="button" aria-label="Previous Level" title="Previous Level">‹</button>
-        <button id="btn-next" class="dock-btn icon-only" type="button" aria-label="Next Level" title="Next Level">›</button>
+        <button id="btn-prev" class="dock-btn icon-only" type="button" aria-label="Previous Board" title="Previous Board">‹</button>
+        <button id="btn-next" class="dock-btn icon-only" type="button" aria-label="Next Board" title="Next Board">›</button>
         <div class="dock-sep"></div>
         <button id="btn-undo" class="dock-btn icon-only" type="button" aria-label="Undo Step" title="Undo (Z)">↶</button>
         <button id="btn-reset" class="dock-btn icon-only" type="button" aria-label="Clear Board" title="Clear Board (R)">↻</button>
         <div class="dock-sep"></div>
-        <button id="btn-hint-pipe" class="dock-btn hint-btn" type="button" title="Auto-Connect 1 Full Pipe">
+        <button id="btn-hint-pipe" class="dock-btn hint-btn" type="button" title="Smart Hint: Auto-Route 1 Circuit">
           <span>⚡</span><span id="hint-pipe-label">Hint (2)</span>
         </button>
-        <button id="btn-hint-guide" class="dock-btn guide-btn" type="button" title="Watch Ad to Reveal Waypoint Guide">
+        <button id="btn-hint-guide" class="dock-btn guide-btn" type="button" title="Reveal Waypoint Guide">
           <span>✨</span><span>Guide</span>
         </button>
-        <button id="btn-help" class="dock-btn icon-only" type="button" aria-label="How to Play" title="How to Play (?)">?</button>
+        <button id="btn-help" class="dock-btn icon-only" type="button" aria-label="Replay 3-Beat Guide" title="Replay 3-Beat Guide (?)">?</button>
       </nav>
 
-      <!-- Instant Level Clear Overlay -->
+      <!-- Bespoke PCB Modal Container (Pause / Solder-Mask Locker / Manual) -->
+      <div id="pcb-modal-backdrop" class="pcb-modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="pcb-modal-card" class="pcb-modal-card"></div>
+      </div>
+
+      <!-- Instant Level Clear PCB Card -->
       <div id="win-overlay" class="win-overlay hidden" role="dialog" aria-modal="true" aria-label="Circuit Complete">
         <div class="win-card">
-          <div class="win-kicker" id="win-kicker">100% CIRCUIT SURGE</div>
+          <div class="win-kicker" id="win-kicker">SYSTEM ONLINE · 100% SURGE</div>
           <div class="win-stars" id="win-stars">★★★</div>
-          <h2 class="win-title" id="win-title">Copper Trace Complete!</h2>
+          <h2 class="win-title" id="win-title">Copper Trace Powered!</h2>
           <div class="win-stats">
             <div class="win-stat"><span class="ws-lbl">FILL</span><b id="win-fill">100%</b></div>
             <div class="win-stat"><span class="ws-lbl">MOVES</span><b id="win-moves">5</b></div>
-            <div class="win-stat"><span class="ws-lbl">REWARD</span><b id="win-coins">+25 🪙</b></div>
+            <div class="win-stat"><span class="ws-lbl">CREDITS</span><b id="win-coins">+25 🪙</b></div>
           </div>
-          <button id="btn-win-next" class="win-btn prim" type="button">▶ NEXT CIRCUIT</button>
+          <button id="btn-win-next" class="win-btn prim" type="button">⚡ NEXT CIRCUIT BOARD</button>
           <div class="win-btn-row">
-            <button id="btn-win-double" class="win-btn gold" type="button">🎬 2× Star Coins</button>
+            <button id="btn-win-double" class="win-btn gold" type="button">🎬 2× Lab Credits</button>
             <button id="btn-win-replay" class="win-btn sec" type="button">↻ Replay</button>
           </div>
+          <div class="pcb-gold-fingers small" aria-hidden="true"></div>
         </div>
       </div>
 

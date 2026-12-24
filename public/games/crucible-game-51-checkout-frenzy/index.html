@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="grocery-pos-pricetag">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf3e6" />
+    <meta name="theme-color" content="#f5f7ef" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b35'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='%23ffffff'/%3E%3Crect x='22' y='14' width='20' height='10' rx='4' fill='%232d7ff9'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Crect x='14' y='22' width='36' height='26' rx='6' fill='%23ffffff'/%3E%3Crect x='22' y='14' width='20' height='10' rx='4' fill='%23facc15'/%3E%3C/svg%3E"
     />
     <title>Checkout Frenzy: Mini Mart 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-db0d09f9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-d2c5215a.css">
+    <script type="module" crossorigin src="./assets/app-ad70158b.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-78eb6e35.css">
   </head>
-  <body>
+  <body data-v4-theme="grocery-pos-pricetag">
     <div id="app">
       <canvas id="game-canvas" aria-label="Checkout Frenzy: Mini Mart 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
         <div id="mk-hook-text" class="mk-hook">DAY 1 CORNER MART &rarr; 8X BARCODE COMBO!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Top-Left HUD (Leaves top-right clear for StudioHubKit!) -->
+      <!-- Top POS Price-Tag HUD: Cash + Carry + Live Franchise Mission Strip -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip cash-chip">
@@ -46,7 +46,36 @@
             <span id="hud-rush" class="chip-val">RUSH 24s</span>
           </div>
         </div>
+
+        <!-- Live Franchise Story & Shift Goal Strip ([data-v4-mission]) -->
+        <div id="mission-hud" class="mission-hud" data-v4-mission="true" aria-live="polite">
+          <div class="mission-top">
+            <span id="mission-tier" class="mission-tier">Tier 1/4: Corner Bodega</span>
+            <span id="mission-arrow-hint" class="mission-arrow-hint">→ 1. GRAB PRODUCE</span>
+          </div>
+          <div id="mission-detail" class="mission-detail">Serve 5 Shoppers (0/5) • Unlock Dairy Aisle ($40)</div>
+          <div class="mission-bar-track">
+            <div id="mission-bar-fill" class="mission-bar-fill" style="width: 12%"></div>
+          </div>
+        </div>
       </header>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial Banner ([data-v4-tutorial]) -->
+      <section id="tutorial-hud" class="v4-tut hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-steps">
+          <span id="tut-pill-1" class="tut-step active">1. RESTOCK</span>
+          <span id="tut-pill-2" class="tut-step">2. SCAN BEEP</span>
+          <span id="tut-pill-3" class="tut-step">3. UPGRADE</span>
+          <button id="btn-tut-skip" class="tut-skip" type="button">Skip &times;</button>
+        </div>
+        <div class="tut-body">
+          <span id="tut-icon" class="tut-icon">🍎</span>
+          <div class="tut-copy">
+            <div id="tut-title" class="tut-title">STEP 1/3: Follow the green arrow to RESTOCK Produce!</div>
+            <div id="tut-sub" class="tut-sub">Move with WASD / Arrows, Drag, or Tap floor &rarr; grab Apples &amp; fill the shelf.</div>
+          </div>
+        </div>
+      </section>
 
       <!-- Floating Virtual Joystick Indicator (Mobile & Pointer Drag) -->
       <div id="vjoy-ring" class="vjoy-ring hidden" aria-hidden="true">
@@ -57,7 +86,7 @@
       <footer id="hud-bottom">
         <button id="btn-scan-pulse" class="scan-btn hidden" type="button" aria-label="Barcode Rhythm Scan">
           <span class="scan-dot"></span>
-          <span>SCAN BEEP!</span>
+          <span>SCAN BEEP! (SPACE)</span>
         </button>
 
         <div class="boost-dock">

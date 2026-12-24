@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="candy-factory-pastel-tin">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,10 +13,10 @@
     />
     <title>Pogo Escape: Candy Factory</title>
 
-    <script type="module" crossorigin src="./assets/app-9c50baa4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-dbcd2ca9.css">
+    <script type="module" crossorigin src="./assets/app-735ff5f6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-56b6b24f.css">
   </head>
-  <body>
+  <body data-v4-theme="candy-factory-pastel-tin">
     <div id="app">
       <canvas id="game-canvas" aria-label="Pogo Escape Candy Factory 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,16 +27,16 @@
         <div id="mk-hook-text" class="mk-hook">DON&apos;T TOUCH THE STRAWBERRY FROSTING!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Candy HUD -->
+      <!-- Bright Candy-Tin Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
+          <div class="hud-chip zone-chip">
+            <span class="chip-label">LVL</span>
+            <span id="hud-zone" class="chip-val">1/10</span>
+          </div>
           <div class="hud-chip alt-chip">
             <span class="chip-label">ALT</span>
             <span id="hud-alt" class="chip-val">0m</span>
-          </div>
-          <div class="hud-chip zone-chip">
-            <span class="chip-label">ZONE</span>
-            <span id="hud-zone" class="chip-val">1/15</span>
           </div>
           <div class="hud-chip star-chip">
             <span class="chip-star">&#9733;</span>
@@ -53,13 +53,13 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-boost-skip" class="hud-btn boost-btn" type="button" title="Watch Rewarded Ad to Skip to Next Checkpoint">
+          <button id="btn-boost-skip" class="hud-btn boost-btn" type="button" title="Watch Rewarded Ad to Skip to Midpoint">
             <span class="ad-tag">AD</span> SKIP
           </button>
           <button id="btn-boost-sticky" class="hud-btn boost-btn mint-btn" type="button" title="Watch Rewarded Ad for 60s Sticky-Grip Stabilizer Spring">
             <span class="ad-tag">AD</span> GRIP
           </button>
-          <button id="btn-boost-crown" class="hud-btn boost-btn gold-btn" type="button" title="Watch Rewarded Ad for Golden Pogo Crown + 2x Stars">
+          <button id="btn-boost-crown" class="hud-btn boost-btn gold-btn" type="button" title="Watch Rewarded Ad for Golden Pogo Crown + 2x Wrappers">
             <span class="ad-tag">AD</span> 2&times;&#9733;
           </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Respawn at Checkpoint" title="Respawn at Checkpoint (R)">
@@ -71,16 +71,27 @@
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">A / D LEAN &middot; HOLD SPACE FOR SUPER-BOUNCE</span>
+      <!-- Story & Escape Mission HUD Ribbon (data-v4-mission) -->
+      <div id="mission-hud" class="mission-hud" data-v4-mission="true">
+        <span id="mission-wing" class="mission-wing">SUGAR CONVEYOR WING</span>
+        <span id="mission-goal" class="mission-goal">Escape Meltdown &middot; Reach Goal Arch (0/15 &#9733;)</span>
+        <div class="mission-bar"><div id="mission-fill" class="mission-fill"></div></div>
       </div>
 
-      <!-- Compact Diegetic Spring Charge Meter -->
-      <div id="charge-bar-wrap" class="charge-bar-wrap hidden" aria-hidden="true">
-        <div class="charge-label">SUPER SPRING</div>
-        <div class="charge-track">
-          <div id="charge-fill" class="charge-fill"></div>
+      <!-- Strategic Super Bounce Recharge Ring & Bar HUD -->
+      <div id="super-meter-wrap" class="super-meter-wrap ready" aria-live="polite">
+        <div class="super-ring-box">
+          <svg class="super-ring-svg" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <circle class="super-ring-bg" cx="20" cy="20" r="16"></circle>
+            <circle id="super-ring-arc" class="super-ring-arc" cx="20" cy="20" r="16"></circle>
+          </svg>
+          <span id="super-ring-icon" class="super-ring-icon">&#9889;</span>
+        </div>
+        <div class="super-meter-info">
+          <div id="super-status" class="super-status">SUPER READY &middot; HOLD SPACE</div>
+          <div class="charge-track">
+            <div id="charge-fill" class="charge-fill"></div>
+          </div>
         </div>
       </div>
 
@@ -91,22 +102,25 @@
           <button id="touch-right" class="touch-btn dir-btn" type="button" aria-label="Lean Right">&#9654;</button>
         </div>
         <button id="touch-super" class="touch-btn super-btn" type="button" aria-label="Hold Super Bounce">
-          SUPER<br /><span>HOLD</span>
+          <strong id="touch-super-title">SUPER</strong>
+          <span id="touch-super-sub">READY</span>
         </button>
       </div>
 
-      <!-- Skylight Roof Escape Celebration Card (<0.25s instant Replay) -->
-      <section id="victory-modal" class="victory-modal hidden" role="dialog" aria-label="Skylight Escape Victory">
+      <!-- Candy-Tin Level Clear / Skylight Escape Celebration Card -->
+      <section id="victory-modal" class="victory-modal hidden" role="dialog" aria-label="Wing Cleared">
         <div class="victory-card">
-          <div class="victory-badge">FACTORY ESCAPED!</div>
-          <h1 class="victory-title">SKYLIGHT ROOF REACHED</h1>
+          <div class="victory-stripe"></div>
+          <div id="victory-badge" class="victory-badge">WING CLEARED!</div>
+          <h1 id="victory-title" class="victory-title">GOAL ARCH REACHED</h1>
+          <div id="victory-stars-row" class="victory-stars-row">&#9733;&#9733;&#9733;</div>
           <div class="victory-stats">
             <div class="v-stat">
               <span class="v-label">TIME</span>
               <span id="v-time" class="v-val">0.0s</span>
             </div>
             <div class="v-stat">
-              <span class="v-label">STARS</span>
+              <span class="v-label">WRAPPERS</span>
               <span id="v-stars" class="v-val">0</span>
             </div>
             <div class="v-stat">
@@ -115,9 +129,13 @@
             </div>
           </div>
           <div class="victory-actions">
-            <button id="btn-play-again" class="primary-cta" type="button">PLAY AGAIN (SPACE)</button>
+            <button id="btn-next-level" class="primary-cta" type="button">NEXT LEVEL (SPACE)</button>
+            <div class="victory-row">
+              <button id="btn-play-again" class="soft-cta" type="button">&#8635; RETRY</button>
+              <button id="btn-victory-levels" class="soft-cta" type="button">&#128506; LEVELS</button>
+            </div>
             <button id="btn-victory-double" class="secondary-cta" type="button">
-              <span class="ad-tag">AD</span> CLAIM 2&times; STARS + CROWN
+              <span class="ad-tag">AD</span> CLAIM 2&times; WRAPPERS + CROWN
             </button>
           </div>
         </div>

@@ -1,145 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="coastal-expedition-board">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#49aef5" />
+    <meta name="theme-color" content="#2494ea" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23208ce0'/%3E%3Cpath d='M8 44 Q20 14 40 24 Q52 30 56 44 Z' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23ffd43b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath d='M8 46 Q20 14 40 24 Q52 30 56 46 Z' fill='%23ffffff'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23f59e0b'/%3E%3C/svg%3E"
     />
     <title>Wave Rush: Critter Vault</title>
 
-    <script type="module" crossorigin src="./assets/app-c2214c9a.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-e13816c7.css">
+    <script type="module" crossorigin src="./assets/app-9a134553.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-494b53fe.css">
   </head>
-  <body>
+  <body data-v4-theme="coastal-expedition-board">
     <div id="app">
       <canvas id="game-canvas" aria-label="Wave Rush: Critter Vault 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
+      <div id="spray-vignette" class="spray-vignette" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <!-- Marketing Banner Slot (ONLY shown in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">WAVE RUSH</div>
-        <div id="mk-hook-text" class="mk-hook">CAN YOU ESCAPE THE MEGA TSUNAMI?!</div>
+        <div id="mk-pill" class="mk-pill">WAVE RUSH · TEMPLE ESCAPE</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU OUTRUN THE MEGA TSUNAMI?!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Top HUD -->
-      <header id="hud-top">
-        <div class="hud-left">
-          <div class="hud-chip gold-chip">
-            <span class="chip-label">VAULT</span>
-            <span id="hud-coins" class="chip-val">$0</span>
+      <!-- Dramatic 1.8s Chase Intro Cutscene Banner -->
+      <div id="intro-banner" class="intro-banner hidden" aria-live="polite">
+        <span class="intro-siren">⚠️ TSUNAMI WARNING</span>
+        <strong id="intro-title" class="intro-title">OUTRUN THE MEGA WAVE!</strong>
+      </div>
+
+      <!-- LIVE MISSION HUD (Active Gameplay) -->
+      <header id="hud-top" class="hidden">
+        <div class="hud-mission-bar" data-v4-mission>
+          <div class="mission-meta">
+            <span id="hud-biome-badge" class="biome-tag">OCHRE CANYON · 1</span>
+            <span id="hud-dist-rem" class="dist-readout">270m TO VAULT</span>
           </div>
-          <div class="hud-chip carry-chip">
-            <span class="chip-label">BAG</span>
-            <span id="hud-carry" class="chip-val">0/2</span>
+          <div class="chase-track" aria-label="Wave vs Runner Progress">
+            <div id="chase-wave-fill" class="chase-wave-fill"></div>
+            <div id="chase-wave-icon" class="chase-marker wave-marker">🌊</div>
+            <div id="chase-runner-icon" class="chase-marker runner-marker">🏃</div>
+            <div class="chase-marker vault-marker">🏛️</div>
           </div>
-          <div class="hud-chip dist-chip">
-            <span class="chip-label">DEPTH</span>
-            <span id="hud-depth" class="chip-val">0m</span>
+          <div class="mission-counters">
+            <span class="res-pill critter-pill">🐾 <b id="hud-critters">0/4</b></span>
+            <span class="res-pill coin-pill">🪙 <b id="hud-coins">0</b></span>
+            <span class="res-pill gem-pill">💎 <b id="hud-gems">0</b></span>
+            <span id="hud-shield-pill" class="res-pill shield-pill hidden">🫧 <b id="hud-shields">0</b></span>
+            <span id="hud-combo-pill" class="res-pill combo-pill hidden">×<b id="hud-combo">1</b></span>
           </div>
         </div>
 
-        <div class="hud-right">
-          <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
-            <span id="hud-combo" class="chip-val">&times;1</span>
-          </div>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Run" title="Restart (R)">
-            &#8635;
+        <div class="hud-actions">
+          <button id="btn-mute" class="coastal-icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">🔊</span>
           </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span id="mute-icon">&#128266;</span>
+          <button id="btn-pause" class="coastal-icon-btn" type="button" aria-label="Pause Menu" title="Pause (Esc)">
+            ☰
           </button>
         </div>
       </header>
 
-      <!-- Tsunami Status & Safety Pill -->
-      <div id="wave-banner" class="wave-banner calm" aria-live="polite">
-        <span id="wave-badge" class="wave-badge">WAVE 1</span>
-        <span id="wave-status" class="wave-status">TIDE CALM — SCOOP CRITTERS!</span>
-        <div class="wave-bar-track">
-          <div id="wave-bar-fill" class="wave-bar-fill"></div>
-        </div>
-      </div>
-
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">WASD / DRAG TO RUSH &bull; SPACE TO DASH-JUMP &bull; DUCK INTO BUNKERS!</span>
-      </div>
-
-      <!-- Compact Bottom Dock: Vault Upgrades (Left) + Opt-In Rewarded Boosts (Right) -->
-      <footer id="hud-bottom">
-        <div class="dock-group upgrades-dock" aria-label="Vault Upgrades">
-          <button id="btn-upg-speed" class="dock-btn upg-btn" type="button">
-            <span class="dock-title">SPEED <em id="upg-speed-lv">Lv1</em></span>
-            <span id="upg-speed-cost" class="dock-sub">$40</span>
-          </button>
-          <button id="btn-upg-carry" class="dock-btn upg-btn" type="button">
-            <span class="dock-title">BAG <em id="upg-carry-lv">Lv1</em></span>
-            <span id="upg-carry-cost" class="dock-sub">$60</span>
-          </button>
-          <button id="btn-upg-vault" class="dock-btn upg-btn" type="button">
-            <span class="dock-title">VAULT <em id="upg-vault-lv">Lv1</em></span>
-            <span id="upg-vault-cost" class="dock-sub">$90</span>
-          </button>
-        </div>
-
-        <div class="dock-group boosts-dock" aria-label="Rewarded Boosts">
-          <button id="btn-ad-double" class="dock-btn ad-btn" type="button">
-            <span class="ad-tag">AD</span>
-            <span id="lbl-ad-double" class="dock-title">2&times; VAULT</span>
-          </button>
-          <button id="btn-ad-magnet" class="dock-btn ad-btn magnet-btn" type="button">
-            <span class="ad-tag">AD</span>
-            <span id="lbl-ad-magnet" class="dock-title">MAGNET+TURBO</span>
-          </button>
-          <button id="btn-dash" class="dock-btn dash-btn" type="button" aria-label="Dash Jump">
-            DASH
-          </button>
-        </div>
-      </footer>
-
-      <!-- Wipeout Overlay (<0.35s Instant Retry + Wave Shield Revive Rewarded Ad) -->
-      <div id="wipeout-overlay" class="wipeout-overlay hidden" role="dialog" aria-modal="true" aria-label="Wiped Out">
-        <div class="wipeout-card">
-          <div class="wipeout-kicker">TSUNAMI WIPEOUT!</div>
-          <h2 class="wipeout-title">SWEPT AWAY!</h2>
-          <div class="wipeout-stats">
-            <div class="w-stat">
-              <span class="w-label">VAULT BANKED</span>
-              <span id="wo-coins" class="w-val">$0</span>
-            </div>
-            <div class="w-stat">
-              <span class="w-label">BEST DEPTH</span>
-              <span id="wo-depth" class="w-val">0m</span>
-            </div>
-            <div class="w-stat">
-              <span class="w-label">LOST BAG</span>
-              <span id="wo-lost" class="w-val">0</span>
-            </div>
+      <!-- 3-BEAT INTERACTIVE TUTORIAL COACHMARK -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial role="status" aria-live="polite">
+        <div class="tut-badge-row">
+          <span id="tut-step-tag" class="tut-step-tag">BEAT 1/3</span>
+          <div class="tut-dots">
+            <span id="tut-dot-1" class="tut-dot active"></span>
+            <span id="tut-dot-2" class="tut-dot"></span>
+            <span id="tut-dot-3" class="tut-dot"></span>
           </div>
-          <div class="wipeout-actions">
-            <button id="btn-revive-ad" class="wo-btn revive-btn" type="button">
-              <span class="ad-tag">AD</span> WAVE SHIELD REVIVE (KEEP BAG!)
-            </button>
-            <button id="btn-retry" class="wo-btn retry-btn" type="button">
-              INSTANT RETRY (SPACE / R)
-            </button>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button" data-v4-tutorial-skip>Skip</button>
+        </div>
+        <div class="tut-body">
+          <span id="tut-icon" class="tut-icon">⬅️➡️</span>
+          <div>
+            <div id="tut-title" class="tut-title">SWIPE OR PRESS A / D TO SWITCH LANES</div>
+            <div id="tut-sub" class="tut-sub">Dodge canyon totems &amp; line up Gold Doubloon trails!</div>
           </div>
         </div>
       </div>
 
-      <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
+      <!-- MOBILE ERGONOMIC THUMB CONTROLS (Optional alongside crisp swipes) -->
+      <div id="mobile-controls" class="mobile-controls hidden" aria-label="Touch Controls">
+        <div class="mob-pad-left">
+          <button id="btn-mob-left" class="mob-btn" type="button" aria-label="Lane Left">◀</button>
+          <button id="btn-mob-right" class="mob-btn" type="button" aria-label="Lane Right">▶</button>
+        </div>
+        <div class="mob-pad-right">
+          <button id="btn-mob-jump" class="mob-btn jump-btn" type="button" aria-label="Jump">JUMP</button>
+          <button id="btn-mob-slide" class="mob-btn slide-btn" type="button" aria-label="Slide">SLIDE</button>
+        </div>
+      </div>
+
+      <!-- BESPOKE COASTAL EXPEDITION WARNING BOARD (Main Menu — Docked Left so Towering 3D Wave Dominates Right!) -->
+      <aside id="expedition-board" class="expedition-board" role="region" aria-label="Coastal Expedition Warning Board">
+        <div class="hazard-stripe-top"></div>
+        <div class="board-header">
+          <div class="board-kicker">⚠️ COASTAL EXPEDITION BOARD</div>
+          <h1 class="board-title">Wave Rush: Critter Vault</h1>
+          <p class="board-tagline">Outrun the curling tsunami, rescue mythic critters &amp; slam the Cliffside Vault!</p>
+          <div class="board-wallet">
+            <span class="wallet-chip">🪙 <b id="menu-doubloons">120</b></span>
+            <span class="wallet-chip">💎 <b id="menu-gems">6</b></span>
+            <span class="wallet-chip">⭐ <b id="menu-stars">0/24</b></span>
+            <button id="btn-menu-mute" class="wallet-mute-btn" type="button" aria-label="Toggle Sound">🔊</button>
+          </div>
+        </div>
+
+        <nav class="board-tabs" role="tablist">
+          <button id="tab-expedition" class="board-tab active" type="button" role="tab" aria-selected="true">
+            🗺️ Biomes
+          </button>
+          <button id="tab-vault" class="board-tab" type="button" role="tab" aria-selected="false">
+            🐾 Vault
+          </button>
+          <button id="tab-workshop" class="board-tab" type="button" role="tab" aria-selected="false">
+            🛠️ Workshop
+          </button>
+        </nav>
+
+        <!-- TAB 1: BIOMES & 8 LEVELS -->
+        <section id="panel-expedition" class="board-panel">
+          <div id="biome-selector" class="biome-grid"></div>
+          <div id="stage-selector" class="stage-list"></div>
+        </section>
+
+        <!-- TAB 2: CRITTER VAULT COLLECTION SHELF -->
+        <section id="panel-vault" class="board-panel hidden">
+          <div class="panel-note">Rescue critters during runs — they hop onto your pack &amp; enter your Vault!</div>
+          <div id="critter-shelf" class="critter-grid"></div>
+        </section>
+
+        <!-- TAB 3: EXPEDITION WORKSHOP (UPGRADES & OUTFITS) -->
+        <section id="panel-workshop" class="board-panel hidden">
+          <div id="upgrade-list" class="upgrade-list"></div>
+          <div class="workshop-divider">EXPEDITION OUTFITS</div>
+          <div id="skin-list" class="skin-grid"></div>
+        </section>
+
+        <div class="board-footer">
+          <button id="btn-launch-run" class="launch-cta-btn" type="button" data-v4-play>
+            ▶ LAUNCH EXPEDITION RUN
+          </button>
+          <div class="board-controls-hint">
+            <span>PC: <b>A/D</b> Lanes · <b>W/Space</b> Jump · <b>S</b> Slide</span>
+            <button id="btn-replay-tut" class="link-btn" type="button">Tutorial</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PAUSE BOARD -->
+      <div id="pause-overlay" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-label="Expedition Paused">
+        <div class="coastal-modal">
+          <div class="hazard-stripe-top"></div>
+          <div class="modal-kicker">⏸️ EXPEDITION PAUSED</div>
+          <h2 id="pause-stage-name" class="modal-title">Mesa Run</h2>
+          <div class="modal-btn-stack">
+            <button id="btn-resume" class="coastal-cta primary" type="button">▶ RESUME SPRINT</button>
+            <button id="btn-pause-restart" class="coastal-cta secondary" type="button">↻ RESTART STAGE</button>
+            <div class="modal-btn-row">
+              <button id="btn-pause-quality" class="coastal-cta ghost" type="button">⚡ Quality: Auto</button>
+              <button id="btn-pause-tut" class="coastal-cta ghost" type="button">🧭 Replay Tutorial</button>
+            </div>
+            <button id="btn-pause-hub" class="coastal-cta ghost" type="button">🗺️ BIOME BOARD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL COMPLETE / VAULT REACHED BOARD -->
+      <div id="victory-overlay" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-label="Vault Reached">
+        <div class="coastal-modal victory-modal">
+          <div class="hazard-stripe-top"></div>
+          <div class="modal-kicker teal">🏛️ SAFE VAULT SEALED!</div>
+          <h2 id="vic-title" class="modal-title">MESA RUN CLEARED!</h2>
+          <div id="vic-stars" class="star-row">★★★</div>
+          <div class="result-stats">
+            <div class="r-stat">
+              <span class="r-lbl">CRITTERS</span>
+              <b id="vic-critters" class="r-val">4/4</b>
+            </div>
+            <div class="r-stat">
+              <span class="r-lbl">DOUBLOONS</span>
+              <b id="vic-coins" class="r-val">+120</b>
+            </div>
+            <div class="r-stat">
+              <span class="r-lbl">GEMS</span>
+              <b id="vic-gems" class="r-val">+5</b>
+            </div>
+          </div>
+          <div class="modal-btn-stack">
+            <button id="btn-next-level" class="coastal-cta primary" type="button">▶ NEXT STAGE (SPACE)</button>
+            <button id="btn-vic-double-ad" class="coastal-cta amber" type="button">
+              <span class="ad-pill">AD</span> 2× EXPEDITION LOOT
+            </button>
+            <div class="modal-btn-row">
+              <button id="btn-vic-replay" class="coastal-cta ghost" type="button">↻ REPLAY</button>
+              <button id="btn-vic-board" class="coastal-cta ghost" type="button">🗺️ BOARD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIPEOUT BOARD (<0.35s Instant Retry + Bubble Shield Revive) -->
+      <div id="wipeout-overlay" class="modal-scrim hidden" role="dialog" aria-modal="true" aria-label="Swept Away">
+        <div class="coastal-modal wipeout-modal">
+          <div class="hazard-stripe-top danger"></div>
+          <div class="modal-kicker danger">🌊 TSUNAMI CAUGHT YOU!</div>
+          <h2 class="modal-title">SWEPT AWAY!</h2>
+          <div class="result-stats">
+            <div class="r-stat">
+              <span class="r-lbl">PROGRESS</span>
+              <b id="wo-dist" class="r-val">140m</b>
+            </div>
+            <div class="r-stat">
+              <span class="r-lbl">CRITTERS</span>
+              <b id="wo-critters" class="r-val">2</b>
+            </div>
+            <div class="r-stat">
+              <span class="r-lbl">LOOT KEPT</span>
+              <b id="wo-coins" class="r-val">+45</b>
+            </div>
+          </div>
+          <div class="modal-btn-stack">
+            <button id="btn-revive-ad" class="coastal-cta teal" type="button">
+              <span class="ad-pill">AD</span> 🫧 BUBBLE SHIELD REVIVE
+            </button>
+            <button id="btn-retry" class="coastal-cta primary" type="button">↻ INSTANT RETRY (SPACE / R)</button>
+            <button id="btn-wo-board" class="coastal-cta ghost" type="button">🗺️ BIOME BOARD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANDATORY 3-STEP AD STATE MACHINE LOCK OVERLAY -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Expedition Reward...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- TOAST -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

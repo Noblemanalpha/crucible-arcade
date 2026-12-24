@@ -1,33 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="jade-courtyard-inkstone">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#e8dfce" />
+    <meta name="theme-color" content="#162821" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e8e68'/%3E%3Crect x='10' y='8' width='44' height='48' rx='9' fill='%23faf3e4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23d94e4e'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23faf3e4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d946c'/%3E%3Crect x='10' y='8' width='44' height='48' rx='9' fill='%23fbf3e2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23c92e2b'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fbf3e2'/%3E%3C/svg%3E"
     />
     <title>Jade Courtyard Mahjong 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-f7991f99.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-c4181c2e.css">
+    <script type="module" crossorigin src="./assets/app-c68d5112.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-dae15d69.css">
   </head>
-  <body>
+  <body data-v4-theme="jade-courtyard-inkstone">
     <div id="app">
       <canvas id="game-canvas" aria-label="Jade Courtyard Mahjong 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">JADE COURTYARD MAHJONG 3D</div>
         <div id="mk-hook-text" class="mk-hook">PURE ASMR JADE MAHJONG — CAN YOU CLEAR IT?</div>
       </div>
 
-      <!-- Compact Top-Left Toy-Card HUD (zero overlap with StudioHubKit top-right bar) -->
+      <!-- Bespoke Jade Courtyard Carved Ink-Stone UI Root -->
+      <div id="courtyard-ui" class="jc-ui-root">
+        <!-- Live-3D-First Left/Bottom Carved Ink-Stone Courtyard Menu Placard -->
+        <aside id="courtyard-menu" class="jc-menu-placard" aria-label="Jade Courtyard Menu"></aside>
+
+        <!-- Top-Right Bespoke Jade Utility Bar (shown during gameplay) -->
+        <div id="courtyard-util-bar" class="jc-util-bar hidden">
+          <button id="btn-util-sets" class="jc-util-btn" type="button" title="Heirloom Tile & Table Sets">🎨 Sets</button>
+          <button id="btn-util-tut" class="jc-util-btn jc-util-icon" type="button" title="Replay 3-Step Guide">?</button>
+          <button id="btn-util-audio" class="jc-util-btn jc-util-icon" type="button" title="Toggle Sound">🎵</button>
+          <button id="btn-util-menu" class="jc-util-btn" type="button" title="Pause / Courtyard Menu">☰ Menu</button>
+        </div>
+
+        <!-- Live Courtyard Objective / Mission Strip ([data-v4-mission]) -->
+        <div id="courtyard-mission" class="jc-mission-strip hidden" data-v4-mission aria-live="polite">
+          <span class="jc-mission-seal" aria-hidden="true">玉</span>
+          <span id="courtyard-mission-text" class="jc-mission-text">
+            Layout 1/6: Classic Turtle • Clear All 24 Pairs (24 Left) • Build ×3 Speed Streak!
+          </span>
+        </div>
+
+        <!-- Concise Hands-On 3-Beat Interactive Tutorial Scroll ([data-v4-tutorial]) -->
+        <div id="courtyard-tutorial" class="jc-tutorial-scroll hidden" data-v4-tutorial role="status">
+          <div class="tut-left">
+            <div class="tut-head-row">
+              <span id="tut-title" class="tut-title">STEP 1 OF 3 · CHOOSE A FREE TILE</span>
+              <span id="tut-dots" class="tut-dots"></span>
+            </div>
+            <div id="tut-body" class="tut-body">
+              Tap any brightly lit FREE tile — open on its left or right side with nothing resting on top.
+            </div>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+
+        <!-- Carved Ink-Stone Modal Backdrop (Pause / Heirloom Sets Gallery / Guide) -->
+        <div id="courtyard-modal-backdrop" class="jc-modal-backdrop hidden" role="dialog" aria-modal="true">
+          <div id="courtyard-modal-card" class="jc-modal-card"></div>
+        </div>
+      </div>
+
+      <!-- Compact Top-Left Rice-Paper & Jade Stat Chips -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip">
@@ -51,7 +92,7 @@
         </div>
       </header>
 
-      <!-- Tactile Bottom Courtyard Action Dock -->
+      <!-- Tactile Carved Rosewood Bottom Action Dock -->
       <nav id="action-dock" class="action-dock" aria-label="Mahjong Actions">
         <button id="btn-undo" class="dock-btn" type="button" title="Undo Last Match (Z)">
           <span class="dock-ico">&#8617;</span>
@@ -63,19 +104,19 @@
         </button>
         <button id="btn-shuffle" class="dock-btn" type="button" title="Clean Solvable Shuffle (S)">
           <span class="dock-ico">&#128256;</span>
-          <span id="lbl-shuffle" class="dock-lbl">Shuffle 1</span>
+          <span id="lbl-shuffle" class="dock-lbl">Shuf 1</span>
         </button>
         <button id="btn-magnet" class="dock-btn dock-btn-gold" type="button" title="Zen Magnet Auto-Match 2 Pairs">
           <span class="dock-ico">&#129522;</span>
-          <span class="dock-lbl">Magnet &#127916;</span>
+          <span class="dock-lbl">Magnet</span>
         </button>
-        <button id="btn-chapter" class="dock-btn" type="button" title="Switch Courtyard Architecture (N)">
+        <button id="btn-chapter" class="dock-btn" type="button" title="Switch Courtyard Monument (N)">
           <span class="dock-ico">&#127983;</span>
-          <span id="lbl-chapter" class="dock-lbl">Ch.1</span>
+          <span id="lbl-chapter" class="dock-lbl">1/6</span>
         </button>
       </nav>
 
-      <!-- Auto-Offered Deadlock Recovery Strip (never unfairly stuck!) -->
+      <!-- Auto-Offered Deadlock Recovery Strip -->
       <div id="deadlock-banner" class="deadlock-banner hidden" role="dialog" aria-live="polite">
         <div class="deadlock-copy">
           <strong>No Free Pairs Left!</strong>
@@ -83,13 +124,17 @@
         </div>
         <div class="deadlock-actions">
           <button id="btn-deadlock-free" class="dl-btn dl-btn-primary" type="button">&#128256; Free Shuffle</button>
-          <button id="btn-deadlock-ad" class="dl-btn dl-btn-gold" type="button">&#127916; Shuffle + Keep Combo</button>
+          <button id="btn-deadlock-ad" class="dl-btn dl-btn-gold" type="button">&#127916; Shuffle + Keep Streak</button>
         </div>
       </div>
 
-      <!-- Instant Board Clear / Time Up Result Modal -->
+      <!-- Bespoke Carved Ink-Stone Board Clear / Result Modal -->
       <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true">
         <div class="result-card">
+          <div class="jc-corner jc-c-tl"></div>
+          <div class="jc-corner jc-c-tr"></div>
+          <div class="jc-corner jc-c-bl"></div>
+          <div class="jc-corner jc-c-br"></div>
           <div id="res-kicker" class="res-kicker">COURTYARD CLEARED!</div>
           <h2 id="res-title" class="res-title">Classic Turtle</h2>
           <div id="res-stars" class="res-stars">&#9733;&#9733;&#9733;</div>

@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="hammered-iron-forge-ledger">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf1df" />
+    <meta name="theme-color" content="#f5e6c8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b2b'/%3E%3Cpath d='M16 42h32v8H16zM24 22h20l8 8-8 6H20z' fill='%23fff5d6'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c2410c'/%3E%3Cpath d='M16 42h32v8H16zM24 22h20l8 8-8 6H20z' fill='%23fef3c7'/%3E%3C/svg%3E"
     />
     <title>Forge &amp; Faction: Idle Blacksmith</title>
 
-    <script type="module" crossorigin src="./assets/app-5671572f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-cdb60119.css">
+    <script type="module" crossorigin src="./assets/app-6f277254.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-d81fdb0b.css">
   </head>
-  <body>
+  <body data-v4-theme="hammered-iron-forge-ledger">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Forge &amp; Faction 3D Blacksmith Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Forge &amp; Faction 3D Blacksmith Courtyard"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
@@ -27,7 +27,7 @@
         <div id="mk-hook-text" class="mk-hook">TAP GOLDEN RINGS FOR &times;5 MYTHIC BLADES!</div>
       </div>
 
-      <!-- Top-Left Compact Economy HUD (Top-Right reserved exclusively for StudioHubKit) -->
+      <!-- Top-Left Forged-Iron Economy HUD (Top-Right reserved for Guild Styles & Menu pills) -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip gold-chip">
@@ -40,7 +40,7 @@
           <div class="hud-chip">
             <div class="chip-stack">
               <span class="chip-label">GOLD/S</span>
-              <span id="hud-gps" class="chip-val">0</span>
+              <span id="hud-gps" class="chip-val">0/s</span>
             </div>
           </div>
           <div class="hud-chip hide-xs">
@@ -56,22 +56,45 @@
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;1</span>
           </div>
-          <button id="btn-howto" class="hud-btn icon-btn" type="button" aria-label="How to Play" title="How to Play (?)">
+          <button
+            id="btn-howto"
+            class="hud-btn icon-btn"
+            type="button"
+            aria-label="Replay Interactive Tutorial"
+            title="Replay Tutorial &amp; Guild Guide (?)"
+          >
             ?
           </button>
         </div>
       </header>
 
+      <!-- Live 4-Faction Guild Commission Contract Banner ([data-v4-mission]) -->
+      <aside id="mission-ledger" class="mission-ledger" data-v4-mission="1" aria-label="Guild Commission Contract">
+        <div class="ml-head">
+          <span id="ml-faction-badge" class="ml-faction-badge">&#128737; Village Guard</span>
+          <span id="ml-step-pill" class="ml-step-pill">Commission 1/12</span>
+          <span id="ml-reward-pill" class="ml-reward-pill">+85g</span>
+        </div>
+        <div id="ml-title" class="ml-title">Forge 3 Blades for the Village Guard</div>
+        <div class="ml-progress-row">
+          <div class="ml-bar-bg">
+            <div id="ml-bar-fill" class="ml-bar-fill"></div>
+          </div>
+          <span id="ml-count" class="ml-count">0 / 3</span>
+        </div>
+        <div id="ml-hint" class="ml-hint">Strike the glowing Anvil (Click / Space) to forge steel!</div>
+      </aside>
+
       <!-- Live 3-Faction Bidding War Quick Strip -->
       <aside id="faction-ticker" aria-label="Faction Bidding War">
         <div class="bid-banner">
           <span class="bid-dot"></span>
-          <span id="bid-label">HOT BID: Sun Crown &times;2.2</span>
+          <span id="bid-label">HOT BID: &#129409; Royal Lions &times;2.2</span>
         </div>
         <div class="faction-pills" id="faction-quick-pills"></div>
       </aside>
 
-      <!-- Active Boost Timers Pill -->
+      <!-- Active Boost & Temper Fever Timers Pill -->
       <div id="boost-timers" class="boost-timers hidden"></div>
 
       <!-- Capped Offline Smithy Earnings Claim Banner -->
@@ -80,8 +103,36 @@
         <button id="btn-claim-offline" type="button">CLAIM</button>
       </div>
 
-      <!-- Compact Bottom Forge Meter + 4-Tab Tycoon Dock -->
-      <section id="forge-dock" aria-label="Blacksmith Controls and Upgrades">
+      <!-- Hands-On 3-Beat Interactive Blacksmith Tutorial ([data-v4-tutorial]) -->
+      <section
+        id="v4-tutorial"
+        class="v4-tut-card hidden"
+        data-v4-tutorial="1"
+        aria-label="Interactive Blacksmith Tutorial"
+      >
+        <div class="v4-tut-head">
+          <span id="tut-beat-badge" class="v4-tut-badge">APPRENTICE LESSON 1/3</span>
+          <button id="btn-tut-skip" class="v4-tut-skip" type="button">Skip &times;</button>
+        </div>
+        <div class="v4-tut-body">
+          <span id="tut-beat-ico" class="v4-tut-ico">&#9874;</span>
+          <div class="v4-tut-copy">
+            <strong id="tut-beat-title">Hammer the Glowing Anvil!</strong>
+            <span id="tut-beat-desc">Click/Tap the Anvil (or press Space) to forge hot steel &amp; shower sparks.</span>
+          </div>
+        </div>
+        <div class="v4-tut-foot">
+          <div class="v4-tut-dots" id="tut-beat-dots">
+            <span class="tut-dot active"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+          </div>
+          <button id="btn-tut-next" class="v4-tut-next" type="button">Next Lesson &#8594;</button>
+        </div>
+      </section>
+
+      <!-- Bottom Hammered-Iron Forge Meter + 4-Tab Parchment Ledger Dock -->
+      <section id="forge-dock" aria-label="Blacksmith Controls and Guild Ledger">
         <div class="forge-action-row">
           <div class="weapon-progress-card">
             <div class="wp-head">
@@ -93,7 +144,8 @@
             </div>
             <div class="wp-sub">
               <span id="wp-heat-lbl">Heat 25%</span>
-              <span id="wp-ring-lbl" class="wp-ring-lbl">WAIT...</span>
+              <span id="wp-fever-lbl" class="wp-fever-lbl">Fever 0%</span>
+              <span id="wp-ring-lbl" class="wp-ring-lbl">WATCH RING...</span>
             </div>
           </div>
           <button id="btn-strike" class="strike-btn" type="button">
@@ -108,7 +160,7 @@
             <button class="dock-tab" data-tab="weapons" type="button">&#9876; Weapons</button>
             <button class="dock-tab" data-tab="factions" type="button">&#128081; Factions</button>
             <button class="dock-tab" data-tab="boosts" type="button">&#9889; Boosts</button>
-            <button id="btn-dock-toggle" class="dock-toggle" type="button" title="Toggle Dock">&#9662;</button>
+            <button id="btn-dock-toggle" class="dock-toggle" type="button" title="Toggle Ledger">&#9662;</button>
           </div>
           <div id="dock-content" class="dock-content"></div>
         </div>

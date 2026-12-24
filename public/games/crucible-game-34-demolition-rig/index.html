@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="construction-blueprint-rig">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#74b9ff" />
+    <meta name="theme-color" content="#ffbe0b" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffbe0b'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%23232a38'/%3E%3Crect x='29' y='8' width='6' height='14' fill='%23232a38'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffbe0b'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%2316355b'/%3E%3Crect x='29' y='8' width='6' height='14' fill='%2316355b'/%3E%3C/svg%3E"
     />
     <title>Demolition Rig 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-146a3adf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-e267d5f3.css">
+    <script type="module" crossorigin src="./assets/app-7e61967c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-1ae348c2.css">
   </head>
-  <body>
+  <body data-v4-theme="construction-blueprint-rig">
     <div id="app">
       <canvas id="game-canvas" aria-label="Demolition Rig 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,29 +24,109 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">DEMOLITION RIG 3D</div>
-        <div id="mk-hook-text" class="mk-hook">1 SWING TO COLLAPSE A 10-STORY TOWER!</div>
+        <div id="mk-hook-text" class="mk-hook">1 SWING TO COLLAPSE A 14-STORY TOWER!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Top HUD -->
-      <header id="hud-top">
+      <!-- BESPOKE SAFETY-YELLOW & STEEL-BLUEPRINT MENU (Left-anchored over live 3D sunlit plaza!) -->
+      <aside id="blueprint-menu" class="bp-menu" role="dialog" aria-label="Demolition Rig Blueprint Menu">
+        <div class="bp-hazard-header">
+          <div class="bp-hazard-tag">CREW DISPATCH • RIG #17</div>
+          <div id="bp-stars-summary" class="bp-stars-pill">★ 0/24</div>
+        </div>
+
+        <div class="bp-body">
+          <div class="bp-title-row">
+            <div class="bp-stamp">APPROVED<br />DEMO</div>
+            <div>
+              <h1 class="bp-title">DEMOLITION RIG 3D</h1>
+              <p class="bp-sub">Aim weak points, pull back the steel cable &amp; bring 8 city towers crashing down!</p>
+            </div>
+          </div>
+
+          <!-- Active Contract Blueprint Dossier Card -->
+          <div class="bp-dossier">
+            <div class="bp-dossier-head">
+              <span id="bp-active-num" class="bp-contract-badge">CONTRACT #1</span>
+              <span id="bp-active-meta" class="bp-meta-pill">5 Floors • 4 Shots • 85%+</span>
+            </div>
+            <div id="bp-active-name" class="bp-dossier-name">Glass Office Block</div>
+            <div id="bp-active-desc" class="bp-dossier-desc">Smash the load-bearing corner pillars &amp; lower TNT barrel!</div>
+          </div>
+
+          <!-- Chunky Primary CTA -->
+          <button id="btn-start-demo" class="bp-play-btn" type="button" data-v4-play="true">
+            <span class="bp-play-icon">▶</span>
+            <span>START DEMOLITION</span>
+          </button>
+
+          <!-- Blueprint Section Tabs -->
+          <div class="bp-tabs" role="tablist">
+            <button class="bp-tab active" type="button" data-bp-tab="contracts">📋 CONTRACTS (8)</button>
+            <button class="bp-tab" type="button" data-bp-tab="skins">🎨 CRANE SKINS</button>
+            <button class="bp-tab" type="button" data-bp-tab="manual">? FIELD MANUAL</button>
+          </div>
+
+          <!-- Tab 1: 8 Handcrafted Contracts -->
+          <div id="bp-panel-contracts" class="bp-panel">
+            <div id="bp-contracts-grid" class="bp-contracts-grid"></div>
+          </div>
+
+          <!-- Tab 2: Crane Skins -->
+          <div id="bp-panel-skins" class="bp-panel hidden">
+            <div class="bp-cash-bar">
+              <span>CREW BUDGET:</span>
+              <strong id="bp-menu-cash">$0</strong>
+            </div>
+            <div id="bp-skins-grid" class="bp-skins-grid"></div>
+          </div>
+
+          <!-- Tab 3: Field Manual -->
+          <div id="bp-panel-manual" class="bp-panel hidden">
+            <div class="bp-manual-list">
+              <div class="bp-manual-item">
+                <span class="bp-manual-num">01</span>
+                <div>
+                  <strong>AIM &amp; PULL-BACK SWING</strong>
+                  <p>Drag on the tower to lock the 3D Target Ring &amp; charge the wrecking ball. Release for a direct smash — or tap any weak point &amp; press <b>SPACE / SMASH!</b></p>
+                </div>
+              </div>
+              <div class="bp-manual-item">
+                <span class="bp-manual-num">02</span>
+                <div>
+                  <strong>ORBIT 360° FOR HIDDEN TNT</strong>
+                  <p>Press <b>A / D</b> (or tap <b>⟲ / ⟳</b>) to swing the crane around the building and spot crimson TNT barrels &amp; steel load-bearing corner columns.</p>
+                </div>
+              </div>
+              <div class="bp-manual-item">
+                <span class="bp-manual-num">03</span>
+                <div>
+                  <strong>4 DEMOLITION PAYLOADS (KEYS 1–4)</strong>
+                  <p><b>Steel Ball</b> smashes columns • <b>Sticky TNT</b> chain-detonates • <b>Twin Saw</b> slices an entire floor • <b>Orbital Drop</b> crushes roof-to-foundation!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Utility Footer -->
+          <div class="bp-footer-bar">
+            <button id="bp-btn-sound" class="bp-util-btn" type="button">🔊 SOUND: ON</button>
+            <button id="bp-btn-quality" class="bp-util-btn" type="button">⚡ QUALITY: AUTO</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- LIVE MISSION HUD (Active Play) -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
-          <div class="hud-chip contract-chip">
-            <span class="chip-label">CONTRACT</span>
-            <span id="hud-contract" class="chip-val">1/24</span>
-          </div>
-          <div class="hud-chip progress-chip">
-            <div class="prog-meta">
-              <span class="chip-label">DEMOLISHED</span>
-              <span id="hud-pct" class="chip-val">0%</span>
+          <div class="mission-strip" data-v4-mission="true">
+            <div class="mission-hazard-dot"></div>
+            <div class="mission-copy">
+              <span id="mission-hud-text" class="mission-text">Contract 1/8: Glass Office Block • Collapse 85%+ (0%) • Shots Left: 4</span>
+              <div class="prog-track">
+                <div id="hud-pct-bar" class="prog-fill"></div>
+                <div class="prog-target-mark" title="85% Contract Target"></div>
+              </div>
             </div>
-            <div class="prog-track">
-              <div id="hud-pct-bar" class="prog-fill"></div>
-              <div class="prog-target-mark" title="85% Target"></div>
-            </div>
-          </div>
-          <div class="hud-chip swings-chip">
-            <span class="chip-label">SWINGS</span>
-            <span id="hud-swings" class="chip-val">6</span>
           </div>
           <div class="hud-chip cash-chip">
             <span class="chip-label">CASH</span>
@@ -59,6 +139,9 @@
         </div>
 
         <div class="hud-right">
+          <button id="btn-open-menu" class="hud-btn menu-pill-btn" type="button" title="Blueprint Menu (Esc)">
+            ☰ BRIEF
+          </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Contract" title="Restart (R)">
             &#8635;
           </button>
@@ -68,61 +151,69 @@
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">DRAG TO WHIP CRANE &bull; SPACE / SLAM TO SMASH!</span>
+      <!-- 3-BEAT HANDS-ON INTERACTIVE TUTORIAL (Non-blocking, dismissible) -->
+      <div id="v4-tutorial" class="tut-banner hidden" data-v4-tutorial="true" role="status">
+        <div class="tut-left">
+          <div class="tut-pips">
+            <span id="tut-pip-1" class="tut-pip active">1</span>
+            <span id="tut-pip-2" class="tut-pip">2</span>
+            <span id="tut-pip-3" class="tut-pip">3</span>
+          </div>
+          <div class="tut-text-wrap">
+            <div id="tut-step-title" class="tut-title">STEP 1/3 • LOCK ONTO A WEAK POINT</div>
+            <div id="tut-step-desc" class="tut-desc">Drag on the tower (or tap) to aim the Target Ring at a Red Pillar or TNT Barrel!</div>
+          </div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
       </div>
 
-      <!-- Bottom Tactile Action & Upgrade Dock -->
-      <footer id="hud-bottom">
-        <div class="dock-row dock-upgrades">
-          <button id="upg-weight" class="upg-btn" type="button" data-upgrade="ballWeight">
-            <span class="upg-title">BALL MASS</span>
-            <span id="upg-weight-meta" class="upg-meta">Lv1 &bull; $180</span>
-          </button>
-          <button id="upg-whip" class="upg-btn" type="button" data-upgrade="chainWhip">
-            <span class="upg-title">CHAIN WHIP</span>
-            <span id="upg-whip-meta" class="upg-meta">Lv1 &bull; $200</span>
-          </button>
-          <button id="upg-titan" class="upg-btn" type="button" data-upgrade="titanGold">
-            <span class="upg-title">TITAN BLAST</span>
-            <span id="upg-titan-meta" class="upg-meta">Lv1 &bull; $320</span>
-          </button>
-        </div>
+      <!-- Pull-Back Tension Indicator (Appears briefly while dragging to charge swing!) -->
+      <div id="pull-meter" class="pull-meter hidden" aria-hidden="true">
+        <span class="pull-label">SWING POWER</span>
+        <div class="pull-track"><div id="pull-fill" class="pull-fill"></div></div>
+      </div>
+
+      <!-- BOTTOM TACTILE 4-PAYLOAD RIG CONSOLE & ORBIT CONTROLS -->
+      <footer id="hud-bottom" class="hidden">
+        <div id="payload-dock" class="dock-row payload-dock"></div>
 
         <div class="dock-row dock-actions">
-          <button id="btn-ad-tnt" class="boost-btn tnt-boost" type="button">
-            <span class="ad-tag">AD</span>
-            <span>MEGA TNT</span>
+          <button id="btn-orbit-left" class="orbit-btn" type="button" aria-label="Orbit Left" title="Orbit Left (A)">
+            <span>⟲</span><span class="orbit-key">A</span>
           </button>
           <button id="btn-power-slam" class="slam-btn" type="button">
-            <span class="slam-main">POWER SLAM</span>
-            <span class="slam-sub">SPACE</span>
+            <span class="slam-main">SMASH!</span>
+            <span id="slam-sub-label" class="slam-sub">STEEL BALL • SPACE</span>
           </button>
-          <button id="btn-ad-titan" class="boost-btn gold-boost" type="button">
+          <button id="btn-orbit-right" class="orbit-btn" type="button" aria-label="Orbit Right" title="Orbit Right (D)">
+            <span>⟳</span><span class="orbit-key">D</span>
+          </button>
+          <button id="btn-ad-tnt" class="boost-btn tnt-boost" type="button" title="Drop 3 Mega TNT Charges (Rewarded Ad)">
             <span class="ad-tag">AD</span>
-            <span>2&times; TITAN BALL</span>
+            <span>AIR-DROP</span>
           </button>
         </div>
       </footer>
 
-      <!-- Contract Victory / Out-of-Swings Modal (Zero Dead-End, Instant Next/Retry <0.30s) -->
+      <!-- Contract Victory / Out-of-Shots Blueprint Dossier Modal (Instant Next/Retry <0.30s) -->
       <div id="end-modal" class="end-modal hidden" role="dialog" aria-modal="true">
         <div class="end-card">
+          <div class="end-hazard-bar"></div>
           <div id="end-badge" class="end-badge">CONTRACT CLEARED!</div>
-          <h2 id="end-title" class="end-title">Corner Brick Bistro</h2>
+          <div id="end-stars" class="end-stars">★ ★ ★</div>
+          <h2 id="end-title" class="end-title">#1 Glass Office Block</h2>
           <div class="end-stats">
             <div class="end-stat">
-              <span class="stat-label">DEMOLISHED</span>
+              <span class="stat-label">COLLAPSED</span>
               <span id="end-pct" class="stat-val">96%</span>
             </div>
             <div class="end-stat">
               <span class="stat-label">PAYOUT</span>
-              <span id="end-payout" class="stat-val">+$420</span>
+              <span id="end-payout" class="stat-val">+$430</span>
             </div>
           </div>
           <div class="end-actions">
-            <button id="btn-end-primary" class="end-btn primary" type="button">NEXT CONTRACT</button>
+            <button id="btn-end-primary" class="end-btn primary" type="button">NEXT CONTRACT (SPACE)</button>
             <button id="btn-end-ad" class="end-btn reward" type="button">2&times; CASH PAYOUT (AD)</button>
             <button id="btn-end-retry" class="end-btn secondary" type="button">REPLAY (R)</button>
           </div>

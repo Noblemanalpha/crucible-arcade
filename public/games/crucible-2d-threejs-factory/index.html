@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="ceramic-cyber-kitchen">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0d7e8a" />
+    <meta name="theme-color" content="#faf7f2" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23127c96'/%3E%3Cpath d='M16 44L44 16l8 8-22 22z' fill='%233ef4ff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5a36'/%3E%3Cpath d='M16 44L44 16l8 8-22 22z' fill='%23fffdf9'/%3E%3C/svg%3E"
     />
     <title>SLICE &amp; MERGE: CYBER CLEAVER</title>
 
-    <script type="module" crossorigin src="./assets/app-69ba0b37.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-b0779145.css">
+    <script type="module" crossorigin src="./assets/app-d8002f45.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-ae16836b.css">
   </head>
   <body>
     <div id="app">
       <canvas id="game-canvas" aria-label="Slice and Merge Cyber Cleaver 3D Viewport"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled only in ?tiktok=1 capture mode) -->
+      <!-- Marketing Banner Slot (hidden during normal play, enabled only in ?marketing=tiktok mode) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div class="mk-pill">SLICE &amp; MERGE: CYBER CLEAVER</div>
         <div id="mk-hook-text" class="mk-hook">WAIT FOR THE &times;10 DIAMOND MERGE!</div>
       </div>
 
-      <!-- Compact Frame-1 HUD (Zero Walls — Instant Tap-to-Flip Gameplay) -->
+      <!-- Ceramic Cyber-Kitchen Lab Top HUD (Zero Overlap on PC & Mobile!) -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip stage-chip">
-            <span class="chip-label">STAGE</span>
-            <span id="hud-stage" class="chip-val">1</span>
+            <span class="chip-label">LVL</span>
+            <span id="hud-stage" class="chip-val">1/12</span>
           </div>
           <div class="hud-chip coin-chip">
             <span class="chip-icon">&#9670;</span>
@@ -42,16 +42,6 @@
             <span id="hud-combo" class="chip-val">x2</span>
             <span class="chip-label">COMBO</span>
           </div>
-        </div>
-
-        <div class="hud-center">
-          <div class="progress-track">
-            <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
-            <span id="hud-progress-label" class="progress-label">SLICE TO TOWER</span>
-          </div>
-        </div>
-
-        <div class="hud-right">
           <button id="btn-armory" class="hud-btn armory-btn" type="button" title="Cyber Cleaver Armory">
             <span>&#9876;</span>
             <span class="btn-txt">BLADES</span>
@@ -60,16 +50,36 @@
             <span id="mute-icon">&#128266;</span>
           </button>
         </div>
+
+        <div class="hud-center">
+          <!-- Mission / Goal HUD Pill (data-v4-mission) -->
+          <div id="mission-hud" class="mission-hud" data-v4-mission="1">
+            <div class="mission-top">
+              <span id="hud-sector" class="sector-tag">CITRUS PREP</span>
+              <span id="hud-mission-text" class="mission-text">Slice 0/4 Fruits &amp; Hit &ge; 2&times;</span>
+            </div>
+            <div class="meter-row">
+              <div class="progress-track" title="Course Progress to 10x Multiplier Tower">
+                <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+                <span id="hud-progress-label" class="progress-label">0% TO 10&times; TOWER</span>
+              </div>
+              <div class="heat-track" title="Blade Heat — Time flips to build Precision instead of overheating!">
+                <div id="hud-heat-fill" class="heat-fill" style="width: 0%"></div>
+                <span id="hud-heat-label" class="heat-label">BLADE COOL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right-spacer" aria-hidden="true"></div>
       </header>
 
-      <!-- Floating Frame-1 Action Hint (auto-fades on first flip!) -->
+      <!-- Floating Frame-1 Action Hint (shown only when bypassHub is active & ready) -->
       <div id="start-hint" class="start-hint">
-        <div class="game-brand">SLICE &amp; MERGE</div>
-        <div class="game-sub">CYBER CLEAVER</div>
-        <div class="tap-pill">TAP / CLICK / SPACE TO FLIP &amp; SLICE</div>
+        <div class="tap-pill">TAP / CLICK / SPACE IN RHYTHM TO FLIP &amp; SLICE</div>
       </div>
 
-      <!-- Non-Blocking Quick Rewarded Boost Chips (Bottom Corners, Never Covers Hopper) -->
+      <!-- Non-Blocking Quick Rewarded Boost Chips (Bottom-Right Corner, Never Overlaps Top HUD or Hopper!) -->
       <div id="quick-boosts" class="quick-boosts">
         <button id="btn-stage-bonus" class="boost-pill bonus-pill hidden" type="button">
           <span class="ad-tag">AD</span>
@@ -81,13 +91,13 @@
         </button>
         <button id="btn-trial-plasma" class="boost-pill plasma-pill" type="button">
           <span class="ad-tag">AD</span>
-          <span>TEST PLASMA SABER</span>
+          <span>PLASMA SABER</span>
         </button>
       </div>
 
-      <!-- Stage Multiplier Banner (Non-Blocking <0.35s Flow Celebration) -->
+      <!-- Stage Multiplier Celebration Banner -->
       <div id="stage-banner" class="stage-banner hidden">
-        <div id="stage-banner-mult" class="banner-mult">&times;10 JACKPOT!</div>
+        <div id="stage-banner-mult" class="banner-mult">10&times; APEX!</div>
         <div id="stage-banner-pts" class="banner-pts">+1,250 COINS</div>
       </div>
 
@@ -98,12 +108,12 @@
         <span id="hopper-score" class="strip-score">0 PTS</span>
       </div>
 
-      <!-- Inline Revive Ribbon on Hazard Hit (Zero Dead-End Wall) -->
+      <!-- Inline Revive Ribbon on Hazard Hit -->
       <div id="revive-overlay" class="overlay-card hidden" role="dialog" aria-label="Hazard Hit">
-        <div class="card-badge">HAZARD HIT!</div>
+        <div class="card-badge">LAB HAZARD HIT!</div>
         <h2 class="card-title">CLEAVER SHATTERED</h2>
         <div class="card-stats">
-          <div><span class="stat-lbl">STAGE</span><strong id="rev-stage">1</strong></div>
+          <div><span class="stat-lbl">LEVEL</span><strong id="rev-stage">1</strong></div>
           <div><span class="stat-lbl">RUN SCORE</span><strong id="rev-score">0</strong></div>
           <div><span class="stat-lbl">MERGES</span><strong id="rev-merges">0</strong></div>
         </div>
@@ -117,11 +127,11 @@
         </div>
       </div>
 
-      <!-- Cyber Cleaver Armory Drawer (6 Unlockable Blades + Plasma Trial) -->
+      <!-- Cyber Cleaver Armory Drawer -->
       <div id="armory-modal" class="overlay-card armory-card hidden" role="dialog" aria-label="Cyber Cleaver Armory">
         <div class="armory-header">
           <div>
-            <div class="card-badge">CYBER ARMORY</div>
+            <div class="card-badge">CERAMIC FORGE ARMORY</div>
             <h2 class="card-title">UNLOCKABLE CLEAVERS</h2>
           </div>
           <button id="btn-armory-close" class="hud-btn icon-btn" type="button" aria-label="Close Armory">&times;</button>

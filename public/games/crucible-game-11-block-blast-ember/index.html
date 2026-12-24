@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="ember-anvil-forged">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4d3af" />
+    <meta name="theme-color" content="#e8b886" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b303e'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23ff7b29'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23ffd43b'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23ff3b5c'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%232e8bff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231d19'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23ff7b29'/%3E%3Crect x='34' y='10' width='20' height='20' rx='5' fill='%23ffd43b'/%3E%3Crect x='10' y='34' width='20' height='20' rx='5' fill='%23f22b4f'/%3E%3Crect x='34' y='34' width='20' height='20' rx='5' fill='%23217bff'/%3E%3C/svg%3E"
     />
     <title>Block Blast: Ember Forge</title>
 
-    <script type="module" crossorigin src="./assets/app-3315268c.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-e05301ff.css">
+    <script type="module" crossorigin src="./assets/app-6a0b068f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-9efe45e8.css">
   </head>
-  <body>
+  <body data-v4-theme="ember-anvil-forged">
     <div id="app">
       <canvas id="game-canvas" aria-label="Block Blast: Ember Forge 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,10 +27,10 @@
         <div id="mk-hook-text" class="mk-hook">0 MOVES LEFT... WATCH THIS CROSS-CLEAR!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Unified Forged-Bronze Top HUD (Zero Overlap on Desktop & Mobile 390x844) -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip">
+          <div class="hud-chip score-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
           </div>
@@ -40,7 +40,7 @@
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;2</span>
-            <span class="chip-label">COMBO</span>
+            <span class="chip-label">STREAK</span>
           </div>
         </div>
 
@@ -71,24 +71,61 @@
             <span aria-hidden="true">&#127922;</span>
             <span class="btn-tag">REROLL</span>
           </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
-            &#8635;
+          <button id="btn-tutorial" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay 3-Beat Tutorial">
+            ?
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-menu" class="hud-btn menu-btn" type="button" aria-label="Forge Menu" title="Forge Menu (P / Esc)">
+            <span aria-hidden="true">&#9776;</span>
+            <span class="btn-tag">MENU</span>
+          </button>
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">DRAG GEM BLOCKS ONTO THE 8&times;8 ANVIL</span>
+      <!-- Live Campaign Order / Endless Heat Mission Ribbon -->
+      <section id="mission-hud" class="mission-hud" data-v4-mission="1" aria-live="polite">
+        <div class="mission-top">
+          <span id="mission-headline" class="mission-headline">ORDER 1 · COPPER HEARTH</span>
+          <span id="mission-seals" class="mission-seals" aria-label="Forge Seals">&#9734;&#9734;&#9734;</span>
+        </div>
+        <div class="mission-track">
+          <div id="mission-fill" class="mission-fill"></div>
+        </div>
+        <div id="mission-subline" class="mission-subline">Lines 0/3</div>
+      </section>
+
+      <!-- Non-Blocking Alert Cue Pill (Hammer targeting / emergency hints) -->
+      <div id="cue-pill" class="cue-pill faded">
+        <span id="cue-text">TAP ANY BOARD CELL TO SMASH 3&times;3!</span>
+      </div>
+
+      <!-- Hands-On 3-Beat Interactive Tutorial Ribbon -->
+      <aside id="v4-tutorial" class="v4-tut hidden" data-v4-tutorial="1" aria-live="polite">
+        <div class="tut-pips">
+          <span class="tut-pip" data-tut-pip="1">1</span>
+          <span class="tut-pip" data-tut-pip="2">2</span>
+          <span class="tut-pip" data-tut-pip="3">3</span>
+        </div>
+        <div class="tut-copy">
+          <div id="tut-title" class="tut-title">BEAT 1 · DRAG A 3D FORGE BLOCK</div>
+          <div id="tut-desc" class="tut-desc">Drag any block from the tray onto the glowing basalt anvil.</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip" type="button">Skip</button>
+      </aside>
+
+      <!-- Bespoke Ember-Anvil Forged Hub / Locker / Pause Placard Overlay -->
+      <div id="forge-hub-overlay" class="forge-hub-overlay hidden" role="dialog" aria-modal="true" aria-label="Ember Forge Menu">
+        <div id="forge-placard" class="forge-placard"></div>
       </div>
 
       <!-- Crisp Instant-Retry & Opt-In Rewarded Ad Run-Over Modal -->
       <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
         <div class="modal-card">
-          <div class="modal-badge">FORGE COOLED</div>
+          <div class="placard-glow-bar"></div>
+          <div class="placard-rivets"><i></i><i></i><i></i><i></i></div>
+          <div class="modal-badge">HEARTH COOLED</div>
           <h2 id="go-title" class="modal-title">NO MORE MOVES</h2>
           <div class="modal-stats">
             <div class="stat-box">
@@ -106,7 +143,7 @@
           </div>
 
           <button id="btn-retry" class="primary-cta" type="button">
-            PLAY AGAIN <span class="key-hint">SPACE / R</span>
+            🔥 RE-IGNITE FORGE <span class="key-hint">SPACE / R</span>
           </button>
 
           <div class="reward-row">
@@ -119,6 +156,7 @@
               <span>&#127922; REROLL 3 PIECES</span>
             </button>
           </div>
+          <button id="btn-go-menu" class="modal-link-btn" type="button">⌂ Back to Hearth Menu</button>
         </div>
       </div>
 

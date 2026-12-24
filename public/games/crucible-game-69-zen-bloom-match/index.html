@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="zen-teahouse-shoji-screen">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f6f0e4" />
+    <meta name="theme-color" content="#f7f1e3" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234ea87e'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23f6f0e4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff7d6b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d9970'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23faf5ea'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e8799b'/%3E%3C/svg%3E"
     />
     <title>Zen Bloom: Triple Tile Match 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-f7a3e395.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-118803e9.css">
+    <script type="module" crossorigin src="./assets/app-5e5868aa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-e3dd6db1.css">
   </head>
-  <body>
+  <body data-v4-theme="zen-teahouse-shoji-screen">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Zen Bloom 3D Game Canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Zen Bloom 3D Kyoto Courtyard Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
@@ -27,57 +27,178 @@
         <div id="mk-hook-text" class="mk-hook">6 OF 7 SLOTS FULL — CAN YOU CLUTCH?</div>
       </div>
 
-      <!-- Compact Top-Left HUD (strictly avoids top-right StudioHubKit bar) -->
+      <!-- Harmonized Washi-Paper & Cedar Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip stage-chip">
-            <span class="chip-label" id="hud-stage-label">STAGE 1</span>
-            <span id="hud-tiles-left" class="chip-val">24</span>
+            <span class="chip-label" id="hud-stage-label">LVL 1/12</span>
+            <span id="hud-tiles-left" class="chip-val">18</span>
           </div>
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
             <span id="hud-score" class="chip-val">0</span>
           </div>
           <div class="hud-chip bloom-chip">
-            <span class="chip-label">🌸</span>
+            <span class="chip-label">BLOOM</span>
             <span id="hud-bloom" class="chip-val">0%</span>
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;2</span>
           </div>
         </div>
+
+        <div class="hud-mission-wrap" data-v4-mission="true">
+          <span class="mission-seal" aria-hidden="true">禅</span>
+          <span id="hud-mission-text" class="mission-text">
+            Spring Garden &bull; Level 1/12 &bull; Match All 18 Tiles (6 Triples Left) to Bloom the Koi Pond!
+          </span>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-audio" class="hud-icon-btn" type="button" title="Toggle Music &amp; Tile SFX">
+            <span id="hud-audio-ico" aria-hidden="true">&#128266;</span>
+          </button>
+          <button id="btn-hud-guide" class="hud-icon-btn" type="button" title="Interactive Tutorial">
+            <span aria-hidden="true">?</span>
+          </button>
+          <button id="btn-hud-menu" class="hud-menu-btn" type="button" title="Tea-House Menu">
+            <span aria-hidden="true">&#9776;</span>
+            <span>Menu</span>
+          </button>
+        </div>
       </header>
 
-      <!-- Bottom Tactical Boosters + Rewarded Ad Controls -->
-      <nav id="booster-bar" aria-label="Zen Boosters">
-        <button id="btn-undo" class="booster-btn" type="button" title="Undo Last Tile (Z)">
-          <span class="b-ico">&#8617;</span>
+      <!-- Hands-On 3-Beat Interactive Tutorial Coachmark -->
+      <aside id="zen-tutorial" class="zen-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-head">
+          <div class="tut-dots" aria-hidden="true">
+            <span class="tut-dot active" data-dot="1"></span>
+            <span class="tut-dot" data-dot="2"></span>
+            <span class="tut-dot" data-dot="3"></span>
+          </div>
+          <span id="tut-step-tag" class="tut-step-tag">STEP 1 OF 3</span>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <div id="tut-title" class="tut-title">Tap a Bright Unblocked Top Tile</div>
+        <div id="tut-body" class="tut-body">
+          Bright porcelain tiles sit on the top layer. Tap one to glide it into your 7-Slot Bamboo Tray.
+        </div>
+        <div class="tut-actions">
+          <button id="btn-tut-next" class="tut-next-btn hidden" type="button">Got It &mdash; Let&rsquo;s Bloom!</button>
+        </div>
+      </aside>
+
+      <!-- Bespoke Zen Botanical Tea-House Shoji Screen Menu (Docked Left over Live 3D Courtyard) -->
+      <section id="zen-shoji-backdrop" class="shoji-backdrop" role="dialog" aria-modal="true" aria-label="Zen Bloom Tea-House Menu">
+        <div class="shoji-panel">
+          <div class="shoji-lattice-top" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="shoji-header">
+            <div class="shoji-seal" aria-hidden="true">禅</div>
+            <div class="shoji-title-group">
+              <div class="shoji-kicker">KYOTO BOTANICAL SANCTUARY</div>
+              <h1 class="shoji-title">Zen Bloom</h1>
+              <p class="shoji-sub">Triple Tile Match 3D</p>
+            </div>
+            <div class="shoji-coins-pill" title="Garden Coins">
+              <span aria-hidden="true">&#127800;</span>
+              <b id="shoji-coins">150</b>
+            </div>
+          </div>
+
+          <!-- 4-Season Courtyard Restoration Progress -->
+          <div class="shoji-section">
+            <div class="shoji-sec-row">
+              <span class="shoji-sec-label">4-SEASON GARDEN PROGRESS</span>
+              <span id="shoji-progress-text" class="shoji-sec-val">0 / 12 Restored</span>
+            </div>
+            <div class="shoji-progress-track">
+              <div id="shoji-progress-fill" class="shoji-progress-fill" style="width: 4%"></div>
+            </div>
+            <div id="shoji-landmarks" class="shoji-landmarks">
+              <span class="landmark-chip" data-landmark="koi">Koi Pond</span>
+              <span class="landmark-chip" data-landmark="lotus">Lotuses</span>
+              <span class="landmark-chip" data-landmark="lantern">Lanterns</span>
+              <span class="landmark-chip" data-landmark="bonsai">Bonsai</span>
+            </div>
+          </div>
+
+          <!-- 4-Season & 12-Level Selector -->
+          <div class="shoji-section">
+            <div class="shoji-sec-row">
+              <span class="shoji-sec-label">COURTYARD SEASONS &amp; LEVELS</span>
+              <span id="shoji-season-caption" class="shoji-sec-val">Spring Sakura Garden</span>
+            </div>
+            <div id="shoji-season-tabs" class="shoji-season-tabs" role="tablist">
+              <button class="season-tab active" data-season="spring" type="button">Spring</button>
+              <button class="season-tab" data-season="summer" type="button">Summer</button>
+              <button class="season-tab" data-season="autumn" type="button">Autumn</button>
+              <button class="season-tab" data-season="winter" type="button">Winter</button>
+            </div>
+            <div id="shoji-level-grid" class="shoji-level-grid"></div>
+          </div>
+
+          <!-- Tile Set Themes (Live 3D Porcelain Preview) -->
+          <div class="shoji-section">
+            <div class="shoji-sec-row">
+              <span class="shoji-sec-label">PORCELAIN TILE SET</span>
+              <span id="shoji-theme-name" class="shoji-sec-val">Ivory Ceramic</span>
+            </div>
+            <div id="shoji-theme-grid" class="shoji-theme-grid"></div>
+          </div>
+
+          <!-- Primary Serene Jade CTA -->
+          <button id="btn-begin-zen" class="shoji-play-btn" data-v4-play="true" type="button">
+            <span>BEGIN ZEN SESSION</span>
+            <span class="play-arrow" aria-hidden="true">&#10095;</span>
+          </button>
+
+          <!-- Clean Secondary Controls -->
+          <div class="shoji-util-row">
+            <button id="btn-shoji-daily" class="shoji-util-btn" type="button">&#9728; Daily Zen</button>
+            <button id="btn-shoji-audio" class="shoji-util-btn" type="button">&#128266; Sound: ON</button>
+            <button id="btn-shoji-tut" class="shoji-util-btn" type="button">&#127807; Tutorial</button>
+            <button id="btn-shoji-quality" class="shoji-util-btn" type="button">&#10024; Auto</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Strategic Zen Tools Bar -->
+      <nav id="booster-bar" aria-label="Zen Tools">
+        <button id="btn-undo" class="booster-btn" type="button" title="Undo Last Pick (Z)">
+          <span class="b-ico" aria-hidden="true">&#8617;</span>
           <span class="b-lbl">Undo</span>
-          <span id="badge-undo" class="b-badge">2</span>
+          <span class="b-key">Z</span>
+          <span id="badge-undo" class="b-badge">3</span>
         </button>
-        <button id="btn-magnet" class="booster-btn" type="button" title="Auto-Match Triple (M)">
-          <span class="b-ico">&#129522;</span>
-          <span class="b-lbl">Magnet</span>
-          <span id="badge-magnet" class="b-badge">1</span>
+        <button id="btn-magnet" class="booster-btn" type="button" title="Magnet Auto-Match Hint (H)">
+          <span class="b-ico" aria-hidden="true">&#10024;</span>
+          <span class="b-lbl">Hint</span>
+          <span class="b-key">H</span>
+          <span id="badge-magnet" class="b-badge">2</span>
         </button>
-        <button id="btn-shuffle" class="booster-btn" type="button" title="Shuffle Board (S)">
-          <span class="b-ico">&#128256;</span>
+        <button id="btn-shuffle" class="booster-btn" type="button" title="Wind Shuffle Board (S)">
+          <span class="b-ico" aria-hidden="true">&#127811;</span>
           <span class="b-lbl">Shuffle</span>
+          <span class="b-key">S</span>
           <span id="badge-shuffle" class="b-badge">2</span>
         </button>
         <button id="btn-rescue" class="booster-btn rescue-btn" type="button" title="Move 3 Tray Tiles to Lotus Shelf">
-          <span class="b-ico">&#127800;</span>
-          <span class="b-lbl">Rescue</span>
+          <span class="b-ico" aria-hidden="true">&#127800;</span>
+          <span class="b-lbl">Lotus</span>
           <span id="badge-rescue" class="b-badge ad-tag">AD</span>
         </button>
       </nav>
 
-      <!-- Stage Clear / Tray Full Result Overlay (Zero Dead-End Modals) -->
+      <!-- Level Complete / Tray Full Washi Result Overlay -->
       <div id="result-overlay" class="result-overlay hidden" role="dialog" aria-modal="true">
         <div class="result-card">
-          <div id="res-kicker" class="res-kicker">CONSERVATORY RESTORED</div>
-          <h2 id="res-title" class="res-title">Stage 1 Complete!</h2>
-          <p id="res-sub" class="res-sub">Your botanical lotus garden is in full bloom.</p>
+          <div class="result-lattice-top" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div id="res-kicker" class="res-kicker">COURTYARD RESTORED</div>
+          <h2 id="res-title" class="res-title">Level 1 Complete!</h2>
+          <p id="res-sub" class="res-sub">Your Kyoto Koi Pond is gleaming in spring bloom.</p>
           <div class="res-stats">
             <div class="res-stat">
               <span>SCORE</span>
@@ -85,7 +206,7 @@
             </div>
             <div class="res-stat">
               <span>COINS</span>
-              <b id="res-coins">+40</b>
+              <b id="res-coins">+50</b>
             </div>
             <div class="res-stat">
               <span>MAX COMBO</span>
@@ -93,13 +214,13 @@
             </div>
           </div>
           <button id="btn-res-primary" class="res-btn res-btn-prim" type="button">
-            &#9654; Next Stage
+            &#9654; Next Level
           </button>
           <button id="btn-res-ad" class="res-btn res-btn-ad" type="button">
             &#127916; Claim 2&times; Bonus Coins
           </button>
           <button id="btn-res-secondary" class="res-btn res-btn-sec hidden" type="button">
-            &#8635; Retry Stage (R)
+            &#8635; Retry Level (R)
           </button>
         </div>
       </div>

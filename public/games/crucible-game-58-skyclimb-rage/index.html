@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="altimeter-summit-climber-tag">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#5eb8ff" />
+    <meta name="theme-color" content="#2E8BFF" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b35'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23ffe14d'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a2c'/%3E%3Cpolygon points='32,10 54,50 10,50' fill='%23ffe14d'/%3E%3C/svg%3E"
     />
-    <title>SkyClimb: Only-Up Rage Tower</title>
+    <title>SkyClimb: Only-Up Tower</title>
 
-    <script type="module" crossorigin src="./assets/app-7d4c8fd5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-a1137487.css">
+    <script type="module" crossorigin src="./assets/app-80e71371.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-b7cbca25.css">
   </head>
-  <body>
+  <body data-v4-theme="altimeter-summit-climber-tag">
     <div id="app">
       <canvas id="game-canvas" aria-label="SkyClimb 3D Vertical Tower Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,46 +24,66 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">SKYCLIMB</div>
-        <div id="mk-hook-text" class="mk-hook">240 METERS HIGH — ONE SLIP = ALL THE WAY DOWN!!</div>
+        <div id="mk-hook-text" class="mk-hook">250M GOLDEN CLOUD SUMMIT — CAN YOU MAKE IT?!</div>
       </div>
 
-      <!-- Compact Top-Left Telemetry HUD (leaves Top-Right 100% clear for StudioHubKit Shop/Menu + Zone Badge!) -->
-      <header id="hud-top">
-        <div class="hud-chip alt-chip">
-          <span class="chip-label">ALT</span>
-          <span id="hud-alt" class="chip-val">0m</span>
-          <span class="chip-sub">/300m</span>
+      <!-- Top-Left Alpine Altimeter Telemetry + Live Mission HUD -->
+      <header id="hud-top" class="hud-top">
+        <div class="hud-row">
+          <div class="hud-chip alt-chip">
+            <span class="chip-label">ALT</span>
+            <span id="hud-alt" class="chip-val">0m</span>
+            <span class="chip-sub">/250m</span>
+          </div>
+          <div class="hud-chip pb-chip">
+            <span class="chip-label">PEAK</span>
+            <span id="hud-pb" class="chip-val">0m</span>
+          </div>
+          <div class="hud-chip timer-chip">
+            <span class="chip-label">TIME</span>
+            <span id="hud-timer" class="chip-val">00:00</span>
+          </div>
+          <div id="hud-mode-badge" class="mode-badge checkpoint">🏁 CHECKPOINT</div>
         </div>
-        <div class="hud-chip pb-chip">
-          <span class="chip-label">PB</span>
-          <span id="hud-pb" class="chip-val">0m</span>
+        <div id="mission-hud" class="mission-hud" data-v4-mission="1" role="status">
+          Zone 1/4: Harbor Yard • Climb 0m / 250m to the Golden Cloud Summit • Next Flag: 50m!
         </div>
-        <div class="hud-chip timer-chip">
-          <span class="chip-label">TIME</span>
-          <span id="hud-timer" class="chip-val">00:00</span>
-        </div>
-        <div id="hud-mode-badge" class="mode-badge casual">🏁 CASUAL</div>
       </header>
 
-      <!-- Slim Right-Edge 0m -> 300m Altitude Ruler + PB Ghost Flag Pin -->
+      <!-- Slim Right-Edge 0m -> 250m Brass Altimeter Ruler + Peak Pin -->
       <aside id="altitude-ruler" aria-label="Altitude Progress Ruler">
-        <div class="ruler-cap">300m</div>
+        <div class="ruler-cap summit-cap">👑250m</div>
         <div class="ruler-track">
           <div class="ruler-zones"></div>
-          <div class="ruler-tick" style="bottom: 16.67%" title="50m"></div>
-          <div class="ruler-tick" style="bottom: 33.33%" title="100m"></div>
-          <div class="ruler-tick" style="bottom: 50%" title="150m"></div>
-          <div class="ruler-tick" style="bottom: 66.67%" title="200m"></div>
-          <div class="ruler-tick" style="bottom: 83.33%" title="250m"></div>
+          <div class="ruler-tick" style="bottom: 20%" title="50m Flag"></div>
+          <div class="ruler-tick" style="bottom: 40%" title="100m Flag"></div>
+          <div class="ruler-tick" style="bottom: 60%" title="150m Flag"></div>
+          <div class="ruler-tick" style="bottom: 80%" title="200m Flag"></div>
           <div id="ruler-pb-pin" class="ruler-pb-pin hidden" style="bottom: 0%">🚩</div>
           <div id="ruler-player-pin" class="ruler-player-pin" style="bottom: 0%"></div>
         </div>
         <div class="ruler-cap">0m</div>
       </aside>
 
-      <!-- Dramatic Comic Heartbreak Fall-Cam Banner (non-blocking!) -->
+      <!-- Hands-On 3-Beat Interactive Climbing Tutorial -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" role="status" aria-live="polite">
+        <div class="tut-head">
+          <span id="tut-step-badge" class="tut-step-badge">STEP 1/3</span>
+          <div class="tut-dots">
+            <span class="tut-dot act" data-dot="0"></span>
+            <span class="tut-dot" data-dot="1"></span>
+            <span class="tut-dot" data-dot="2"></span>
+          </div>
+          <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+        </div>
+        <div id="tut-body" class="tut-body">
+          Move (WASD / Stick) &amp; watch your glowing ground landing ring!
+        </div>
+      </div>
+
+      <!-- Dramatic Fall Banner (non-blocking!) -->
       <div id="fall-banner" class="fall-banner hidden" role="status" aria-live="polite">
-        <div id="fall-banner-title" class="fall-banner-title">LOST 42 METERS!! 💀</div>
+        <div id="fall-banner-title" class="fall-banner-title">LOST 24 METERS!</div>
         <div id="fall-banner-sub" class="fall-banner-sub">SHAKE IT OFF — KEEP CLIMBING!</div>
       </div>
 
@@ -83,7 +103,7 @@
         </button>
       </div>
 
-      <!-- Mobile Touch Jump Button (shown on coarse touch / narrow portrait viewports) -->
+      <!-- Mobile Touch Jump Button -->
       <button id="mobile-jump-btn" class="mobile-jump-btn" type="button" aria-label="Jump or Mantle">
         JUMP
       </button>
@@ -93,14 +113,14 @@
         <div id="touch-joy-knob" class="touch-joy-knob"></div>
       </div>
 
-      <!-- Summit 300m Victory Overlay (Instant <0.35s Replay!) -->
+      <!-- Summit 250m Victory Overlay (Instant <0.35s Replay!) -->
       <div id="victory-modal" class="victory-modal hidden" role="dialog" aria-modal="true">
         <div class="victory-card">
-          <div class="v-kicker">🏆 300M ORBITAL SUMMIT CONQUERED!</div>
-          <h2 id="v-title" class="v-title">SKY LEGEND!</h2>
-          <div id="v-stats" class="v-stats">Time: 02:14 · Mode: CASUAL · +250 🪙</div>
-          <button id="btn-victory-replay" class="v-btn-prim" type="button">▶ CLIMB AGAIN (SPACE)</button>
-          <button id="btn-victory-rage" class="v-btn-sec" type="button">🔥 TRY PURE RAGE MODE</button>
+          <div class="v-kicker">👑 250M GOLDEN CLOUD SUMMIT CONQUERED!</div>
+          <h2 id="v-title" class="v-title">SUMMIT CHAMPION!</h2>
+          <div id="v-stats" class="v-stats">Time: 01:48 · Mode: CHECKPOINT · +250 🪙</div>
+          <button id="btn-victory-replay" class="v-btn-prim" type="button">▲ CLIMB AGAIN (SPACE)</button>
+          <button id="btn-victory-hardcore" class="v-btn-sec" type="button">🔥 TRY HARDCORE ONLY-UP</button>
         </div>
       </div>
 

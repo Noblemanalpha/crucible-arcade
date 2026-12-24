@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="retro-price-showcase">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#241e46" />
+    <meta name="theme-color" content="#4c0519" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff4d79'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='%23ffd23f' font-family='sans-serif'%3E$%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23be123c'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='%23fde047' font-family='sans-serif'%3E$%3C/text%3E%3C/svg%3E"
     />
     <title>PriceTag Panic: Guess the Price!</title>
 
-    <script type="module" crossorigin src="./assets/app-67627982.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-c1af0c23.css">
+    <script type="module" crossorigin src="./assets/app-d6ff16e8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-6ba22eae.css">
   </head>
-  <body>
+  <body data-v4-theme="retro-price-showcase">
     <div id="app">
-      <canvas id="game-canvas" aria-label="PriceTag Panic 3D TV Showcase Stage"></canvas>
+      <canvas id="game-canvas" aria-label="PriceTag Panic 3D Prime-Time TV Showcase Stage"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
@@ -27,12 +27,16 @@
         <div id="mk-hook-text" class="mk-hook">CAN YOU GUESS WITHIN 5%?!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (keeps Top-Right completely clear for StudioHubKit bar!) -->
-      <header id="hud-top">
+      <!-- Top-Left Broadcast Score & Streak Strip -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
           <div class="hud-chip round-chip">
-            <span id="hud-mode-label" class="chip-label">DAILY</span>
+            <span id="hud-mode-label" class="chip-label">SHOWCASE</span>
             <span id="hud-round-val" class="chip-val">1/5</span>
+          </div>
+          <div class="hud-chip prize-chip">
+            <span class="chip-label">PRIZE WON</span>
+            <span id="hud-prize-val" class="chip-val">$0</span>
           </div>
           <div class="hud-chip">
             <span class="chip-label">SCORE</span>
@@ -42,21 +46,36 @@
             <span id="hud-hearts" class="chip-val">❤️❤️❤️</span>
           </div>
           <div id="hud-streak-chip" class="hud-chip streak-chip">
-            <span class="chip-label">🔥 BULLSEYES</span>
-            <span id="hud-bullseyes" class="chip-val">0</span>
+            <span class="chip-label">🔥 STREAK</span>
+            <span id="hud-bullseyes" class="chip-val">×1.0</span>
           </div>
         </div>
       </header>
 
-      <!-- Bottom Tactile Price-Bidding Console -->
-      <section id="bid-console" class="studio-dock" aria-label="Price Bidding Console">
+      <!-- Live Broadcast Mission Ticker (`[data-v4-mission]`) visible from second 1 of play -->
+      <div id="mission-ticker" class="mission-ticker hidden" data-v4-mission="1" aria-live="polite">
+        <div class="mission-top-row">
+          <span class="mission-live-dot">LIVE</span>
+          <span id="mission-text" class="mission-text">EPISODE GOAL: Win 5 Showcase Rounds &amp; earn $15,000 Prize Value!</span>
+          <span id="mission-badge" class="mission-badge">AVG 0%</span>
+        </div>
+        <div class="mission-bar-track">
+          <div id="mission-bar-fill" class="mission-bar-fill" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Bespoke Cream-and-Crimson Contestant Podium Bidding Console -->
+      <section id="bid-console" class="studio-dock hidden" aria-label="Price Bidding Podium Console">
+        <span class="ps-rivet tl"></span><span class="ps-rivet tr"></span>
+        <span class="ps-rivet bl"></span><span class="ps-rivet br"></span>
+
         <div class="item-head">
           <div class="item-head-left">
             <span id="item-cat-badge" class="cat-badge">🎮 TECH &amp; GAMING</span>
             <h2 id="item-title" class="item-title">Loading Showcase...</h2>
           </div>
-          <div id="chat-poll-pill" class="chat-pill" title="Simulated Live Audience Poll">
-            💬 Chat ~<span id="chat-poll-val">$0</span>
+          <div id="chat-poll-pill" class="chat-pill" title="Simulated Live Studio Audience Poll">
+            🎙️ Crowd ~<span id="chat-poll-val">$0</span>
           </div>
         </div>
 
@@ -77,7 +96,7 @@
             />
           </div>
           <button id="btn-nudge-up" class="nudge-btn" type="button" aria-label="Increase bid by 10%">+10%</button>
-          <button id="btn-hint-ad" class="hint-btn" type="button" title="Watch short boost to narrow price bounds ±20%">
+          <button id="btn-hint-ad" class="hint-btn" type="button" title="Narrow price bounds to ±20%">
             🎯 Narrow ±20%
           </button>
         </div>
@@ -89,12 +108,15 @@
         </div>
 
         <button id="btn-lock-bid" class="lock-btn" type="button">
-          🔒 LOCK BID! <span class="key-hint">ENTER</span>
+          🔔 LOCK BID! <span class="key-hint">ENTER</span>
         </button>
       </section>
 
-      <!-- Flipping Mechanical Price-Tag Reveal Card (swaps cleanly with #bid-console) -->
-      <section id="reveal-panel" class="studio-dock hidden" aria-live="polite">
+      <!-- Flipping Brass Price-Tag Reveal Card (swaps cleanly with #bid-console) -->
+      <section id="reveal-panel" class="studio-dock reveal-dock hidden" aria-live="polite">
+        <span class="ps-rivet tl"></span><span class="ps-rivet tr"></span>
+        <span class="ps-rivet bl"></span><span class="ps-rivet br"></span>
+
         <div class="reveal-top">
           <div id="reveal-verdict" class="reveal-verdict">BULLSEYE! SPOT ON! 🔥</div>
           <div id="reveal-points-pill" class="reveal-pts">+1,000 PTS · +107 🪙</div>
@@ -102,7 +124,7 @@
 
         <div class="reveal-reel-grid">
           <div class="reel-box true-box">
-            <span class="reel-label">TRUE RETAIL PRICE</span>
+            <span class="reel-label">TRUE RETAIL TAG</span>
             <div id="reel-price" class="reel-digits">$0</div>
           </div>
           <div class="reel-box guess-box">
@@ -121,18 +143,24 @@
 
         <div class="reveal-actions">
           <button id="btn-redo-ad" class="redo-btn hidden" type="button">↩️ Redo Bid (Ad)</button>
-          <button id="btn-next-item" class="next-btn" type="button">NEXT ITEM ▶</button>
+          <button id="btn-next-item" class="next-btn" type="button">NEXT SHOWCASE ▶</button>
         </div>
       </section>
 
-      <!-- End-of-Showcase / VIP Blitz Summary Card -->
+      <!-- End-of-Show Grand Showcase Summary Modal -->
       <div id="summary-backdrop" class="summary-backdrop hidden" role="dialog" aria-modal="true">
         <div class="summary-card">
+          <span class="ps-rivet tl"></span><span class="ps-rivet tr"></span>
+          <span class="ps-rivet bl"></span><span class="ps-rivet br"></span>
           <div id="sum-kicker" class="sum-kicker">🏆 SHOWCASE COMPLETE!</div>
           <h2 id="sum-title" class="sum-title">Final Showcase Score</h2>
           <div id="sum-score-big" class="sum-score-big">4,280 / 5,000</div>
 
           <div class="sum-stats-grid">
+            <div class="sum-stat">
+              <span class="sum-stat-lbl">PRIZE VALUE WON</span>
+              <span id="sum-prize" class="sum-stat-val">$18,450</span>
+            </div>
             <div class="sum-stat">
               <span class="sum-stat-lbl">AVG ACCURACY</span>
               <span id="sum-acc" class="sum-stat-val">92.4%</span>
@@ -145,10 +173,6 @@
               <span class="sum-stat-lbl">🏆 BEST SCORE</span>
               <span id="sum-best" class="sum-stat-val">4,280</span>
             </div>
-            <div class="sum-stat">
-              <span class="sum-stat-lbl">📅 DAILY STREAK</span>
-              <span id="sum-streak" class="sum-stat-val">1 DAY</span>
-            </div>
           </div>
 
           <button id="btn-double-coins" class="double-ad-btn" type="button">
@@ -157,7 +181,7 @@
 
           <div class="sum-btn-row">
             <button id="btn-play-again" class="sum-primary-btn" type="button">▶ PLAY AGAIN</button>
-            <button id="btn-switch-mode" class="sum-sec-btn" type="button">⚡ VIP Blitz Mode</button>
+            <button id="btn-switch-mode" class="sum-sec-btn" type="button">🔥 Endless Streak</button>
           </div>
         </div>
       </div>

@@ -1,67 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="armored-steel-tug-command">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4cfa0" />
+    <meta name="theme-color" content="#262d24" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='12' y='30' width='40' height='18' rx='6' fill='%23fef08a'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23ef4444'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23262d24'/%3E%3Crect x='10' y='30' width='44' height='18' rx='6' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='25' r='11' fill='%232563eb'/%3E%3C/svg%3E"
     />
-    <title>Tug-of-Tank 2P</title>
+    <title>Tug-of-Tank 2P — Iron Cup Command</title>
 
-    <script type="module" crossorigin src="./assets/app-975a7f40.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-525822d8.css">
+    <script type="module" crossorigin src="./assets/app-b93ce9ef.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-168673d6.css">
   </head>
-  <body>
+  <body data-v4-theme="armored-steel-tug-command">
     <div id="app">
       <canvas id="game-canvas" aria-label="Tug-of-Tank 2P 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">TUG-OF-TANK 2P</div>
-        <div id="mk-hook-text" class="mk-hook">HANGING OFF THE CLIFF BY A THREAD!</div>
+        <div id="mk-pill" class="mk-pill">TUG-OF-TANK 2P · IRON CUP</div>
+        <div id="mk-hook-text" class="mk-hook">ONE NITRO SURGE FROM THE CHASM!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Armored Command Top HUD + Live Mission Strip -->
       <header id="hud-top">
         <div class="hud-side hud-p1">
           <div class="team-badge p1-badge">
-            <span class="team-tag">P1 BLUE</span>
-            <div id="p1-pips" class="round-pips" aria-label="Player 1 Round Wins">
-              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span class="team-tag">P1 COMMAND</span>
+            <div id="p1-pips" class="round-pips" aria-label="Player 1 Round Wins (Best of 3)">
+              <span class="pip"></span><span class="pip"></span>
             </div>
           </div>
-          <div id="p1-power-pill" class="power-pill hidden">TURBO</div>
+          <div id="p1-power-pill" class="power-pill hidden">NITRO</div>
         </div>
 
         <div class="hud-center">
-          <div class="match-meta-row">
-            <button id="btn-mode" class="mode-toggle-btn" type="button" title="Switch 1P vs AI / 2P Local">
-              <span id="mode-label">1P vs AI</span>
-              <span class="mode-sub">TAP: 2P</span>
-            </button>
-            <div class="stage-chip">
-              <span id="hud-round" class="stage-round">RD 1</span>
-              <span id="hud-boss" class="stage-boss">RUSTY ROOKIE</span>
-            </div>
+          <!-- Live Mission HUD -->
+          <div id="mission-bar" class="mission-bar" data-v4-mission="1">
+            <span id="mission-text">Iron Cup Stage 1/5: Timber Ravine • Best-of-3 Rounds (0-0) — Drag Rival Over the Chasm!</span>
           </div>
-          <div class="tension-wrap" title="Winch Cable Tension">
-            <div id="tension-fill" class="tension-fill"></div>
-            <span class="tension-label">WINCH TENSION</span>
+
+          <div class="match-meta-row">
+            <button id="btn-mode" class="mode-toggle-btn" type="button" title="Switch 1P Iron Cup / 2P Local Duel">
+              <span id="mode-label">1P IRON CUP</span>
+              <span class="mode-sub">2P</span>
+            </button>
+
+            <!-- Live Center Tug Flag Position & Chain Tension Bar -->
+            <div class="flag-track-wrap" title="Center Tug Flag Position (Drag Past Victory Line!)">
+              <div class="flag-zone-left"></div>
+              <div class="flag-zone-right"></div>
+              <div class="flag-center-tick"></div>
+              <div id="flag-marker" class="flag-marker"></div>
+              <span id="tension-readout" class="flag-label">TUG FLAG · TENSION 10%</span>
+            </div>
           </div>
         </div>
 
         <div class="hud-side hud-p2">
           <div id="p2-power-pill" class="power-pill p2-power hidden">ANCHOR</div>
           <div class="team-badge p2-badge">
-            <span id="p2-tag" class="team-tag">AI RED</span>
-            <div id="p2-pips" class="round-pips" aria-label="Player 2 Round Wins">
-              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span id="p2-tag" class="team-tag">ROOKIE SCOUT</span>
+            <div id="p2-pips" class="round-pips" aria-label="Rival Round Wins (Best of 3)">
+              <span class="pip"></span><span class="pip"></span>
             </div>
           </div>
           <div class="hud-actions">
@@ -75,16 +81,26 @@
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">TAP / HOLD [W] OR [SPACE] TO PULL &amp; FIRE!</span>
+      <!-- Hands-On 3-Beat Interactive Tutorial Banner -->
+      <div id="tutorial-banner" class="tutorial-banner hidden" data-v4-tutorial="1" role="status" aria-live="polite">
+        <div class="tut-steps">
+          <span id="tut-dot-1" class="tut-dot active">1</span>
+          <span id="tut-dot-2" class="tut-dot">2</span>
+          <span id="tut-dot-3" class="tut-dot">3</span>
+        </div>
+        <div class="tut-copy">
+          <div id="tut-title" class="tut-title">BEAT 1/3 · SWEET-SPOT PULL</div>
+          <div id="tut-desc" class="tut-desc">Hold/feather [SPACE] or [A] inside the GREEN RPM zone for 1.85× traction!</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
       </div>
 
-      <!-- Compact Round Over / Match Over Card (Never a dead-end modal!) -->
+      <!-- Compact Armored Round Over / Match Over Command Card -->
       <div id="round-card" class="round-card hidden" role="dialog" aria-live="polite">
+        <div class="card-hazard-trim"></div>
         <div id="round-kicker" class="round-kicker">ROUND 1 COMPLETE</div>
-        <h2 id="round-title" class="round-title">BLUE TANK WINS!</h2>
-        <div id="round-sub" class="round-sub">Yanked into the Canyon River!</div>
+        <h2 id="round-title" class="round-title">P1 COMMAND WINS!</h2>
+        <div id="round-sub" class="round-sub">Rival dragged into the canyon chasm!</div>
         <div class="round-primary-row">
           <button id="btn-next-round" class="primary-cta" type="button">
             NEXT ROUND [SPACE]
@@ -92,10 +108,10 @@
         </div>
         <div class="reward-row">
           <button id="btn-ad-turbo" class="reward-btn" type="button" data-reward="turbo">
-            <span class="ad-tag">AD</span> &#9889; Turbo Winch
+            <span class="ad-tag">AD</span> &#9889; Full Nitro
           </button>
           <button id="btn-ad-crown" class="reward-btn" type="button" data-reward="crown">
-            <span class="ad-tag">AD</span> &#128081; Gold Tank
+            <span class="ad-tag">AD</span> &#128081; Gold Hull
           </button>
           <button id="btn-ad-shield" class="reward-btn" type="button" data-reward="shield">
             <span class="ad-tag">AD</span> &#128737; Edge Shield
@@ -103,29 +119,77 @@
         </div>
       </div>
 
-      <!-- Bottom Split-Touch Arcade Pads & Opt-In Boost Strip -->
+      <!-- Bottom Armored Steel Tactical Deck (RPM Torque Gauge + 3 Skill Actions) -->
       <footer id="touch-bar">
-        <button id="pad-p1" class="tug-pad pad-p1" type="button" aria-label="Player 1 Pull and Fire">
-          <span class="pad-title">PULL &amp; FIRE</span>
-          <span class="pad-key">W / SPACE</span>
-        </button>
+        <!-- P1 Tactical Panel -->
+        <div class="tactical-deck deck-p1">
+          <div class="rpm-panel">
+            <div class="rpm-head">
+              <span class="rpm-label">P1 RPM TORQUE</span>
+              <span id="p1-rpm-status" class="rpm-status">IDLE</span>
+            </div>
+            <div class="rpm-bar-track">
+              <div class="rpm-sweet-zone" title="Green Overdrive Sweet-Spot (Max Traction!)"></div>
+              <div class="rpm-red-zone" title="Redline Overheat Danger!"></div>
+              <div id="p1-rpm-fill" class="rpm-fill"></div>
+              <div id="p1-rpm-needle" class="rpm-needle"></div>
+            </div>
+            <div class="nitro-mini-track" title="Nitro Torque Surge Charge">
+              <div id="p1-nitro-fill" class="nitro-mini-fill"></div>
+              <span id="p1-nitro-label" class="nitro-mini-label">NITRO 25%</span>
+            </div>
+          </div>
 
-        <div class="quick-boosts" aria-label="Optional Rewarded Boosts">
-          <button id="hud-ad-turbo" class="mini-ad-btn" type="button" title="Watch short boost for Turbo Winch">
-            &#9889; TURBO
-          </button>
-          <button id="hud-ad-crown" class="mini-ad-btn" type="button" title="Unlock Golden Crown Tank">
-            &#128081; CROWN
-          </button>
-          <button id="hud-ad-shield" class="mini-ad-btn" type="button" title="Activate Edge-Save Shield">
-            &#128737; SHIELD
-          </button>
+          <div class="action-buttons">
+            <button id="pad-p1-pull" class="tug-pad pad-pull" type="button" aria-label="P1 Engine Pull">
+              <span class="pad-title">PULL (RPM)</span>
+              <span class="pad-key">HOLD SPACE / A</span>
+            </button>
+            <button id="pad-p1-fire" class="tug-pad pad-fire" type="button" aria-label="P1 Cannon Stun Shot">
+              <span class="pad-title">FIRE STUN</span>
+              <span id="p1-fire-cd" class="pad-key">W · READY</span>
+            </button>
+            <button id="pad-p1-surge" class="tug-pad pad-surge" type="button" aria-label="P1 Anchor Brake or Nitro Surge">
+              <span id="p1-surge-title" class="pad-title">ANCHOR</span>
+              <span id="p1-surge-sub" class="pad-key">S / SHIFT</span>
+            </button>
+          </div>
         </div>
 
-        <button id="pad-p2" class="tug-pad pad-p2" type="button" aria-label="Player 2 Pull and Fire">
-          <span id="pad-p2-title" class="pad-title">P2 DUEL</span>
-          <span id="pad-p2-key" class="pad-key">&uarr; / ENTER</span>
-        </button>
+        <!-- P2 Tactical Panel (Shows Rival Status in 1P OR Full 2P Local Controls!) -->
+        <div id="deck-p2" class="tactical-deck deck-p2 ai-compact">
+          <div class="rpm-panel">
+            <div class="rpm-head">
+              <span id="p2-rpm-title" class="rpm-label">RIVAL RPM</span>
+              <span id="p2-rpm-status" class="rpm-status">IDLE</span>
+            </div>
+            <div class="rpm-bar-track">
+              <div class="rpm-sweet-zone"></div>
+              <div class="rpm-red-zone"></div>
+              <div id="p2-rpm-fill" class="rpm-fill"></div>
+              <div id="p2-rpm-needle" class="rpm-needle"></div>
+            </div>
+            <div class="nitro-mini-track">
+              <div id="p2-nitro-fill" class="nitro-mini-fill p2-nitro"></div>
+              <span id="p2-nitro-label" class="nitro-mini-label">NITRO 25%</span>
+            </div>
+          </div>
+
+          <div id="p2-action-row" class="action-buttons">
+            <button id="pad-p2-pull" class="tug-pad pad-pull-p2" type="button" aria-label="P2 Engine Pull">
+              <span id="pad-p2-pull-title" class="pad-title">2P DUEL</span>
+              <span id="pad-p2-pull-key" class="pad-key">TAP FOR 2P</span>
+            </button>
+            <button id="pad-p2-fire" class="tug-pad pad-fire hidden" type="button" aria-label="P2 Cannon Stun Shot">
+              <span class="pad-title">FIRE</span>
+              <span id="p2-fire-cd" class="pad-key">&uarr; READY</span>
+            </button>
+            <button id="pad-p2-surge" class="tug-pad pad-surge hidden" type="button" aria-label="P2 Anchor or Nitro">
+              <span id="p2-surge-title" class="pad-title">ANCHOR</span>
+              <span id="p2-surge-sub" class="pad-key">&darr;</span>
+            </button>
+          </div>
+        </div>
       </footer>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->

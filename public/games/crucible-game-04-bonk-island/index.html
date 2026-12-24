@@ -1,113 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="tropical-tiki-ragdoll-poster">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#2d90b8" />
+    <meta name="theme-color" content="#1ea3c9" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d9bf0'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ff6b1a'/%3E%3Ccircle cx='28' cy='26' r='3.5' fill='%232d0c04'/%3E%3Ccircle cx='36' cy='27' r='3.5' fill='%232d0c04'/%3E%3Ccircle cx='32' cy='35' r='4' fill='%232d0c04'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231ea3c9'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ffd32a'/%3E%3Ccircle cx='26' cy='26' r='4' fill='%233a1d0d'/%3E%3Ccircle cx='38' cy='26' r='4' fill='%233a1d0d'/%3E%3Cpath d='M24 38 Q32 45 40 38' stroke='%233a1d0d' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <title>BONK ISLAND: RAGDOLL RUMBLE</title>
 
-    <script type="module" crossorigin src="./assets/app-d54e76a7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-b618620c.css">
+    <script type="module" crossorigin src="./assets/app-dbd371fa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-2e12762a.css">
   </head>
-  <body>
+  <body data-v4-theme="tropical-tiki-ragdoll-poster">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Bonk Island Ragdoll Rumble 3D Arena"></canvas>
+      <canvas id="game-canvas" aria-label="Bonk Island Ragdoll Rumble 3D Tropical Arena"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden in normal play; enabled only in ?marketing=tiktok) -->
+      <!-- Marketing Banner Slot (enabled only in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div class="mk-pill">BONK ISLAND: RAGDOLL RUMBLE</div>
-        <div id="mk-hook-text" class="mk-hook">GIANT BOWLING BALL + CRUMBLING CLIFF KO!</div>
+        <div id="mk-hook-text" class="mk-hook">GIANT MALLET + CRUMBLING ISLAND KO!</div>
       </div>
 
-      <!-- Compact Frame-1 Sunlit Top HUD -->
-      <header id="hud-top">
+      <!-- BESPOKE TROPICAL TIKI RAGDOLL POSTER TITLE SCREEN (Unblurred Live 3D Island Behind!) -->
+      <section id="tiki-poster-hub" class="tiki-poster-hub" aria-label="Bonk Island Title Menu">
+        <div class="poster-crest">
+          <div class="poster-kicker">🌋 VOLCANO CROWN CUP &bull; 3-ROUND ISLAND BRAWL</div>
+          <h1 class="poster-title">BONK ISLAND</h1>
+          <div class="poster-sub">RAGDOLL RUMBLE</div>
+        </div>
+
+        <div class="poster-dock">
+          <div class="poster-stats-row">
+            <span class="tiki-stat-chip gold">★ <strong id="hub-coins">150</strong> COINS</span>
+            <span class="tiki-stat-chip teal">👑 <strong id="hub-wins">0</strong> CUPS</span>
+            <button id="btn-hub-daily" class="tiki-daily-pill" type="button">🎁 +75 DAILY</button>
+          </div>
+
+          <div class="poster-mode-row" role="group" aria-label="Tournament Mode">
+            <button id="btn-hub-1p" class="tiki-mode-btn active" type="button">
+              🏆 1P CROWN CUP
+              <small>3 Rounds vs 5 Rivals</small>
+            </button>
+            <button id="btn-hub-2p" class="tiki-mode-btn" type="button">
+              🥊 2P LOCAL CHAOS
+              <small>P1 WASD+F/Space &bull; P2 Arrows+Enter</small>
+            </button>
+          </div>
+
+          <button id="btn-play-now" class="tiki-play-cta" data-v4-play="1" type="button">
+            ▶ PLAY NOW!
+          </button>
+
+          <div class="poster-utility-row">
+            <button id="btn-hub-shop" class="tiki-util-btn" type="button">🎩 HATS (6)</button>
+            <button id="btn-hub-howto" class="tiki-util-btn" type="button">❓ CONTROLS</button>
+            <button id="btn-hub-mute" class="tiki-util-btn" type="button">🔊 SOUND</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAN SUNLIT IN-GAME HUD (Hidden on Title Poster) -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
-          <div class="hud-chip alive-chip">
+          <div class="tiki-chip">
             <span class="chip-label">ALIVE</span>
             <span id="hud-alive" class="chip-val">6/6</span>
           </div>
-          <div class="hud-chip ko-chip">
+          <div class="tiki-chip">
             <span class="chip-label">KOs</span>
             <span id="hud-kos" class="chip-val">0</span>
           </div>
-          <div class="hud-chip coin-chip">
-            <span class="chip-icon">&#9733;</span>
-            <span id="hud-coins" class="chip-val">0</span>
+          <div class="tiki-chip coin-chip">
+            <span class="chip-icon">★</span>
+            <span id="hud-coins" class="chip-val">150</span>
           </div>
         </div>
 
         <div class="hud-center">
+          <div id="mission-hud" class="mission-hud" data-v4-mission="1">
+            🏆 Volcano Crown Cup — Round 1/3 &bull; Knock Off All 5 Rivals to Win the Golden Crown!
+          </div>
           <div id="crumble-pill" class="crumble-pill">
             <span class="crumble-dot"></span>
-            <span id="hud-crumble">CLIFF CRUMBLE 15s</span>
+            <span id="hud-crumble">TILES CRUMBLE 13s</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <div class="mode-switch" role="group" aria-label="Game Mode">
-            <button id="btn-mode-1p" class="mode-btn active" type="button">1P ROYALE</button>
-            <button id="btn-mode-2p" class="mode-btn" type="button">2P SPLIT</button>
-          </div>
-          <button id="btn-shop" class="hud-btn shop-btn" type="button" title="Hat & Gadget Shop">
-            <span>&#9819;</span>
-            <span class="btn-txt">HATS</span>
+          <button id="btn-shop" class="tiki-hud-btn shop-btn" type="button" title="Fighter Hats Wardrobe">
+            🎩 <span class="btn-txt">HATS</span>
           </button>
-          <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
-            <span id="mute-icon">&#128266;</span>
+          <button id="btn-mute" class="tiki-hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <span id="mute-icon">🔊</span>
+          </button>
+          <button id="btn-pause" class="tiki-hud-btn" type="button" aria-label="Pause Menu" title="Pause Menu">
+            ⏸ <span class="btn-txt">MENU</span>
           </button>
         </div>
       </header>
 
-      <!-- Floating Non-Blocking Frame-1 Title Ribbon (Live Island Brawls Behind It!) -->
-      <div id="start-banner" class="start-banner">
-        <div class="brand-badge">FLOATING VOLCANO-BEACH ARENA</div>
-        <h1 class="brand-title">BONK ISLAND</h1>
-        <div class="brand-sub">RAGDOLL RUMBLE</div>
-        <div class="start-cta-row">
-          <button id="btn-play-1p" class="play-cta primary" type="button">
-            PLAY 1P ROYALE
-            <span class="cta-sub">WASD / ARROWS + SPACE</span>
-          </button>
-          <button id="btn-play-2p" class="play-cta secondary" type="button">
-            2P SPLIT-KEYBOARD
-            <span class="cta-sub">P1: WASD+SPACE &bull; P2: ARROWS+ENTER</span>
-          </button>
+      <!-- HANDS-ON 3-BEAT INTERACTIVE TUTORIAL -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="1" role="status" aria-live="polite">
+        <div class="tut-steps">
+          <span id="tut-dot-1" class="tut-dot active">1</span>
+          <span id="tut-dot-2" class="tut-dot">2</span>
+          <span id="tut-dot-3" class="tut-dot">3</span>
         </div>
+        <div class="tut-body">
+          <div id="tut-title" class="tut-title">🕹️ MOVE &amp; SEE YOUR GREEN AIM ARC</div>
+          <div id="tut-desc" class="tut-desc">Use WASD / Arrows (Mouse aims!) to steer your brawler.</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP ✕</button>
       </div>
 
-      <!-- Non-Blocking Rewarded Pre-Round Boost Chips (Bottom Left / Right Corners) -->
-      <div id="boost-bar" class="boost-bar">
+      <!-- NON-BLOCKING REWARDED BOOST CHIPS (In-Play Bottom Left) -->
+      <div id="boost-bar" class="boost-bar hidden">
         <button id="btn-mega-bonk" class="boost-pill mega-pill" type="button">
           <span class="ad-tag">AD</span>
-          <span id="mega-bonk-label">MEGA BONK START</span>
+          <span id="mega-bonk-label">MEGA MALLET</span>
         </button>
         <button id="btn-rematch-shield" class="boost-pill shield-pill" type="button">
           <span class="ad-tag">AD</span>
-          <span id="rematch-shield-label">REMATCH SHIELD</span>
+          <span id="rematch-shield-label">SPRING SHIELD</span>
         </button>
       </div>
 
-      <!-- Compact Fighter Status Cards (Bottom Center) -->
-      <div id="fighter-cards" class="fighter-cards">
+      <!-- COMPACT FIGHTER STATUS CARDS (Bottom Center during Play) -->
+      <div id="fighter-cards" class="fighter-cards hidden">
         <div id="card-p1" class="fighter-card p1-card">
           <div class="fc-head">
             <span class="fc-badge p1">P1</span>
             <span id="p1-dmg" class="fc-dmg">0%</span>
-            <span id="p1-shield" class="fc-shield hidden">SHIELD</span>
+            <span id="p1-shield" class="fc-shield hidden">🛡️ SHIELD</span>
           </div>
-          <div class="fc-charge-track">
-            <div id="p1-charge-fill" class="fc-charge-fill"></div>
+          <div class="fc-bars">
+            <div class="fc-bar-wrap">
+              <span class="fc-bar-lbl">DASH</span>
+              <div class="fc-dash-track">
+                <div id="p1-dash-fill" class="fc-dash-fill"></div>
+              </div>
+            </div>
           </div>
           <div class="fc-foot">
-            <span id="p1-gadget" class="fc-gadget">SPACE: CHARGE BONK</span>
+            <span id="p1-gadget" class="fc-gadget">CLICK / SPACE: BONK &bull; SHIFT: DASH</span>
           </div>
         </div>
 
@@ -116,80 +157,145 @@
             <span class="fc-badge p2">P2</span>
             <span id="p2-dmg" class="fc-dmg">0%</span>
           </div>
-          <div class="fc-charge-track">
-            <div id="p2-charge-fill" class="fc-charge-fill p2-fill"></div>
+          <div class="fc-bars">
+            <div class="fc-bar-wrap">
+              <span class="fc-bar-lbl">DASH</span>
+              <div class="fc-dash-track">
+                <div id="p2-dash-fill" class="fc-dash-fill p2-fill"></div>
+              </div>
+            </div>
           </div>
           <div class="fc-foot">
-            <span id="p2-gadget" class="fc-gadget">ENTER: CHARGE BONK</span>
+            <span id="p2-gadget" class="fc-gadget">ENTER: BONK &bull; R-SHIFT: DASH</span>
           </div>
         </div>
       </div>
 
-      <!-- Mobile Portrait Touch Controls (Auto-Visible on Touch / Narrow Viewports) -->
+      <!-- MOBILE TOUCH CONTROLS (Floating Thumbstick + Huge Ergonomic BONK! & DASH! Buttons) -->
       <div id="touch-controls" class="touch-controls hidden">
         <div id="touch-stick-zone" class="touch-stick-zone" aria-label="Move Joystick">
           <div class="stick-base">
             <div id="stick-knob" class="stick-knob"></div>
           </div>
         </div>
-        <button id="touch-bonk-btn" class="touch-bonk-btn" type="button" aria-label="Charge and Bonk">
-          <span id="touch-bonk-label">BONK!</span>
-          <span class="touch-sub">HOLD / TAP</span>
-        </button>
+        <div class="touch-action-cluster">
+          <button id="touch-dash-btn" class="touch-dash-btn" type="button" aria-label="Dash Dodge">
+            <span>DASH!</span>
+            <span class="touch-sub">DODGE</span>
+          </button>
+          <button id="touch-bonk-btn" class="touch-bonk-btn" type="button" aria-label="Swing Mallet Bonk">
+            <span id="touch-bonk-label">BONK!</span>
+            <span class="touch-sub">SWING</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Match Over Podium Overlay (<0.35s Instant Play Again + 3 Opt-In Rewarded CTAs!) -->
-      <div id="gameover-overlay" class="overlay-card hidden" role="dialog" aria-label="Match Results">
-        <div id="go-badge" class="card-badge">CROWN CHAMPION!</div>
-        <h2 id="go-title" class="card-title">P1 BLUE WINS!</h2>
-        <div class="card-stats">
+      <!-- ROUND / TOURNAMENT PODIUM OVERLAY -->
+      <div id="gameover-overlay" class="tiki-modal hidden" role="dialog" aria-label="Round Results">
+        <div id="go-badge" class="modal-badge">🏆 VOLCANO CROWN CHAMPION!</div>
+        <h2 id="go-title" class="modal-title">P1 BLUE WINS!</h2>
+        <div id="go-cup-track" class="cup-track">ROUND 1/3 &bull; CROWNS: 1</div>
+        <div class="modal-stats">
           <div><span class="stat-lbl">PLACE</span><strong id="go-place">#1</strong></div>
           <div><span class="stat-lbl">KOs</span><strong id="go-kos">3</strong></div>
           <div><span class="stat-lbl">COINS</span><strong id="go-coins">+270</strong></div>
         </div>
-        <div class="card-actions">
-          <button id="btn-play-again" class="primary-cta" type="button">
-            PLAY AGAIN (SPACE / ENTER)
+        <div class="modal-actions">
+          <button id="btn-play-again" class="tiki-play-cta small" type="button">
+            ▶ NEXT ROUND (SPACE / ENTER)
           </button>
           <div class="reward-row">
             <button id="btn-double-coins" class="reward-cta gold" type="button">
               <span class="ad-tag dark">AD</span> 2&times; COINS
             </button>
             <button id="btn-go-shield" class="reward-cta cyan" type="button">
-              <span class="ad-tag dark">AD</span> REMATCH SHIELD
+              <span class="ad-tag dark">AD</span> SPRING SHIELD
             </button>
             <button id="btn-go-mega" class="reward-cta orange" type="button">
-              <span class="ad-tag dark">AD</span> MEGA BONK START
+              <span class="ad-tag dark">AD</span> MEGA MALLET
             </button>
           </div>
-          <button id="btn-go-shop" class="secondary-cta" type="button">
-            &#9819; OPEN HAT SHOP
-          </button>
+          <div class="modal-footer-row">
+            <button id="btn-go-shop" class="tiki-util-btn" type="button">🎩 HAT WARDROBE</button>
+            <button id="btn-go-home" class="tiki-util-btn" type="button">🏝️ TITLE MENU</button>
+          </div>
         </div>
       </div>
 
-      <!-- Persistent Hat Shop Drawer (8 Unlockable 3D Hats!) -->
-      <div id="shop-modal" class="overlay-card shop-card hidden" role="dialog" aria-label="Hat Shop">
-        <div class="shop-header">
+      <!-- 6 QUIRKY FIGHTER HATS WARDROBE MODAL -->
+      <div id="shop-modal" class="tiki-modal shop-modal hidden" role="dialog" aria-label="Fighter Hats Wardrobe">
+        <div class="modal-header">
           <div>
-            <div class="card-badge">BONK WARDROBE</div>
-            <h2 class="card-title">UNLOCKABLE HATS</h2>
+            <div class="modal-badge">🏝️ ISLAND WARDROBE</div>
+            <h2 class="modal-title">QUIRKY FIGHTER HATS</h2>
           </div>
-          <div class="shop-header-right">
-            <div class="hud-chip coin-chip"><span class="chip-icon">&#9733;</span><span id="shop-coins">0</span></div>
-            <button id="btn-shop-close" class="hud-btn icon-btn" type="button" aria-label="Close Shop">&times;</button>
+          <div class="modal-header-right">
+            <div class="tiki-chip coin-chip"><span class="chip-icon">★</span><span id="shop-coins">150</span></div>
+            <button id="btn-shop-close" class="tiki-close-btn" type="button" aria-label="Close Wardrobe">&times;</button>
           </div>
         </div>
         <div id="hat-grid" class="hat-grid"></div>
       </div>
 
-      <!-- Mandatory 3-Step Ad Lock Overlay -->
+      <!-- CONTROLS & HOW TO PLAY MODAL -->
+      <div id="howto-modal" class="tiki-modal hidden" role="dialog" aria-label="How To Play">
+        <div class="modal-header">
+          <div>
+            <div class="modal-badge">🔨 BRAWLER GUIDE</div>
+            <h2 class="modal-title">HOW TO BONK!</h2>
+          </div>
+          <button id="btn-howto-close" class="tiki-close-btn" type="button" aria-label="Close Guide">&times;</button>
+        </div>
+        <div class="howto-list">
+          <div class="howto-item">
+            <span class="howto-ico">🕹️</span>
+            <div>
+              <strong>Move &amp; Aim Easily</strong>
+              <p>PC: <b>WASD / Arrows</b> move directly on screen; moving your <b>Mouse</b> aims your glowing green swing arc!</p>
+            </div>
+          </div>
+          <div class="howto-item">
+            <span class="howto-ico">🔨</span>
+            <div>
+              <strong>BONK &amp; Dash-Dodge</strong>
+              <p><b>Left-Click / Space / F</b> swings your Giant Mallet! <b>Right-Click / Shift / E</b> dashes with dodge i-frames! (2P: Arrows + Enter / R-Shift)</p>
+            </div>
+          </div>
+          <div class="howto-item">
+            <span class="howto-ico">🎁</span>
+            <div>
+              <strong>Toy Crates &amp; Crumbling Tiles</strong>
+              <p>Grab <b>Mega Golden Mallet</b>, <b>Plunger Grapple</b>, <b>Bowling Cannon</b> &amp; <b>Spring Shield</b>. Stay off shaking beach tiles!</p>
+            </div>
+          </div>
+        </div>
+        <button id="btn-howto-play" class="tiki-play-cta small" type="button">▶ GOT IT — LET'S BONK!</button>
+      </div>
+
+      <!-- PAUSE MENU MODAL -->
+      <div id="pause-modal" class="tiki-modal hidden" role="dialog" aria-label="Pause Menu">
+        <div class="modal-badge">⏸ ISLAND PAUSED</div>
+        <h2 class="modal-title">VOLCANO CROWN CUP</h2>
+        <div class="modal-actions">
+          <button id="btn-pause-resume" class="tiki-play-cta small" type="button">▶ RESUME BRAWL</button>
+          <div class="modal-footer-row">
+            <button id="btn-pause-restart" class="tiki-util-btn" type="button">🔄 RESTART CUP</button>
+            <button id="btn-pause-tut" class="tiki-util-btn" type="button">🎓 TUTORIAL</button>
+          </div>
+          <div class="modal-footer-row">
+            <button id="btn-pause-quality" class="tiki-util-btn" type="button">⚡ GFX: AUTO</button>
+            <button id="btn-pause-home" class="tiki-util-btn" type="button">🏝️ TITLE MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANDATORY 3-STEP AD LOCK OVERLAY -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
         <div id="ad-message" class="ad-message">Loading Bonk Boost...</div>
       </div>
 
-      <!-- Toast Feedback -->
+      <!-- SUNLIT TOAST FEEDBACK -->
       <div id="toast" class="toast hidden" role="status"></div>
     </div>
 

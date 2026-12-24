@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="alpine-farm-signpost">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -9,14 +9,14 @@
     <meta name="theme-color" content="#5bb8f8" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235ac459'/%3E%3Cellipse cx='32' cy='34' rx='16' ry='21' fill='%23fff8e7' stroke='%23e94b3c' stroke-width='4'/%3E%3Ccircle cx='26' cy='31' r='3' fill='%23232634'/%3E%3Ccircle cx='38' cy='31' r='3' fill='%23232634'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d8c46'/%3E%3Cellipse cx='32' cy='34' rx='16' ry='21' fill='%23fff8e7' stroke='%23d93f34' stroke-width='4'/%3E%3Ccircle cx='26' cy='31' r='3' fill='%23232634'/%3E%3Ccircle cx='38' cy='31' r='3' fill='%23232634'/%3E%3C/svg%3E"
     />
-    <title>Eggy Cliff Run</title>
+    <title>Eggy Cliff Run — Alpine Egg Delivery</title>
 
-    <script type="module" crossorigin src="./assets/app-248436c5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-027c941f.css">
+    <script type="module" crossorigin src="./assets/app-4e3fa945.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-e471688f.css">
   </head>
-  <body>
+  <body data-v4-theme="alpine-farm-signpost">
     <div id="app">
       <canvas id="game-canvas" aria-label="Eggy Cliff Run 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,21 +27,91 @@
         <div id="mk-hook-text" class="mk-hook">DON&apos;T DROP THE GOLDEN EGG!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
-      <header id="hud-top">
+      <!-- BESPOKE v4.0 ALPINE FARM-TRUCK WOODEN SIGNPOST HUB (Docked cleanly over LIVE 3D Diorama) -->
+      <aside id="signpost-hub" class="signpost-hub" aria-label="Alpine Delivery Signpost Menu">
+        <div class="signpost-card">
+          <span class="rivet r-tl" aria-hidden="true"></span>
+          <span class="rivet r-tr" aria-hidden="true"></span>
+          <span class="rivet r-bl" aria-hidden="true"></span>
+          <span class="rivet r-br" aria-hidden="true"></span>
+
+          <div class="signpost-wood-header">
+            <div class="signpost-kicker">ALPINE DAIRY EXPRESS &middot; CAMPAIGN</div>
+            <h1 class="signpost-title">EGGY CLIFF RUN</h1>
+            <p class="signpost-sub">Balance your glossy Jumbo Egg across alpine bridges to the Red Delivery Barn!</p>
+          </div>
+
+          <div class="signpost-body">
+            <div class="signpost-stats-row">
+              <div class="dairy-pill">
+                <span class="coin-dot" aria-hidden="true"></span>
+                <span id="hub-coins">0</span>
+              </div>
+              <div class="dairy-pill meadow-pill">
+                <span>BEST</span>
+                <strong id="hub-best">0m</strong>
+              </div>
+              <div class="dairy-pill star-pill">
+                <span aria-hidden="true">&#9733;</span>
+                <strong id="hub-stars">0/12</strong>
+              </div>
+            </div>
+
+            <div class="signpost-section">
+              <div class="signpost-sec-head">
+                <span>DELIVERY ROUTE</span>
+                <span id="hub-route-target" class="sec-meta">BARN AT 500m</span>
+              </div>
+              <div id="hub-route-grid" class="route-grid"></div>
+            </div>
+
+            <div class="signpost-section">
+              <div class="signpost-sec-head">
+                <span>TRUCK &amp; EGG LIVERY</span>
+                <span id="hub-skin-name" class="sec-meta">Meadow Farm</span>
+              </div>
+              <div id="hub-skin-row" class="skin-swatch-row"></div>
+            </div>
+
+            <button id="btn-start-delivery" class="amber-cta" type="button" data-v4-play>
+              <span class="cta-play-tri" aria-hidden="true">&#9654;</span>
+              <span>START EGG DELIVERY</span>
+            </button>
+
+            <div class="signpost-util-row">
+              <button id="btn-hub-garage" class="cedar-mini-btn" type="button">GARAGE</button>
+              <button id="btn-hub-sound" class="cedar-mini-btn" type="button">SOUND: ON</button>
+              <button id="btn-hub-quality" class="cedar-mini-btn" type="button">GFX: AUTO</button>
+              <button id="btn-hub-tut" class="cedar-mini-btn icon-mini" type="button" title="How to Play">?</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- IN-GAME ALPINE DAIRY-TIN HUD + MISSION PROGRESS STRIP -->
+      <header id="hud-top" class="hud-top hidden">
         <div class="hud-left">
-          <div class="hud-chip dist-chip">
-            <span class="chip-label">DIST</span>
-            <span id="hud-dist" class="chip-val">0m</span>
+          <div id="mission-hud" class="mission-hud" data-v4-mission>
+            <div class="mission-top">
+              <span id="mission-route-name" class="mission-route-name">Route 1: Meadow Ridge</span>
+              <span id="mission-progress-text" class="mission-progress-text">0m / 500m</span>
+            </div>
+            <div class="mission-bar-track" aria-hidden="true">
+              <div id="mission-bar-fill" class="mission-bar-fill"></div>
+              <span class="mission-barn-pin" title="Red Delivery Barn">&#127968;</span>
+            </div>
           </div>
-          <div class="hud-chip best-chip">
-            <span class="chip-label">BEST</span>
-            <span id="hud-best" class="chip-val">0m</span>
-          </div>
+
           <div class="hud-chip coin-chip">
             <span class="coin-dot" aria-hidden="true"></span>
             <span id="hud-coins" class="chip-val">0</span>
           </div>
+
+          <div class="hud-chip best-chip">
+            <span class="chip-label">BEST</span>
+            <span id="hud-best" class="chip-val">0m</span>
+          </div>
+
           <div id="hud-nest-chip" class="hud-chip nest-chip">
             <span class="chip-label">NEST</span>
             <span id="hud-nest" class="chip-val">100m</span>
@@ -57,25 +127,47 @@
             title="Watch Ad: 10s Freeze-Gel Egg Lock"
           >
             <span class="btn-badge">AD</span>
-            <span>FREEZE 10s</span>
+            <span>FREEZE</span>
           </button>
           <button
             id="btn-garage"
             class="hud-btn garage-btn"
             type="button"
-            aria-label="Open Garage and Upgrades"
-            title="Upgrades & Cars (G)"
+            aria-label="Open Alpine Garage"
+            title="Upgrades & Skins (G)"
           >
             GARAGE
           </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
-            &#8635;
+          <button
+            id="btn-help-tut"
+            class="hud-btn icon-btn"
+            type="button"
+            aria-label="Replay Interactive Tutorial"
+            title="Replay 3-Step Tutorial"
+          >
+            ?
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-pause" class="hud-btn icon-btn" type="button" aria-label="Pause Menu" title="Pause / Routes (Esc)">
+            &#9776;
+          </button>
         </div>
       </header>
+
+      <!-- 3-BEAT HANDS-ON INTERACTIVE TUTORIAL COACH CARD -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial aria-live="polite">
+        <div class="tut-badge-col">
+          <span id="tut-step-pill" class="tut-step-pill">STEP 1/3</span>
+          <span id="tut-key-badge" class="tut-key-badge">D / &rarr;</span>
+        </div>
+        <div class="tut-copy">
+          <strong id="tut-title">Hold Right / D / GAS to climb smoothly</strong>
+          <span id="tut-sub">Ease into the throttle so the porcelain egg stays cozy in its straw nest.</span>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
+      </div>
 
       <!-- Active Freeze-Gel Status Bar -->
       <div id="freeze-bar-wrap" class="freeze-bar-wrap hidden" aria-live="polite">
@@ -86,20 +178,18 @@
         <span id="freeze-bar-sec" class="freeze-bar-sec">6.0s</span>
       </div>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">HOLD D / &rarr; GAS &middot; A / &larr; BRAKE &middot; KEEP THE EGG IN THE BED!</span>
-      </div>
-
-      <!-- Big Tactile Mobile & Click Pedals -->
-      <div id="pedal-dock" class="pedal-dock">
+      <!-- Big Tactile Mobile & Click Pedals + Egg Balance Gauge -->
+      <div id="pedal-dock" class="pedal-dock hidden">
         <button id="pedal-brake" class="pedal-btn brake-pedal" type="button" aria-label="Brake or Reverse">
           <span class="pedal-icon">&#9664;</span>
           <span class="pedal-label">BRAKE</span>
           <span class="pedal-key">A / &larr;</span>
         </button>
         <div id="egg-meter" class="egg-meter" aria-hidden="true">
-          <span class="meter-label">EGG BALANCE</span>
+          <div class="meter-head">
+            <span class="meter-label">EGG BALANCE</span>
+            <span id="hud-dist" class="meter-dist">0m</span>
+          </div>
           <div class="meter-track">
             <div class="meter-safe"></div>
             <div id="meter-dot" class="meter-dot"></div>
@@ -112,19 +202,58 @@
         </button>
       </div>
 
+      <!-- RED BARN ROUTE COMPLETE VICTORY MODAL -->
+      <div id="delivery-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="del-title">
+        <div class="modal-card dairy-modal">
+          <div class="modal-wood-band">
+            <div class="go-badge victory-badge">EGG DELIVERED INTACT!</div>
+            <h2 id="del-title" class="modal-wood-title">ROUTE COMPLETE!</h2>
+          </div>
+          <div id="del-stars" class="del-stars" aria-label="Stars Earned">&#9733;&#9733;&#9733;</div>
+          <p id="del-subtitle" class="del-subtitle">Route 1: Meadow Ridge cleared! Next alpine pass unlocked!</p>
+          <div class="go-stats">
+            <div class="go-stat">
+              <span class="go-stat-label">BARN GOAL</span>
+              <span id="del-dist" class="go-stat-val">500m</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-label">BONUS</span>
+              <span id="del-coins" class="go-stat-val">+150</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-label">BEST</span>
+              <span id="del-best" class="go-stat-val">500m</span>
+            </div>
+          </div>
+          <div class="go-actions">
+            <button id="btn-next-route" class="cta-btn amber-modal-cta" type="button">
+              NEXT ALPINE ROUTE &rarr;
+            </button>
+            <button id="btn-keep-driving" class="cta-btn primary-cta" type="button">
+              KEEP DRIVING (ENDLESS RECORD)
+            </button>
+            <button id="btn-del-garage" class="cta-btn secondary-cta" type="button">
+              UPGRADE AT ALPINE GARAGE
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Run Over / Egg Cracked Card (Fast <0.25s Retry + Rewarded Rescue & 2x Coins) -->
       <div id="gameover-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
-        <div class="modal-card gameover-card">
-          <div class="go-badge" id="go-badge">SUNNY-SIDE UP!</div>
-          <h2 id="go-title" class="go-title">EGG CRACKED!</h2>
+        <div class="modal-card dairy-modal gameover-card">
+          <div class="modal-wood-band danger-band">
+            <div class="go-badge" id="go-badge">SUNNY-SIDE UP!</div>
+            <h2 id="go-title" class="modal-wood-title">EGG CRACKED!</h2>
+          </div>
           <div class="go-stats">
             <div class="go-stat">
               <span class="go-stat-label">DISTANCE</span>
               <span id="go-dist" class="go-stat-val">0m</span>
             </div>
             <div class="go-stat">
-              <span class="go-stat-label">BEST</span>
-              <span id="go-best" class="go-stat-val">0m</span>
+              <span class="go-stat-label">GOAL</span>
+              <span id="go-best" class="go-stat-val">500m</span>
             </div>
             <div class="go-stat">
               <span class="go-stat-label">RUN COINS</span>
@@ -133,7 +262,7 @@
           </div>
 
           <div class="go-actions">
-            <button id="btn-retry" class="cta-btn primary-cta" type="button">
+            <button id="btn-retry" class="cta-btn amber-modal-cta" type="button">
               DRIVE AGAIN <span class="key-hint">(SPACE / R)</span>
             </button>
             <button id="btn-rescue-ad" class="cta-btn rescue-cta" type="button">
@@ -142,20 +271,47 @@
             <button id="btn-double-ad" class="cta-btn gold-cta" type="button">
               <span class="btn-badge">AD</span> 2&times; COINS + GOLDEN GOOSE TRUCK
             </button>
-            <button id="btn-go-garage" class="cta-btn secondary-cta" type="button">
-              UPGRADE TRUCK &amp; EGGS
-            </button>
+            <div class="dual-row">
+              <button id="btn-go-garage" class="cta-btn secondary-cta" type="button">
+                GARAGE
+              </button>
+              <button id="btn-go-hub" class="cta-btn secondary-cta" type="button">
+                ROUTES
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Garage & Upgrades Drawer -->
+      <!-- Pause Menu Card -->
+      <div id="pause-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="modal-card dairy-modal pause-card">
+          <div class="modal-wood-band">
+            <div class="go-badge">REST STOP</div>
+            <h2 id="pause-title" class="modal-wood-title">PAUSED</h2>
+          </div>
+          <div class="go-actions">
+            <button id="btn-pause-resume" class="cta-btn amber-modal-cta" type="button">RESUME DELIVERY</button>
+            <button id="btn-pause-restart" class="cta-btn primary-cta" type="button">RESTART ROUTE (R)</button>
+            <div class="dual-row">
+              <button id="btn-pause-sound" class="cta-btn secondary-cta" type="button">SOUND: ON</button>
+              <button id="btn-pause-quality" class="cta-btn secondary-cta" type="button">GFX: AUTO</button>
+            </div>
+            <div class="dual-row">
+              <button id="btn-pause-tut" class="cta-btn secondary-cta" type="button">? TUTORIAL</button>
+              <button id="btn-pause-hub" class="cta-btn secondary-cta" type="button">SIGNPOST MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alpine Garage & Liveries Drawer -->
       <div id="garage-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="garage-title">
-        <div class="modal-card garage-card">
+        <div class="modal-card dairy-modal garage-card">
           <div class="garage-header">
             <div>
-              <h2 id="garage-title" class="garage-title">ALPINE GARAGE</h2>
-              <p class="garage-sub">Tune suspension, deepen your cradle &amp; unlock toy haulers!</p>
+              <h2 id="garage-title" class="garage-title">ALPINE FARM GARAGE</h2>
+              <p class="garage-sub">Tune suspension, nest cradle &amp; unlock 6 Alpine Truck &amp; Egg Liveries!</p>
             </div>
             <div class="garage-coins-pill">
               <span class="coin-dot" aria-hidden="true"></span>
@@ -170,16 +326,21 @@
           </div>
 
           <div class="garage-section">
-            <div class="section-title">SPECIAL TOY EGGS</div>
+            <div class="section-title">6 ALPINE TRUCK &amp; EGG SKINS</div>
+            <div id="alpine-skin-list" class="skin-grid"></div>
+          </div>
+
+          <div class="garage-section">
+            <div class="section-title">SPECIAL EGG PERKS</div>
             <div id="egg-skin-list" class="skin-grid"></div>
           </div>
 
           <div class="garage-section">
-            <div class="section-title">TOY HAULER TRUCKS</div>
+            <div class="section-title">TOY HAULER CHASSIS</div>
             <div id="car-list" class="car-grid"></div>
           </div>
 
-          <button id="btn-garage-drive" class="cta-btn primary-cta" type="button">BACK TO CLIFF ROAD</button>
+          <button id="btn-garage-drive" class="cta-btn amber-modal-cta" type="button">BACK TO CLIFF ROAD</button>
         </div>
       </div>
 

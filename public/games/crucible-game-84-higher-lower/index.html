@@ -1,35 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="primetime-stats-broadcast">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#fff4df" />
+    <meta name="theme-color" content="#0a1842" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpolygon points='32,12 50,36 14,36' fill='%23ffffff'/%3E%3Cpolygon points='32,52 50,38 14,38' fill='%23f43f5e'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a1842'/%3E%3Cpolygon points='32,10 52,35 12,35' fill='%2310b981'/%3E%3Cpolygon points='32,54 52,37 12,37' fill='%23f43f5e'/%3E%3C/svg%3E"
     />
     <title>Higher or Lower: Viral Stats Arena</title>
 
-    <script type="module" crossorigin src="./assets/app-bcd79f52.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-9df9a3b6.css">
+    <script type="module" crossorigin src="./assets/app-5a6f7ffc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-16b71875.css">
   </head>
-  <body>
+  <body data-v4-theme="primetime-stats-broadcast">
     <div id="app">
-      <canvas id="game-canvas" aria-label="Higher or Lower 3D Showdown Arena"></canvas>
+      <canvas id="game-canvas" aria-label="Higher or Lower 3D Prime-Time Broadcast Arena"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">HIGHER OR LOWER</div>
+        <div id="mk-pill" class="mk-pill">● LIVE PRIME-TIME SHOWDOWN</div>
         <div id="mk-hook-text" class="mk-hook">DOES PIZZA BEAT MINECRAFT?!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (Leaves top-right clear for StudioHubKit Shop/Menu/Tier!) -->
+      <!-- Top-Left Broadcast Scoreboard Bar (Leaves top-right clear for ? / Stages / Desk) -->
       <header id="hud-top">
         <div class="hud-left">
+          <div class="hud-chip live-chip" aria-hidden="true">
+            <span class="live-dot"></span>
+            <span class="live-txt">LIVE</span>
+          </div>
           <div class="hud-chip streak-chip" id="hud-streak-chip">
             <span class="chip-label">STREAK</span>
             <span id="hud-streak" class="chip-val">0</span>
@@ -46,17 +50,28 @@
         </div>
       </header>
 
-      <!-- Compact Deck Switcher Strip (Top-Left below main chips, never collides with right pills) -->
-      <nav id="deck-strip" class="deck-strip" aria-label="Stat Decks">
-        <button class="deck-pill active" data-deck="searches" type="button">🔥 Searches</button>
-        <button class="deck-pill" data-deck="geography" type="button">🌍 Nations</button>
-        <button class="deck-pill" data-deck="animals" type="button">🐆 Animals</button>
-        <button class="deck-pill" data-deck="gaming" type="button">🎮 Gaming</button>
-        <button class="deck-pill" data-deck="all-mix" type="button">⚡ All-Mix</button>
+      <!-- Live Showdown Trophy Ladder Objective Chyron ([data-v4-mission]) -->
+      <section id="mission-chyron" class="mission-chyron" data-v4-mission="1" aria-live="polite">
+        <div class="mission-row">
+          <span id="mission-topic-badge" class="mission-topic-badge">🎬 POP &amp; CULTURE</span>
+          <span id="mission-text" class="mission-text">Reach 3-Streak 🥉 Bronze Trophy (0/3) • Beat Personal Best!</span>
+        </div>
+        <div class="mission-bar-bg">
+          <div id="mission-bar-fill" class="mission-bar-fill"></div>
+        </div>
+      </section>
+
+      <!-- Compact Topic Deck Switcher Strip -->
+      <nav id="deck-strip" class="deck-strip" aria-label="Showdown Topic Decks">
+        <button class="deck-pill active" data-deck="searches" type="button">🎬 Pop &amp; Culture</button>
+        <button class="deck-pill" data-deck="geography" type="button">🌍 World Nations</button>
+        <button class="deck-pill" data-deck="animals" type="button">🐆 Wild Speed</button>
+        <button class="deck-pill" data-deck="gaming" type="button">🎮 Gaming Hits</button>
+        <button class="deck-pill" data-deck="all-mix" type="button">⚡ Mega Mixed</button>
         <button class="deck-pill daily-pill" data-deck="daily" type="button">📅 Daily 10</button>
       </nav>
 
-      <!-- Bottom Tactile Showdown Dock -->
+      <!-- Bottom Tactile Prime-Time Showdown Paddle Dock -->
       <section id="showdown-dock" class="showdown-dock" aria-label="Showdown Controls">
         <div class="prompt-row">
           <div id="matchup-prompt" class="matchup-prompt">
@@ -100,12 +115,14 @@
         </div>
       </section>
 
-      <!-- Instant <0.35s Bust / Daily Complete Overlay -->
+      <!-- Instant <0.35s Bust / Daily Complete Broadcast Recap Modal -->
       <div id="result-modal" class="result-modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
         <div class="result-card">
-          <div id="result-kicker" class="result-kicker">ROUND BUST</div>
+          <div id="result-kicker" class="result-kicker">BZZT! SHOWDOWN BUST</div>
           <h2 id="result-title" class="result-title">SO CLOSE!</h2>
           <p id="result-compare" class="result-compare"></p>
+
+          <div id="result-trophy-banner" class="result-trophy-banner"></div>
 
           <div class="result-stats-grid">
             <div class="r-stat">
@@ -126,10 +143,10 @@
             🛡 STREAK SHIELD REVIVE (Watch Ad)
           </button>
           <button id="btn-play-again" class="modal-btn btn-retry" type="button">
-            ↻ PLAY AGAIN (Space / R)
+            ↻ GO LIVE AGAIN (Space / R)
           </button>
           <button id="btn-switch-deck" class="modal-btn btn-subtle" type="button">
-            🃏 Try Another Deck
+            📺 Switch Topic Deck
           </button>
         </div>
       </div>

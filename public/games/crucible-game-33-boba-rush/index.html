@@ -1,212 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="pastel-chalkboard-boba-cafe">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf0e1" />
+    <meta name="theme-color" content="#faf1e2" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e96d5e'/%3E%3Crect x='28' y='6' width='8' height='22' rx='4' fill='%23fff8ee'/%3E%3Cpath d='M18 22h28l-4 32a5 5 0 0 1-5 4H27a5 5 0 0 1-5-4l-4-32z' fill='%235cc26b' stroke='%23fff8ee' stroke-width='3'/%3E%3Ccircle cx='26' cy='48' r='3.5' fill='%232b1812'/%3E%3Ccircle cx='34' cy='50' r='3.5' fill='%232b1812'/%3E%3Ccircle cx='39' cy='46' r='3.5' fill='%232b1812'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e76a58'/%3E%3Crect x='28' y='6' width='8' height='22' rx='4' fill='%23fff8ee'/%3E%3Cpath d='M18 22h28l-4 32a5 5 0 0 1-5 4H27a5 5 0 0 1-5-4l-4-32z' fill='%2359a96a' stroke='%23fff8ee' stroke-width='3'/%3E%3Ccircle cx='26' cy='48' r='3.5' fill='%232b1812'/%3E%3Ccircle cx='34' cy='50' r='3.5' fill='%232b1812'/%3E%3Ccircle cx='39' cy='46' r='3.5' fill='%232b1812'/%3E%3C/svg%3E"
     />
     <title>Boba Rush Café</title>
 
-    <script type="module" crossorigin src="./assets/app-2d98e3fc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-5754812a.css">
+    <script type="module" crossorigin src="./assets/app-305ff4bf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-d277db60.css">
   </head>
-  <body>
+  <body data-v4-theme="pastel-chalkboard-boba-cafe">
     <div id="app">
       <canvas id="game-canvas" aria-label="Boba Rush Café 3D Canvas"></canvas>
 
-      <!-- Projected Customer Order Bubbles -->
-      <div id="orders-layer" aria-label="Customer Orders"></div>
+      <!-- World-Projected Customer Order Bubbles & Floor Expansion Pad Labels -->
+      <div id="world-labels-layer" aria-hidden="true"></div>
 
-      <!-- Floating World Score / Combo Popups -->
+      <!-- Floating Score / Cash / Combo Popups -->
       <div id="popup-layer" aria-hidden="true"></div>
 
-      <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
-      <div id="marketing-banner" class="hidden" aria-hidden="true">
-        <div id="mk-pill" class="mk-pill">BOBA RUSH CAFÉ</div>
-        <div id="mk-hook-text" class="mk-hook">CAN YOU SURVIVE TOKYO BOBA RUSH?!</div>
+      <!-- Touch / Drag Virtual Joystick Ring -->
+      <div id="joystick-ring" class="joystick-ring hidden" aria-hidden="true">
+        <div id="joystick-knob" class="joystick-knob"></div>
       </div>
 
-      <!-- Compact Top Toy-Card HUD -->
+      <!-- Marketing Banner Slot (enabled ONLY in ?marketing=tiktok) -->
+      <div id="marketing-banner" class="hidden" aria-hidden="true">
+        <div id="mk-pill" class="mk-pill">BOBA RUSH CAFÉ</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU RUN TOKYO'S HOTTEST BOBA CAFÉ?!</div>
+      </div>
+
+      <!-- Compact Sunlit Café Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
-          <div class="hud-chip day-chip">
-            <span class="chip-label">DAY</span>
-            <span id="hud-day" class="chip-val">1/15</span>
-          </div>
           <div class="hud-chip cash-chip">
-            <span class="chip-label">GOAL</span>
-            <span id="hud-goal" class="chip-val">$0/$75</span>
-            <div class="goal-track"><div id="hud-goal-fill" class="goal-fill"></div></div>
+            <span class="chip-icon">&#128181;</span>
+            <span id="hud-cash" class="chip-val">$20</span>
           </div>
-          <div class="hud-chip bank-chip">
-            <span class="chip-label">BANK</span>
-            <span id="hud-cash" class="chip-val">$0</span>
+          <div class="hud-chip tray-chip">
+            <span class="chip-icon">&#129483;</span>
+            <span id="hud-tray" class="chip-val">0/6</span>
+          </div>
+          <div class="hud-chip chapter-chip">
+            <span id="hud-chapter" class="chip-val">CH.1 · Corner Tea Stand</span>
           </div>
           <div id="hud-combo-chip" class="hud-chip combo-chip hidden">
             <span id="hud-combo" class="chip-val">&times;2</span>
-            <span class="chip-label">RUSH</span>
+            <span class="chip-sub">COMBO</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <div id="hud-timer-chip" class="hud-chip timer-chip">
-            <span class="chip-label">SHIFT</span>
-            <span id="hud-timer" class="chip-val">60s</span>
-          </div>
-          <button id="btn-finish-day" class="hud-btn finish-btn hidden" type="button" title="Close Shift & Open Shop">
-            SHOP &#9733;
-          </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Retry Day" title="Retry Day (R)">
-            &#8635;
-          </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
+          </button>
+          <button id="btn-open-menu" class="hud-btn menu-btn" type="button" title="Café Menu & Skins (Esc)">
+            &#9776; Menu
           </button>
         </div>
       </header>
 
-      <!-- Active Fever / Helper Status Strip -->
-      <div id="status-banners" class="status-banners">
-        <div id="banner-fever" class="status-pill fever-pill hidden">&#128293; RUSH FEVER 2&times; TIPS (<span id="fever-secs">15</span>s)</div>
-        <div id="banner-bot" class="status-pill bot-pill hidden">&#129302; AUTO-BARISTA (<span id="bot-secs">60</span>s)</div>
+      <!-- Live Café Empire Mission HUD -->
+      <aside id="mission-hud" class="mission-hud" data-v4-mission="true" aria-label="Current Café Mission">
+        <div class="mission-head">
+          <span class="mission-badge">GOAL</span>
+          <span id="mission-title" class="mission-title">Warm Up the Counter</span>
+          <span id="mission-reward" class="mission-reward">+$25</span>
+        </div>
+        <div id="mission-detail" class="mission-detail">Serve 5 Boba Cups (0/5)</div>
+        <div class="mission-bar-track">
+          <div id="mission-bar-fill" class="mission-bar-fill"></div>
+        </div>
+      </aside>
+
+      <!-- VIP Food Critic Rush Wave Banner -->
+      <div id="vip-rush-banner" class="vip-rush-banner hidden" role="status">
+        &#128081; VIP FOOD CRITIC RUSH · 2.5&times; TIPS! (<span id="vip-rush-secs">16</span>s)
       </div>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">1-2 PEARLS &rarr; 3-5 TEA &rarr; 6-7 TOPPING &rarr; SPACE SERVE!</span>
+      <!-- Opt-In Rewarded Boost Strip (Compact Bottom-Right) -->
+      <div id="boost-strip" class="boost-strip" aria-label="Optional Café Boosts">
+        <button class="boost-pill" type="button" data-boost="vip_rush">
+          <span class="ad-tag">AD</span> &#128081; VIP Rush
+        </button>
+        <button class="boost-pill" type="button" data-boost="turbo_tray">
+          <span class="ad-tag">AD</span> &#9889; 10-Cup Turbo
+        </button>
+        <button class="boost-pill" type="button" data-boost="cash_drop">
+          <span class="ad-tag">AD</span> &#128176; Tip Jar
+        </button>
       </div>
 
-      <!-- Bottom Barista Station Controls + Opt-In Rewarded Boosts -->
-      <section id="barista-dock" aria-label="Boba Crafting Stations">
-        <div class="boost-row">
-          <button id="btn-ad-fever" class="boost-btn" type="button" data-boost="rush_fever">
-            <span class="boost-badge">AD</span> &#9889; 2&times; Fever 30s
-          </button>
-          <button id="btn-ad-vip" class="boost-btn" type="button" data-boost="vip_order">
-            <span class="boost-badge">AD</span> &#128081; VIP 3&times; Order
-          </button>
-          <button id="btn-ad-bot" class="boost-btn" type="button" data-boost="auto_barista">
-            <span class="boost-badge">AD</span> &#129302; Auto-Bot 60s
-          </button>
+      <!-- 3-Beat Hands-On Interactive Tutorial Ribbon -->
+      <section id="tutorial-ribbon" class="tutorial-ribbon" data-v4-tutorial="true" aria-label="Interactive Tutorial">
+        <div class="tut-pips">
+          <span id="tut-pip-1" class="tut-pip active">1</span>
+          <span id="tut-pip-2" class="tut-pip">2</span>
+          <span id="tut-pip-3" class="tut-pip">3</span>
         </div>
-
-        <div class="station-deck">
-          <div class="station-group">
-            <span class="group-tag">1. PEARLS</span>
-            <div class="btn-pair">
-              <button class="craft-btn pearl-tapioca" type="button" data-action="pearl" data-val="tapioca">
-                <span class="swatch sw-tapioca"></span>
-                <span class="btn-name">Tapioca</span>
-                <kbd>1</kbd>
-              </button>
-              <button class="craft-btn pearl-mango" type="button" data-action="pearl" data-val="mango">
-                <span class="swatch sw-mango"></span>
-                <span class="btn-name">Mango</span>
-                <kbd>2</kbd>
-              </button>
-            </div>
-          </div>
-
-          <div class="station-group">
-            <span class="group-tag">2. MILK TEA</span>
-            <div class="btn-pair">
-              <button class="craft-btn tea-matcha" type="button" data-action="tea" data-val="matcha">
-                <span class="swatch sw-matcha"></span>
-                <span class="btn-name">Matcha</span>
-                <kbd>3</kbd>
-              </button>
-              <button class="craft-btn tea-taro" type="button" data-action="tea" data-val="taro">
-                <span class="swatch sw-taro"></span>
-                <span class="btn-name">Taro</span>
-                <kbd>4</kbd>
-              </button>
-              <button class="craft-btn tea-sugar" type="button" data-action="tea" data-val="brownsugar">
-                <span class="swatch sw-sugar"></span>
-                <span class="btn-name">Sugar</span>
-                <kbd>5</kbd>
-              </button>
-            </div>
-          </div>
-
-          <div class="station-group">
-            <span class="group-tag">3. TOPPING</span>
-            <div class="btn-pair">
-              <button class="craft-btn top-whip" type="button" data-action="topping" data-val="whip">
-                <span class="swatch sw-whip"></span>
-                <span class="btn-name">Whip</span>
-                <kbd>6</kbd>
-              </button>
-              <button class="craft-btn top-foam" type="button" data-action="topping" data-val="foam">
-                <span class="swatch sw-foam"></span>
-                <span class="btn-name">Cheese</span>
-                <kbd>7</kbd>
-              </button>
-            </div>
-          </div>
-
-          <div class="station-actions">
-            <button id="btn-serve" class="serve-btn" type="button">
-              <span class="serve-title">PUNCH &amp; SERVE!</span>
-              <span class="serve-sub">SPACE</span>
-            </button>
-            <button id="btn-trash" class="trash-btn" type="button" title="Dump Cup (X)">
-              &#128465;
-            </button>
-          </div>
+        <div class="tut-copy">
+          <div id="tut-step-title" class="tut-title">STEP 1/3 · WALK TO THE BUBBLING KETTLE</div>
+          <div id="tut-step-desc" class="tut-desc">Drag anywhere or use WASD / Arrows to grab wobbling boba cups!</div>
         </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
       </section>
 
-      <!-- Day Complete / Failed + Café Upgrade Shop Modal -->
-      <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-        <div class="modal-card">
-          <div class="modal-header">
-            <div id="modal-badge" class="modal-badge">DAY 1 COMPLETE!</div>
-            <h2 id="modal-title" class="modal-title">Sunny Opening Cleared</h2>
-            <div class="modal-stats">
-              <div class="m-stat">
-                <span class="m-label">EARNED</span>
-                <span id="modal-earned" class="m-val">$0</span>
-              </div>
-              <div class="m-stat">
-                <span class="m-label">SERVED</span>
-                <span id="modal-served" class="m-val">0</span>
-              </div>
-              <div class="m-stat">
-                <span class="m-label">BEST COMBO</span>
-                <span id="modal-combo" class="m-val">&times;1</span>
-              </div>
-              <div class="m-stat bank-stat">
-                <span class="m-label">CAFÉ BANK</span>
-                <span id="modal-bank" class="m-val">$0</span>
-              </div>
-            </div>
-          </div>
+      <!-- Bespoke v4.0 Pastel Chalkboard Boba Café Side-Docked Hub Panel -->
+      <aside id="cafe-hub-panel" class="cafe-hub-panel" role="dialog" aria-label="Boba Rush Café Menu">
+        <div class="awning-cap"></div>
+        <div class="chalkboard-body">
+          <div class="brand-kicker">&#9733; SUNLIT BOBA TYCOON &#9733;</div>
+          <h1 class="brand-title">Boba Rush Café</h1>
+          <p class="brand-sub">Brew bubbling pearls, balance wobbling 10-cup trays &amp; grow your tea house empire!</p>
+          <div id="hub-stats-line" class="hub-stats-line">Bank $20 · 0 Served · Best &times;1</div>
 
-          <div class="shop-section">
-            <div class="shop-title">CAFÉ UPGRADES</div>
-            <div id="upgrade-grid" class="upgrade-grid"></div>
-          </div>
+          <button id="btn-open-cafe" class="cta-open-btn" type="button" data-v4-play="true">
+            OPEN THE CAFÉ
+          </button>
 
-          <div class="modal-footer">
-            <button id="btn-modal-ad-bonus" class="modal-ad-btn" type="button">
-              <span class="boost-badge">AD</span> +$45 Tip Bonus
-            </button>
-            <button id="btn-modal-retry" class="modal-sec-btn" type="button">RETRY DAY (R)</button>
-            <button id="btn-modal-next" class="modal-pri-btn" type="button">NEXT DAY &rarr;</button>
+          <div class="hub-section-label">CAFÉ CHAPTERS</div>
+          <div id="hub-chapters" class="chalk-chapter-list"></div>
+
+          <div class="hub-section-label">BARISTA APRON &amp; HAT SKINS</div>
+          <div id="hub-skins" class="skin-pill-row"></div>
+
+          <div class="hub-util-row">
+            <button id="hub-btn-sound" class="util-btn" type="button">&#128266; Sound: ON</button>
+            <button id="hub-btn-quality" class="util-btn" type="button">&#10024; Quality: AUTO</button>
+          </div>
+          <div class="hub-util-row">
+            <button id="hub-btn-tutorial" class="util-btn subtle" type="button">&#127891; Replay Tutorial</button>
+            <button id="hub-btn-restart" class="util-btn subtle" type="button">&#8635; Reset Chapter</button>
           </div>
         </div>
-      </div>
+      </aside>
 
       <!-- Mandatory 3-Step Ad State Machine Lock Overlay -->
       <div id="ad-overlay" class="ad-overlay hidden" aria-live="polite">
         <div class="ad-spinner"></div>
-        <div id="ad-message" class="ad-message">Loading Rewarded Boost...</div>
+        <div id="ad-message" class="ad-message">Loading Café Boost...</div>
       </div>
 
       <!-- Toast Feedback -->

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="ancient-temple-serpent-tablet">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,10 +13,10 @@
     />
     <title>Snake Slither: Relic Rush.io</title>
 
-    <script type="module" crossorigin src="./assets/app-2d87b975.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-afa3d57a.css">
+    <script type="module" crossorigin src="./assets/app-4dd280ea.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-358ca684.css">
   </head>
-  <body>
+  <body data-v4-theme="ancient-temple-serpent-tablet">
     <div id="app">
       <canvas id="game-canvas" aria-label="Snake Slither: Relic Rush.io 3D Arena"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
         <div id="mk-hook-text" class="mk-hook">STEALING THE GOLDEN RELIC CROWN AT 1 HP!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Sunlit Carved-Temple HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-chip length-chip">
@@ -38,20 +38,37 @@
             <span class="chip-label">KILLS</span>
             <span id="hud-kills" class="chip-val">0</span>
           </div>
+          <div class="hud-chip coins-chip">
+            <span class="chip-label">COINS</span>
+            <span id="hud-coins" class="chip-val">160</span>
+          </div>
           <div id="hud-fever-chip" class="hud-chip fever-chip hidden">
             <span class="chip-label">RELIC FEVER</span>
             <span id="hud-fever" class="chip-val">10.0s</span>
           </div>
+          <div id="hud-magnet-chip" class="hud-chip magnet-chip hidden">
+            <span class="chip-label">MAGNET</span>
+            <span id="hud-magnet" class="chip-val">6.0s</span>
+          </div>
+        </div>
+
+        <!-- Live Relic Quest Mission Pill -->
+        <div id="mission-hud" class="mission-hud" data-v4-mission="1" role="status" aria-live="polite">
+          <span class="mission-icon" aria-hidden="true">🏺</span>
+          <span id="mission-text" class="mission-text">Relic Quest: Grow to Length 40 (26/40) &rarr; Cut Off 2 Rivals (0/2) &rarr; Claim the #1 Temple Crown!</span>
         </div>
 
         <div class="hud-right">
           <button
-            id="btn-dragon-skin"
-            class="hud-btn skin-btn"
+            id="btn-wardrobe"
+            class="hud-btn wardrobe-btn"
             type="button"
-            title="Unlock / Equip Golden Dragon Skin"
+            title="Open 10 Skins & 5 Hats Wardrobe"
           >
-            <span id="skin-btn-label">🐉 DRAGON</span>
+            <span>🐍 SKINS</span>
+          </button>
+          <button id="btn-menu" class="hud-btn menu-btn" type="button" title="Pause / Menu (Esc)">
+            <span>☰ MENU</span>
           </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Restart (R)">
             &#8635;
@@ -68,11 +85,6 @@
         <ol id="leaderboard-list" class="lb-list"></ol>
       </aside>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">STEER WITH MOUSE • HOLD CLICK / SPACE TO BOOST • SNAG GOLDEN RELICS!</span>
-      </div>
-
       <!-- Mobile / Quick Touch Boost Button -->
       <button id="btn-touch-boost" class="touch-boost-btn" type="button" aria-label="Turbo Boost">
         <span class="boost-icon">⚡</span>
@@ -84,7 +96,7 @@
         <div id="joystick-knob" class="joystick-knob"></div>
       </div>
 
-      <!-- Run-Over / Instant Retry + 3 Opt-In Rewarded Ads Card -->
+      <!-- Run-Over / Instant Retry + Opt-In Rewarded Boosts Card -->
       <div id="gameover-overlay" class="gameover-overlay hidden" role="dialog" aria-modal="true" aria-label="Run Complete">
         <div class="gameover-card">
           <div class="go-badge" id="go-badge">ARENA ELIMINATED</div>
@@ -109,9 +121,14 @@
             </div>
           </div>
 
-          <button id="btn-retry-now" class="go-primary-btn" type="button">
-            PLAY AGAIN <span class="key-hint">SPACE / R</span>
-          </button>
+          <div class="go-action-row">
+            <button id="btn-retry-now" class="go-primary-btn" type="button">
+              PLAY AGAIN <span class="key-hint">SPACE / R</span>
+            </button>
+            <button id="btn-go-wardrobe" class="go-wardrobe-btn" type="button">
+              🐍 SKINS &amp; HATS
+            </button>
+          </div>
 
           <div class="go-reward-divider">OPTIONAL REWARDED BOOSTS</div>
           <div class="go-rewards">
@@ -123,9 +140,9 @@
               <span class="ad-tag">AD</span>
               <span>2&times; STARTING MEGA-SNAKE BOOST</span>
             </button>
-            <button id="btn-ad-dragon" class="go-ad-btn dragon-btn" type="button">
+            <button id="btn-ad-coins" class="go-ad-btn dragon-btn" type="button">
               <span class="ad-tag">AD</span>
-              <span id="ad-dragon-label">UNLOCK GOLDEN DRAGON SKIN</span>
+              <span id="ad-coins-label">+120 BONUS TEMPLE COINS FOR SKINS &amp; HATS</span>
             </button>
           </div>
         </div>

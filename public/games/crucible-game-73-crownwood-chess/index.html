@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="walnut-brass-chess-club">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#faf3e6" />
+    <meta name="theme-color" content="#2b190e" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236b4423'/%3E%3Cpath d='M32 10l4 8h8l-6 6 2 10H24l2-10-6-6h8zM20 40h24v6H20zm-4 9h32v6H16z' fill='%23f5d28b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23432613'/%3E%3Cpath d='M32 10l4 8h8l-6 6 2 10H24l2-10-6-6h8zM20 40h24v6H20zm-4 9h32v6H16z' fill='%23e8bd63'/%3E%3C/svg%3E"
     />
     <title>Crownwood Chess Blitz 3D</title>
 
-    <script type="module" crossorigin src="./assets/app-e7ee6a75.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-fb4ac5ae.css">
+    <script type="module" crossorigin src="./assets/app-b9a3a091.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-64b63add.css">
   </head>
-  <body>
+  <body data-v4-theme="walnut-brass-chess-club">
     <div id="app">
       <canvas id="game-canvas" aria-label="Crownwood Chess Blitz 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,24 +27,29 @@
         <div id="mk-hook-text" class="mk-hook">4 SECONDS LEFT — CAN YOU FIND MATE IN 2?!</div>
       </div>
 
-      <!-- Compact Top-Left HUD (Leaves Top-Right 100% Clear for StudioHubKit Shop & Menu!) -->
+      <!-- Bespoke Walnut & Brass Grandmaster Club Lobby (Docked beside/below LIVE 3D Board) -->
+      <aside id="club-hub-layer" class="club-hub-layer" aria-label="Crownwood Chess Club Menu">
+        <div id="club-hub-card" class="club-hub-card"></div>
+      </aside>
+
+      <!-- Active Gameplay Top-Left Tournament Clock & Rival Chip -->
       <header id="hud-top">
         <div class="hud-cluster">
           <div class="hud-chip clock-chip">
             <div id="clock-white-box" class="clk-side active">
               <span class="clk-icon">&#9812;</span>
-              <span id="clock-white" class="clk-val">3:00</span>
+              <span id="clock-white" class="clk-val">5:00</span>
             </div>
             <span class="clk-sep">·</span>
             <div id="clock-black-box" class="clk-side">
               <span class="clk-icon">&#9818;</span>
-              <span id="clock-black" class="clk-val">3:00</span>
+              <span id="clock-black" class="clk-val">5:00</span>
             </div>
           </div>
 
-          <button id="btn-elo" class="hud-chip elo-chip" type="button" title="Switch Opponent ELO Tier">
-            <span id="hud-mode-label" class="chip-label">BLITZ AI</span>
-            <span id="hud-elo-val" class="chip-val">ELO 1200</span>
+          <button id="btn-elo" class="hud-chip elo-chip" type="button" title="Switch Club Rival or Puzzle">
+            <span id="hud-mode-label" class="chip-label">CLUB MATCH</span>
+            <span id="hud-elo-val" class="chip-val">PARLOR TACTICIAN · 1100</span>
           </button>
 
           <div id="hud-status-pill" class="hud-chip status-chip">
@@ -54,9 +59,39 @@
         </div>
       </header>
 
-      <!-- Bottom Tactile Action Bar (Rewarded Ads + Camera View Toggle + Instant New Game) -->
+      <!-- Active Gameplay Top-Right Bespoke Walnut & Brass Bar -->
+      <div id="club-top-right" class="club-top-right hidden">
+        <button id="btn-club-sets" class="club-bar-btn" type="button" title="Heirloom Board & Piece Sets">♔ Sets</button>
+        <button id="btn-club-help" class="club-bar-btn icon-only" type="button" title="Replay 3-Beat Tutorial">?</button>
+        <button id="btn-club-music" class="club-bar-btn icon-only" type="button" title="Toggle Parlor Music">♪</button>
+        <button id="btn-club-menu" class="club-bar-btn" type="button" title="Club Pause Menu">☰ Club</button>
+      </div>
+
+      <!-- Live Match Objective Placard ([data-v4-mission]) -->
+      <div id="v4-mission" class="v4-mission hidden" data-v4-mission>
+        <span class="mission-seal">✦</span>
+        <span id="v4-mission-text" class="mission-text">
+          Club Match vs Parlor Tactician (1100 ELO) • Win Before Your 5:00 Blitz Clock Runs Out!
+        </span>
+      </div>
+
+      <!-- 3-Beat Hands-On Interactive Tutorial Coachmark ([data-v4-tutorial]) -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial role="region" aria-label="Interactive Chess Guide">
+        <div class="tut-head">
+          <span id="tut-step-kicker" class="tut-kicker">BEAT 1 OF 3</span>
+          <div id="tut-dots" class="tut-dots"></div>
+          <button id="tut-btn-skip" class="tut-skip" type="button">Skip</button>
+        </div>
+        <div id="tut-title" class="tut-title">Tap or Click Any White Piece</div>
+        <div class="tut-row">
+          <div id="tut-body" class="tut-body">Inspect luminous golden-emerald legal move rings across the walnut board.</div>
+          <button id="tut-btn-next" class="tut-next" type="button">Next →</button>
+        </div>
+      </div>
+
+      <!-- Bottom Tactile Walnut & Brass Action Dock -->
       <nav id="hud-bottom" aria-label="Chess Controls">
-        <button id="btn-hint" class="act-btn act-reward" type="button" title="Grandmaster Best-Move Hint">
+        <button id="btn-hint" class="act-btn act-reward" type="button" title="Grandmaster Best-Move Hint (H)">
           <span class="act-ico">&#128161;</span>
           <span class="act-txt">Hint</span>
         </button>
@@ -78,6 +113,11 @@
         </button>
       </nav>
 
+      <!-- Club Modals (Heirloom Vault / Pause / Rules) -->
+      <div id="club-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-label="Crownwood Chess Club Dialog">
+        <div id="club-modal-card" class="modal-card club-dialog-card"></div>
+      </div>
+
       <!-- Pawn Promotion Picker Modal -->
       <div id="promo-modal" class="modal-backdrop hidden" role="dialog" aria-label="Promote Pawn">
         <div class="modal-card promo-card">
@@ -96,18 +136,18 @@
         <div class="modal-card end-card">
           <div id="end-kicker" class="modal-kicker">GRANDMASTER VICTORY</div>
           <h2 id="end-title" class="end-title">Checkmate!</h2>
-          <p id="end-sub" class="end-sub">Crisp tactical finish on the walnut board.</p>
+          <p id="end-sub" class="end-sub">Crisp tactical finish on the heirloom walnut board.</p>
           <div class="end-stats">
             <div class="stat-box">
-              <span class="stat-lbl">RATING</span>
-              <span id="end-elo" class="stat-val">1200</span>
+              <span class="stat-lbl">CLUB ELO</span>
+              <span id="end-elo" class="stat-val">1100</span>
             </div>
             <div class="stat-box">
               <span class="stat-lbl">ACCURACY</span>
               <span id="end-acc" class="stat-val">92%</span>
             </div>
             <div class="stat-box">
-              <span class="stat-lbl">REWARD</span>
+              <span class="stat-lbl">PURSE</span>
               <span id="end-coins" class="stat-val">+55 &#129689;</span>
             </div>
           </div>

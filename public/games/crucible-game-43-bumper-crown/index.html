@@ -1,47 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="retro-carnival-marquee">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#5eb9ff" />
+    <meta name="theme-color" content="#b81530" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff3b5c'/%3E%3Cpolygon points='12,46 18,22 32,34 46,22 52,46' fill='%23ffd738'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d61c38'/%3E%3Cpolygon points='12,46 18,22 32,34 46,22 52,46' fill='%23ffd738'/%3E%3C/svg%3E"
     />
     <title>Bumper Crown 2P</title>
 
-    <script type="module" crossorigin src="./assets/app-4b6a3db3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-23131feb.css">
+    <script type="module" crossorigin src="./assets/app-a8453082.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-ce357bc9.css">
   </head>
   <body>
     <div id="app">
-      <canvas id="game-canvas" aria-label="Bumper Crown 2P 3D Arena"></canvas>
+      <canvas id="game-canvas" aria-label="Bumper Crown 2P Retro Carnival 3D Rink"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
 
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">BUMPER CROWN 2P</div>
-        <div id="mk-hook-text" class="mk-hook">STEAL THE GOLDEN CROWN — BONK EVERYONE OFF!</div>
+        <div id="mk-hook-text" class="mk-hook">GRAB THE GOLDEN CROWN — TURBO-RAM TO STEAL!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
+      <!-- Retro Carnival Top HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="hud-card p1-card" id="p1-hud-card">
             <div class="card-row">
               <span class="player-badge p1-badge">P1</span>
-              <span id="p1-score" class="chip-val">0</span>
-              <span id="p1-pips" class="round-pips">○ ○</span>
+              <span id="p1-crown-pct" class="crown-pct-num">0%</span>
+              <span id="p1-pips" class="round-pips" title="Carnival Cup Rounds Won">○ ○</span>
             </div>
             <div class="meter-row">
-              <span class="meter-icon" title="Crown Meter">👑</span>
+              <span class="meter-icon" title="Crown Timer (100% Wins!)">👑</span>
               <div class="meter-track">
                 <div id="p1-crown-bar" class="meter-fill crown-fill" style="width: 0%"></div>
               </div>
-              <span class="meter-icon" title="Boost Ram">⚡</span>
+              <span class="meter-icon" title="Turbo Ram Boost">⚡</span>
               <div class="meter-track boost-track">
                 <div id="p1-boost-bar" class="meter-fill boost-fill" style="width: 100%"></div>
               </div>
@@ -51,15 +51,15 @@
           <div class="hud-card p2-card hidden" id="p2-hud-card">
             <div class="card-row">
               <span class="player-badge p2-badge">P2</span>
-              <span id="p2-score" class="chip-val">0</span>
-              <span id="p2-pips" class="round-pips">○ ○</span>
+              <span id="p2-crown-pct" class="crown-pct-num">0%</span>
+              <span id="p2-pips" class="round-pips" title="Carnival Cup Rounds Won">○ ○</span>
             </div>
             <div class="meter-row">
-              <span class="meter-icon" title="Crown Meter">👑</span>
+              <span class="meter-icon" title="Crown Timer (100% Wins!)">👑</span>
               <div class="meter-track">
                 <div id="p2-crown-bar" class="meter-fill crown-fill" style="width: 0%"></div>
               </div>
-              <span class="meter-icon" title="Boost Ram">⚡</span>
+              <span class="meter-icon" title="Turbo Ram Boost">⚡</span>
               <div class="meter-track boost-track">
                 <div id="p2-boost-bar" class="meter-fill boost-fill" style="width: 100%"></div>
               </div>
@@ -68,23 +68,18 @@
         </div>
 
         <div class="hud-center">
-          <div class="arena-pill">
-            <span id="hud-arena-name" class="arena-title">SUNLIT SKY PIER</span>
+          <div class="rink-pill">
+            <span id="hud-arena-name" class="arena-title">CLASSIC FAIRGROUND RING</span>
             <span class="pill-sep">·</span>
             <span id="hud-crown-holder" class="crown-holder-label">👑 CENTER CROWN</span>
-            <span class="pill-sep">·</span>
-            <span id="hud-alive" class="alive-label">6 CARS</span>
           </div>
         </div>
 
         <div class="hud-right">
-          <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Toggle 1P Rumble / 2P Local">
-            1P RUMBLE
+          <button id="btn-arena" class="hud-btn icon-btn" type="button" aria-label="Next Carnival Rink" title="Switch Rink (1-3)">
+            🎡
           </button>
-          <button id="btn-arena" class="hud-btn icon-btn" type="button" aria-label="Next Arena" title="Switch Carnival Arena">
-            🎪
-          </button>
-          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Instant Rematch" title="Restart (R)">
+          <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Round" title="Restart (R)">
             &#8635;
           </button>
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
@@ -93,61 +88,62 @@
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">WASD / ARROWS DRIVE · SPACE RAM BOOST · STEAL THE CROWN!</span>
+      <!-- Live Mission HUD Ticker -->
+      <div id="mission-hud" class="mission-hud" data-v4-mission="1">
+        <span id="mission-text">Carnival Cup • Hold the Golden Crown to 100% (0%) — Ram the Crown Holder to Steal!</span>
       </div>
 
       <!-- Compact Opt-In Rewarded Ad Power-Ups (Bottom Right) -->
       <div id="powerup-dock" class="powerup-dock">
-        <button id="btn-ad-juggernaut" class="power-btn gold-btn" type="button" title="Watch Rewarded Boost: Golden Juggernaut + Crown">
-          <span class="ad-tag">AD</span> 👑 JUGGERNAUT
+        <button id="btn-ad-juggernaut" class="power-btn gold-btn" type="button" title="Watch Rewarded Boost: Claim Crown + Shield">
+          <span class="ad-tag">AD</span> 👑 TURBO CROWN
         </button>
-        <button id="btn-ad-shockwave" class="power-btn cyan-btn" type="button" title="Watch Rewarded Boost: Mega-Shockwave Ring">
+        <button id="btn-ad-shockwave" class="power-btn cyan-btn" type="button" title="Watch Rewarded Boost: Blast Nearby Rivals">
           <span class="ad-tag">AD</span> ⚡ SHOCKWAVE
         </button>
       </div>
 
-      <!-- Touch Controls for Mobile Portrait / Tablets -->
+      <!-- Mobile Touch Controls (Floating Thumb Joystick + Chunky BOOST RAM! Button) -->
       <div id="touch-controls" class="touch-controls hidden">
         <div id="touch-joy-base" class="joy-base">
           <div id="touch-joy-knob" class="joy-knob"></div>
         </div>
-        <button id="btn-touch-boost" class="touch-boost-btn" type="button">RAM<br />BOOST</button>
+        <button id="btn-touch-boost" class="touch-boost-btn" type="button">BOOST<br />RAM!</button>
       </div>
 
-      <!-- Non-Dead-End Round / Match Over Overlay (<0.30s Instant Next/Rematch!) -->
+      <!-- Retro Carnival Round / Cup Trophy Victory Overlay (<0.30s Instant Next!) -->
       <div id="round-overlay" class="round-overlay hidden" role="dialog" aria-live="polite">
         <div class="round-card">
-          <div id="round-subtitle" class="round-subtitle">ROUND 1 COMPLETE</div>
-          <h2 id="round-winner" class="round-winner">P1 RED WINS!</h2>
-          <div id="round-reason" class="round-reason">CROWN VICTORY!</div>
-
-          <div class="round-stats-row">
-            <div class="stat-box">
-              <span class="stat-lbl">SCORE</span>
-              <span id="round-stat-score" class="stat-num">0</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-lbl">RING-OUTS</span>
-              <span id="round-stat-kos" class="stat-num">0</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-lbl">BEST</span>
-              <span id="round-stat-best" class="stat-num">0</span>
-            </div>
+          <div class="round-awning">
+            <div id="round-subtitle" class="round-subtitle">CARNIVAL CUP · ROUND 1</div>
+            <h2 id="round-winner" class="round-winner">P1 CHERRY WINS!</h2>
           </div>
+          <div class="round-body">
+            <div id="round-reason" class="round-reason">100% CROWN TIMER VICTORY!</div>
 
-          <div class="round-actions">
-            <button id="btn-next-round" class="primary-cta" type="button">
-              NEXT ROUND <span class="key-hint">(SPACE / R)</span>
-            </button>
-            <button id="btn-ad-parachute" class="reward-cta green-cta hidden" type="button">
-              <span class="ad-tag">AD</span> 🪂 PARACHUTE DROP-IN REVIVE
-            </button>
-            <button id="btn-ad-crown-start" class="reward-cta gold-cta" type="button">
-              <span class="ad-tag">AD</span> 👑 START AS GOLDEN JUGGERNAUT
-            </button>
+            <div class="round-stats-row">
+              <div class="stat-box">
+                <span class="stat-lbl">SCORE</span>
+                <span id="round-stat-score" class="stat-num">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-lbl">STEALS</span>
+                <span id="round-stat-steals" class="stat-num">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-lbl">BEST</span>
+                <span id="round-stat-best" class="stat-num">0</span>
+              </div>
+            </div>
+
+            <div class="round-actions">
+              <button id="btn-next-round" class="primary-cta" type="button">
+                NEXT ROUND <span class="key-hint">(SPACE / R)</span>
+              </button>
+              <button id="btn-ad-crown-start" class="reward-cta gold-cta" type="button">
+                <span class="ad-tag">AD</span> 👑 START NEXT ROUND WITH CROWN
+              </button>
+            </div>
           </div>
         </div>
       </div>

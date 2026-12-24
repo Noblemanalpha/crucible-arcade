@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="championship-pingpong-club">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#7dc8fa" />
+    <meta name="theme-color" content="#0f3a2e" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d549a'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23ef4444'/%3E%3Crect x='28' y='42' width='8' height='14' rx='3' fill='%23d9a86c'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23ffe066'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3a2e'/%3E%3Ccircle cx='32' cy='28' r='16' fill='%23e11d48'/%3E%3Crect x='28' y='42' width='8' height='14' rx='3' fill='%23d9a86c'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23e8c468'/%3E%3C/svg%3E"
     />
     <title>Tabletop Smash Tennis 2P</title>
 
-    <script type="module" crossorigin src="./assets/app-15b03655.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-2c342225.css">
+    <script type="module" crossorigin src="./assets/app-e97b2b2e.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-43547a9a.css">
   </head>
-  <body>
+  <body data-v4-theme="championship-pingpong-club">
     <div id="app">
       <canvas id="game-canvas" aria-label="Tabletop Smash Tennis 2P 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -24,10 +24,10 @@
       <!-- Marketing Banner Slot (hidden during normal play, enabled ONLY in ?marketing=tiktok) -->
       <div id="marketing-banner" class="hidden" aria-hidden="true">
         <div id="mk-pill" class="mk-pill">TABLETOP SMASH TENNIS 2P</div>
-        <div id="mk-hook-text" class="mk-hook">CAN YOU SURVIVE A FIREBALL SMASH?!</div>
+        <div id="mk-hook-text" class="mk-hook">CAN YOU SURVIVE A 130 KM/H FIREBALL SMASH?!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card Broadcast HUD -->
+      <!-- Top Championship Club Broadcast HUD -->
       <header id="hud-top">
         <div class="hud-left">
           <div class="scoreboard-chip" aria-label="Match Score">
@@ -35,11 +35,15 @@
             <span id="hud-score-p1" class="score-num">0</span>
             <span class="score-sep">:</span>
             <span id="hud-score-p2" class="score-num">0</span>
-            <span id="hud-p2-name" class="team-tag p2-tag">MATEO</span>
+            <span id="hud-p2-name" class="team-tag p2-tag">KENJI</span>
           </div>
           <div id="hud-stage-chip" class="hud-chip stage-chip">
             <span class="chip-label">CUP</span>
             <span id="hud-stage" class="chip-val">1/5</span>
+          </div>
+          <div id="hud-speed-chip" class="hud-chip speed-chip">
+            <span class="chip-label">SPEED</span>
+            <span id="hud-speed" class="chip-val">0 KM/H</span>
           </div>
           <div id="hud-rally-chip" class="hud-chip combo-chip hidden">
             <span id="hud-rally" class="chip-val">×2</span>
@@ -51,6 +55,9 @@
           <button id="btn-mode" class="hud-btn mode-btn" type="button" title="Switch 1P vs AI or 2P Local">
             1P vs AI
           </button>
+          <button id="btn-tut-replay" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay 3-Step Tutorial">
+            ?
+          </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart Match" title="Restart (R)">
             &#8635;
           </button>
@@ -60,61 +67,98 @@
         </div>
       </header>
 
-      <!-- Non-Blocking Frame-1 Diegetic Cue Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">DRAG / WASD TO MOVE &bull; CLICK OR SPACE TO SERVE</span>
+      <!-- Live Pro Cup Mission / Story Goal Ribbon -->
+      <div id="mission-ribbon" class="mission-ribbon" data-v4-mission="1" aria-live="polite">
+        <span class="mission-badge">PRO CUP GOAL</span>
+        <span id="mission-text">Beat Stage 1 Rival KENJI (7 pts) to unlock Curveball Mirage!</span>
       </div>
 
-      <!-- Bottom Compact Smash Gauge + Opt-In Rewarded Boost Dock -->
+      <!-- 3-Beat Interactive Hands-On Tutorial Coach -->
+      <div id="tutorial-coach" class="tutorial-coach hidden" data-v4-tutorial="1" role="status">
+        <div class="tut-steps">
+          <span id="tut-dot-1" class="tut-dot active">1</span>
+          <span id="tut-dot-2" class="tut-dot">2</span>
+          <span id="tut-dot-3" class="tut-dot">3</span>
+        </div>
+        <div class="tut-copy">
+          <div id="tut-title" class="tut-title">STEP 1/3: MOVE &amp; SERVE</div>
+          <div id="tut-desc" class="tut-desc">Slide paddle with Mouse / WASD / Drag, then Click or press SPACE to serve!</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">Skip</button>
+      </div>
+
+      <!-- Non-Blocking Diegetic Cue Pill -->
+      <div id="cue-pill" class="cue-pill">
+        <span id="cue-text">CLICK OR SPACE TO SERVE • R-CLICK / SPACE / E FOR ABILITY</span>
+      </div>
+
+      <!-- Bottom Ability Meter, Quick Switcher, Boosts & Ergonomic Thumb-Zone Ability Trigger -->
       <footer id="hud-bottom">
-        <div class="smash-panel">
-          <div class="smash-bar-wrap">
-            <div class="smash-bar-label">
-              <span>FIREBALL SMASH</span>
-              <span id="hud-smash-pct">0%</span>
-            </div>
-            <div class="smash-bar-track">
-              <div id="hud-smash-fill" class="smash-bar-fill"></div>
+        <div class="ability-dock-left">
+          <div class="smash-panel">
+            <div class="smash-bar-wrap">
+              <div class="smash-bar-label">
+                <span id="hud-ability-name">🔥 FIREBALL SMASH</span>
+                <span id="hud-smash-pct">0%</span>
+              </div>
+              <div class="smash-bar-track">
+                <div id="hud-smash-fill" class="smash-bar-fill"></div>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-badge">PC: SPACE / R-CLICK / E</span>
+                <span class="hotkey-badge mobile-hint">TAP BUTTON / SWIPE UP</span>
+              </div>
             </div>
           </div>
-          <button id="btn-smash" class="smash-btn" type="button" title="Fireball Smash (Space)">
-            &#128293; SMASH
-          </button>
-        </div>
 
-        <div id="p2-smash-mini" class="p2-smash-mini hidden">
-          <span>P2 SMASH</span>
-          <div class="p2-mini-track">
-            <div id="hud-smash-p2-fill" class="p2-mini-fill"></div>
+          <div id="ability-quick-bar" class="ability-quick-bar" aria-label="Switch Unlocked Ability"></div>
+
+          <div id="p2-smash-mini" class="p2-smash-mini hidden">
+            <span>P2 ABILITY</span>
+            <div class="p2-mini-track">
+              <div id="hud-smash-p2-fill" class="p2-mini-fill"></div>
+            </div>
           </div>
         </div>
 
         <div class="boost-strip" aria-label="Optional Rewarded Boosts">
-          <button id="btn-ad-smash" class="boost-pill" type="button" title="Watch optional ad for Instant 100% Fireball Charge">
-            &#9889; Full Smash <span class="ad-tag">AD</span>
+          <button id="btn-ad-smash" class="boost-pill" type="button" title="Watch optional ad for Instant 100% Ability Charge">
+            &#9889; Full Meter <span class="ad-tag">AD</span>
           </button>
           <button id="btn-ad-gold" class="boost-pill" type="button" title="Watch optional ad for Golden Pro Paddle Skin">
-            &#127942; Gold Paddle <span class="ad-tag">AD</span>
+            &#127942; Gold Blade <span class="ad-tag">AD</span>
           </button>
           <button id="btn-ad-shield" class="boost-pill" type="button" title="Watch optional ad for Match Shield">
             &#128737; Shield <span id="hud-shield-badge" class="ad-tag">AD</span>
           </button>
         </div>
+
+        <!-- Large Ergonomic Pulsing Thumb-Zone Ability Trigger (Bottom-Right!) -->
+        <button id="btn-smash" class="ability-fab" type="button" title="Unleash Ability (Space / Right-Click / E)">
+          <span id="btn-smash-icon" class="ability-fab-icon">🔥</span>
+          <span id="btn-smash-label" class="ability-fab-label">FIREBALL</span>
+          <span id="btn-smash-sub" class="ability-fab-sub">0%</span>
+        </button>
       </footer>
 
       <!-- Match Complete / Pro Cup Overlay (<0.35s Instant Rematch) -->
       <section id="match-overlay" class="match-overlay hidden" role="dialog" aria-modal="true">
         <div class="match-card">
-          <div id="match-kicker" class="match-kicker">CHAMPIONSHIP MATCH</div>
+          <div id="match-kicker" class="match-kicker">OLYMPIC CLUB PRO CUP</div>
           <h2 id="match-title" class="match-title">VICTORY!</h2>
           <div id="match-scoreline" class="match-scoreline">7 &ndash; 4</div>
+          <div id="match-unlock-banner" class="match-unlock-banner hidden"></div>
           <div class="match-stats">
             <div class="stat-box">
               <span class="stat-label">BEST RALLY</span>
               <span id="stat-best-rally" class="stat-val">0</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">SMASHES</span>
+              <span class="stat-label">PEAK SPEED</span>
+              <span id="stat-peak-speed" class="stat-val">0 KM/H</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">ABILITIES</span>
               <span id="stat-smashes" class="stat-val">0</span>
             </div>
           </div>

@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-v4-theme="heavy-diesel-gauges">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#5eb9ff" />
+    <meta name="theme-color" content="#1e242f" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5c28'/%3E%3Ccircle cx='20' cy='44' r='10' fill='%23232634' stroke='%2338e8ff' stroke-width='3'/%3E%3Ccircle cx='44' cy='44' r='10' fill='%23232634' stroke='%2338e8ff' stroke-width='3'/%3E%3Crect x='12' y='20' width='40' height='16' rx='6' fill='%23ffd43b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5a1f'/%3E%3Ccircle cx='20' cy='45' r='11' fill='%231b1f27' stroke='%23facc15' stroke-width='3'/%3E%3Ccircle cx='44' cy='45' r='11' fill='%231b1f27' stroke='%23facc15' stroke-width='3'/%3E%3Crect x='11' y='19' width='42' height='17' rx='5' fill='%23f8fafc'/%3E%3C/svg%3E"
     />
     <title>Monster Axle: Bridge Breaker</title>
 
-    <script type="module" crossorigin src="./assets/app-68a2cd46.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/res-cc049603.css">
+    <script type="module" crossorigin src="./assets/app-d9248d78.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/res-a145ae55.css">
   </head>
-  <body>
+  <body data-v4-theme="heavy-diesel-gauges">
     <div id="app">
       <canvas id="game-canvas" aria-label="Monster Axle: Bridge Breaker 3D Canvas"></canvas>
       <div id="popup-layer" aria-hidden="true"></div>
@@ -27,11 +27,98 @@
         <div id="mk-hook-text" class="mk-hook">CAN YOU CROSS THE COLLAPSING BRIDGE?!</div>
       </div>
 
-      <!-- Compact Frame-1 Toy-Card HUD -->
-      <header id="hud-top">
+      <!-- BESPOKE v4.0 HEAVY-DIESEL BRIDGE-YARD START HUB (Docked over LIVE sunlit 3D diorama!) -->
+      <aside id="diesel-hub" class="diesel-hub" aria-label="Bridge-Yard Command Console">
+        <div class="diesel-panel">
+          <span class="rivet tl"></span>
+          <span class="rivet tr"></span>
+          <span class="rivet bl"></span>
+          <span class="rivet br"></span>
+
+          <div class="hazard-trim"></div>
+
+          <div class="hub-head">
+            <div class="tach-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="46" height="46">
+                <circle cx="32" cy="32" r="28" fill="#12161f" stroke="#7c8799" stroke-width="3" />
+                <path d="M14 44 A22 22 0 1 1 50 44" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+                <path d="M14 44 A22 22 0 0 1 46 16" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+                <path d="M46 16 A22 22 0 0 1 50 44" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" />
+                <line x1="32" y1="32" x2="47" y2="21" stroke="#ff5a1f" stroke-width="3" stroke-linecap="round" />
+                <circle cx="32" cy="32" r="4.5" fill="#e2e8f0" />
+              </svg>
+            </div>
+            <div class="hub-title-block">
+              <div class="hub-kicker">4-CANYON CHAMPIONSHIP &bull; HEAVY DIESEL</div>
+              <h1 class="hub-title">MONSTER AXLE</h1>
+              <div class="hub-sub">BRIDGE BREAKER</div>
+            </div>
+          </div>
+
+          <!-- Wallet & Championship Stars Readout -->
+          <div class="hub-telemetry-row">
+            <div class="gauge-readout">
+              <span class="gr-lbl">YARD CASH</span>
+              <span id="hub-cash" class="gr-val cash">$150</span>
+            </div>
+            <div class="gauge-readout">
+              <span class="gr-lbl">STARS</span>
+              <span id="hub-stars" class="gr-val gold">&#9733; 0/48</span>
+            </div>
+            <div class="gauge-readout">
+              <span class="gr-lbl">BEST</span>
+              <span id="hub-best" class="gr-val">0</span>
+            </div>
+          </div>
+
+          <!-- 4-Canyon Biome & Course Selector -->
+          <div class="hub-section">
+            <div class="sec-head">
+              <span class="sec-title">CANYON CIRCUIT</span>
+              <span id="hub-biome-name" class="sec-badge">1. Red-Rock Gorge</span>
+            </div>
+            <div id="hub-biome-tabs" class="biome-tabs"></div>
+            <div class="stage-stepper">
+              <button id="hub-stg-prev" class="steel-mini-btn" type="button" aria-label="Previous Course">&lsaquo;</button>
+              <div class="stage-readout">
+                <div id="hub-stg-name" class="stg-name">STG 1 &middot; Red Rock Crossing</div>
+                <div id="hub-stg-meta" class="stg-meta">&#9734;&#9734;&#9734; &bull; Timber Bridge &bull; +$160</div>
+              </div>
+              <button id="hub-stg-next" class="steel-mini-btn" type="button" aria-label="Next Course">&rsaquo;</button>
+            </div>
+          </div>
+
+          <!-- Garage Bay Switcher: 6 Truck Liveries | 4 Rig Upgrades -->
+          <div class="hub-section">
+            <div class="bay-tabs">
+              <button id="tab-liveries" class="bay-tab active" type="button">TRUCK LIVERIES (6)</button>
+              <button id="tab-upgrades" class="bay-tab" type="button">GARAGE UPGRADES</button>
+            </div>
+            <div id="hub-livery-grid" class="livery-grid"></div>
+            <div id="hub-upgrade-grid" class="hub-upgrade-grid hidden"></div>
+          </div>
+
+          <!-- Primary Safety-Orange Ignition CTA -->
+          <button id="btn-hub-play" class="ignition-cta" type="button" data-v4-play="true">
+            <span class="cta-bolt">&#9889;</span>
+            <span>REV &amp; SMASH BRIDGES</span>
+          </button>
+
+          <!-- Compact Diesel Toggle Bar -->
+          <div class="hub-util-row">
+            <button id="hub-btn-sfx" class="util-toggle" type="button">&#128266; SFX: ON</button>
+            <button id="hub-btn-music" class="util-toggle" type="button">&#127928; ROCK: ON</button>
+            <button id="hub-btn-qual" class="util-toggle" type="button">&#9881; AUTO</button>
+            <button id="hub-btn-tut" class="util-toggle" type="button" title="Replay 3-Step Driving Tutorial">? GUIDE</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- UNIFIED IN-GAME HEAVY-DIESEL HUD (Zero overlap on PC & Mobile!) -->
+      <header id="hud-top" class="hidden">
         <div class="hud-left">
           <div class="hud-chip stage-chip">
-            <span id="hud-stage-num" class="chip-badge">STG 1/16</span>
+            <span id="hud-stage-num" class="chip-badge">C1 &middot; 1/16</span>
             <span id="hud-stage-name" class="chip-title">Red Rock Crossing</span>
           </div>
           <div class="hud-chip">
@@ -49,11 +136,14 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-garage" class="hud-btn garage-btn" type="button" title="Garage Upgrades (G)">
-            &#128295; GARAGE
+          <button id="btn-garage" class="hud-btn garage-btn" type="button" title="Garage & Liveries (G)">
+            &#128295; <span class="btn-txt">GARAGE</span>
           </button>
           <button id="btn-ad-nitro" class="hud-btn ad-pill-btn" type="button" title="Watch Ad for Instant Full Nitro">
-            &#9889; +NITRO
+            &#9889; <span class="btn-txt">+NITRO</span>
+          </button>
+          <button id="btn-tut-replay" class="hud-btn icon-btn" type="button" aria-label="Replay Tutorial" title="Replay 3-Step Tutorial">
+            ?
           </button>
           <button id="btn-reset" class="hud-btn icon-btn" type="button" aria-label="Restart" title="Instant Retry (R)">
             &#8635;
@@ -61,11 +151,22 @@
           <button id="btn-mute" class="hud-btn icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
             <span id="mute-icon">&#128266;</span>
           </button>
+          <button id="btn-menu" class="hud-btn icon-btn menu-btn" type="button" aria-label="Pause Menu" title="Pause / Bridge-Yard (Esc)">
+            &#9776;
+          </button>
         </div>
       </header>
 
-      <!-- Sleek Progress & Nitro Telemetry Strip -->
-      <div id="hud-bars">
+      <!-- Live Mission Objective Strip ([data-v4-mission]) -->
+      <div id="hud-mission" class="mission-strip hidden" data-v4-mission="true">
+        <span class="mission-tag">MISSION</span>
+        <span id="mission-text" class="mission-text">Break the Bridge &amp; Cross Finish!</span>
+        <span id="mission-crushes" class="mission-pill">CRUSH 0/4</span>
+        <span id="mission-stars" class="mission-stars">&#9734;&#9734;&#9734;</span>
+      </div>
+
+      <!-- Diesel Telemetry Gauges: Bridge Progress + Nitro Boost + Speed -->
+      <div id="hud-bars" class="hidden">
         <div class="bar-card progress-card">
           <span class="bar-tag">BRIDGE RUN</span>
           <div class="bar-track">
@@ -82,13 +183,22 @@
         </div>
       </div>
 
-      <!-- Non-Blocking Frame-1 Diegetic Control Pill -->
-      <div id="cue-pill" class="cue-pill">
-        <span id="cue-text">HOLD D / &rarr; GAS &bull; A/D TILT FLIPS &bull; SPACE NITRO!</span>
+      <!-- Hands-On 3-Beat Interactive Tutorial Coachmark ([data-v4-tutorial]) -->
+      <div id="v4-tutorial" class="v4-tutorial hidden" data-v4-tutorial="true" aria-live="polite">
+        <div class="tut-steps">
+          <span id="tut-pip-0" class="tut-pip active">1 GAS</span>
+          <span id="tut-pip-1" class="tut-pip">2 TILT</span>
+          <span id="tut-pip-2" class="tut-pip">3 NITRO</span>
+        </div>
+        <div class="tut-body">
+          <div id="tut-headline" class="tut-headline">HOLD D / &rarr; / GAS TO CHARGE THE BRIDGE!</div>
+          <div id="tut-sub" class="tut-sub">Keep full throttle as planks crack &amp; splinter behind your tires.</div>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn" type="button">SKIP</button>
       </div>
 
-      <!-- Mobile / On-Screen Tactile Pedals (always usable on touch & narrow viewports) -->
-      <div id="touch-controls" aria-label="Driving Controls">
+      <!-- Mobile / On-Screen Tactile Heavy-Diesel Pedals -->
+      <div id="touch-controls" class="hidden" aria-label="Driving Controls">
         <div class="pedal-cluster-left">
           <button id="pedal-brake" class="pedal-btn brake-btn" type="button">
             <span class="pedal-icon">&#9664;</span>
@@ -107,12 +217,13 @@
         </div>
       </div>
 
-      <!-- Collapsible Garage Upgrade Drawer -->
+      <!-- Collapsible In-Game Garage & Livery Drawer -->
       <section id="garage-drawer" class="drawer-panel hidden" aria-label="Monster Truck Garage">
+        <div class="hazard-trim"></div>
         <div class="drawer-head">
           <div>
-            <div class="drawer-kicker">MONSTER GARAGE</div>
-            <div class="drawer-sub">Upgrade axles, boost &amp; ramming armor</div>
+            <div class="drawer-kicker">HEAVY-DIESEL GARAGE</div>
+            <div class="drawer-sub">Tune V8 torque, coil shocks, nitro &amp; paint</div>
           </div>
           <div class="drawer-head-right">
             <span id="garage-cash" class="garage-cash">$150</span>
@@ -120,17 +231,44 @@
           </div>
         </div>
         <div id="garage-grid" class="garage-grid"></div>
+        <div class="drawer-livery-strip">
+          <div class="drawer-mini-lbl">PAINT BAY</div>
+          <div id="garage-livery-row" class="drawer-livery-row"></div>
+        </div>
         <div class="stage-picker-row">
-          <button id="btn-stage-prev" class="mini-btn" type="button">&lsaquo; PREV STAGE</button>
+          <button id="btn-stage-prev" class="mini-btn" type="button">&lsaquo; PREV</button>
           <span id="garage-stage-label" class="garage-stage-label">Stage 1 / 16</span>
-          <button id="btn-stage-next" class="mini-btn" type="button">NEXT STAGE &rsaquo;</button>
+          <button id="btn-stage-next" class="mini-btn" type="button">NEXT &rsaquo;</button>
         </div>
       </section>
 
-      <!-- Zero Dead-End End-of-Run Card (Instant <0.35s Next / Retry + Opt-in Rewarded Ad CTAs) -->
+      <!-- Pause / Rig Settings Modal -->
+      <section id="pause-modal" class="result-modal hidden" aria-label="Pause Menu">
+        <div class="result-card diesel-modal-card">
+          <div class="hazard-trim"></div>
+          <div class="result-badge pause-badge">RIG PAUSED</div>
+          <h2 class="result-title">BRIDGE-YARD MENU</h2>
+          <div class="result-actions">
+            <button id="btn-pause-resume" class="cta-btn primary-cta" type="button">RESUME RUN (ESC)</button>
+            <div class="pause-grid-2">
+              <button id="btn-pause-restart" class="cta-btn secondary-cta" type="button">&#8635; RETRY</button>
+              <button id="btn-pause-garage" class="cta-btn secondary-cta" type="button">&#128295; GARAGE</button>
+              <button id="btn-pause-sfx" class="cta-btn secondary-cta" type="button">&#128266; SFX: ON</button>
+              <button id="btn-pause-music" class="cta-btn secondary-cta" type="button">&#127928; ROCK: ON</button>
+              <button id="btn-pause-qual" class="cta-btn secondary-cta" type="button">&#9881; AUTO</button>
+              <button id="btn-pause-tut" class="cta-btn secondary-cta" type="button">? TUTORIAL</button>
+            </div>
+            <button id="btn-pause-hub" class="cta-btn ghost-cta" type="button">&#8962; RETURN TO GARAGE HUB</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zero Dead-End End-of-Run Card (3-Star Rating + Instant <0.35s Next / Retry + Opt-in Rewarded Ads) -->
       <section id="result-modal" class="result-modal hidden" aria-live="polite">
-        <div class="result-card">
+        <div class="result-card diesel-modal-card">
+          <div class="hazard-trim"></div>
           <div id="result-badge" class="result-badge">STAGE CLEAR!</div>
+          <div id="result-stars" class="result-stars">&#9733;&#9733;&#9733;</div>
           <h2 id="result-title" class="result-title">Red Rock Crossing</h2>
 
           <div class="result-stats">
